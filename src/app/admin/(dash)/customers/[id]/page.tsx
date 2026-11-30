@@ -63,13 +63,14 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
             )}
           </Card>
 
-          <Card title="Projects">
+          <Card title="Projects" actions={<Link href={`/admin/projects/new?customer=${id}`} className="text-sm text-kumkum hover:underline">New project</Link>}>
             {customer.weddings.length === 0 ? (
               <EmptyState title="No projects yet" description="Convert a submitted form into a project." />
             ) : (
               <ul className="divide-y divide-black/[0.05]">
                 {customer.weddings.map((w) => (
-                  <li key={w.id} className="flex items-center justify-between gap-3 px-5 py-3">
+                  <li key={w.id}>
+                    <Link href={`/admin/projects/${w.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-black/[0.015]">
                     <div>
                       <p className="text-sm font-medium">{w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code}</p>
                       <p className="text-xs text-black/50">
@@ -78,6 +79,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
                       </p>
                     </div>
                     <StatusBadge status={w.status} />
+                    </Link>
                   </li>
                 ))}
               </ul>

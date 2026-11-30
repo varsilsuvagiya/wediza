@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { convertToProject, regenerateFormLink, reopenForm, revokeForm } from "@/features/inquiries/admin-actions";
 import { Button, Notice } from "@/components/admin/ui";
@@ -19,7 +20,9 @@ export function InquiryActions({ formId, status, revoked, weddingId }: { formId:
       setDone(null);
       const r = await fn();
       if (r.error) setError(r.error);
-      else {
+      else if (r.weddingId) {
+        router.push(`/admin/projects/${r.weddingId}`);
+      } else {
         if (r.link) setLink(r.link);
         setDone(success);
         router.refresh();
@@ -41,6 +44,11 @@ export function InquiryActions({ formId, status, revoked, weddingId }: { formId:
         </>
       )}
       {status === "locked" && <Notice>This form has been converted to a project. Its answers are now project data.</Notice>}
+      {weddingId && (
+        <Link href={`/admin/projects/${weddingId}`} className="block text-center text-sm font-medium text-kumkum hover:underline">
+          Open project →
+        </Link>
+      )}
       {(open || revoked) && status !== "locked" && (
         <Button variant="secondary" className="w-full" disabled={pending} onClick={() => run(() => regenerateFormLink(formId), "New link created. The old link no longer works.")}>
           Generate new link

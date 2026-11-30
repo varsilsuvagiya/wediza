@@ -17,10 +17,10 @@ const groups: { label?: string; items: Item[] }[] = [
   {
     label: "Work",
     items: [
-      { href: "/admin/projects", label: "Projects", icon: FileText, phase: 5 },
+      { href: "/admin/projects", label: "Projects", icon: FileText },
       { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
       { href: "/admin/customers", label: "Customers", icon: Users },
-      { href: "/admin/calendar", label: "Calendar", icon: CalendarDays, phase: 5 },
+      { href: "/admin/calendar", label: "Calendar", icon: CalendarDays },
     ],
   },
   {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AlertTriangle, CalendarClock, Hourglass } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { getDashboardStats, type DashboardStats } from "@/features/dashboard/queries";
@@ -60,10 +61,11 @@ function Dashboard({ stats, today }: { stats: DashboardStats; today: string }) {
           {attentionGroups.map((g) => {
             const n = g.statuses.reduce((sum, s) => sum + (stats.by_status[s] ?? 0), 0);
             return (
-              <div
+              <Link
                 key={g.key}
+                href={`/admin/projects?view=list&group=${g.key}`}
                 className={cn(
-                  "rounded-xl border bg-white p-4",
+                  "rounded-xl border bg-white p-4 transition-colors hover:border-black/20",
                   n > 0 && g.owner === "you" ? "border-kumkum/25" : "border-black/[0.06]",
                 )}
               >
@@ -79,7 +81,7 @@ function Dashboard({ stats, today }: { stats: DashboardStats; today: string }) {
                   <span className={cn("text-2xl font-semibold tabular-nums", n === 0 && "text-black/25")}>{n}</span>
                 </div>
                 <p className="mt-3 text-sm">{g.label}</p>
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -116,7 +118,8 @@ function Dashboard({ stats, today }: { stats: DashboardStats; today: string }) {
               {stats.upcoming.map((w) => {
                 const d = daysUntil(w.wedding_date, today);
                 return (
-                  <li key={w.id} className="flex items-center gap-4 px-5 py-3">
+                  <li key={w.id}>
+                    <Link href={`/admin/projects/${w.id}`} className="flex items-center gap-4 px-5 py-3 hover:bg-black/[0.015]">
                     <div className={cn("w-14 shrink-0 text-center", d <= 7 && "text-kumkum")}>
                       <p className="text-lg font-semibold tabular-nums">{d}</p>
                       <p className="text-[0.68rem] text-black/45">{d === 1 ? "day" : "days"}</p>
@@ -129,6 +132,7 @@ function Dashboard({ stats, today }: { stats: DashboardStats; today: string }) {
                       </p>
                     </div>
                     <StatusBadge status={w.status} />
+                    </Link>
                   </li>
                 );
               })}
@@ -149,12 +153,14 @@ function Dashboard({ stats, today }: { stats: DashboardStats; today: string }) {
           ) : (
             <ul className="divide-y divide-black/[0.05]">
               {stats.expiring.map((w) => (
-                <li key={w.id} className="px-5 py-3">
+                <li key={w.id}>
+                  <Link href={`/admin/projects/${w.id}`} className="block px-5 py-3 hover:bg-black/[0.015]">
                   <p className="text-sm font-medium">{coupleName(w.groom_name, w.bride_name, w.code)}</p>
                   <p className="text-xs text-black/50">
                     Expires {formatDate(w.expires_at)}
                     {w.slug ? ` · /w/${w.slug}` : ""}
                   </p>
+                  </Link>
                 </li>
               ))}
             </ul>

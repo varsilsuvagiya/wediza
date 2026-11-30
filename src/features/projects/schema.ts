@@ -1,0 +1,96 @@
+import { z } from "zod";
+import { eventKinds } from "@/features/inquiries/form-schema";
+import { weddingStatuses } from "@/lib/workflow";
+
+const optionalText = (max: number) => z.string().trim().max(max).transform((v) => v || null);
+const optionalDate = z
+  .string()
+  .trim()
+  .refine((v) => !v || /^\d{4}-\d{2}-\d{2}$/.test(v), "Use a valid date")
+  .transform((v) => v || null);
+const optionalUuid = z
+  .string()
+  .trim()
+  .refine((v) => !v || z.string().uuid().safeParse(v).success, "Invalid selection")
+  .transform((v) => v || null);
+const httpsUrl = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine((v) => !v || /^https:\/\/\S+$/.test(v), "Must be an https:// link")
+  .transform((v) => v || null);
+
+export const projectSchema = z.object({
+  customer_id: z.string().uuid("Choose a customer"),
+  package_id: optionalUuid,
+  bride_name: optionalText(120),
+  groom_name: optionalText(120),
+  wedding_date: optionalDate,
+  city: optionalText(100),
+  delivery_deadline: optionalDate,
+  primary_language: z.enum(["en", "gu", "hi"]),
+  languages: z.array(z.enum(["en", "gu", "hi"])).min(1, "Choose at least one language"),
+  internal_notes: optionalText(10000),
+});
+export const projectKeys = ["customer_id", "package_id", "bride_name", "groom_name", "wedding_date", "city", "delivery_deadline", "primary_language", "internal_notes"] as const;
+
+export const statusChangeSchema = z.object({
+  status: z.enum(weddingStatuses),
+  note: z.string().trim().max(1000).optional(),
+});
+
+/** Event times are entered in IST (the studio and its weddings are in India). */
+export function istToIso(date: string | null, time: string | null): string | null {
+  if (!date) return null;
+  return `${date}T${time || "00:00"}:00+05:30`;
+}
+
+/** ISO timestamp → { date, time } in IST for form inputs. */
+export function isoToIst(iso: string | null): { date: string; time: string } {
+  if (!iso) return { date: "", time: "" };
+  const d = new Date(new Date(iso).getTime() + 330 * 60_000);
+  const s = d.toISOString();
+  return { date: s.slice(0, 10), time: s.slice(11, 16) };
+}
+
+const time = z
+  .string()
+  .trim()
+  .refine((v) => !v || /^([01]\d|2[0-3]):[0-5]\d$/.test(v), "Use HH:MM")
+  .transform((v) => v || null);
+
+export const eventFormSchema = z
+  .object({
+    kind: z.enum(eventKinds),
+    name_en: z.string().trim().min(1, "Name is required").max(80),
+    name_gu: optionalText(80),
+    name_hi: optionalText(80),
+    date: optionalDate,
+    start_time: time,
+    end_time: time,
+    venue_name: optionalText(200),
+    address: optionalText(500),
+    maps_url: httpsUrl,
+    dress_code: optionalText(200),
+    description: optionalText(2000),
+  })
+  .refine((e) => !(e.start_time && e.end_time) || e.end_time >= e.start_time, { message: "Ends before it starts", path: ["end_time"] });
+
+export const eventKeys = ["kind", "name_en", "name_gu", "name_hi", "date", "start_time", "end_time", "venue_name", "address", "maps_url", "dress_code", "description"] as const;
+
+export function eventRow(e: z.output<typeof eventFormSchema>) {
+  const name: Record<string, string> = { en: e.name_en };
+  if (e.name_gu) name.gu = e.name_gu;
+  if (e.name_hi) name.hi = e.name_hi;
+  return {
+    kind: e.kind,
+    name,
+    starts_at: istToIso(e.date, e.start_time),
+    ends_at: e.end_time ? istToIso(e.date, e.end_time) : null,
+    venue_name: e.venue_name,
+    address: e.address,
+    maps_url: e.maps_url,
+    dress_code: e.dress_code,
+    description: e.description ? { en: e.description } : {},
+  };
+}
