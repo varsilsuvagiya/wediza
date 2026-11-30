@@ -1,4 +1,5 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/db/server";
 import { attentionGroups, weddingStatuses, type WeddingStatus } from "@/lib/workflow";
 
@@ -74,8 +75,9 @@ export type ProjectDetail = ProjectRow & {
   forms: { id: string; status: string; submitted_at: string | null }[];
 };
 
-export async function getProject(id: string): Promise<ProjectDetail | null> {
-  const supabase = await createClient();
+/** `db` defaults to the admin session client; pass the service client only after verifying a signed token. */
+export async function getProject(id: string, db?: SupabaseClient): Promise<ProjectDetail | null> {
+  const supabase = db ?? (await createClient());
   const { data, error } = await supabase
     .from("weddings")
     .select(

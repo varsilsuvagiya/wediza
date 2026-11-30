@@ -41,3 +41,11 @@ npm run typecheck
 npm run lint
 npm test           # use this, not `npx vitest` (Windows drive-letter fix in scripts/test.mjs)
 ```
+
+## 6. Kankotri PDF rendering
+PDFs are rendered server-side by headless Chromium from `/print/kankotri/[id]` (real text, embedded fonts).
+- **Local:** uses the browser installed by `npx playwright install chromium`, or set `CHROMIUM_EXECUTABLE_PATH`.
+- **Vercel:** uses `@sparticuz/chromium` automatically. The route has `maxDuration = 60`; keep the Vercel plan's function limit at or above that.
+- The renderer fetches the print page from the request origin. Behind a proxy or custom domain, set `PDF_RENDER_ORIGIN`.
+- Print pages require a signed 5-minute token (or an admin session for previews); without one they return 404.
+- Sample: `/print/kankotri/demo?lang=gu&format=two&size=a5&theme=kesariya` (sample data only).

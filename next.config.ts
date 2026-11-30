@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   // Separate build output for automated checks so they never touch a running `next dev` (.next).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
+  // Headless Chromium for PDF rendering must not be bundled.
+  serverExternalPackages: ["playwright-core", "@sparticuz/chromium"],
   partialPrefetching: true,
   turbopack: {
     rules: {
