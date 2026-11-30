@@ -1,0 +1,144 @@
+import { cn } from "@/lib/utils";
+
+export const designKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export type DesignKey = (typeof designKeys)[number];
+
+/**
+ * Static, code-drawn previews of the five house designs, shown on the marketing site.
+ * Sample couples and dates are illustrative. The real renderer (template engine) arrives in Phase 6.
+ */
+export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
+  const Comp = { rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
+  return (
+    <div className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
+      <Comp />
+    </div>
+  );
+}
+
+function Rajwada() {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center bg-[#5a1219] px-[9%] pt-[14%] text-center text-[#e8cf9a]">
+      <div
+        className="absolute inset-0 opacity-[0.12]"
+        style={{ backgroundImage: "radial-gradient(#e8cf9a 0.8px, transparent 0.8px)", backgroundSize: "14px 14px" }}
+      />
+      <svg viewBox="0 0 200 300" className="absolute inset-x-[6%] top-[5%] h-[78%] w-[88%]" fill="none" aria-hidden>
+        <path d="M10 300V120C10 60 60 18 100 6c40 12 90 54 90 114v180" stroke="#c9a45c" strokeWidth="1.2" />
+        <path d="M22 300V124C22 72 64 34 100 22c36 12 78 50 78 102v176" stroke="#c9a45c" strokeWidth="0.6" />
+        <circle cx="100" cy="6" r="3" fill="#c9a45c" />
+      </svg>
+      <p lang="hi" className="relative mt-[8%] text-[0.65rem] text-[#c9a45c]">॥ शुभ विवाह ॥</p>
+      <p className="font-display relative mt-[18%] text-[1.9rem] leading-none italic">Aarav</p>
+      <p className="font-display relative my-1 text-sm text-[#c9a45c]">&amp;</p>
+      <p className="font-display relative text-[1.9rem] leading-none italic">Meera</p>
+      <div className="relative mt-[12%] h-px w-12 bg-[#c9a45c]" />
+      <p className="relative mt-3 text-[0.6rem] tracking-[0.2em]">12 · 02 · 2027</p>
+      <p className="relative mt-1 text-[0.55rem] opacity-80">Umaid Bhawan, Jodhpur</p>
+    </div>
+  );
+}
+
+function Kesariya() {
+  return (
+    <div className="absolute inset-0 bg-[#fbf1dc] p-[5%] text-center" lang="gu">
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, #d9822b 1.2px, transparent 1.4px), radial-gradient(circle, #1f6b45 1px, transparent 1.2px)",
+          backgroundSize: "12px 12px, 12px 12px",
+          backgroundPosition: "0 0, 6px 6px",
+          opacity: 0.35,
+        }}
+      />
+      <div className="relative flex h-full flex-col items-center border-2 border-[#1f6b45] bg-[#fffaf0] px-[8%] pt-[10%] outline outline-1 outline-offset-[-7px] outline-[#d9822b]">
+        <svg viewBox="0 0 40 40" className="size-9 text-[#c2410c]" aria-hidden>
+          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M20 9c-5 3-6 9-3 13 2 3 1 6-2 8m5-21c5 3 6 9 3 13-2 3-1 6 2 8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+        <p className="mt-2 text-[0.6rem] text-[#c2410c]">॥ શ્રી ગણેશાય નમઃ ॥</p>
+        <p className="mt-[14%] text-[0.55rem] text-[#1f6b45]">શુભ લગ્ન પ્રસંગે આપને સહકુટુંબ આમંત્રણ</p>
+        <p className="font-display mt-[10%] text-[1.6rem] leading-tight text-[#7c2d12]">ચિ. ધ્રુવ</p>
+        <p className="text-xs text-[#d9822b]">સંગ</p>
+        <p className="font-display text-[1.6rem] leading-tight text-[#7c2d12]">ચિ. કાવ્યા</p>
+        <p className="mt-[10%] text-[0.6rem] text-[#1f6b45]">માગશર સુદ પાંચમ · ૨૩ જાન્યુઆરી ૨૦૨૭</p>
+        <p className="mt-1 text-[0.55rem] text-[#7c2d12]/80">વડોદરા</p>
+      </div>
+    </div>
+  );
+}
+
+function Gulbahar() {
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-[#fbf3f0] text-center text-[#4a3b3a]">
+      <div className="absolute -top-[10%] -left-[20%] size-[70%] rounded-full bg-[#f2c6c2] opacity-60 blur-2xl" />
+      <div className="absolute -right-[25%] bottom-[5%] size-[75%] rounded-full bg-[#cfdcc8] opacity-70 blur-2xl" />
+      <svg viewBox="0 0 120 120" className="absolute -top-2 -right-4 w-[58%] text-[#8aa383]" aria-hidden>
+        <path d="M110 10C80 20 60 45 50 80" fill="none" stroke="currentColor" strokeWidth="1" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <ellipse key={i} cx={100 - i * 12} cy={18 + i * 13} rx="9" ry="4" transform={`rotate(${-35 + i * 8} ${100 - i * 12} ${18 + i * 13})`} fill="currentColor" opacity={0.55} />
+        ))}
+        <circle cx="54" cy="76" r="9" fill="#e9a8a2" />
+        <circle cx="54" cy="76" r="4" fill="#d78a83" />
+      </svg>
+      <div className="relative flex h-full flex-col items-center justify-center px-[10%]">
+        <p className="text-[0.55rem] tracking-[0.25em] text-[#8aa383]">TOGETHER WITH THEIR FAMILIES</p>
+        <p className="font-display mt-[12%] text-[2.1rem] leading-[0.95] italic">Ishaan</p>
+        <p className="font-display text-lg text-[#c98a84] italic">and</p>
+        <p className="font-display text-[2.1rem] leading-[0.95] italic">Riya</p>
+        <p className="mt-[12%] text-[0.6rem]">Sunday, 7 March 2027</p>
+        <p className="text-[0.55rem] opacity-70">The Leela Gardens, Udaipur</p>
+      </div>
+    </div>
+  );
+}
+
+function Shwet() {
+  return (
+    <div className="absolute inset-0 flex flex-col bg-[#f7f5f0] p-[9%] text-[#141414]">
+      <div className="flex justify-between text-[0.5rem]">
+        <span>No. 027</span>
+        <span>Mumbai</span>
+      </div>
+      <div className="mt-[18%] h-px bg-[#141414]" />
+      <p className="font-display mt-4 text-[4.2rem] leading-[0.8] tracking-tight">
+        19<span className="text-[#b4532a]">.</span>
+        <br />
+        04
+      </p>
+      <p className="mt-2 text-[0.55rem]">Two thousand twenty-seven</p>
+      <div className="mt-auto">
+        <p className="text-[1.15rem] leading-tight font-medium">Kabir Mehta</p>
+        <p className="text-[1.15rem] leading-tight font-medium text-[#141414]/45">&amp; Anaya Shah</p>
+        <div className="mt-4 h-px bg-[#141414]/20" />
+        <p className="mt-2 text-[0.5rem]">Ceremony 5:30 pm · Soho House, Juhu</p>
+      </div>
+    </div>
+  );
+}
+
+function Noor() {
+  return (
+    <div className="absolute inset-0 bg-[#0d0f14] text-center text-[#e9dcc3]">
+      <div
+        className="absolute inset-x-0 top-[9%] bottom-[30%]"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 35%, rgba(233,220,195,0.28), transparent 60%), linear-gradient(180deg, #2a2620 0%, #14161c 100%)",
+        }}
+      >
+        <svg viewBox="0 0 100 60" className="absolute inset-x-0 bottom-0 w-full text-[#0d0f14]" aria-hidden preserveAspectRatio="none">
+          <path d="M0 60V42l12-8 8 5 10-14 9 9 7-4 10 10 9-12 11 9 9-6 15 11V60z" fill="currentColor" />
+        </svg>
+      </div>
+      <div className="absolute inset-x-0 top-0 h-[9%] bg-black" />
+      <div className="absolute inset-x-0 bottom-[30%] h-px bg-[#e9dcc3]/25" />
+      <div className="absolute inset-x-0 bottom-0 flex h-[30%] flex-col items-center justify-center">
+        <p className="text-[0.5rem] tracking-[0.4em] text-[#b9a27a]">A FILM IN FOUR EVENINGS</p>
+        <p className="font-display mt-2 text-[1.5rem] leading-none">Vihaan &amp; Tara</p>
+        <p className="mt-2 text-[0.55rem] text-[#e9dcc3]/70">Goa · 26–28 November 2027</p>
+      </div>
+    </div>
+  );
+}

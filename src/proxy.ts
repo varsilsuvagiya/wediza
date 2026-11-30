@@ -1,17 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
+import createIntlMiddleware from "next-intl/middleware";
 import { createServerClient } from "@supabase/ssr";
+import { routing } from "@/i18n/routing";
+
+const intl = createIntlMiddleware(routing);
 
 /**
- * Refreshes the Supabase session cookie and does an optimistic redirect for /admin.
- * This is NOT the authorization boundary: every admin page/action still calls requireAdmin(),
- * and RLS enforces access in the database.
+ * /admin: refresh the Supabase session cookie and optimistically redirect signed-out users.
+ *   This is NOT the authorization boundary: every admin page/action calls requireAdmin(), and RLS enforces access.
+ * Everything else in the matcher: locale routing for the marketing site.
  */
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/admin")) return adminProxy(request);
+  return intl(request);
+}
+
+async function adminProxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) {
-    return new NextResponse("Supabase is not configured", { status: 503 });
-  }
+  if (!url || !anon) return new NextResponse("Supabase is not configured", { status: 503 });
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, anon, {
@@ -26,14 +33,13 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data: { user } } = await supabase.auth.getUser();
-  const isLogin = request.nextUrl.pathname === "/admin/login";
-
-  if (!user && !isLogin) {
+  if (!user && request.nextUrl.pathname !== "/admin/login") {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
   return response;
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  // Skip API, Next internals, static files, and non-localized routes (wedding sites, customer links, print).
+  matcher: ["/((?!api|_next|_vercel|w/|f/|p/|print/|.*\\..*).*)"],
 };
