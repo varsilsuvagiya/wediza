@@ -1,0 +1,64 @@
+-- Development seed data. Safe to re-run (upserts on unique keys).
+-- Prices are starting points for local development; adjust in the admin dashboard.
+
+insert into public.studio_settings (id, monthly_slots, whatsapp_number, contact_email)
+values (true, 12, null, null)
+on conflict (id) do nothing;
+
+insert into public.packages (slug, name, description, price_paise, advance_percent, deliverables, revisions_included, hosting_days, features, sort_order) values
+  ('digital-website', 'Digital Wedding Website',
+   'A hand-crafted invitation website with every function, venue maps, RSVP and music.',
+   349900, 50, '{website,qr}', 2, null,
+   '["All functions on one page", "Map for every venue", "RSVP with guest list", "Countdown & gallery", "One song", "QR code & WhatsApp link"]', 1),
+  ('kankotri-website', 'Kankotri + Website',
+   'Traditional print-ready Kankotri PDF in Gujarati, Hindi or English, paired with the website.',
+   599900, 50, '{website,pdf,qr}', 2, null,
+   '["Everything in Digital Website", "Print-ready Kankotri PDF", "Gujarati / Hindi / English", "Ganesh invocation & shloka"]', 2),
+  ('premium-animated', 'Premium Website + PDF + Animation',
+   'Animated opening experience, website and Kankotri, designed as one set.',
+   999900, 50, '{website,pdf,animation,qr}', 3, null,
+   '["Everything in Kankotri + Website", "Animated invitation opening", "Guest-personalised links", "Priority first draft (48h)"]', 3),
+  ('luxury-custom', 'Luxury Custom Invitation',
+   'Designed from scratch around your story, palette and family traditions. Quoted per project.',
+   2499900, 50, '{website,pdf,animation,qr}', 5, null,
+   '["Original design from scratch", "Custom illustrations", "Unlimited events", "Dedicated designer"]', 4)
+on conflict (slug) do update set name = excluded.name, description = excluded.description,
+  price_paise = excluded.price_paise, deliverables = excluded.deliverables, features = excluded.features;
+
+insert into public.addons (slug, name, description, price_paise, sort_order) values
+  ('kankotri-pdf', 'Kankotri PDF', 'Print-ready PDF version of your invitation.', 99900, 1),
+  ('other-side-invite', 'Invitation for the other family', 'Same design re-worded from the other family''s side.', 149900, 2),
+  ('event-link', 'Separate event link', 'A standalone link for one function (e.g. reception only).', 99900, 3),
+  ('guest-links', 'Guest-personalised links', 'Each guest gets a link showing only their functions, with RSVP tracking.', 299900, 4),
+  ('save-the-date', 'Save the Date', 'A matching save-the-date page and image.', 99900, 5),
+  ('social-images', 'WhatsApp & Instagram images', 'Square and story images in your invitation design.', 49900, 6),
+  ('extra-revisions', 'Two extra revision rounds', 'Two more rounds of changes.', 59900, 7)
+on conflict (slug) do update set name = excluded.name, price_paise = excluded.price_paise;
+
+insert into public.template_categories (slug, name, kind, sort_order) values
+  ('royal', 'Royal', 'style', 1), ('traditional', 'Traditional', 'style', 2),
+  ('floral', 'Floral', 'style', 3), ('minimal', 'Minimal', 'style', 4),
+  ('luxury', 'Luxury', 'style', 5), ('cinematic', 'Cinematic', 'style', 6),
+  ('gujarati', 'Gujarati', 'tradition', 10), ('hindu', 'Hindu', 'tradition', 11),
+  ('jain', 'Jain', 'tradition', 12), ('marwari', 'Marwari', 'tradition', 13),
+  ('wedding', 'Wedding', 'occasion', 20), ('engagement', 'Engagement', 'occasion', 21)
+on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
+
+-- Template rows. Their versioned configs are created in Phase 6 (template engine).
+insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('rajwada', 'Rajwada', 'Royal Indian: palace arches, deep maroon and antique gold, ceremonial pacing.', 449900, 'draft', 1),
+  ('kesariya', 'Kesariya', 'Traditional Gujarati: saffron and green, bandhani patterns, Ganesh invocation.', 349900, 'draft', 2),
+  ('gulbahar', 'Gulbahar', 'Elegant floral: watercolour blooms, blush and sage, soft serif type.', 349900, 'draft', 3),
+  ('shwet', 'Shwet', 'Modern minimal: ivory, ink and one accent, editorial grid, generous whitespace.', 299900, 'draft', 4),
+  ('noor', 'Noor', 'Luxury cinematic: midnight and champagne, full-bleed imagery, title-card reveals.', 599900, 'draft', 5)
+on conflict (key) do update set name = excluded.name, description = excluded.description;
+
+insert into public.template_category_links (template_id, category_id)
+select t.id, c.id from public.templates t join public.template_categories c on (t.key, c.slug) in (
+  ('rajwada', 'royal'), ('rajwada', 'marwari'), ('rajwada', 'wedding'),
+  ('kesariya', 'traditional'), ('kesariya', 'gujarati'), ('kesariya', 'jain'), ('kesariya', 'wedding'),
+  ('gulbahar', 'floral'), ('gulbahar', 'wedding'), ('gulbahar', 'engagement'),
+  ('shwet', 'minimal'), ('shwet', 'wedding'), ('shwet', 'engagement'),
+  ('noor', 'luxury'), ('noor', 'cinematic'), ('noor', 'wedding')
+)
+on conflict do nothing;

@@ -1,0 +1,43 @@
+# Wediza — Local Setup
+
+Requirements: Node 22+, npm 10+. No Docker needed (uses a hosted Supabase project).
+
+## 1. Install
+```bash
+npm install
+cp .env.example .env.local
+```
+
+## 2. Supabase project
+1. Create a project at https://supabase.com (region: **Mumbai / ap-south-1**).
+2. Project Settings → API: copy the URL and the anon key, plus the **service_role** key, into `.env.local`.
+   The service_role key bypasses all security. Keep it server-side only: never prefix it with `NEXT_PUBLIC_` and never commit it.
+3. Authentication → Sign In / Providers: **turn off "Allow new users to sign up"** (admin-only app).
+4. Generate `TOKEN_SECRET`:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+## 3. Apply database migrations
+```bash
+npx supabase login            # opens browser once
+npm run db:link -- --project-ref <your-project-ref>
+npm run db:push               # applies supabase/migrations + seed.sql
+npm run db:types              # regenerates src/lib/db/types.ts
+```
+
+## 4. Create the admin account
+1. Supabase → Authentication → Users → **Add user** (email + strong password, auto-confirm).
+2. SQL Editor:
+   ```sql
+   insert into public.admin_users (user_id, display_name)
+   select id, 'Owner' from auth.users where email = 'YOUR-EMAIL';
+   ```
+
+## 5. Run
+```bash
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run lint
+npm test           # use this, not `npx vitest` (Windows drive-letter fix in scripts/test.mjs)
+```
