@@ -1,0 +1,37 @@
+import {
+  Bodoni_Moda, Cinzel, Cormorant_Garamond, Fraunces, Great_Vibes, Hind, Hind_Vadodara, Instrument_Sans, Italiana, Jost, Lora,
+  Manrope, Marcellus, Mukta_Vaani, Noto_Serif_Devanagari, Noto_Serif_Gujarati, Pinyon_Script, Playfair_Display, Rozha_One,
+  Tiro_Devanagari_Hindi, Yatra_One,
+} from "next/font/google";
+
+/*
+ * All template fonts. next/font self-hosts them; @font-face rules are emitted for each,
+ * but browsers only download a font file when text actually uses it.
+ * Only the most common ones are preloaded.
+ */
+const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--wf-cormorant", preload: false });
+const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "600"], variable: "--wf-cinzel", preload: false });
+const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--wf-marcellus", preload: false });
+const italiana = Italiana({ subsets: ["latin"], weight: "400", variable: "--wf-italiana", preload: false });
+const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--wf-playfair", preload: false });
+const bodoni = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], variable: "--wf-bodoni", preload: false });
+const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--wf-fraunces", preload: false });
+const rozha = Rozha_One({ subsets: ["latin", "devanagari"], weight: "400", variable: "--wf-rozha", preload: false });
+const greatVibes = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--wf-great-vibes", preload: false });
+const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--wf-pinyon", preload: false });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--wf-instrument", preload: false });
+const jost = Jost({ subsets: ["latin"], variable: "--wf-jost", preload: false });
+const manrope = Manrope({ subsets: ["latin"], variable: "--wf-manrope", preload: false });
+const lora = Lora({ subsets: ["latin"], style: ["normal", "italic"], variable: "--wf-lora", preload: false });
+const notoGu = Noto_Serif_Gujarati({ subsets: ["gujarati"], weight: ["400", "600"], variable: "--wf-noto-serif-gujarati", preload: false });
+const muktaVaani = Mukta_Vaani({ subsets: ["gujarati"], weight: ["400", "600"], variable: "--wf-mukta-vaani", preload: false });
+const hindVadodara = Hind_Vadodara({ subsets: ["gujarati"], weight: ["400", "600"], variable: "--wf-hind-vadodara", preload: false });
+const notoHi = Noto_Serif_Devanagari({ subsets: ["devanagari"], weight: ["400", "600"], variable: "--wf-noto-serif-devanagari", preload: false });
+const tiro = Tiro_Devanagari_Hindi({ subsets: ["devanagari"], weight: "400", style: ["normal", "italic"], variable: "--wf-tiro-devanagari", preload: false });
+const hind = Hind({ subsets: ["devanagari"], weight: ["400", "600"], variable: "--wf-hind", preload: false });
+const yatra = Yatra_One({ subsets: ["devanagari"], weight: "400", variable: "--wf-yatra", preload: false });
+
+const all = [cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
+
+/** Put on <html> of any layout that renders wedding sites. */
+export const templateFontVariables = all.map((f) => f.variable).join(" ");

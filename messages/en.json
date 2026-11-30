@@ -30,7 +30,8 @@
     "onetime": "one-time",
     "sample": "Sample invitation",
     "email": "Email us",
-    "whatsappPrefill": "Hello Wediza, I would like to know more about a wedding invitation."
+    "whatsappPrefill": "Hello Wediza, I would like to know more about a wedding invitation.",
+    "liveDemo": "See the live sample"
   },
   "home": {
     "hero": {
@@ -45,10 +46,22 @@
       "eyebrow": "What we make",
       "title": "One wedding, every format it needs.",
       "items": [
-        { "title": "Invitation website", "body": "Every function, venue map, RSVP, countdown and your song, on one link that opens beautifully on any phone." },
-        { "title": "Traditional Kankotri", "body": "A print-ready PDF with Ganesh invocation, shloka and family names, set in proper Gujarati and Devanagari type." },
-        { "title": "Animated invite", "body": "An opening that feels like an event — doors parting, an envelope unfolding, petals settling on your names." },
-        { "title": "QR & WhatsApp link", "body": "A QR for printed cards and a short link ready to send to every family group." }
+        {
+          "title": "Invitation website",
+          "body": "Every function, venue map, RSVP, countdown and your song, on one link that opens beautifully on any phone."
+        },
+        {
+          "title": "Traditional Kankotri",
+          "body": "A print-ready PDF with Ganesh invocation, shloka and family names, set in proper Gujarati and Devanagari type."
+        },
+        {
+          "title": "Animated invite",
+          "body": "An opening that feels like an event — doors parting, an envelope unfolding, petals settling on your names."
+        },
+        {
+          "title": "QR & WhatsApp link",
+          "body": "A QR for printed cards and a short link ready to send to every family group."
+        }
       ]
     },
     "featured": {
@@ -60,29 +73,59 @@
       "eyebrow": "Invitation websites",
       "title": "The invitation guests actually open.",
       "lede": "Guests tap your link and see everything in order: the date, each function, what to wear, where to go.",
-      "points": ["Every function with time, venue and directions", "RSVP that tells you who is coming to what", "Countdown, gallery, your story and both families", "Music that plays only when the guest chooses", "Optional password or private link"]
+      "points": [
+        "Every function with time, venue and directions",
+        "RSVP that tells you who is coming to what",
+        "Countdown, gallery, your story and both families",
+        "Music that plays only when the guest chooses",
+        "Optional password or private link"
+      ]
     },
     "kankotri": {
       "eyebrow": "Traditional Kankotri",
       "title": "The card your grandparents expect, done properly.",
       "lede": "Gujarati and Hindi set with correct conjuncts and matras, never as blurry screenshots. Ready to share on WhatsApp or send to a printer.",
-      "points": ["Shri Ganeshay Namah and invocation", "Family names and nimantrak in your words", "Single page, two page or booklet", "A4 or custom print size"]
+      "points": [
+        "Shri Ganeshay Namah and invocation",
+        "Family names and nimantrak in your words",
+        "Single page, two page or booklet",
+        "A4 or custom print size"
+      ]
     },
     "animated": {
       "eyebrow": "Animated invites",
       "title": "An opening worth waiting for.",
       "lede": "A short, graceful animation before the invitation unfolds. Gentle enough for elders, memorable enough to be talked about.",
-      "points": ["Palace doors, envelope or curtain opening", "Falling petals and title reveals", "Respects reduced-motion settings"]
+      "points": [
+        "Palace doors, envelope or curtain opening",
+        "Falling petals and title reveals",
+        "Respects reduced-motion settings"
+      ]
     },
     "process": {
       "eyebrow": "How it works",
       "title": "You tell us. We design. You approve.",
       "steps": [
-        { "title": "Say hello", "body": "Message us on WhatsApp or fill the short contact form. We reply the same day." },
-        { "title": "Share your details", "body": "We send you a private form for names, functions, venues, photos and the feel you want." },
-        { "title": "We design", "body": "Your first preview arrives within three days, on a private link." },
-        { "title": "Review & refine", "body": "Tell us what to change. Revisions are included in every package." },
-        { "title": "Share with everyone", "body": "Approve, pay the balance, and receive your link, QR and files." }
+        {
+          "title": "Say hello",
+          "body": "Message us on WhatsApp or fill the short contact form. We reply the same day."
+        },
+        {
+          "title": "Share your details",
+          "body": "We send you a private form for names, functions, venues, photos and the feel you want."
+        },
+        {
+          "title": "We design",
+          "body": "Your first preview arrives within three days, on a private link."
+        },
+        {
+          "title": "Review & refine",
+          "body": "Tell us what to change. Revisions are included in every package."
+        },
+        {
+          "title": "Share with everyone",
+          "body": "Approve, pay the balance, and receive your link, QR and files."
+        }
       ]
     },
     "pricing": {
@@ -94,12 +137,27 @@
       "title": "Kind words",
       "sampleNote": "Sample testimonials shown in development only.",
       "items": [
-        { "quote": "Ba read the Kankotri out loud on the family call. The Gujarati was perfect — not one letter broken.", "name": "Sample family", "place": "Ahmedabad" },
-        { "quote": "Our guests in Toronto and Surat used the same link. Everyone knew where to be and when.", "name": "Sample family", "place": "Surat" },
-        { "quote": "We sent photos and voice notes; they returned something that looked like us.", "name": "Sample family", "place": "Mumbai" }
+        {
+          "quote": "Ba read the Kankotri out loud on the family call. The Gujarati was perfect — not one letter broken.",
+          "name": "Sample family",
+          "place": "Ahmedabad"
+        },
+        {
+          "quote": "Our guests in Toronto and Surat used the same link. Everyone knew where to be and when.",
+          "name": "Sample family",
+          "place": "Surat"
+        },
+        {
+          "quote": "We sent photos and voice notes; they returned something that looked like us.",
+          "name": "Sample family",
+          "place": "Mumbai"
+        }
       ]
     },
-    "faq": { "eyebrow": "Questions", "title": "Before you ask" },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Before you ask"
+    },
     "cta": {
       "title": "Let's begin your invitation.",
       "lede": "Tell us your date and we'll tell you what's possible. No obligation until you approve a quote."
@@ -112,11 +170,36 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
-      "rajwada": { "name": "Rajwada", "style": "Royal Indian", "tagline": "Palace arches, deep maroon and antique gold. Ceremonial and grand.", "suits": "Rajasthani, Marwari and grand celebrations" },
-      "kesariya": { "name": "Kesariya", "style": "Traditional Gujarati", "tagline": "Saffron and green, bandhani detail, Ganesh invocation at the top.", "suits": "Gujarati, Jain and Vaishnav families" },
-      "gulbahar": { "name": "Gulbahar", "style": "Elegant floral", "tagline": "Watercolour blooms in blush and sage with a soft serif voice.", "suits": "Day weddings, engagements, garden venues" },
-      "shwet": { "name": "Shwet", "style": "Modern minimal", "tagline": "Ivory, ink and one accent. An editorial grid with room to breathe.", "suits": "Modern couples, intimate weddings" },
-      "noor": { "name": "Noor", "style": "Luxury cinematic", "tagline": "Midnight and champagne, full-bleed photographs, title-card reveals.", "suits": "Destination and evening celebrations" }
+      "rajwada": {
+        "name": "Rajwada",
+        "style": "Royal Indian",
+        "tagline": "Palace arches, deep maroon and antique gold. Ceremonial and grand.",
+        "suits": "Rajasthani, Marwari and grand celebrations"
+      },
+      "kesariya": {
+        "name": "Kesariya",
+        "style": "Traditional Gujarati",
+        "tagline": "Saffron and green, bandhani detail, Ganesh invocation at the top.",
+        "suits": "Gujarati, Jain and Vaishnav families"
+      },
+      "gulbahar": {
+        "name": "Gulbahar",
+        "style": "Elegant floral",
+        "tagline": "Watercolour blooms in blush and sage with a soft serif voice.",
+        "suits": "Day weddings, engagements, garden venues"
+      },
+      "shwet": {
+        "name": "Shwet",
+        "style": "Modern minimal",
+        "tagline": "Ivory, ink and one accent. An editorial grid with room to breathe.",
+        "suits": "Modern couples, intimate weddings"
+      },
+      "noor": {
+        "name": "Noor",
+        "style": "Luxury cinematic",
+        "tagline": "Midnight and champagne, full-bleed photographs, title-card reveals.",
+        "suits": "Destination and evening celebrations"
+      }
     }
   },
   "pricing": {
@@ -124,25 +207,98 @@
     "title": "Pricing",
     "lede": "One-time prices including design, revisions and hosting. Pay 50% to begin and the balance after you approve.",
     "packages": [
-      { "name": "Digital Website", "price": "₹3,499", "desc": "A hand-crafted invitation website.", "features": ["All functions on one page", "Map for every venue", "RSVP and guest list", "Countdown and gallery", "One song", "QR code and WhatsApp link", "2 revision rounds"] },
-      { "name": "Kankotri + Website", "price": "₹5,999", "desc": "The traditional card and the website, as a set.", "features": ["Everything in Digital Website", "Print-ready Kankotri PDF", "Gujarati, Hindi or English", "Ganesh invocation and shloka", "2 revision rounds"], "featured": true },
-      { "name": "Premium + Animation", "price": "₹9,999", "desc": "Website, Kankotri and an animated opening.", "features": ["Everything in Kankotri + Website", "Animated invitation opening", "Guest-personalised links", "First preview within 48 hours", "3 revision rounds"] },
-      { "name": "Luxury Custom", "price": "Quoted", "desc": "Designed from scratch around your story.", "features": ["Original design and illustrations", "Unlimited functions", "Dedicated designer", "5 revision rounds"] }
+      {
+        "name": "Digital Website",
+        "price": "₹3,499",
+        "desc": "A hand-crafted invitation website.",
+        "features": [
+          "All functions on one page",
+          "Map for every venue",
+          "RSVP and guest list",
+          "Countdown and gallery",
+          "One song",
+          "QR code and WhatsApp link",
+          "2 revision rounds"
+        ]
+      },
+      {
+        "name": "Kankotri + Website",
+        "price": "₹5,999",
+        "desc": "The traditional card and the website, as a set.",
+        "features": [
+          "Everything in Digital Website",
+          "Print-ready Kankotri PDF",
+          "Gujarati, Hindi or English",
+          "Ganesh invocation and shloka",
+          "2 revision rounds"
+        ],
+        "featured": true
+      },
+      {
+        "name": "Premium + Animation",
+        "price": "₹9,999",
+        "desc": "Website, Kankotri and an animated opening.",
+        "features": [
+          "Everything in Kankotri + Website",
+          "Animated invitation opening",
+          "Guest-personalised links",
+          "First preview within 48 hours",
+          "3 revision rounds"
+        ]
+      },
+      {
+        "name": "Luxury Custom",
+        "price": "Quoted",
+        "desc": "Designed from scratch around your story.",
+        "features": [
+          "Original design and illustrations",
+          "Unlimited functions",
+          "Dedicated designer",
+          "5 revision rounds"
+        ]
+      }
     ],
     "popular": "Most chosen",
     "choose": "Choose this",
     "addonsTitle": "Add-ons",
     "addons": [
-      { "name": "Kankotri PDF", "price": "₹999" },
-      { "name": "Invitation for the other family", "price": "₹1,499" },
-      { "name": "Separate link for one function", "price": "₹999" },
-      { "name": "Guest-personalised links", "price": "₹2,999" },
-      { "name": "Save the Date", "price": "₹999" },
-      { "name": "WhatsApp & Instagram images", "price": "₹499" },
-      { "name": "Two extra revision rounds", "price": "₹599" }
+      {
+        "name": "Kankotri PDF",
+        "price": "₹999"
+      },
+      {
+        "name": "Invitation for the other family",
+        "price": "₹1,499"
+      },
+      {
+        "name": "Separate link for one function",
+        "price": "₹999"
+      },
+      {
+        "name": "Guest-personalised links",
+        "price": "₹2,999"
+      },
+      {
+        "name": "Save the Date",
+        "price": "₹999"
+      },
+      {
+        "name": "WhatsApp & Instagram images",
+        "price": "₹499"
+      },
+      {
+        "name": "Two extra revision rounds",
+        "price": "₹599"
+      }
     ],
     "includedTitle": "Included with every order",
-    "included": ["Designed and built by us — you never touch an editor", "First preview within 3 days", "Private preview link for the family", "WhatsApp support, 9 am to 10 pm IST", "Free fixes for any mistake of ours"],
+    "included": [
+      "Designed and built by us — you never touch an editor",
+      "First preview within 3 days",
+      "Private preview link for the family",
+      "WhatsApp support, 9 am to 10 pm IST",
+      "Free fixes for any mistake of ours"
+    ],
     "note": "Prices include applicable taxes. Final quote confirmed before you pay anything."
   },
   "howItWorks": {
@@ -150,9 +306,19 @@
     "title": "How it works",
     "lede": "Designed for busy families. You give us information and feedback; we handle every pixel.",
     "youTitle": "What you do",
-    "you": ["Share names, dates, venues and photos in our private form", "Review the preview with your family", "Tell us what to change", "Approve and share"],
+    "you": [
+      "Share names, dates, venues and photos in our private form",
+      "Review the preview with your family",
+      "Tell us what to change",
+      "Approve and share"
+    ],
     "weTitle": "What we do",
-    "we": ["Choose and adapt the right design", "Write and set the text in your languages", "Build the website, Kankotri and animation", "Publish, host and send you every file"]
+    "we": [
+      "Choose and adapt the right design",
+      "Write and set the text in your languages",
+      "Build the website, Kankotri and animation",
+      "Publish, host and send you every file"
+    ]
   },
   "services": {
     "invitations": {
@@ -165,12 +331,30 @@
       "title": "A wedding website for every guest's phone",
       "lede": "One link with your whole celebration: functions, venues, dress codes, RSVP and your story. Fast on any network, designed for small screens first.",
       "features": [
-        { "title": "Every function, in order", "body": "Haldi to reception, each with time, venue, map and what to wear." },
-        { "title": "RSVP you can use", "body": "Guests reply per function; you see the numbers in one place." },
-        { "title": "Your story and families", "body": "Introduce both sides, share your story and photographs." },
-        { "title": "Private when you want", "body": "Unlisted links and optional password protection." },
-        { "title": "Music with manners", "body": "Your song plays only when a guest taps play." },
-        { "title": "Personal guest links", "body": "Each guest sees only the functions they're invited to." }
+        {
+          "title": "Every function, in order",
+          "body": "Haldi to reception, each with time, venue, map and what to wear."
+        },
+        {
+          "title": "RSVP you can use",
+          "body": "Guests reply per function; you see the numbers in one place."
+        },
+        {
+          "title": "Your story and families",
+          "body": "Introduce both sides, share your story and photographs."
+        },
+        {
+          "title": "Private when you want",
+          "body": "Unlisted links and optional password protection."
+        },
+        {
+          "title": "Music with manners",
+          "body": "Your song plays only when a guest taps play."
+        },
+        {
+          "title": "Personal guest links",
+          "body": "Each guest sees only the functions they're invited to."
+        }
       ]
     },
     "kankotri": {
@@ -178,12 +362,30 @@
       "title": "Kankotri in Gujarati, Hindi and English",
       "lede": "The traditional wedding card, set with real Gujarati and Devanagari type. Shared as a sharp PDF and ready for the printer.",
       "features": [
-        { "title": "Correct script", "body": "Conjuncts like ક્ષ, જ્ઞ and શ્રી render properly — text, not images." },
-        { "title": "Invocation and shloka", "body": "Shri Ganeshay Namah, Vakratunda shloka or your family's preferred verse." },
-        { "title": "Your nimantrak", "body": "Family names and invitation wording in the order your elders expect." },
-        { "title": "Formats", "body": "Single page, two page or multi-page booklet, A4 or custom size." },
-        { "title": "Print-ready", "body": "High-resolution images, proper margins, fonts embedded." },
-        { "title": "QR to the website", "body": "A small QR so printed cards lead to directions and RSVP." }
+        {
+          "title": "Correct script",
+          "body": "Conjuncts like ક્ષ, જ્ઞ and શ્રી render properly — text, not images."
+        },
+        {
+          "title": "Invocation and shloka",
+          "body": "Shri Ganeshay Namah, Vakratunda shloka or your family's preferred verse."
+        },
+        {
+          "title": "Your nimantrak",
+          "body": "Family names and invitation wording in the order your elders expect."
+        },
+        {
+          "title": "Formats",
+          "body": "Single page, two page or multi-page booklet, A4 or custom size."
+        },
+        {
+          "title": "Print-ready",
+          "body": "High-resolution images, proper margins, fonts embedded."
+        },
+        {
+          "title": "QR to the website",
+          "body": "A small QR so printed cards lead to directions and RSVP."
+        }
       ]
     },
     "animated": {
@@ -191,12 +393,30 @@
       "title": "Animated wedding invitations",
       "lede": "A graceful opening sequence before your invitation unfolds — designed to delight without making anyone wait.",
       "features": [
-        { "title": "Palace doors", "body": "Carved doors part to reveal your names." },
-        { "title": "Envelope", "body": "A wax-sealed envelope opens into the invitation." },
-        { "title": "Falling petals", "body": "Marigold and rose petals drift across the screen." },
-        { "title": "Cinematic titles", "body": "Names arrive like the opening of a film." },
-        { "title": "Animated timeline", "body": "Each function appears in turn as guests scroll." },
-        { "title": "Accessible", "body": "Motion calms automatically for guests who prefer less." }
+        {
+          "title": "Palace doors",
+          "body": "Carved doors part to reveal your names."
+        },
+        {
+          "title": "Envelope",
+          "body": "A wax-sealed envelope opens into the invitation."
+        },
+        {
+          "title": "Falling petals",
+          "body": "Marigold and rose petals drift across the screen."
+        },
+        {
+          "title": "Cinematic titles",
+          "body": "Names arrive like the opening of a film."
+        },
+        {
+          "title": "Animated timeline",
+          "body": "Each function appears in turn as guests scroll."
+        },
+        {
+          "title": "Accessible",
+          "body": "Motion calms automatically for guests who prefer less."
+        }
       ],
       "videoNote": "MP4 video versions are coming soon."
     }
@@ -211,9 +431,18 @@
     ],
     "valuesTitle": "What we care about",
     "values": [
-      { "title": "Language done right", "body": "Gujarati and Hindi set properly, in words your elders recognise." },
-      { "title": "Restraint", "body": "Beauty without clutter. Every element earns its place." },
-      { "title": "Care", "body": "Real people, quick replies, and a preview before you pay the balance." }
+      {
+        "title": "Language done right",
+        "body": "Gujarati and Hindi set properly, in words your elders recognise."
+      },
+      {
+        "title": "Restraint",
+        "body": "Beauty without clutter. Every element earns its place."
+      },
+      {
+        "title": "Care",
+        "body": "Real people, quick replies, and a preview before you pay the balance."
+      }
     ]
   },
   "contact": {
@@ -229,14 +458,38 @@
     "eyebrow": "FAQ",
     "title": "Frequently asked questions",
     "items": [
-      { "q": "Do I need to design anything myself?", "a": "No. You fill one private form with your details and photos. We design, write and build everything, then send you a preview." },
-      { "q": "How long does it take?", "a": "Your first preview arrives within three days of receiving complete details. Urgent weddings can often be done faster — ask us." },
-      { "q": "Can the invitation be in Gujarati or Hindi?", "a": "Yes. Websites and Kankotri can be in Gujarati, Hindi, English or a mix, with properly rendered script." },
-      { "q": "How many changes can I ask for?", "a": "Each package includes a set number of revision rounds. Mistakes on our side are always fixed free." },
-      { "q": "How do payments work?", "a": "50% advance to begin, balance after you approve the final design. Payments are processed securely by Razorpay." },
-      { "q": "How long does the website stay online?", "a": "Hosting is included as stated in your package. We remind you well before any expiry." },
-      { "q": "Can guests RSVP?", "a": "Yes. Guests reply per function and you see responses in one place." },
-      { "q": "Is my family's information private?", "a": "Yes. Your photos and details are stored privately and used only for your invitation. Your website can be unlisted or password-protected." }
+      {
+        "q": "Do I need to design anything myself?",
+        "a": "No. You fill one private form with your details and photos. We design, write and build everything, then send you a preview."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "Your first preview arrives within three days of receiving complete details. Urgent weddings can often be done faster — ask us."
+      },
+      {
+        "q": "Can the invitation be in Gujarati or Hindi?",
+        "a": "Yes. Websites and Kankotri can be in Gujarati, Hindi, English or a mix, with properly rendered script."
+      },
+      {
+        "q": "How many changes can I ask for?",
+        "a": "Each package includes a set number of revision rounds. Mistakes on our side are always fixed free."
+      },
+      {
+        "q": "How do payments work?",
+        "a": "50% advance to begin, balance after you approve the final design. Payments are processed securely by Razorpay."
+      },
+      {
+        "q": "How long does the website stay online?",
+        "a": "Hosting is included as stated in your package. We remind you well before any expiry."
+      },
+      {
+        "q": "Can guests RSVP?",
+        "a": "Yes. Guests reply per function and you see responses in one place."
+      },
+      {
+        "q": "Is my family's information private?",
+        "a": "Yes. Your photos and details are stored privately and used only for your invitation. Your website can be unlisted or password-protected."
+      }
     ]
   },
   "footer": {

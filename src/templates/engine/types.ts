@@ -1,0 +1,143 @@
+import { z } from "zod";
+
+/**
+ * Template engine types.
+ *
+ * TemplateConfig (per template version) + Overrides (per project revision) → ResolvedConfig.
+ * ResolvedConfig + WeddingData + locale → rendered wedding site.
+ */
+
+export const themeKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export type ThemeKey = (typeof themeKeys)[number];
+
+export const sectionKeys = [
+  "hero", "welcome", "couple", "story", "countdown", "timeline", "venue",
+  "gallery", "family", "invitation", "rsvp", "contact", "footer",
+] as const;
+export type SectionKey = (typeof sectionKeys)[number];
+
+/** Fonts the engine can use. Each maps to a CSS variable loaded by the site layout. */
+export const fontKeys = [
+  "cormorant", "cinzel", "marcellus", "italiana", "playfair", "bodoni", "fraunces", "rozha",
+  "great-vibes", "pinyon",
+  "instrument", "jost", "manrope", "lora",
+  "noto-serif-gujarati", "mukta-vaani", "hind-vadodara",
+  "noto-serif-devanagari", "tiro-devanagari", "hind", "yatra",
+] as const;
+export type FontKey = (typeof fontKeys)[number];
+
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a #RRGGBB colour");
+
+export const paletteSchema = z.object({
+  bg: hex,
+  surface: hex,
+  text: hex,
+  muted: hex,
+  accent: hex,
+  accent2: hex,
+  line: hex,
+});
+export type Palette = z.infer<typeof paletteSchema>;
+
+export const typographySchema = z.object({
+  display: z.enum(fontKeys),
+  body: z.enum(fontKeys),
+  script: z.enum(fontKeys),
+  gu: z.enum(fontKeys),
+  hi: z.enum(fontKeys),
+  /** Heading size multiplier. */
+  scale: z.number().min(0.8).max(1.3),
+  /** Uppercase small labels (Latin only; never applied to Indic scripts). */
+  labelCase: z.enum(["upper", "normal"]),
+});
+export type Typography = z.infer<typeof typographySchema>;
+
+export const backgroundSchema = z.object({
+  pattern: z.enum(["none", "dots", "bandhani", "jaali", "grain", "petals"]),
+  /** Frame drawn around the page content. */
+  frame: z.enum(["none", "arch", "border", "double"]),
+});
+export type Background = z.infer<typeof backgroundSchema>;
+
+export const motionSchema = z.object({
+  preset: z.enum(["none", "gentle", "royal", "cinematic", "petals"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title"]),
+});
+export type Motion = z.infer<typeof motionSchema>;
+
+export const sectionConfigSchema = z.object({
+  key: z.enum(sectionKeys),
+  /** Variant name; variants are named after the theme that introduced them. */
+  variant: z.enum(themeKeys),
+  enabled: z.boolean(),
+});
+export type SectionConfig = z.infer<typeof sectionConfigSchema>;
+
+export const templateConfigSchema = z.object({
+  palette: paletteSchema,
+  typography: typographySchema,
+  radius: z.enum(["none", "soft", "round"]),
+  background: backgroundSchema,
+  motion: motionSchema,
+  sections: z.array(sectionConfigSchema).min(1),
+});
+export type TemplateConfig = z.infer<typeof templateConfigSchema>;
+
+/** Per-project customisation layered on a base template. */
+export const overridesSchema = z.object({
+  paletteFrom: z.enum(themeKeys).optional(),
+  typographyFrom: z.enum(themeKeys).optional(),
+  backgroundFrom: z.enum(themeKeys).optional(),
+  motionFrom: z.enum(themeKeys).optional(),
+  palette: paletteSchema.partial().optional(),
+  typography: typographySchema.partial().optional(),
+  radius: z.enum(["none", "soft", "round"]).optional(),
+  background: backgroundSchema.partial().optional(),
+  motion: motionSchema.partial().optional(),
+  /** Full section list (order, variant, enabled). Replaces the base list when present. */
+  sections: z.array(sectionConfigSchema).optional(),
+});
+export type Overrides = z.infer<typeof overridesSchema>;
+
+export type ResolvedConfig = TemplateConfig & { base: ThemeKey };
+
+// ───────────────────────────── wedding data ─────────────────────────────
+
+export const siteLocales = ["en", "gu", "hi"] as const;
+export type SiteLocale = (typeof siteLocales)[number];
+export type L10n = Partial<Record<SiteLocale, string>>;
+
+export type Person = { name: L10n; parents?: L10n; photo?: string | null; bio?: L10n };
+
+export type WeddingEventData = {
+  id: string;
+  kind: string;
+  name: L10n;
+  startsAt: string | null; // ISO
+  endsAt: string | null;
+  venue: string | null;
+  address: string | null;
+  mapsUrl: string | null;
+  dressCode: string | null;
+  description: L10n;
+};
+
+export type WeddingData = {
+  bride: Person;
+  groom: Person;
+  date: string | null; // YYYY-MM-DD
+  city: L10n;
+  heroImage: string | null;
+  welcome: L10n;
+  story: L10n;
+  invitation: L10n;
+  /** Shloka or blessing shown in the invitation section (usually Sanskrit, shown as-is). */
+  blessing: string | null;
+  events: WeddingEventData[];
+  venue: { name: string | null; address: string | null; mapsUrl: string | null } | null;
+  gallery: { url: string; alt?: string }[];
+  families: { title: L10n; members: string[] }[];
+  contacts: { name: string; phone: string; role?: L10n }[];
+  music: { url: string; title?: string } | null;
+  rsvp: { enabled: boolean; deadline: string | null };
+};

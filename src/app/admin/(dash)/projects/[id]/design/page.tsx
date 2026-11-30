@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/auth";
+import { createClient } from "@/lib/db/server";
+import { getProject } from "@/features/projects/queries";
+import { getCustomization } from "@/features/templates/server";
+import { latestTemplateVersions } from "@/templates/registry.server";
+import { builtInThemes } from "@/templates/themes";
+import { themeKeys, type TemplateConfig, type ThemeKey } from "@/templates/engine/types";
+import { formatDate } from "@/lib/format";
+import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { DesignStudio } from "./design-studio";
+
+export const metadata: Metadata = { title: "Design" };
+
+export default async function DesignPage({ params }: PageProps<"/admin/projects/[id]/design">) {
+  await requireAdmin();
+  const { id } = await params;
+  if (!z.string().uuid().safeParse(id).success) notFound();
+  const project = await getProject(id);
+  if (!project) notFound();
+
+  const db = await createClient();
+  const [current, versions, { data: revisions }] = await Promise.all([
+    getCustomization(db, id),
+    latestTemplateVersions(),
+    db.from("customization_configs").select("revision, note, created_at").eq("wedding_id", id).order("revision", { ascending: false }).limit(30),
+  ]);
+
+  // Latest config of every template, for "take X from template Y" in the editor.
+  const configs = Object.fromEntries(themeKeys.map((k) => [k, versions[k]?.config ?? builtInThemes[k]])) as Record<ThemeKey, TemplateConfig>;
+  if (current) configs[current.base] = current.baseConfig; // base stays pinned to the saved version
+  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
+
+  return (
+    <AdminPage className="max-w-[1400px]">
+      <PageTitle title="Design" description={`${title} · ${current ? `revision ${current.revision}` : "no design saved yet"}`} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} hasSaved={!!current} primaryLanguage={project.primary_language} />
+      {revisions && revisions.length > 0 && (
+        <Card title="Revisions" className="mt-6">
+          <ul className="divide-y divide-black/[0.05]">
+            {revisions.map((r) => (
+              <li key={r.revision} className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm">
+                <span>
+                  Revision {r.revision}
+                  {r.note && <span className="text-black/55"> · {r.note}</span>}
+                </span>
+                <span className="flex items-center gap-3 text-xs text-black/45">
+                  {formatDate(r.created_at)}
+                  <a href={`/preview/project/${id}?rev=${r.revision}`} target="_blank" rel="noopener noreferrer" className="text-kumkum hover:underline">
+                    View
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+    </AdminPage>
+  );
+}

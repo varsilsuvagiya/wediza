@@ -38,7 +38,9 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
                     <dt className="text-muted-foreground">{t("suitsLabel")}</dt>
                     <dd className="mt-1 text-ink">{t(`items.${key}.suits`)}</dd>
                   </dl>
-                  <p className="mt-6 text-xs text-muted-foreground">{tc("sample")}</p>
+                  <a href={`/demo/${key}${locale === "en" ? "" : `?lang=${locale}`}`} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-kumkum hover:underline">
+                    {tc("liveDemo")} →
+                  </a>
                 </div>
               </article>
             </Reveal>

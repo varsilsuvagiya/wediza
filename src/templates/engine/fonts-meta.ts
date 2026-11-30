@@ -1,0 +1,17 @@
+import type { FontKey } from "./types";
+
+/** Font names and scripts (no font loading; safe for client components). */
+export const fontLabels: Record<FontKey, string> = {
+  cormorant: "Cormorant Garamond", cinzel: "Cinzel", marcellus: "Marcellus", italiana: "Italiana", playfair: "Playfair Display",
+  bodoni: "Bodoni Moda", fraunces: "Fraunces", rozha: "Rozha One", "great-vibes": "Great Vibes (script)", pinyon: "Pinyon Script (script)",
+  instrument: "Instrument Sans", jost: "Jost", manrope: "Manrope", lora: "Lora",
+  "noto-serif-gujarati": "Noto Serif Gujarati", "mukta-vaani": "Mukta Vaani", "hind-vadodara": "Hind Vadodara",
+  "noto-serif-devanagari": "Noto Serif Devanagari", "tiro-devanagari": "Tiro Devanagari", hind: "Hind", yatra: "Yatra One",
+};
+
+export const fontScripts: Record<FontKey, "latin" | "gu" | "hi"> = {
+  cormorant: "latin", cinzel: "latin", marcellus: "latin", italiana: "latin", playfair: "latin", bodoni: "latin", fraunces: "latin",
+  rozha: "latin", "great-vibes": "latin", pinyon: "latin", instrument: "latin", jost: "latin", manrope: "latin", lora: "latin",
+  "noto-serif-gujarati": "gu", "mukta-vaani": "gu", "hind-vadodara": "gu",
+  "noto-serif-devanagari": "hi", "tiro-devanagari": "hi", hind: "hi", yatra: "hi",
+};

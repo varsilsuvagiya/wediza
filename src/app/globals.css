@@ -182,3 +182,61 @@
     }
   }
 }
+
+/* ───────────── Wedding site template engine (reads --w-* variables) ───────────── */
+@layer components {
+  .w-site { background: var(--w-bg); color: var(--w-text); font-family: var(--w-font-body); }
+  .w-display { font-family: var(--w-font-display); font-weight: 400; line-height: 1.05; }
+  .w-script { font-family: var(--w-font-script); font-weight: 400; line-height: 1.1; }
+  .w-body { font-family: var(--w-font-body); }
+  .w-label { font-size: 0.72rem; letter-spacing: 0.02em; color: var(--w-accent); }
+  .w-site[data-label-case="upper"] .w-label:lang(en) { text-transform: uppercase; letter-spacing: 0.22em; }
+  .w-muted { color: var(--w-muted); }
+  .w-accent { color: var(--w-accent); }
+  .w-surface { background: var(--w-surface); }
+  .w-line { border-color: var(--w-line); }
+  .w-radius { border-radius: var(--w-radius); }
+  .w-h1 { font-size: calc(clamp(2.8rem, 9vw, 5.5rem) * var(--w-scale)); }
+  .w-h2 { font-size: calc(clamp(2rem, 5.5vw, 3.2rem) * var(--w-scale)); }
+  .w-h3 { font-size: calc(clamp(1.4rem, 3.5vw, 1.9rem) * var(--w-scale)); }
+  .w-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.25rem;
+    border: 1px solid var(--w-accent); color: var(--w-accent); border-radius: var(--w-radius);
+    font-size: 0.85rem; transition: background-color 0.2s, color 0.2s;
+  }
+  .w-btn:hover { background: var(--w-accent); color: var(--w-bg); }
+  .w-btn-solid { background: var(--w-accent); color: var(--w-bg); }
+  .w-input {
+    width: 100%; height: 2.9rem; padding: 0 0.9rem; background: var(--w-surface); color: var(--w-text);
+    border: 1px solid var(--w-line); border-radius: var(--w-radius); font-size: 1rem; outline: none;
+  }
+  .w-input:focus { border-color: var(--w-accent); }
+
+  /* Background patterns: built from palette colours so they follow any mix. */
+  .w-pattern-dots { background-image: radial-gradient(color-mix(in oklab, var(--w-accent) 22%, transparent) 1px, transparent 1.2px); background-size: 18px 18px; }
+  .w-pattern-bandhani {
+    background-image:
+      radial-gradient(circle, color-mix(in oklab, var(--w-accent) 35%, transparent) 1.3px, transparent 1.6px),
+      radial-gradient(circle, color-mix(in oklab, var(--w-accent2) 30%, transparent) 1px, transparent 1.3px);
+    background-size: 16px 16px, 16px 16px; background-position: 0 0, 8px 8px;
+  }
+  .w-pattern-jaali {
+    background-image:
+      repeating-linear-gradient(45deg, color-mix(in oklab, var(--w-accent) 10%, transparent) 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(-45deg, color-mix(in oklab, var(--w-accent) 10%, transparent) 0 1px, transparent 1px 22px);
+  }
+  .w-pattern-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+  .w-pattern-petals {
+    background-image:
+      radial-gradient(ellipse 40% 30% at 10% 5%, color-mix(in oklab, var(--w-accent) 18%, transparent), transparent 70%),
+      radial-gradient(ellipse 35% 25% at 95% 40%, color-mix(in oklab, var(--w-accent2) 16%, transparent), transparent 70%),
+      radial-gradient(ellipse 40% 30% at 5% 85%, color-mix(in oklab, var(--w-accent2) 14%, transparent), transparent 70%);
+  }
+}
+
+/* Letter-spacing breaks Indic conjuncts and matras: apply it to Latin text only. */
+@layer components {
+  .w-track:lang(en) { letter-spacing: 0.3em; }
+}

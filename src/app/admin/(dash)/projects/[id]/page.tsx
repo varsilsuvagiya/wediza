@@ -11,7 +11,7 @@ import { daysUntil, formatDate } from "@/lib/format";
 import { statusMeta } from "@/lib/workflow";
 import { waDigits } from "@/lib/phone";
 import { StatusBadge } from "@/components/admin/status-badge";
-import { AdminPage, Button, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Button, Card, LinkButton, PageTitle } from "@/components/admin/ui";
 import { ProjectForm } from "../project-form";
 import { StatusControl } from "./status-control";
 import { EventsEditor } from "./events-editor";
@@ -65,6 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
       <PageTitle
         title={title}
         back={{ href: "/admin/projects", label: "Projects" }}
+        actions={<LinkButton href={`/admin/projects/${id}/design`}>Design</LinkButton>}
         description={
           <span className="inline-flex flex-wrap items-center gap-2">
             {project.code} · <StatusBadge status={project.status} />

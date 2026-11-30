@@ -41,5 +41,5 @@ async function adminProxy(request: NextRequest) {
 
 export const config = {
   // Skip API, Next internals, static files, and non-localized routes (wedding sites, customer links, print).
-  matcher: ["/((?!api|_next|_vercel|w/|f/|p/|print/|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|w/|f/|p/|print/|demo/|preview/|.*\\..*).*)"],
 };

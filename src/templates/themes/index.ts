@@ -1,0 +1,87 @@
+import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey } from "../engine/types";
+
+const s = (key: SectionKey, variant: ThemeKey, enabled = true): SectionConfig => ({ key, variant, enabled });
+
+/**
+ * Built-in template configs (version 1 of each template).
+ * The database can hold newer versions edited in the admin; these are the defaults.
+ */
+export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
+  // Royal Indian: palace arch, maroon and antique gold, ceremonial pacing.
+  rajwada: {
+    palette: { bg: "#4a0f16", surface: "#5c151d", text: "#f3e3c3", muted: "#cdb48a", accent: "#d4a955", accent2: "#8c2a2f", line: "#a8823f" },
+    typography: { display: "cinzel", body: "lora", script: "pinyon", gu: "noto-serif-gujarati", hi: "tiro-devanagari", scale: 1.05, labelCase: "upper" },
+    radius: "none",
+    background: { pattern: "jaali", frame: "arch" },
+    motion: { preset: "royal", intro: "doors" },
+    sections: [
+      s("hero", "rajwada"), s("invitation", "kesariya"), s("couple", "rajwada"), s("countdown", "rajwada"),
+      s("timeline", "rajwada"), s("venue", "rajwada"), s("family", "rajwada"), s("gallery", "rajwada"),
+      s("story", "rajwada", false), s("welcome", "rajwada", false), s("rsvp", "rajwada"), s("contact", "rajwada"), s("footer", "rajwada"),
+    ],
+  },
+
+  // Traditional Gujarati: saffron and green, bandhani, Ganesh invocation first.
+  kesariya: {
+    palette: { bg: "#fbf3e2", surface: "#fffaf0", text: "#4a1f0e", muted: "#8a5a3c", accent: "#d9661f", accent2: "#1f6b45", line: "#e2b874" },
+    typography: { display: "rozha", body: "manrope", script: "great-vibes", gu: "noto-serif-gujarati", hi: "noto-serif-devanagari", scale: 1, labelCase: "normal" },
+    radius: "soft",
+    background: { pattern: "bandhani", frame: "double" },
+    motion: { preset: "gentle", intro: "envelope" },
+    sections: [
+      s("hero", "kesariya"), s("invitation", "kesariya"), s("family", "kesariya"), s("timeline", "kesariya"),
+      s("countdown", "kesariya"), s("venue", "kesariya"), s("couple", "kesariya", false), s("gallery", "kesariya"),
+      s("welcome", "kesariya", false), s("story", "kesariya", false), s("rsvp", "kesariya"), s("contact", "kesariya"), s("footer", "kesariya"),
+    ],
+  },
+
+  // Elegant floral: watercolour blush and sage, script names.
+  gulbahar: {
+    palette: { bg: "#fbf4f1", surface: "#ffffff", text: "#4a3b3a", muted: "#8c7773", accent: "#c98a84", accent2: "#7f9a78", line: "#ead6d1" },
+    typography: { display: "cormorant", body: "jost", script: "great-vibes", gu: "noto-serif-gujarati", hi: "noto-serif-devanagari", scale: 1.05, labelCase: "upper" },
+    radius: "round",
+    background: { pattern: "petals", frame: "none" },
+    motion: { preset: "petals", intro: "envelope" },
+    sections: [
+      s("hero", "gulbahar"), s("welcome", "gulbahar"), s("couple", "gulbahar"), s("story", "gulbahar"),
+      s("countdown", "gulbahar"), s("timeline", "gulbahar"), s("venue", "gulbahar"), s("gallery", "gulbahar"),
+      s("family", "gulbahar", false), s("invitation", "gulbahar", false), s("rsvp", "gulbahar"), s("contact", "gulbahar"), s("footer", "gulbahar"),
+    ],
+  },
+
+  // Modern minimal: ivory, ink, one accent, editorial grid.
+  shwet: {
+    palette: { bg: "#f7f5f0", surface: "#ffffff", text: "#141414", muted: "#6b6b6b", accent: "#b4532a", accent2: "#141414", line: "#dcd8cf" },
+    typography: { display: "bodoni", body: "manrope", script: "italiana", gu: "hind-vadodara", hi: "hind", scale: 1.1, labelCase: "normal" },
+    radius: "none",
+    background: { pattern: "none", frame: "none" },
+    motion: { preset: "gentle", intro: "none" },
+    sections: [
+      s("hero", "shwet"), s("welcome", "shwet"), s("countdown", "shwet"), s("timeline", "shwet"),
+      s("couple", "shwet"), s("story", "shwet"), s("venue", "shwet"), s("gallery", "shwet"),
+      s("family", "shwet", false), s("invitation", "shwet", false), s("rsvp", "shwet"), s("contact", "shwet"), s("footer", "shwet"),
+    ],
+  },
+
+  // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
+  noor: {
+    palette: { bg: "#0d0f14", surface: "#161a22", text: "#ece0c8", muted: "#9f927a", accent: "#c9ab76", accent2: "#5f6b84", line: "#2c313d" },
+    typography: { display: "italiana", body: "manrope", script: "pinyon", gu: "mukta-vaani", hi: "hind", scale: 1.15, labelCase: "upper" },
+    radius: "none",
+    background: { pattern: "grain", frame: "none" },
+    motion: { preset: "cinematic", intro: "title" },
+    sections: [
+      s("hero", "noor"), s("story", "noor"), s("couple", "noor"), s("countdown", "noor"),
+      s("timeline", "noor"), s("gallery", "noor"), s("venue", "noor"), s("welcome", "noor", false),
+      s("family", "noor", false), s("invitation", "noor", false), s("rsvp", "noor"), s("contact", "noor"), s("footer", "noor"),
+    ],
+  },
+};
+
+export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
+  rajwada: { name: "Rajwada", style: "Royal Indian" },
+  kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
+  gulbahar: { name: "Gulbahar", style: "Elegant Floral" },
+  shwet: { name: "Shwet", style: "Modern Minimal" },
+  noor: { name: "Noor", style: "Luxury Cinematic" },
+};
