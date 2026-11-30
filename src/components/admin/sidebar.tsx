@@ -27,9 +27,9 @@ const groups: { label?: string; items: Item[] }[] = [
     label: "Studio",
     items: [
       { href: "/admin/templates", label: "Templates", icon: Palette },
-      { href: "/admin/packages", label: "Packages", icon: Package, phase: 11 },
-      { href: "/admin/payments", label: "Payments", icon: CreditCard, phase: 11 },
-      { href: "/admin/deliveries", label: "Deliveries", icon: Truck, phase: 11 },
+      { href: "/admin/packages", label: "Packages", icon: Package },
+      { href: "/admin/payments", label: "Payments", icon: CreditCard },
+      { href: "/admin/deliveries", label: "Deliveries", icon: Truck },
     ],
   },
   { items: [{ href: "/admin/settings", label: "Settings", icon: Settings, phase: 12 }] },
