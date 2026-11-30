@@ -1,0 +1,101 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/auth";
+import { getCustomer } from "@/features/customers/queries";
+import { archiveCustomer, updateCustomer } from "@/features/customers/actions";
+import { formatDate } from "@/lib/format";
+import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminPage, Button, Card, EmptyState, PageTitle } from "@/components/admin/ui";
+import { CustomerForm } from "../customer-form";
+import { SendForm } from "./send-form";
+import { FormStatusBadge } from "../../inquiries/form-status";
+
+export const metadata: Metadata = { title: "Customer" };
+
+export default async function CustomerPage({ params }: PageProps<"/admin/customers/[id]">) {
+  await requireAdmin();
+  const { id } = await params;
+  if (!z.string().uuid().safeParse(id).success) notFound();
+  const customer = await getCustomer(id);
+  if (!customer) notFound();
+
+  const update = updateCustomer.bind(null, id);
+  const archive = async () => {
+    "use server";
+    await archiveCustomer(id);
+  };
+
+  return (
+    <AdminPage>
+      <PageTitle
+        title={customer.full_name}
+        description={`Added ${formatDate(customer.created_at)}${customer.city ? ` · ${customer.city}` : ""}`}
+        back={{ href: "/admin/customers", label: "Customers" }}
+      />
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+        <div className="space-y-6">
+          <Card title="Send details form">
+            <SendForm customerId={id} whatsapp={customer.whatsapp ?? customer.phone} />
+          </Card>
+
+          <Card title="Forms">
+            {customer.forms.length === 0 ? (
+              <EmptyState title="No forms sent yet" />
+            ) : (
+              <ul className="divide-y divide-black/[0.05]">
+                {customer.forms.map((f) => (
+                  <li key={f.id}>
+                    <Link href={`/admin/inquiries/${f.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-black/[0.015]">
+                      <div>
+                        <p className="text-sm font-medium">{f.label ?? "Details form"}</p>
+                        <p className="text-xs text-black/50">
+                          Sent {formatDate(f.created_at)}
+                          {f.submitted_at ? ` · submitted ${formatDate(f.submitted_at)}` : ` · expires ${formatDate(f.expires_at)}`}
+                        </p>
+                      </div>
+                      <FormStatusBadge status={f.status} revoked={!!f.revoked_at} expired={!f.submitted_at && new Date(f.expires_at) < new Date()} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
+          <Card title="Projects">
+            {customer.weddings.length === 0 ? (
+              <EmptyState title="No projects yet" description="Convert a submitted form into a project." />
+            ) : (
+              <ul className="divide-y divide-black/[0.05]">
+                {customer.weddings.map((w) => (
+                  <li key={w.id} className="flex items-center justify-between gap-3 px-5 py-3">
+                    <div>
+                      <p className="text-sm font-medium">{w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code}</p>
+                      <p className="text-xs text-black/50">
+                        {w.code}
+                        {w.wedding_date ? ` · ${formatDate(w.wedding_date)}` : ""}
+                      </p>
+                    </div>
+                    <StatusBadge status={w.status} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+
+        <div className="space-y-6">
+          <Card title="Details">
+            <CustomerForm action={update} initial={customer} submitLabel="Save changes" />
+          </Card>
+          <form action={archive} className="flex justify-end">
+            <Button variant="danger" type="submit">
+              Archive customer
+            </Button>
+          </form>
+        </div>
+      </div>
+    </AdminPage>
+  );
+}

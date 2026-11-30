@@ -12,13 +12,15 @@ import { Sidebar } from "@/components/admin/sidebar";
 export default function DashLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="min-h-dvh">
-      <Sidebar
-        footer={
-          <Suspense fallback={<div className="h-[69px] border-t border-black/[0.06]" />}>
-            <AccountFooter />
-          </Suspense>
-        }
-      />
+      <Suspense fallback={<aside className="fixed inset-y-0 left-0 hidden w-60 border-r border-black/[0.06] bg-[#fbfaf8] lg:block" />}>
+        <Sidebar
+          footer={
+            <Suspense fallback={<div className="h-[69px] border-t border-black/[0.06]" />}>
+              <AccountFooter />
+            </Suspense>
+          }
+        />
+      </Suspense>
       <div className="lg:pl-60">
         <Suspense fallback={<PageSkeleton />}>
           <Gate>{children}</Gate>

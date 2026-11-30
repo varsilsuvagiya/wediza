@@ -1,0 +1,50 @@
+import { eventKindLabels, type EventInput, type SubmissionData } from "./form-schema";
+
+/** Event local date/time in India → ISO timestamp with +05:30 offset. */
+function istTimestamp(date: string | undefined, time: string | undefined): string | null {
+  if (!date) return null;
+  return `${date}T${time || "00:00"}:00+05:30`;
+}
+
+const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
+
+/**
+ * Map a validated inquiry submission to wedding + event rows.
+ * Pure function (unit-tested); the database function performs the inserts atomically.
+ */
+export function mapSubmissionToWedding(data: SubmissionData) {
+  const languages = Array.isArray(data.languages) && data.languages.length ? (data.languages as string[]) : ["en"];
+  const primary = languages.includes("gu") ? "gu" : languages.includes("hi") ? "hi" : "en";
+
+  const wedding = {
+    bride_name: str(data.bride_name),
+    groom_name: str(data.groom_name),
+    wedding_date: str(data.wedding_date) ?? "",
+    city: str(data.city),
+    languages,
+    primary_language: primary,
+    content: {
+      families: { bride_parents: str(data.bride_parents), groom_parents: str(data.groom_parents) },
+      contact: { person: str(data.contact_person), phone: str(data.phone), email: str(data.email) },
+      venue: { name: str(data.venue_name), address: str(data.venue_address), maps_url: str(data.maps_url), time: str(data.wedding_time) },
+      design: { styles: Array.isArray(data.styles) ? data.styles : [], colors: str(data.color_palette) },
+      music: str(data.music),
+      message: str(data.special_message),
+      requirements: str(data.custom_requirements),
+    },
+  };
+
+  const events = ((data.events as EventInput[] | undefined) ?? []).map((e) => ({
+    kind: e.kind,
+    name: { en: e.kind === "custom" && e.name ? e.name : eventKindLabels[e.kind].en },
+    starts_at: istTimestamp(e.date, e.start_time),
+    ends_at: e.end_time ? istTimestamp(e.date, e.end_time) : null,
+    venue_name: e.venue || null,
+    address: e.address || null,
+    maps_url: e.maps_url || null,
+    description: e.description ? { en: e.description } : {},
+    dress_code: e.dress_code || null,
+  }));
+
+  return { wedding, events };
+}
