@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { loadPreview } from "@/features/previews/public";
+import { WeddingSite } from "@/templates/engine/render";
+import { siteLocales, type SiteLocale } from "@/templates/engine/types";
+import { ReviewBar } from "./review-bar";
+
+export const metadata: Metadata = { title: "Invitation preview · Wediza", robots: { index: false, follow: false, nocache: true }, referrer: "no-referrer" };
+
+export default function PreviewPage(props: PageProps<"/p/[token]">) {
+  return (
+    <Suspense>
+      <Preview {...props} />
+    </Suspense>
+  );
+}
+
+async function Preview({ params, searchParams }: PageProps<"/p/[token]">) {
+  await connection();
+  const { token } = await params;
+  const sp = await searchParams;
+  const p = await loadPreview(token, { markViewed: true });
+
+  if (p.state !== "ok") {
+    return (
+      <main className="grid min-h-dvh place-items-center bg-[#f8f3ea] px-6 text-center">
+        <div>
+          <p className="font-display text-2xl">Wediza</p>
+          <h1 className="mt-6 text-2xl font-medium">{p.state === "expired" ? "This preview link has expired" : "This preview link isn't valid"}</h1>
+          <p className="mt-2 text-black/60">Please ask us on WhatsApp for a fresh link.</p>
+        </div>
+      </main>
+    );
+  }
+
+  const requested = String(sp.lang);
+  const locale: SiteLocale = (siteLocales as readonly string[]).includes(requested) && p.languages.includes(requested as SiteLocale) ? (requested as SiteLocale) : p.primary;
+
+  return (
+    <>
+      <ReviewBar
+        token={token}
+        number={p.number}
+        status={p.status}
+        message={p.message}
+        approvedAt={p.approvedAt}
+        approvedBy={p.approvedBy}
+        feedback={p.feedback}
+        hasPdf={p.hasPdf}
+        languages={p.languages}
+        locale={locale}
+        revisionsIncluded={p.revisionsIncluded}
+        changeRounds={p.changeRounds}
+      />
+      <div className="pt-14">
+        <WeddingSite config={p.config} data={p.data} locale={locale} mode="preview" />
+      </div>
+    </>
+  );
+}

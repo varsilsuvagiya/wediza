@@ -53,7 +53,8 @@ export const attentionGroups: { key: string; label: string; statuses: WeddingSta
   { key: "review", label: "Details to review / quote", statuses: ["details_received", "requirements_review"], owner: "you" },
   { key: "design", label: "Design to do", statuses: ["design_in_progress", "revision_in_progress"], owner: "you" },
   { key: "send_preview", label: "Preview ready to send", statuses: ["preview_ready"], owner: "you" },
-  { key: "feedback", label: "Awaiting customer feedback", statuses: ["customer_feedback", "final_approval"], owner: "customer" },
+  { key: "feedback", label: "Awaiting customer feedback", statuses: ["customer_feedback"], owner: "customer" },
+  { key: "approved", label: "Approved: collect balance & deliver", statuses: ["final_approval"], owner: "you" },
   { key: "payment", label: "Payment pending", statuses: ["quotation_sent", "advance_payment", "remaining_payment"], owner: "customer" },
   { key: "publish", label: "To generate / publish / deliver", statuses: ["pdf_generation", "website_published", "final_delivery"], owner: "you" },
 ];
