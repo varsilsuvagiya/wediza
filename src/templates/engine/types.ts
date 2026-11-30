@@ -7,7 +7,12 @@ import { z } from "zod";
  * ResolvedConfig + WeddingData + locale → rendered wedding site.
  */
 
-export const themeKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+/** Section design variants (each introduced by one of the original scroll designs). */
+export const variantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export type VariantKey = (typeof variantKeys)[number];
+
+/** Templates. Newer templates may reuse existing section variants or use a different layout. */
+export const themeKeys = [...variantKeys, "mahal"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
 
 export const sectionKeys = [
@@ -61,14 +66,14 @@ export type Background = z.infer<typeof backgroundSchema>;
 
 export const motionSchema = z.object({
   preset: z.enum(["none", "gentle", "royal", "cinematic", "petals"]),
-  intro: z.enum(["none", "doors", "envelope", "curtain", "title"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal"]),
 });
 export type Motion = z.infer<typeof motionSchema>;
 
 export const sectionConfigSchema = z.object({
   key: z.enum(sectionKeys),
   /** Variant name; variants are named after the theme that introduced them. */
-  variant: z.enum(themeKeys),
+  variant: z.enum(variantKeys),
   enabled: z.boolean(),
 });
 export type SectionConfig = z.infer<typeof sectionConfigSchema>;
@@ -79,6 +84,8 @@ export const templateConfigSchema = z.object({
   radius: z.enum(["none", "soft", "round"]),
   background: backgroundSchema,
   motion: motionSchema,
+  /** "scroll" (one long page, default) or "storybook" (one full-screen page per part, turned like a book). */
+  layout: z.enum(["scroll", "storybook"]).optional(),
   sections: z.array(sectionConfigSchema).min(1),
 });
 export type TemplateConfig = z.infer<typeof templateConfigSchema>;
@@ -94,6 +101,7 @@ export const overridesSchema = z.object({
   radius: z.enum(["none", "soft", "round"]).optional(),
   background: backgroundSchema.partial().optional(),
   motion: motionSchema.partial().optional(),
+  layout: z.enum(["scroll", "storybook"]).optional(),
   /** Full section list (order, variant, enabled). Replaces the base list when present. */
   sections: z.array(sectionConfigSchema).optional(),
 });
@@ -140,4 +148,6 @@ export type WeddingData = {
   contacts: { name: string; phone: string; role?: L10n }[];
   music: { url: string; title?: string } | null;
   rsvp: { enabled: boolean; deadline: string | null };
+  /** Optional couple hashtag, e.g. #DhruvKiKavya (shown on storybook pages). */
+  hashtag?: string | null;
 };

@@ -3,6 +3,7 @@ import type { SiteLocale } from "./types";
 /** Fixed labels used by section variants. */
 const strings = {
   en: {
+    turnHint: "Swipe or use the arrows to turn the page", tapSeal: "Tap the seal to open", thankYou: "Thank you", thankYouLine: "for being part of our new beginning", awaiting: "We await your presence", prevPage: "Previous page", nextPage: "Next page", pageOf: "Page", withLove: "With love,",
     openInvitation: "Open invitation",
    phone: "Phone (optional)", message: "A note for the couple (optional)", whichEvents: "Which celebrations?", rsvpThanks: "Thank you! Your reply has been sent.", rsvpError: "Couldn't send. Please try again.", rsvpClosed: "RSVP is closed.", tooMany: "Too many attempts. Please try later.", protectedTitle: "This invitation is private", protectedBody: "Please enter the password shared with you.", password: "Password", unlock: "Open invitation", wrongPassword: "That password isn't right.", unavailableTitle: "This invitation is no longer available", unavailableBody: "The link may have expired or been taken down.", playMusic: "Play music", pauseMusic: "Pause music", copied: "Link copied", language: "Language",
     weds: "weds", and: "&", saveTheDate: "Save the date", invite: "You are cordially invited", withFamilies: "Together with their families",
@@ -14,6 +15,7 @@ const strings = {
     rsvpPreview: "RSVP opens when the invitation is published.", name: "Your name", guests: "Guests", attending: "Will you attend?", yes: "Joyfully accept", no: "Regretfully decline", send: "Send reply",
   },
   gu: {
+    turnHint: "પાનું ફેરવવા સ્વાઇપ કરો અથવા તીર દબાવો", tapSeal: "ખોલવા માટે મહોર પર ટૅપ કરો", thankYou: "આભાર", thankYouLine: "અમારી નવી શરૂઆતનો ભાગ બનવા બદલ", awaiting: "આપની પધરામણીની પ્રતીક્ષા", prevPage: "પાછલું પાનું", nextPage: "આગળનું પાનું", pageOf: "પાનું", withLove: "સ્નેહ સહ,",
     openInvitation: "આમંત્રણ ખોલો",
    phone: "ફોન (વૈકલ્પિક)", message: "યુગલ માટે સંદેશ (વૈકલ્પિક)", whichEvents: "કયા પ્રસંગોમાં?", rsvpThanks: "આભાર! આપનો જવાબ મોકલાઈ ગયો.", rsvpError: "મોકલી શકાયું નહીં. ફરી પ્રયાસ કરો.", rsvpClosed: "RSVP બંધ છે.", tooMany: "ઘણા પ્રયાસ થયા. થોડી વાર પછી પ્રયાસ કરો.", protectedTitle: "આ આમંત્રણ ખાનગી છે", protectedBody: "આપને આપેલો પાસવર્ડ લખો.", password: "પાસવર્ડ", unlock: "આમંત્રણ ખોલો", wrongPassword: "પાસવર્ડ ખોટો છે.", unavailableTitle: "આ આમંત્રણ હવે ઉપલબ્ધ નથી", unavailableBody: "લિંકની મુદત પૂરી થઈ હોય અથવા દૂર કરાઈ હોય.", playMusic: "સંગીત વગાડો", pauseMusic: "સંગીત રોકો", copied: "લિંક કૉપી થઈ", language: "ભાષા",
     weds: "સંગ", and: "અને", saveTheDate: "તારીખ યાદ રાખજો", invite: "આપને સહકુટુંબ ભાવભર્યું આમંત્રણ", withFamilies: "પરિવારજનો સાથે",
@@ -25,6 +27,7 @@ const strings = {
     rsvpPreview: "આમંત્રણ પ્રકાશિત થયા પછી RSVP ખુલશે.", name: "આપનું નામ", guests: "મહેમાનો", attending: "આપ પધારશો?", yes: "હા, જરૂર આવીશું", no: "માફ કરશો, નહીં આવી શકીએ", send: "જવાબ મોકલો",
   },
   hi: {
+    turnHint: "पन्ना पलटने के लिए स्वाइप करें या तीर दबाएँ", tapSeal: "खोलने के लिए मुहर पर टैप करें", thankYou: "धन्यवाद", thankYouLine: "हमारी नई शुरुआत का हिस्सा बनने के लिए", awaiting: "आपकी प्रतीक्षा में", prevPage: "पिछला पन्ना", nextPage: "अगला पन्ना", pageOf: "पन्ना", withLove: "स्नेह सहित,",
     openInvitation: "निमंत्रण खोलें",
    phone: "फ़ोन (वैकल्पिक)", message: "जोड़े के लिए संदेश (वैकल्पिक)", whichEvents: "किन समारोहों में?", rsvpThanks: "धन्यवाद! आपका जवाब भेज दिया गया।", rsvpError: "भेजा नहीं जा सका। फिर से प्रयास करें।", rsvpClosed: "RSVP बंद है।", tooMany: "बहुत सारे प्रयास। थोड़ी देर बाद प्रयास करें।", protectedTitle: "यह निमंत्रण निजी है", protectedBody: "कृपया आपको दिया गया पासवर्ड लिखें।", password: "पासवर्ड", unlock: "निमंत्रण खोलें", wrongPassword: "पासवर्ड सही नहीं है।", unavailableTitle: "यह निमंत्रण अब उपलब्ध नहीं है", unavailableBody: "लिंक की अवधि समाप्त हो गई या हटा दिया गया।", playMusic: "संगीत चलाएँ", pauseMusic: "संगीत रोकें", copied: "लिंक कॉपी हो गया", language: "भाषा",
     weds: "संग", and: "और", saveTheDate: "तारीख याद रखें", invite: "आपको सपरिवार सादर आमंत्रण", withFamilies: "परिवारजनों के साथ",

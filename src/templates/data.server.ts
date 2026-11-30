@@ -73,6 +73,7 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     contacts: site ? site.contacts : c.contact?.phone && c.contact.person && toE164(c.contact.phone) ? [{ name: c.contact.person, phone: toE164(c.contact.phone)! }] : [],
     music: musicUrl ? { url: musicUrl, title: site?.music_title } : null,
     rsvp: { enabled: site?.rsvp_enabled ?? true, deadline: site?.rsvp_deadline ?? null },
+    hashtag: site?.hashtag || null,
   };
 }
 

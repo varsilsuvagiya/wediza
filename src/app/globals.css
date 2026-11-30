@@ -265,3 +265,6 @@ html[data-intro-seen] .w-intro { display: none !important; }
   /* Accent-coloured text, darkened/lightened toward the text colour for AA contrast. Large script names keep the full accent via inline styles where needed. */
   .w-accent-text { color: var(--w-accent-strong, var(--w-accent)); }
 }
+
+/* Seal hint: tracked capitals in Latin only (letter-spacing breaks Indic scripts). */
+.w-seal-hint:lang(en) { letter-spacing: 0.25em; text-transform: uppercase; }

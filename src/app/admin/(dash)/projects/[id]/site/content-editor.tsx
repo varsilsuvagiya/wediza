@@ -70,6 +70,9 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
           <Labeled label="Groom's parents">{l10n(c.parents.groom, (v) => set("parents", { ...c.parents, groom: v }))}</Labeled>
           <Labeled label="Bride's parents">{l10n(c.parents.bride, (v) => set("parents", { ...c.parents, bride: v }))}</Labeled>
           <Labeled label="City">{l10n(c.city, (v) => set("city", v))}</Labeled>
+          <Labeled label="Couple hashtag (optional)">
+            <input value={c.hashtag ?? ""} onChange={(e) => set("hashtag", e.target.value.replace(/\s/g, ""))} placeholder="#DhruvKiKavya" maxLength={40} className={inputClass} />
+          </Labeled>
         </div>
       </Card>
 

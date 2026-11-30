@@ -36,6 +36,7 @@ export const siteContentSchema = z.object({
   gallery_upload_ids: z.array(uuid).max(24),
   music_path: z.string().regex(/^w\/[0-9a-f-]{36}\/music-[0-9a-f-]{36}\.mp3$/).nullable(),
   music_title: z.string().trim().max(120).optional(),
+  hashtag: z.string().trim().max(40).regex(/^(#[\p{L}\p{N}_]+)?$/u, "Use one hashtag, e.g. #DhruvKiKavya").optional(),
 });
 export type SiteContent = z.output<typeof siteContentSchema>;
 export type SiteContentInput = z.input<typeof siteContentSchema>;

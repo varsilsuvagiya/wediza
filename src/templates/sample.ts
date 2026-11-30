@@ -35,11 +35,11 @@ export const sampleWedding: WeddingData = {
   },
   blessing: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
   events: [
-    { id: "e1", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-01-21T10:00:00+05:30", endsAt: "2027-01-21T14:00:00+05:30", venue: "Patel Residence", address: "Alkapuri, Vadodara", mapsUrl: "https://maps.google.com/?q=Alkapuri+Vadodara", dressCode: "Shades of green", description: {} },
-    { id: "e2", kind: "garba", name: { en: "Garba Night", gu: "ગરબા", hi: "गरबा" }, startsAt: "2027-01-21T20:00:00+05:30", endsAt: "2027-01-21T23:30:00+05:30", venue: "Shree Party Plot", address: "Gotri Road, Vadodara", mapsUrl: "https://maps.google.com/?q=Gotri+Road+Vadodara", dressCode: "Chaniya choli & kediyu", description: { en: "Bring your dandiya!" } },
-    { id: "e3", kind: "haldi", name: { en: "Haldi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2027-01-22T09:00:00+05:30", endsAt: "2027-01-22T12:00:00+05:30", venue: "Patel Residence", address: "Alkapuri, Vadodara", mapsUrl: null, dressCode: "Yellow", description: {} },
-    { id: "e4", kind: "ceremony", name: { en: "Wedding Ceremony", gu: "લગ્નવિધિ", hi: "विवाह संस्कार" }, startsAt: "2027-01-23T18:30:00+05:30", endsAt: null, venue: "Laxmi Vilas Gardens", address: "Nehru Marg, Vadodara", mapsUrl: "https://maps.google.com/?q=Laxmi+Vilas+Palace+Vadodara", dressCode: "Traditional", description: { en: "Hasta melap at 7:15 pm" } },
-    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-01-24T19:30:00+05:30", endsAt: "2027-01-24T23:00:00+05:30", venue: "The Grand Ballroom", address: "Race Course Circle, Vadodara", mapsUrl: "https://maps.google.com/?q=Race+Course+Circle+Vadodara", dressCode: "Indo-western", description: {} },
+    { id: "e1", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-01-21T10:00:00+05:30", endsAt: "2027-01-21T14:00:00+05:30", venue: "Patel Residence", address: "Alkapuri, Vadodara", mapsUrl: "https://maps.google.com/?q=Alkapuri+Vadodara", dressCode: "Shades of green", description: { en: "Mehndi ka rang gehra ho, aur pyaar usse bhi gehra." } },
+    { id: "e2", kind: "garba", name: { en: "Garba Night", gu: "ગરબા", hi: "गरबा" }, startsAt: "2027-01-21T20:00:00+05:30", endsAt: "2027-01-21T23:30:00+05:30", venue: "Shree Party Plot", address: "Gotri Road, Vadodara", mapsUrl: "https://maps.google.com/?q=Gotri+Road+Vadodara", dressCode: "Chaniya choli & kediyu", description: { en: "Dandiya ki taal pe, aaj poora parivar saath naache!" } },
+    { id: "e3", kind: "haldi", name: { en: "Haldi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2027-01-22T09:00:00+05:30", endsAt: "2027-01-22T12:00:00+05:30", venue: "Patel Residence", address: "Alkapuri, Vadodara", mapsUrl: null, dressCode: "Yellow", description: { en: "Thodi si haldi, dher saari hansi." } },
+    { id: "e4", kind: "ceremony", name: { en: "Wedding Ceremony", gu: "લગ્નવિધિ", hi: "विवाह संस्कार" }, startsAt: "2027-01-23T18:30:00+05:30", endsAt: null, venue: "Laxmi Vilas Gardens", address: "Nehru Marg, Vadodara", mapsUrl: "https://maps.google.com/?q=Laxmi+Vilas+Palace+Vadodara", dressCode: "Traditional", description: { en: "Saat phere, saat vachan, ek nayi kahani." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-01-24T19:30:00+05:30", endsAt: "2027-01-24T23:00:00+05:30", venue: "The Grand Ballroom", address: "Race Course Circle, Vadodara", mapsUrl: "https://maps.google.com/?q=Race+Course+Circle+Vadodara", dressCode: "Indo-western", description: { en: "Ek shaam, dher saari duaon ke naam." } },
   ],
   venue: { name: "Laxmi Vilas Gardens", address: "Nehru Marg, Vadodara, Gujarat", mapsUrl: "https://maps.google.com/?q=Laxmi+Vilas+Palace+Vadodara" },
   gallery: [],
@@ -53,4 +53,5 @@ export const sampleWedding: WeddingData = {
   ],
   music: null,
   rsvp: { enabled: true, deadline: "2027-01-10" },
+  hashtag: "#DhruvKiKavya",
 };

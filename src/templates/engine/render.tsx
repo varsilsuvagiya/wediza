@@ -9,6 +9,7 @@ import { Contact, Footer, Gallery, Rsvp } from "../sections/media";
 import { LanguageBar, SiteControls } from "../sections/live";
 import { Intro } from "../sections/intro";
 import { Petals } from "../sections/petals";
+import { StorybookSite } from "../sections/storybook";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -49,12 +50,17 @@ export function WeddingSite({ config, data, locale, mode, live }: { config: Reso
           groom={tr(data.groom.name, locale)}
           bride={tr(data.bride.name, locale)}
           date={longDate(data.date, locale)}
-          label={{ open: t.openInvitation, and: t.and }}
+          label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal }}
           storageKey={`wz-intro-${live?.slug ?? "preview"}`}
           alwaysShow={mode === "preview"}
         />
       )}
       {config.motion.preset === "petals" && <Petals />}
+      {config.layout === "storybook" ? (
+        <main className="relative">
+          <StorybookSite config={config} data={data} locale={locale} t={t} live={live} />
+        </main>
+      ) : (
       <main className="relative">
         {config.sections
           .filter((s) => s.enabled)
@@ -63,6 +69,7 @@ export function WeddingSite({ config, data, locale, mode, live }: { config: Reso
             return <Section key={s.key} variant={s.variant} data={data} locale={locale} t={t} config={config} mode={mode} live={live} />;
           })}
       </main>
+      )}
       {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
       <SiteControls music={safeUrl(data.music?.url)} shareUrl={live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />
     </div>

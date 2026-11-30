@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('mahal', 'Mahal', 'Storybook palace: wax-seal opening, pages turned like a book over a lakeside palace scene.', 549900, 'draft', 0),
   ('rajwada', 'Rajwada', 'Royal Indian: palace arches, deep maroon and antique gold, ceremonial pacing.', 449900, 'draft', 1),
   ('kesariya', 'Kesariya', 'Traditional Gujarati: saffron and green, bandhani patterns, Ganesh invocation.', 349900, 'draft', 2),
   ('gulbahar', 'Gulbahar', 'Elegant floral: watercolour blooms, blush and sage, soft serif type.', 349900, 'draft', 3),
@@ -55,6 +56,7 @@ on conflict (key) do update set name = excluded.name, description = excluded.des
 
 insert into public.template_category_links (template_id, category_id)
 select t.id, c.id from public.templates t join public.template_categories c on (t.key, c.slug) in (
+  ('mahal', 'royal'), ('mahal', 'luxury'), ('mahal', 'marwari'), ('mahal', 'wedding'),
   ('rajwada', 'royal'), ('rajwada', 'marwari'), ('rajwada', 'wedding'),
   ('kesariya', 'traditional'), ('kesariya', 'gujarati'), ('kesariya', 'jain'), ('kesariya', 'wedding'),
   ('gulbahar', 'floral'), ('gulbahar', 'wedding'), ('gulbahar', 'engagement'),

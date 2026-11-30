@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Motion } from "../engine/types";
+import { StorybookScene } from "./storybook-scene";
 
 export const OPEN_EVENT = "wediza:open";
 
@@ -11,7 +12,7 @@ type Props = {
   groom: string;
   bride: string;
   date: string;
-  label: { open: string; and: string };
+  label: { open: string; and: string; tapSeal?: string };
   /** Unique per site; the intro plays once per browser session. */
   storageKey: string;
   /** Previews always replay. */
@@ -81,8 +82,10 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
             {kind === "curtain" && <Curtain opening={opening} t={t} reduce={!!reduce} />}
             {kind === "envelope" && <Envelope opening={opening} t={t} reduce={!!reduce} />}
             {kind === "title" && <div className="absolute inset-0 bg-black" />}
+            {kind === "seal" && <Seal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} hint={label.tapSeal ?? label.open} onOpen={open} />}
 
             {/* Title + button sit above the artwork and fade as it opens. */}
+            {kind !== "seal" && (
             <motion.div
               className={`absolute inset-0 flex flex-col items-center px-6 text-center ${kind === "envelope" ? "justify-end pb-[5vh]" : "justify-center"}`}
               animate={opening ? { opacity: 0, scale: reduce ? 1 : 1.04 } : { opacity: 1, scale: 1 }}
@@ -122,6 +125,7 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
                 {label.open}
               </motion.button>
             </motion.div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -190,6 +194,58 @@ function Envelope({ opening, t, reduce }: Art) {
       <div className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[var(--w-accent)] shadow-lg" aria-hidden>
         <span className="w-display text-xl text-[var(--w-bg)]">✦</span>
       </div>
+    </motion.div>
+  );
+}
+
+/** Wax-seal opening: the couple's monogram pressed in wax. The seal is the button; it lifts away when tapped. */
+function Seal({ opening, reduce, groom, bride, date, hint, onOpen }: { opening: boolean; reduce: boolean; groom: string; bride: string; date: string; hint: string; onOpen: () => void }) {
+  const first = (s: string) => Array.from(s.trim())[0] ?? "";
+  return (
+    <motion.div className="absolute inset-0" animate={opening ? { opacity: 0 } : { opacity: 1 }} transition={{ duration: reduce ? 0.3 : 0.7, delay: reduce ? 0 : 0.7 }}>
+      <div className="absolute inset-0 bg-[var(--w-bg)]" />
+      <StorybookScene />
+      <div className="absolute inset-x-0 top-[17%] px-6 text-center">
+        <p lang="hi" className="w-accent-text text-sm">॥ शुभ विवाह ॥</p>
+        <p className="w-script mt-1 text-[calc(3rem*var(--w-scale))] leading-tight">
+          {groom} <span className="text-[0.55em]">&amp;</span> {bride}
+        </p>
+        {date && <p className="w-display mt-1 text-sm opacity-80">{date}</p>}
+      </div>
+      <motion.button
+        type="button"
+        onClick={onOpen}
+        disabled={opening}
+        aria-label={hint}
+        autoFocus
+        className="absolute top-[56%] left-1/2 grid size-36 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+        style={{
+          background: "radial-gradient(circle at 36% 30%, #ef7058 0%, #c8402a 45%, #9c2a1a 100%)",
+          boxShadow: "0 14px 30px -10px rgba(90,20,10,0.6), inset 0 -6px 14px rgba(0,0,0,0.25), inset 0 6px 10px rgba(255,255,255,0.18)",
+          borderRadius: "48% 52% 50% 50% / 52% 48% 52% 48%",
+        }}
+        initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+        animate={opening ? (reduce ? { opacity: 0 } : { scale: 1.25, rotate: -18, opacity: 0, y: -40 }) : { scale: 1, opacity: 1, rotate: 0, y: 0 }}
+        transition={opening ? { duration: 0.7, ease: [0.65, 0, 0.35, 1] } : { delay: 0.3, type: "spring", stiffness: 160, damping: 14 }}
+      >
+        <span className="grid size-[74%] place-items-center rounded-full border-2 border-[#f6b7a6]/60 text-[#fde4da]" style={{ boxShadow: "inset 0 2px 6px rgba(0,0,0,0.3)" }}>
+          <span className="w-display text-3xl italic" aria-hidden>
+            {first(groom)}
+            <span className="mx-0.5 text-lg">·</span>
+            {first(bride)}
+          </span>
+        </span>
+      </motion.button>
+      <motion.p
+        className="w-display w-seal-hint absolute inset-x-0 top-[70%] text-center text-xs"
+        style={{ color: "var(--w-accent-strong, var(--w-accent))" }}
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: opening ? 0 : 1 }}
+        transition={{ delay: opening ? 0 : 1 }}
+        aria-hidden
+      >
+        {hint}
+      </motion.p>
     </motion.div>
   );
 }

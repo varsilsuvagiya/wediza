@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export const designKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export const designKeys = ["mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
@@ -8,7 +8,7 @@ export type DesignKey = (typeof designKeys)[number];
  * Sample couples and dates are illustrative. The real renderer (template engine) arrives in Phase 6.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
+  const Comp = { mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
   return (
     <div role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}
@@ -141,6 +141,27 @@ function Noor() {
         <p className="text-[0.5rem] tracking-[0.4em] text-[#b9a27a]">A FILM IN FOUR EVENINGS</p>
         <p className="font-display mt-2 text-[1.5rem] leading-none">Vihaan &amp; Tara</p>
         <p className="mt-2 text-[0.55rem] text-[#e9dcc3]/70">Goa · 26–28 November 2027</p>
+      </div>
+    </div>
+  );
+}
+
+function Mahal() {
+  return (
+    <div className="absolute inset-0 overflow-hidden text-center text-[#5b1a2e]" style={{ background: "linear-gradient(180deg,#fbe9e4 0%,#f6dcc8 46%,#e9d7e6 58%,#f3e6d6 70%,#fbf3e6 100%)" }}>
+      <svg viewBox="0 0 100 40" className="absolute inset-x-0 top-[38%] w-full" aria-hidden preserveAspectRatio="none">
+        <path d="M0 40V30h8v-4h3l2-5 2 5h3v4h6v-6l3-5 3 5v6h5v-9l4-6 4 6v9h6v-5h3l2-4 2 4h3v5h7v-7l3-5 3 5v7h6v-4h4l2-4 2 4h3v4h6v10z" fill="#f4e4cc" stroke="#d8b97f" strokeWidth="0.3" />
+      </svg>
+      <div className="absolute inset-x-0 top-[54%] h-[12%] bg-[#e7d6ea]/70" />
+      <div className="absolute inset-x-0 bottom-[14%] h-[10%]" style={{ background: "repeating-linear-gradient(90deg,#efe0c8 0 6px,#fbf3e6 6px 10px)", borderTop: "2px solid #e6cfa4" }} />
+      <svg viewBox="0 0 100 20" className="absolute inset-x-0 top-0 w-full" aria-hidden>
+        <path d="M0 2 Q25 14 50 2 Q75 14 100 2" fill="none" stroke="#e8a24a" strokeWidth="1.6" strokeDasharray="1.4 0.6" />
+        {[12, 30, 50, 70, 88].map((x) => <g key={x}><line x1={x} y1="4" x2={x} y2="12" stroke="#b08433" strokeWidth="0.4" /><rect x={x - 1.5} y="12" width="3" height="4.5" rx="0.8" fill="#d6a24a" /></g>)}
+      </svg>
+      <p className="relative mt-[24%] text-[0.6rem] text-[#8a6a2b]" lang="hi">॥ शुभ विवाह ॥</p>
+      <p className="font-display relative text-[1.55rem] leading-tight italic">Vivek &amp; Mira</p>
+      <div className="absolute top-[58%] left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full shadow-lg" style={{ background: "radial-gradient(circle at 35% 30%,#e8604a,#b8321f 70%)" }}>
+        <span className="font-display text-sm text-[#fde8dc] italic">V·M</span>
       </div>
     </div>
   );

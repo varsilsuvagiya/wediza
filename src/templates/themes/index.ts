@@ -1,6 +1,6 @@
-import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey } from "../engine/types";
+import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
-const s = (key: SectionKey, variant: ThemeKey, enabled = true): SectionConfig => ({ key, variant, enabled });
+const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
 
 /**
  * Built-in template configs (version 1 of each template).
@@ -63,6 +63,22 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
     ],
   },
 
+  // Storybook palace: one full-screen page per part, turned like a book; wax-seal opening.
+  // Ivory and maroon with antique gold; original vector lake-palace scene, garlands and lanterns.
+  mahal: {
+    palette: { bg: "#fbf3e6", surface: "#fffaf1", text: "#5b1a2e", muted: "#7c5a4c", accent: "#b08433", accent2: "#d98f8a", line: "#e3c58b" },
+    typography: { display: "cinzel", body: "cormorant", script: "pinyon", gu: "noto-serif-gujarati", hi: "tiro-devanagari", scale: 1, labelCase: "upper" },
+    radius: "soft",
+    background: { pattern: "none", frame: "none" },
+    motion: { preset: "petals", intro: "seal" },
+    layout: "storybook",
+    sections: [
+      s("hero", "rajwada"), s("invitation", "kesariya"), s("couple", "rajwada", false), s("timeline", "kesariya"),
+      s("venue", "kesariya", false), s("gallery", "gulbahar"), s("family", "kesariya"), s("rsvp", "kesariya"),
+      s("contact", "kesariya"), s("countdown", "kesariya", false), s("story", "gulbahar", false), s("welcome", "gulbahar", false), s("footer", "rajwada"),
+    ],
+  },
+
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
     palette: { bg: "#0d0f14", surface: "#161a22", text: "#ece0c8", muted: "#9f927a", accent: "#c9ab76", accent2: "#5f6b84", line: "#2c313d" },
@@ -79,6 +95,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 };
 
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
+  mahal: { name: "Mahal", style: "Storybook Palace" },
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

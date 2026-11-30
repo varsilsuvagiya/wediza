@@ -180,7 +180,7 @@ function EventForm({ weddingId, event, onDone }: { weddingId: string; event?: Pr
       <Field label="Google Maps link" name="maps_url" error={err("maps_url")}>
         <input id="maps_url" name="maps_url" type="url" defaultValue={v("maps_url")} placeholder="https://maps.app.goo.gl/…" className={inputClass} />
       </Field>
-      <Field label="Notes" name="description">
+      <Field label="Note / couplet (shown on the event page)" name="description">
         <textarea id="description" name="description" rows={2} defaultValue={v("description")} className={textareaClass} />
       </Field>
       {state.error && <Notice tone="error">{state.error}</Notice>}

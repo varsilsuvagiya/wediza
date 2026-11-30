@@ -2,11 +2,11 @@
 
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { fontLabels, fontScripts } from "@/templates/engine/fonts-meta";
-import { fontKeys, themeKeys, type FontKey, type Palette, type SectionKey, type TemplateConfig, type ThemeKey } from "@/templates/engine/types";
+import { fontKeys, themeKeys, variantKeys, type FontKey, type Palette, type SectionKey, type TemplateConfig, type ThemeKey, type VariantKey } from "@/templates/engine/types";
 import { inputClass } from "./ui";
 import { cn } from "@/lib/utils";
 
-const themeNames: Record<ThemeKey, string> = { rajwada: "Rajwada", kesariya: "Kesariya", gulbahar: "Gulbahar", shwet: "Shwet", noor: "Noor" };
+const themeNames: Record<ThemeKey, string> = { rajwada: "Rajwada", kesariya: "Kesariya", gulbahar: "Gulbahar", shwet: "Shwet", noor: "Noor", mahal: "Mahal" };
 const sectionNames: Record<SectionKey, string> = {
   hero: "Hero", welcome: "Welcome message", couple: "Bride & groom", story: "Couple story", countdown: "Countdown", timeline: "Event timeline",
   venue: "Venue & map", gallery: "Gallery", family: "Families", invitation: "Invitation & blessing", rsvp: "RSVP", contact: "Contacts", footer: "Footer",
@@ -95,7 +95,8 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
         <Select label="Pattern" value={value.background.pattern} options={{ none: "None", dots: "Dots", bandhani: "Bandhani", jaali: "Jaali", grain: "Film grain", petals: "Petals" }} onChange={(v) => set("background", { ...value.background, pattern: v as TemplateConfig["background"]["pattern"] })} />
         <Select label="Frame" value={value.background.frame} options={{ none: "None", arch: "Arch", border: "Border", double: "Double border" }} onChange={(v) => set("background", { ...value.background, frame: v as TemplateConfig["background"]["frame"] })} />
         <Select label="Motion" value={value.motion.preset} options={{ none: "None", gentle: "Gentle", royal: "Royal", cinematic: "Cinematic", petals: "Petals" }} onChange={(v) => set("motion", { ...value.motion, preset: v as TemplateConfig["motion"]["preset"] })} />
-        <Select label="Opening animation" value={value.motion.intro} options={{ none: "None", doors: "Palace doors", envelope: "Envelope", curtain: "Curtain", title: "Title card" }} onChange={(v) => set("motion", { ...value.motion, intro: v as TemplateConfig["motion"]["intro"] })} />
+        <Select label="Layout" value={value.layout ?? "scroll"} options={{ scroll: "Scrolling page", storybook: "Storybook (turn pages)" }} onChange={(v) => set("layout", v as TemplateConfig["layout"])} />
+        <Select label="Opening animation" value={value.motion.intro} options={{ none: "None", seal: "Wax seal", doors: "Palace doors", envelope: "Envelope", curtain: "Curtain", title: "Title card" }} onChange={(v) => set("motion", { ...value.motion, intro: v as TemplateConfig["motion"]["intro"] })} />
       </fieldset>
 
       <fieldset>
@@ -108,11 +109,11 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
               <span className={cn("flex-1 text-sm", !s.enabled && "text-black/35")}>{sectionNames[s.key]}</span>
               <select
                 value={s.variant}
-                onChange={(e) => set("sections", value.sections.map((x) => (x.key === s.key ? { ...x, variant: e.target.value as ThemeKey } : x)))}
+                onChange={(e) => set("sections", value.sections.map((x) => (x.key === s.key ? { ...x, variant: e.target.value as VariantKey } : x)))}
                 className="h-8 rounded-md border border-black/10 bg-white px-2 text-xs"
                 aria-label={`${sectionNames[s.key]} design`}
               >
-                {themeKeys.map((k) => (
+                {variantKeys.map((k) => (
                   <option key={k} value={k}>
                     {themeNames[k]}
                   </option>

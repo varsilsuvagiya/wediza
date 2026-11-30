@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import type { ResolvedConfig, SiteLocale, ThemeKey, WeddingData } from "../engine/types";
+import type { ResolvedConfig, SiteLocale, VariantKey, WeddingData } from "../engine/types";
 import type { SiteStrings } from "../engine/strings";
 import { cn } from "@/lib/utils";
 
 export type SectionProps = {
-  variant: ThemeKey;
+  variant: VariantKey;
   data: WeddingData;
   locale: SiteLocale;
   t: SiteStrings;

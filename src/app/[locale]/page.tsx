@@ -90,7 +90,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </Container>
         <div className="mt-14 overflow-x-auto pb-4 [scrollbar-width:none]">
-          <div className="mx-auto flex w-max gap-6 px-5 sm:px-8 lg:max-w-6xl lg:w-auto lg:grid lg:grid-cols-5">
+          <div className="mx-auto flex w-max gap-6 px-5 sm:px-8 lg:max-w-6xl lg:w-auto lg:grid lg:grid-cols-6">
             {designKeys.map((key, i) => (
               <Reveal key={key} delay={i * 0.06} className="w-[200px] lg:w-auto">
                 <Link href="/designs" className="group block">

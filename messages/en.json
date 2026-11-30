@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "mahal": {
+        "name": "Mahal",
+        "style": "Storybook palace",
+        "tagline": "A wax seal to open, then the wedding unfolds page by page over a lakeside palace at dawn.",
+        "suits": "Rajasthani, Marwari and destination weddings"
+      },
       "rajwada": {
         "name": "Rajwada",
         "style": "Royal Indian",

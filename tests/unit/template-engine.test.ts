@@ -13,13 +13,21 @@ describe("built-in themes", () => {
     expect(cfg.sections.map((s) => s.key).sort()).toEqual([...sectionKeys].sort());
   });
 
-  it("themes differ in more than colour", () => {
-    const heroes = new Set(themeKeys.map((k) => builtInThemes[k].sections.find((s) => s.key === "hero")!.variant));
-    const fonts = new Set(themeKeys.map((k) => builtInThemes[k].typography.display));
+  it("scrolling themes differ in more than colour", () => {
+    const scroll = themeKeys.filter((k) => (builtInThemes[k].layout ?? "scroll") === "scroll");
+    const heroes = new Set(scroll.map((k) => builtInThemes[k].sections.find((s) => s.key === "hero")!.variant));
+    const fonts = new Set(scroll.map((k) => builtInThemes[k].typography.display));
     const orders = new Set(themeKeys.map((k) => builtInThemes[k].sections.map((s) => s.key).join(",")));
-    expect(heroes.size).toBe(5);
-    expect(fonts.size).toBe(5);
-    expect(orders.size).toBe(5);
+    expect(heroes.size).toBe(scroll.length);
+    expect(fonts.size).toBe(scroll.length);
+    expect(orders.size).toBe(themeKeys.length);
+  });
+
+  it("Mahal is a storybook with a wax-seal opening, and layout can be mixed", () => {
+    expect(resolveConfig("mahal", {}, lookup)).toMatchObject({ layout: "storybook", motion: { intro: "seal" } });
+    expect(resolveConfig("shwet", {}, lookup).layout).toBe("scroll");
+    expect(resolveConfig("shwet", { layout: "storybook" }, lookup).layout).toBe("storybook");
+    expect(resolveConfig("mahal", { layout: "scroll" }, lookup).layout).toBe("scroll");
   });
 });
 

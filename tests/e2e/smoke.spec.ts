@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const fakeToken = "x".repeat(43);
 
 test.describe("public pages", () => {
-  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/sitemap.xml", "/robots.txt"]) {
+  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/mahal", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/sitemap.xml", "/robots.txt"]) {
     test(`${path} renders`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -94,4 +94,16 @@ test.describe("accessibility (WCAG 2 AA, serious/critical)", () => {
       expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
     });
   }
+});
+
+test("Mahal storybook: wax seal opens, pages turn by button and keyboard", async ({ page }) => {
+  await page.goto("/demo/mahal");
+  await page.getByRole("button", { name: "Tap the seal to open" }).click();
+  await expect(page.getByRole("button", { name: "Next page" })).toBeVisible();
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(page.getByRole("heading", { name: "Mehndi" })).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("heading", { name: "Garba Night" })).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("heading", { name: "Mehndi" })).toBeVisible();
 });
