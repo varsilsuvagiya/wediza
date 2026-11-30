@@ -19,7 +19,8 @@ export function resolveConfig(base: ThemeKey, overrides: Overrides, lookup: Conf
   const radius = overrides.radius ?? (overrides.paletteFrom ? lookup(overrides.paletteFrom).radius : b.radius);
 
   const layout = overrides.layout ?? b.layout ?? "scroll";
-  return { base, palette, typography, background, motion, radius, layout, sections: normalizeSections(overrides.sections ?? b.sections) };
+  const nav = overrides.nav ?? b.nav ?? false;
+  return { base, palette, typography, background, motion, radius, layout, nav, sections: normalizeSections(overrides.sections ?? b.sections) };
 }
 
 /** Each section at most once; unknown keys dropped. Order preserved. */

@@ -28,7 +28,13 @@ export function photoPlan(p: ProjectDetail, site: SiteContent | null) {
   const ids = new Set(photos.map((u) => u.id));
   const pick = (id: string | null | undefined) => (id && ids.has(id) ? id : null);
   const couple = photos.filter((u) => u.kind === "couple").map((u) => u.id);
+  // Photos used by event cards and story milestones (also copied to public storage on publish).
+  const extra = [
+    ...p.events.map((e) => pick(e.image_upload_id)),
+    ...(site?.story_milestones ?? []).flatMap((m) => m.photo_ids.map((id) => pick(id))),
+  ].filter((x): x is string => !!x);
   return {
+    extra,
     hero: pick(site?.hero_upload_id) ?? (site ? null : couple[0] ?? null),
     bride: pick(site?.bride_photo_id),
     groom: pick(site?.groom_photo_id),
@@ -44,6 +50,7 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
   const c = (p.content ?? {}) as FormContent;
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);
+  const photos_ = new Set(p.uploads.filter((u) => u.bucket === "customer-private").map((u) => u.id));
 
   return {
     bride: { name: merge(l(p.bride_name), site?.names.bride), parents: merge(l(c.families?.bride_parents), site?.parents.bride), photo: photoUrl(plan.bride) },
@@ -66,6 +73,10 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
       mapsUrl: e.maps_url,
       dressCode: e.dress_code,
       description: e.description ?? {},
+      image: photoUrl(e.image_upload_id && photos_.has(e.image_upload_id) ? e.image_upload_id : null),
+      tagline: e.details?.tagline ?? {},
+      program: e.details?.program ?? [],
+      colors: e.details?.colors ?? [],
     })),
     venue: c.venue?.name || c.venue?.address ? { name: c.venue.name ?? null, address: c.venue.address ?? null, mapsUrl: c.venue.maps_url ?? null } : null,
     gallery: plan.gallery.map((id) => photoUrl(id)).filter((u): u is string => !!u).map((url) => ({ url })),
@@ -74,6 +85,15 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     music: musicUrl ? { url: musicUrl, title: site?.music_title } : null,
     rsvp: { enabled: site?.rsvp_enabled ?? true, deadline: site?.rsvp_deadline ?? null },
     hashtag: site?.hashtag || null,
+    storyMilestones: (site?.story_milestones ?? []).map((m) => ({
+      label: m.label,
+      title: m.title,
+      text: m.text,
+      photos: m.photo_ids.filter((id) => photos_.has(id)).map((id) => photoUrl(id)).filter((u): u is string => !!u),
+    })),
+    rituals: (site?.rituals ?? []).map((r) => ({ title: r.title, native: r.native || null, text: r.text })),
+    travel: site?.travel ?? [],
+    closing: site?.closing ?? {},
   };
 }
 

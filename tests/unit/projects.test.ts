@@ -14,7 +14,7 @@ describe("IST conversion", () => {
 });
 
 describe("eventFormSchema", () => {
-  const base = { kind: "garba", name_en: "Garba night", name_gu: "", name_hi: "", date: "2027-01-21", start_time: "20:00", end_time: "23:30", venue_name: "", address: "", maps_url: "", dress_code: "", description: "" };
+  const base = { kind: "garba", name_en: "Garba night", name_gu: "", name_hi: "", date: "2027-01-21", start_time: "20:00", end_time: "23:30", venue_name: "", address: "", maps_url: "", dress_code: "", description: "", tagline: "", image_upload_id: "" };
   it("builds a row", () => {
     const row = eventRow(eventFormSchema.parse({ ...base, name_gu: "ગરબા" }));
     expect(row).toMatchObject({ kind: "garba", name: { en: "Garba night", gu: "ગરબા" }, starts_at: "2027-01-21T20:00:00+05:30", ends_at: "2027-01-21T23:30:00+05:30" });

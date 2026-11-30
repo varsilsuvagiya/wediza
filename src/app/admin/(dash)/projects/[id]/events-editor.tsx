@@ -10,7 +10,9 @@ import type { ActionState } from "@/features/customers/schema";
 import { formatDate } from "@/lib/format";
 import { Button, Field, inputClass, Notice, textareaClass } from "@/components/admin/ui";
 
-export function EventsEditor({ weddingId, events }: { weddingId: string; events: ProjectEvent[] }) {
+type Photo = { id: string; url: string | null };
+
+export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: string; events: ProjectEvent[]; photos?: Photo[] }) {
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +24,7 @@ export function EventsEditor({ weddingId, events }: { weddingId: string; events:
         {events.map((e) =>
           editing === e.id ? (
             <li key={e.id}>
-              <EventForm weddingId={weddingId} event={e} onDone={() => setEditing(null)} />
+              <EventForm weddingId={weddingId} event={e} photos={photos} onDone={() => setEditing(null)} />
             </li>
           ) : (
             <li key={e.id} className="flex items-start gap-4 px-5 py-3">
@@ -82,7 +84,7 @@ export function EventsEditor({ weddingId, events }: { weddingId: string; events:
       )}
       {editing === "new" ? (
         <div className="border-t border-black/[0.06]">
-          <EventForm weddingId={weddingId} onDone={() => setEditing(null)} />
+          <EventForm weddingId={weddingId} photos={photos} onDone={() => setEditing(null)} />
         </div>
       ) : (
         <div className="border-t border-black/[0.06] px-5 py-3">
@@ -95,7 +97,7 @@ export function EventsEditor({ weddingId, events }: { weddingId: string; events:
   );
 }
 
-function EventForm({ weddingId, event, onDone }: { weddingId: string; event?: ProjectEvent; onDone: () => void }) {
+function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; event?: ProjectEvent; photos: Photo[]; onDone: () => void }) {
   const action = saveEvent.bind(null, weddingId, event?.id ?? null);
   const [state, formAction, pending] = useActionState<ActionState, FormData>(action, {});
   useEffect(() => {
@@ -117,11 +119,16 @@ function EventForm({ weddingId, event, onDone }: { weddingId: string; event?: Pr
     maps_url: event?.maps_url ?? "",
     dress_code: event?.dress_code ?? "",
     description: event?.description?.en ?? "",
+    tagline: event?.details?.tagline?.en ?? "",
+    image_upload_id: event?.image_upload_id ?? "",
   };
   const v = (k: string) => state.values?.[k] ?? init[k];
   const err = (k: string) => state.fieldErrors?.[k];
   const [kind, setKind] = useState(v("kind"));
   const [nameEn, setNameEn] = useState(v("name_en"));
+  const [image, setImage] = useState(v("image_upload_id"));
+  const [program, setProgram] = useState<{ time: string; title: string }[]>(() => (event?.details?.program ?? []).map((p) => ({ time: p.time, title: p.title.en ?? "" })));
+  const [colors, setColors] = useState<{ name: string; hex: string }[]>(() => event?.details?.colors ?? []);
 
   return (
     <form action={formAction} className="space-y-3 bg-black/[0.015] p-5" noValidate>
@@ -183,6 +190,56 @@ function EventForm({ weddingId, event, onDone }: { weddingId: string; event?: Pr
       <Field label="Note / couplet (shown on the event page)" name="description">
         <textarea id="description" name="description" rows={2} defaultValue={v("description")} className={textareaClass} />
       </Field>
+      <Field label="Tagline (optional)" name="tagline" hint="Small line above the name, e.g. “The evening before”">
+        <input id="tagline" name="tagline" defaultValue={v("tagline")} maxLength={80} className={inputClass} />
+      </Field>
+
+      <input type="hidden" name="image_upload_id" value={image} />
+      {photos.length > 0 && (
+        <fieldset>
+          <legend className="text-sm font-medium">Photo for this function (optional)</legend>
+          <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
+            <button type="button" onClick={() => setImage("")} className={`grid size-16 shrink-0 place-items-center rounded-lg border text-xs ${!image ? "border-kumkum" : "border-black/10"}`}>None</button>
+            {photos.map((ph) => (
+              <button key={ph.id} type="button" onClick={() => setImage(ph.id)} className={`size-16 shrink-0 overflow-hidden rounded-lg border-2 ${image === ph.id ? "border-kumkum" : "border-transparent"}`} aria-pressed={image === ph.id} aria-label="Use this photo">
+                {/* eslint-disable-next-line @next/next/no-img-element -- signed URL */}
+                {ph.url && <img src={ph.url} alt="" className="size-full object-cover" />}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      <input type="hidden" name="program" value={JSON.stringify(program.filter((p) => p.time.trim() && p.title.trim()))} />
+      <fieldset>
+        <legend className="text-sm font-medium">Programme (optional)</legend>
+        <div className="mt-2 space-y-2">
+          {program.map((it, i) => (
+            <div key={i} className="flex gap-2">
+              <input value={it.time} onChange={(e) => setProgram((p) => p.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} placeholder="7:00 PM" maxLength={40} className={`${inputClass} w-32`} aria-label="Time" />
+              <input value={it.title} onChange={(e) => setProgram((p) => p.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} placeholder="Welcome drinks" maxLength={120} className={inputClass} aria-label="What happens" />
+              <button type="button" onClick={() => setProgram((p) => p.filter((_, j) => j !== i))} className="px-2 text-black/40 hover:text-red-600" aria-label="Remove">×</button>
+            </div>
+          ))}
+          {program.length < 12 && <button type="button" onClick={() => setProgram((p) => [...p, { time: "", title: "" }])} className="text-sm text-kumkum hover:underline">+ Add item</button>}
+        </div>
+      </fieldset>
+
+      <input type="hidden" name="colors" value={JSON.stringify(colors.filter((c) => c.name.trim()))} />
+      <fieldset>
+        <legend className="text-sm font-medium">Colours to wear (optional)</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {colors.map((c, i) => (
+            <div key={i} className="flex items-center gap-1 rounded-lg border border-black/10 p-1">
+              <input type="color" value={c.hex} onChange={(e) => setColors((cs) => cs.map((x, j) => (j === i ? { ...x, hex: e.target.value } : x)))} className="h-8 w-9 cursor-pointer" aria-label="Colour" />
+              <input value={c.name} onChange={(e) => setColors((cs) => cs.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Rani pink" maxLength={30} className="h-8 w-24 rounded border border-black/10 px-2 text-sm" aria-label="Colour name" />
+              <button type="button" onClick={() => setColors((cs) => cs.filter((_, j) => j !== i))} className="px-1 text-black/40 hover:text-red-600" aria-label="Remove colour">×</button>
+            </div>
+          ))}
+          {colors.length < 8 && <button type="button" onClick={() => setColors((cs) => [...cs, { name: "", hex: "#c2185b" }])} className="text-sm text-kumkum hover:underline">+ Add colour</button>}
+        </div>
+      </fieldset>
+
       {state.error && <Notice tone="error">{state.error}</Notice>}
       <div className="flex justify-end gap-2">
         <Button type="button" variant="ghost" onClick={onDone}>

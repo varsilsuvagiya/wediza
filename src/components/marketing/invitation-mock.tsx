@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export const designKeys = ["mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export const designKeys = ["toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
@@ -8,7 +8,7 @@ export type DesignKey = (typeof designKeys)[number];
  * Sample couples and dates are illustrative. The real renderer (template engine) arrives in Phase 6.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
+  const Comp = { toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
   return (
     <div role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}
@@ -163,6 +163,24 @@ function Mahal() {
       <div className="absolute top-[58%] left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full shadow-lg" style={{ background: "radial-gradient(circle at 35% 30%,#e8604a,#b8321f 70%)" }}>
         <span className="font-display text-sm text-[#fde8dc] italic">V·M</span>
       </div>
+    </div>
+  );
+}
+
+function Toran() {
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-[#f6eee4] text-center text-[#6a1d2c]">
+      <svg viewBox="0 0 100 18" className="absolute inset-x-0 top-0 w-full" aria-hidden>
+        <path d="M0 0h100v6c-4 0-4 4-8 4s-4-4-8-4-4 4-8 4-4-4-8-4-4 4-8 4-4-4-8-4-4 4-8 4-4-4-8-4-4 4-8 4-4-4-8-4-4 4-8 4-4-4-8-4z" fill="#2e6b3b" />
+        {[10, 26, 42, 58, 74, 90].map((x) => <g key={x}><circle cx={x} cy="11" r="1.4" fill="#f08a24" /><circle cx={x} cy="14" r="1.6" fill="#ffd166" /></g>)}
+      </svg>
+      <div className="absolute top-[6%] bottom-0 left-1 w-1.5" style={{ background: "radial-gradient(circle,#f08a24 0 2.4px,transparent 2.8px) 0 0/6px 12px" }} />
+      <div className="absolute top-[6%] right-1 bottom-0 w-1.5" style={{ background: "radial-gradient(circle,#f08a24 0 2.4px,transparent 2.8px) 0 0/6px 12px" }} />
+      <p className="relative mt-[26%] text-[0.55rem] text-[#a8802f]" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+      <div className="relative mx-auto mt-[10%] grid size-24 place-items-center rounded-full border border-[#a8802f]">
+        <span className="font-display text-4xl">S<span className="text-[#a8802f]">K</span></span>
+      </div>
+      <p className="font-display relative mt-[10%] text-[1.5rem] italic">Sahil &amp; Kiara</p>
     </div>
   );
 }

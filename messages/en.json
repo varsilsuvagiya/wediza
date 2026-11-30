@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "toran": {
+        "name": "Toran",
+        "style": "Marigold heritage",
+        "tagline": "An invitation you open twice, then marigold garlands, your story on a thread, every ritual explained and a dress-code guide.",
+        "suits": "Gujarati, Maharashtrian and traditional Hindu weddings"
+      },
       "mahal": {
         "name": "Mahal",
         "style": "Storybook palace",

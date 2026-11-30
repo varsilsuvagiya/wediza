@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import type { ResolvedConfig, SiteLocale, VariantKey, WeddingData } from "../engine/types";
+import type { BaseVariant, ResolvedConfig, SiteLocale, WeddingData } from "../engine/types";
 import type { SiteStrings } from "../engine/strings";
 import { cn } from "@/lib/utils";
 
 export type SectionProps = {
-  variant: VariantKey;
+  /** Base variant; "toran" is routed to its own components or falls back to a base variant in render.tsx. */
+  variant: BaseVariant;
   data: WeddingData;
   locale: SiteLocale;
   t: SiteStrings;

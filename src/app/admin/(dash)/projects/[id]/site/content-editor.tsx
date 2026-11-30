@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Music, Trash2 } from "lucide-react";
 import { saveSiteContent } from "@/features/site/actions";
 import { blessingPresets, type SiteContentInput } from "@/features/site/schema";
+import { ritualPresets } from "@/features/site/rituals";
 import { Button, Card, inputClass, Notice, textareaClass } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 
@@ -176,6 +177,85 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
               )}
             </>
           )}
+        </div>
+      </Card>
+
+      <Card title={`Story milestones (${langNames[lang]})`} actions={(c.story_milestones?.length ?? 0) < 8 && <button type="button" onClick={() => set("story_milestones", [...(c.story_milestones ?? []), { label: {}, title: {}, text: {}, photo_ids: [] }])} className="text-sm text-kumkum hover:underline">Add milestone</button>}>
+        <div className="space-y-4 p-5">
+          {!(c.story_milestones?.length) && <p className="text-sm text-black/45">Shown as a timeline in designs that support it (e.g. Toran). Example: “June 2019 · Where we first met”.</p>}
+          {(c.story_milestones ?? []).map((m, i) => {
+            const upd = (patch: Partial<typeof m>) => set("story_milestones", (c.story_milestones ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
+            return (
+              <div key={i} className="space-y-2 rounded-lg border border-black/[0.06] p-3">
+                <div className="grid gap-2 sm:grid-cols-[1fr_2fr_auto]">
+                  {l10n(m.label, (v) => upd({ label: v }), { placeholder: "June 2019 · the first monsoon" })}
+                  {l10n(m.title, (v) => upd({ title: v }), { placeholder: "Where we first met" })}
+                  <button type="button" onClick={() => set("story_milestones", (c.story_milestones ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove milestone"><Trash2 className="size-4" /></button>
+                </div>
+                {l10n(m.text, (v) => upd({ text: v }), { multiline: true, rows: 2 })}
+                {photos.length > 0 && (
+                  <div className="flex gap-2 overflow-x-auto">
+                    {photos.map((ph) => {
+                      const on = m.photo_ids.includes(ph.id);
+                      return (
+                        <button key={ph.id} type="button" onClick={() => upd({ photo_ids: on ? m.photo_ids.filter((x) => x !== ph.id) : [...m.photo_ids, ph.id].slice(-2) })} aria-pressed={on} aria-label="Use photo" className={cn("size-12 shrink-0 overflow-hidden rounded border-2", on ? "border-kumkum" : "border-transparent opacity-70")}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- signed URL */}
+                          {ph.url && <img src={ph.url} alt="" className="size-full object-cover" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+
+      <Card title={`Rituals explained (${langNames[lang]})`}>
+        <div className="space-y-3 p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <select value="" onChange={(e) => { const r = ritualPresets[e.target.value]; if (r) set("rituals", [...(c.rituals ?? []), { title: { ...r.title }, native: r.native, text: { ...r.text } }].slice(0, 14)); }} className={`${inputClass} h-9 w-auto`} aria-label="Add a ritual">
+              <option value="">+ Add a ritual…</option>
+              {Object.entries(ritualPresets).map(([k, r]) => <option key={k} value={k}>{r.title.en}</option>)}
+            </select>
+            <button type="button" onClick={() => set("rituals", [...(c.rituals ?? []), { title: {}, native: "", text: {} }])} className="text-sm text-kumkum hover:underline">+ Custom</button>
+          </div>
+          {(c.rituals ?? []).map((r, i) => {
+            const upd = (patch: Partial<typeof r>) => set("rituals", (c.rituals ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
+            return (
+              <div key={i} className="space-y-2 rounded-lg border border-black/[0.06] p-3">
+                <div className="grid gap-2 sm:grid-cols-[2fr_1fr_auto]">
+                  {l10n(r.title, (v) => upd({ title: v }), { placeholder: "Ritual name" })}
+                  <input value={r.native ?? ""} onChange={(e) => upd({ native: e.target.value })} placeholder="Native script (optional)" className={inputClass} aria-label="Native script name" />
+                  <button type="button" onClick={() => set("rituals", (c.rituals ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove ritual"><Trash2 className="size-4" /></button>
+                </div>
+                {l10n(r.text, (v) => upd({ text: v }), { multiline: true, rows: 2 })}
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+
+      <Card title={`Travel & stay (${langNames[lang]})`} actions={(c.travel?.length ?? 0) < 6 && <button type="button" onClick={() => set("travel", [...(c.travel ?? []), { icon: "plane", title: {}, text: {} }])} className="text-sm text-kumkum hover:underline">Add item</button>}>
+        <div className="space-y-3 p-5">
+          {!(c.travel?.length) && <p className="text-sm text-black/45">Flights, trains, where to stay, the weather. Shown in the “Travel & stay” section.</p>}
+          {(c.travel ?? []).map((t, i) => {
+            const upd = (patch: Partial<typeof t>) => set("travel", (c.travel ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
+            return (
+              <div key={i} className="space-y-2 rounded-lg border border-black/[0.06] p-3">
+                <div className="grid gap-2 sm:grid-cols-[auto_1fr_auto]">
+                  <select value={t.icon} onChange={(e) => upd({ icon: e.target.value as typeof t.icon })} className={`${inputClass} w-32`} aria-label="Icon">
+                    {[["plane", "Flight"], ["train", "Train"], ["car", "Road"], ["hotel", "Stay"], ["weather", "Weather"], ["info", "Info"]].map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                  </select>
+                  {l10n(t.title, (v) => upd({ title: v }), { placeholder: "Flying in" })}
+                  <button type="button" onClick={() => set("travel", (c.travel ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove item"><Trash2 className="size-4" /></button>
+                </div>
+                {l10n(t.text, (v) => upd({ text: v }), { multiline: true, rows: 2 })}
+              </div>
+            );
+          })}
+          <Labeled label="Closing message" hint="Shown at the end of the site, e.g. “Your presence will make our celebration complete.”">{l10n(c.closing, (v) => set("closing", v), { multiline: true, rows: 2 })}</Labeled>
         </div>
       </Card>
 

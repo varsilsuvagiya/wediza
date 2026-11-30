@@ -18,6 +18,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
       s("hero", "rajwada"), s("invitation", "kesariya"), s("couple", "rajwada"), s("countdown", "rajwada"),
       s("timeline", "rajwada"), s("venue", "rajwada"), s("family", "rajwada"), s("gallery", "rajwada"),
       s("story", "rajwada", false), s("welcome", "rajwada", false), s("rsvp", "rajwada"), s("contact", "rajwada"), s("footer", "rajwada"),
+      s("rituals", "rajwada", false), s("dresscode", "rajwada", false), s("travel", "rajwada", false),
     ],
   },
 
@@ -32,6 +33,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
       s("hero", "kesariya"), s("invitation", "kesariya"), s("family", "kesariya"), s("timeline", "kesariya"),
       s("countdown", "kesariya"), s("venue", "kesariya"), s("couple", "kesariya", false), s("gallery", "kesariya"),
       s("welcome", "kesariya", false), s("story", "kesariya", false), s("rsvp", "kesariya"), s("contact", "kesariya"), s("footer", "kesariya"),
+      s("rituals", "kesariya", false), s("dresscode", "kesariya", false), s("travel", "kesariya", false),
     ],
   },
 
@@ -46,6 +48,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
       s("hero", "gulbahar"), s("welcome", "gulbahar"), s("couple", "gulbahar"), s("story", "gulbahar"),
       s("countdown", "gulbahar"), s("timeline", "gulbahar"), s("venue", "gulbahar"), s("gallery", "gulbahar"),
       s("family", "gulbahar", false), s("invitation", "gulbahar", false), s("rsvp", "gulbahar"), s("contact", "gulbahar"), s("footer", "gulbahar"),
+      s("rituals", "gulbahar", false), s("dresscode", "gulbahar", false), s("travel", "gulbahar", false),
     ],
   },
 
@@ -60,6 +63,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
       s("hero", "shwet"), s("welcome", "shwet"), s("countdown", "shwet"), s("timeline", "shwet"),
       s("couple", "shwet"), s("story", "shwet"), s("venue", "shwet"), s("gallery", "shwet"),
       s("family", "shwet", false), s("invitation", "shwet", false), s("rsvp", "shwet"), s("contact", "shwet"), s("footer", "shwet"),
+      s("rituals", "shwet", false), s("dresscode", "shwet", false), s("travel", "shwet", false),
     ],
   },
 
@@ -76,6 +80,25 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
       s("hero", "rajwada"), s("invitation", "kesariya"), s("couple", "rajwada", false), s("timeline", "kesariya"),
       s("venue", "kesariya", false), s("gallery", "gulbahar"), s("family", "kesariya"), s("rsvp", "kesariya"),
       s("contact", "kesariya"), s("countdown", "kesariya", false), s("story", "gulbahar", false), s("welcome", "gulbahar", false), s("footer", "rajwada"),
+      s("rituals", "rajwada", false), s("dresscode", "rajwada", false), s("travel", "rajwada", false),
+    ],
+  },
+
+  // Marigold toran: paper ground, marigold and mango-leaf garlands, monogram wreath, two-step
+  // invite-and-seal opening, scratch-to-reveal date, story thread, rich event cards, dark closing.
+  toran: {
+    palette: { bg: "#f6eee4", surface: "#fbf6ef", text: "#6a1d2c", muted: "#7d5a50", accent: "#a8802f", accent2: "#2e6b3b", line: "#e2cdb0" },
+    typography: { display: "playfair", body: "cormorant", script: "great-vibes", gu: "noto-serif-gujarati", hi: "tiro-devanagari", scale: 1, labelCase: "upper" },
+    radius: "soft",
+    background: { pattern: "grain", frame: "none" },
+    motion: { preset: "gentle", intro: "invite" },
+    layout: "scroll",
+    nav: true,
+    sections: [
+      s("hero", "toran"), s("invitation", "toran"), s("countdown", "toran"), s("story", "toran"), s("timeline", "toran"),
+      s("dresscode", "toran"), s("rituals", "toran"), s("travel", "toran"), s("gallery", "toran"), s("rsvp", "toran"),
+      s("contact", "toran"), s("footer", "toran"),
+      s("welcome", "toran", false), s("couple", "toran", false), s("venue", "toran", false), s("family", "toran", false),
     ],
   },
 
@@ -90,12 +113,14 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
       s("hero", "noor"), s("story", "noor"), s("couple", "noor"), s("countdown", "noor"),
       s("timeline", "noor"), s("gallery", "noor"), s("venue", "noor"), s("welcome", "noor", false),
       s("family", "noor", false), s("invitation", "noor", false), s("rsvp", "noor"), s("contact", "noor"), s("footer", "noor"),
+      s("rituals", "noor", false), s("dresscode", "noor", false), s("travel", "noor", false),
     ],
   },
 };
 
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   mahal: { name: "Mahal", style: "Storybook Palace" },
+  toran: { name: "Toran", style: "Marigold Heritage" },
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

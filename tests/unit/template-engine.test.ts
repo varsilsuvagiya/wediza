@@ -29,6 +29,12 @@ describe("built-in themes", () => {
     expect(resolveConfig("shwet", { layout: "storybook" }, lookup).layout).toBe("storybook");
     expect(resolveConfig("mahal", { layout: "scroll" }, lookup).layout).toBe("scroll");
   });
+
+  it("Toran has the header menu and invite opening; nav can be toggled per project", () => {
+    expect(resolveConfig("toran", {}, lookup)).toMatchObject({ nav: true, motion: { intro: "invite" } });
+    expect(resolveConfig("toran", { nav: false }, lookup).nav).toBe(false);
+    expect(resolveConfig("shwet", {}, lookup).nav).toBe(false);
+  });
 });
 
 describe("resolveConfig", () => {

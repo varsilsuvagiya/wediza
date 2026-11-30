@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
           </Card>
 
           <Card title={`Functions (${project.events.length})`}>
-            <EventsEditor weddingId={id} events={project.events} />
+            <EventsEditor weddingId={id} events={project.events} photos={privateUploads.map((u) => ({ id: u.id, url: urls.get(u.path) ?? null }))} />
           </Card>
 
           {hasContent(content) && (

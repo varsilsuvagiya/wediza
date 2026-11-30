@@ -73,10 +73,35 @@ export const eventFormSchema = z
     maps_url: httpsUrl,
     dress_code: optionalText(200),
     description: optionalText(2000),
+    tagline: optionalText(80),
+    image_upload_id: optionalUuid,
+    // Dynamic lists arrive as JSON strings from hidden inputs.
+    program: z
+      .string()
+      .default("[]")
+      .transform((v, ctx) => {
+        try {
+          const r = z.array(z.object({ time: z.string().trim().min(1).max(40), title: z.string().trim().min(1).max(120) })).max(12).safeParse(JSON.parse(v || "[]"));
+          if (r.success) return r.data;
+        } catch {}
+        ctx.addIssue({ code: "custom", message: "Check the programme items" });
+        return [];
+      }),
+    colors: z
+      .string()
+      .default("[]")
+      .transform((v, ctx) => {
+        try {
+          const r = z.array(z.object({ name: z.string().trim().min(1).max(30), hex: z.string().regex(/^#[0-9a-fA-F]{6}$/) })).max(8).safeParse(JSON.parse(v || "[]"));
+          if (r.success) return r.data;
+        } catch {}
+        ctx.addIssue({ code: "custom", message: "Check the colours" });
+        return [];
+      }),
   })
   .refine((e) => !(e.start_time && e.end_time) || e.end_time >= e.start_time, { message: "Ends before it starts", path: ["end_time"] });
 
-export const eventKeys = ["kind", "name_en", "name_gu", "name_hi", "date", "start_time", "end_time", "venue_name", "address", "maps_url", "dress_code", "description"] as const;
+export const eventKeys = ["kind", "name_en", "name_gu", "name_hi", "date", "start_time", "end_time", "venue_name", "address", "maps_url", "dress_code", "description", "tagline", "image_upload_id", "program", "colors"] as const;
 
 export function eventRow(e: z.output<typeof eventFormSchema>) {
   const name: Record<string, string> = { en: e.name_en };
@@ -92,5 +117,11 @@ export function eventRow(e: z.output<typeof eventFormSchema>) {
     maps_url: e.maps_url,
     dress_code: e.dress_code,
     description: e.description ? { en: e.description } : {},
+    image_upload_id: e.image_upload_id,
+    details: {
+      ...(e.tagline ? { tagline: { en: e.tagline } } : {}),
+      program: e.program.map((it) => ({ time: it.time, title: { en: it.title } })),
+      colors: e.colors,
+    },
   };
 }

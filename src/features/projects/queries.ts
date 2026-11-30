@@ -56,6 +56,8 @@ export type ProjectEvent = {
   dress_code: string | null;
   description: Record<string, string>;
   sort_order: number;
+  details?: { tagline?: Record<string, string>; program?: { time: string; title: Record<string, string> }[]; colors?: { name: string; hex: string }[] } | null;
+  image_upload_id?: string | null;
 };
 
 export type ProjectDetail = ProjectRow & {
@@ -82,7 +84,7 @@ export async function getProject(id: string, db?: SupabaseClient): Promise<Proje
     .from("weddings")
     .select(
       `${LIST_COLS}, customer_id, package_id, primary_language, languages, internal_notes, content, slug, published_at, expires_at, created_at, ` +
-        "events:wedding_events(id, kind, name, starts_at, ends_at, venue_name, address, maps_url, dress_code, description, sort_order), " +
+        "events:wedding_events(id, kind, name, starts_at, ends_at, venue_name, address, maps_url, dress_code, description, sort_order, details, image_upload_id), " +
         "uploads:uploads!uploads_wedding_id_fkey(id, kind, path, bucket), " +
         "history:wedding_status_history(id, from_status, to_status, note, created_at), " +
         "forms:inquiry_forms(id, status, submitted_at)",

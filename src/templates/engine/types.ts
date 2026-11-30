@@ -8,16 +8,21 @@ import { z } from "zod";
  */
 
 /** Section design variants (each introduced by one of the original scroll designs). */
-export const variantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+/** The five original section designs; every section component implements these. */
+export const baseVariantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export type BaseVariant = (typeof baseVariantKeys)[number];
+/** All variants. Newer ones (e.g. "toran") implement some sections and fall back to a base variant for the rest. */
+export const variantKeys = [...baseVariantKeys, "toran"] as const;
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = [...variantKeys, "mahal"] as const;
+export const themeKeys = [...baseVariantKeys, "mahal", "toran"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
 
 export const sectionKeys = [
   "hero", "welcome", "couple", "story", "countdown", "timeline", "venue",
   "gallery", "family", "invitation", "rsvp", "contact", "footer",
+  "rituals", "dresscode", "travel",
 ] as const;
 export type SectionKey = (typeof sectionKeys)[number];
 
@@ -66,7 +71,7 @@ export type Background = z.infer<typeof backgroundSchema>;
 
 export const motionSchema = z.object({
   preset: z.enum(["none", "gentle", "royal", "cinematic", "petals"]),
-  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite"]),
 });
 export type Motion = z.infer<typeof motionSchema>;
 
@@ -86,6 +91,8 @@ export const templateConfigSchema = z.object({
   motion: motionSchema,
   /** "scroll" (one long page, default) or "storybook" (one full-screen page per part, turned like a book). */
   layout: z.enum(["scroll", "storybook"]).optional(),
+  /** Sticky header with monogram and a section menu. */
+  nav: z.boolean().optional(),
   sections: z.array(sectionConfigSchema).min(1),
 });
 export type TemplateConfig = z.infer<typeof templateConfigSchema>;
@@ -102,6 +109,7 @@ export const overridesSchema = z.object({
   background: backgroundSchema.partial().optional(),
   motion: motionSchema.partial().optional(),
   layout: z.enum(["scroll", "storybook"]).optional(),
+  nav: z.boolean().optional(),
   /** Full section list (order, variant, enabled). Replaces the base list when present. */
   sections: z.array(sectionConfigSchema).optional(),
 });
@@ -128,6 +136,11 @@ export type WeddingEventData = {
   mapsUrl: string | null;
   dressCode: string | null;
   description: L10n;
+  /** Optional richer details (all optional so older snapshots stay valid). */
+  image?: string | null;
+  tagline?: L10n;
+  program?: { time: string; title: L10n }[];
+  colors?: { name: string; hex: string }[];
 };
 
 export type WeddingData = {
@@ -150,4 +163,11 @@ export type WeddingData = {
   rsvp: { enabled: boolean; deadline: string | null };
   /** Optional couple hashtag, e.g. #DhruvKiKavya (shown on storybook pages). */
   hashtag?: string | null;
+  storyMilestones?: { label: L10n; title: L10n; text: L10n; photos: string[] }[];
+  rituals?: { title: L10n; native: string | null; text: L10n }[];
+  travel?: { icon: TravelIcon; title: L10n; text: L10n }[];
+  closing?: L10n;
 };
+
+export const travelIcons = ["plane", "train", "car", "hotel", "weather", "info"] as const;
+export type TravelIcon = (typeof travelIcons)[number];

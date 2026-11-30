@@ -12,7 +12,7 @@ type Props = {
   groom: string;
   bride: string;
   date: string;
-  label: { open: string; and: string; tapSeal?: string };
+  label: { open: string; and: string; tapSeal?: string; tapInvite?: string; youAreInvited?: string };
   /** Unique per site; the intro plays once per browser session. */
   storageKey: string;
   /** Previews always replay. */
@@ -82,10 +82,11 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
             {kind === "curtain" && <Curtain opening={opening} t={t} reduce={!!reduce} />}
             {kind === "envelope" && <Envelope opening={opening} t={t} reduce={!!reduce} />}
             {kind === "title" && <div className="absolute inset-0 bg-black" />}
-            {kind === "seal" && <Seal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} hint={label.tapSeal ?? label.open} onOpen={open} />}
+            {kind === "seal" && <Seal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} hint={label.tapSeal ?? label.open} onOpen={open} scene />}
+            {kind === "invite" && <InviteThenSeal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
 
             {/* Title + button sit above the artwork and fade as it opens. */}
-            {kind !== "seal" && (
+            {kind !== "seal" && kind !== "invite" && (
             <motion.div
               className={`absolute inset-0 flex flex-col items-center px-6 text-center ${kind === "envelope" ? "justify-end pb-[5vh]" : "justify-center"}`}
               animate={opening ? { opacity: 0, scale: reduce ? 1 : 1.04 } : { opacity: 1, scale: 1 }}
@@ -199,18 +200,24 @@ function Envelope({ opening, t, reduce }: Art) {
 }
 
 /** Wax-seal opening: the couple's monogram pressed in wax. The seal is the button; it lifts away when tapped. */
-function Seal({ opening, reduce, groom, bride, date, hint, onOpen }: { opening: boolean; reduce: boolean; groom: string; bride: string; date: string; hint: string; onOpen: () => void }) {
+function Seal({ opening, reduce, groom, bride, date, hint, onOpen, scene, topLine }: { opening: boolean; reduce: boolean; groom: string; bride: string; date: string; hint: string; onOpen: () => void; scene?: boolean; topLine?: string }) {
   const first = (s: string) => Array.from(s.trim())[0] ?? "";
   return (
     <motion.div className="absolute inset-0" animate={opening ? { opacity: 0 } : { opacity: 1 }} transition={{ duration: reduce ? 0.3 : 0.7, delay: reduce ? 0 : 0.7 }}>
       <div className="absolute inset-0 bg-[var(--w-bg)]" />
-      <StorybookScene />
+      {scene && <StorybookScene />}
       <div className="absolute inset-x-0 top-[17%] px-6 text-center">
-        <p lang="hi" className="w-accent-text text-sm">॥ शुभ विवाह ॥</p>
-        <p className="w-script mt-1 text-[calc(3rem*var(--w-scale))] leading-tight">
-          {groom} <span className="text-[0.55em]">&amp;</span> {bride}
-        </p>
-        {date && <p className="w-display mt-1 text-sm opacity-80">{date}</p>}
+        <p lang="hi" className="w-accent-text text-sm">{topLine ? "॥ श्री ॥" : "॥ शुभ विवाह ॥"}</p>
+        {topLine ? (
+          <p className="w-seal-hint w-label mt-3 text-sm">{topLine}</p>
+        ) : (
+          <>
+            <p className="w-script mt-1 text-[calc(3rem*var(--w-scale))] leading-tight">
+              {groom} <span className="text-[0.55em]">&amp;</span> {bride}
+            </p>
+            {date && <p className="w-display mt-1 text-sm opacity-80">{date}</p>}
+          </>
+        )}
       </div>
       <motion.button
         type="button"
@@ -247,5 +254,34 @@ function Seal({ opening, reduce, groom, bride, date, hint, onOpen }: { opening: 
         {hint}
       </motion.p>
     </motion.div>
+  );
+}
+
+/** Two steps: a closed invitation cover ("tap the invite"), then the wax seal on paper. */
+function InviteThenSeal({ opening, reduce, groom, bride, date, label, onOpen }: { opening: boolean; reduce: boolean; groom: string; bride: string; date: string; label: Props["label"]; onOpen: () => void }) {
+  const [stage, setStage] = useState<"cover" | "seal">("cover");
+  return (
+    <>
+      <Seal opening={opening} reduce={reduce} groom={groom} bride={bride} date={date} hint={label.tapSeal ?? label.open} onOpen={onOpen} topLine={label.youAreInvited} />
+      <AnimatePresence>
+        {stage === "cover" && (
+          <motion.button
+            type="button"
+            onClick={() => setStage("seal")}
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center"
+            style={{ background: "radial-gradient(ellipse at 50% 45%, color-mix(in oklab, var(--w-text) 75%, #fff) 0%, color-mix(in oklab, var(--w-text) 92%, #000) 75%)" }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
+            transition={{ duration: reduce ? 0.2 : 0.6 }}
+            aria-label={label.tapInvite ?? label.open}
+            autoFocus
+          >
+            <span className="absolute top-5 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-4 py-1.5 text-xs font-medium whitespace-nowrap text-white">{label.tapInvite ?? label.open}</span>
+            <span className="w-script text-[calc(2.8rem*var(--w-scale))] text-[var(--w-bg)]">
+              {groom} <span className="text-[#e4c27a]">&amp;</span> {bride}
+            </span>
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

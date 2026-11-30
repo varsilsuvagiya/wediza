@@ -44,7 +44,7 @@ export async function buildSnapshot(db: SupabaseClient, p: ProjectDetail): Promi
 
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);
-  const urls = await publishPhotos(p, [plan.hero, plan.bride, plan.groom, ...plan.gallery].filter((x): x is string => !!x));
+  const urls = await publishPhotos(p, [plan.hero, plan.bride, plan.groom, ...plan.gallery, ...plan.extra].filter((x): x is string => !!x));
   const storage = createServiceClient().storage.from(PUBLIC);
   const data = buildWeddingData(p, (id) => (id ? (urls.get(id) ?? null) : null), site?.music_path ? storage.getPublicUrl(site.music_path).data.publicUrl : null);
 

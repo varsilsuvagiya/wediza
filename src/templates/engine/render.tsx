@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { ResolvedConfig, SectionKey, SiteLocale, WeddingData } from "./types";
+import type { BaseVariant, ResolvedConfig, SectionKey, SiteLocale, VariantKey, WeddingData } from "./types";
 import { siteStrings } from "./strings";
 import type { SectionProps } from "../sections/shared";
 import { Hero } from "../sections/hero";
@@ -10,6 +10,9 @@ import { LanguageBar, SiteControls } from "../sections/live";
 import { Intro } from "../sections/intro";
 import { Petals } from "../sections/petals";
 import { StorybookSite } from "../sections/storybook";
+import { DressCode, Rituals, Travel } from "../sections/extras";
+import { ToranCountdown, ToranFooter, ToranGallery, ToranHero, ToranInvitation, ToranStory, ToranTimeline } from "../sections/toran";
+import { SiteNav } from "../sections/site-nav";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +30,26 @@ const registry: Record<SectionKey, ComponentType<SectionProps>> = {
   rsvp: Rsvp,
   contact: Contact,
   footer: Footer,
+  rituals: Rituals,
+  dresscode: DressCode,
+  travel: Travel,
 };
+
+/** Sections with a dedicated "toran" design; others fall back to the Kesariya design. */
+const toranRegistry: Partial<Record<SectionKey, ComponentType<SectionProps>>> = {
+  hero: ToranHero,
+  invitation: ToranInvitation,
+  countdown: ToranCountdown,
+  story: ToranStory,
+  timeline: ToranTimeline,
+  gallery: ToranGallery,
+  footer: ToranFooter,
+};
+
+function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentType<SectionProps>; base: BaseVariant } {
+  if (variant === "toran") return { Section: toranRegistry[key] ?? registry[key], base: "kesariya" };
+  return { Section: registry[key], base: variant };
+}
 
 /**
  * Template Configuration + Wedding Data + Customisation (already merged into `config`)
@@ -50,23 +72,41 @@ export function WeddingSite({ config, data, locale, mode, live }: { config: Reso
           groom={tr(data.groom.name, locale)}
           bride={tr(data.bride.name, locale)}
           date={longDate(data.date, locale)}
-          label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal }}
+          label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal, tapInvite: t.tapInvite, youAreInvited: t.youAreInvited }}
           storageKey={`wz-intro-${live?.slug ?? "preview"}`}
           alwaysShow={mode === "preview"}
         />
       )}
       {config.motion.preset === "petals" && <Petals />}
+      {config.nav && config.layout !== "storybook" && (
+        <SiteNav
+          monogram={`${Array.from(tr(data.groom.name, locale))[0] ?? ""}${Array.from(tr(data.bride.name, locale))[0] ?? ""}`}
+          labels={{ menu: t.menu, close: t.closeMenu }}
+          items={[
+            { id: "invitation", label: t.theInvitation },
+            { id: "countdown", label: t.saveTheDate },
+            { id: "story", label: t.ourStory },
+            { id: "timeline", label: t.events },
+            { id: "dresscode", label: t.dressTitle },
+            { id: "rituals", label: t.ritualsTitle },
+            { id: "travel", label: t.travelTitle },
+            { id: "gallery", label: t.gallery },
+            { id: "rsvp", label: t.rsvp },
+            { id: "contact", label: t.contact },
+          ]}
+        />
+      )}
       {config.layout === "storybook" ? (
         <main className="relative">
           <StorybookSite config={config} data={data} locale={locale} t={t} live={live} />
         </main>
       ) : (
-      <main className="relative">
+      <main className={cn("relative", config.nav && "pt-14")}>
         {config.sections
           .filter((s) => s.enabled)
           .map((s) => {
-            const Section = registry[s.key];
-            return <Section key={s.key} variant={s.variant} data={data} locale={locale} t={t} config={config} mode={mode} live={live} />;
+            const { Section, base } = sectionFor(s.key, s.variant);
+            return <Section key={s.key} variant={base} data={data} locale={locale} t={t} config={config} mode={mode} live={live} />;
           })}
       </main>
       )}

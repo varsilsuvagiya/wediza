@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const fakeToken = "x".repeat(43);
 
 test.describe("public pages", () => {
-  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/mahal", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/sitemap.xml", "/robots.txt"]) {
+  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/mahal", "/demo/toran", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/sitemap.xml", "/robots.txt"]) {
     test(`${path} renders`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -106,4 +106,16 @@ test("Mahal storybook: wax seal opens, pages turn by button and keyboard", async
   await expect(page.getByRole("heading", { name: "Garba Night" })).toBeVisible();
   await page.keyboard.press("ArrowLeft");
   await expect(page.getByRole("heading", { name: "Mehndi" })).toBeVisible();
+});
+
+test("Toran: invite then seal opens, header menu jumps to sections, scratch card reveals", async ({ page }) => {
+  await page.goto("/demo/toran");
+  await page.getByRole("button", { name: "Tap the invite to open it" }).click();
+  await page.getByRole("button", { name: "Tap the seal to open" }).click();
+  await expect(page.getByRole("heading", { name: "Join us in celebration" })).toBeAttached();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.locator("#w-menu").getByRole("link", { name: "Rituals of our wedding" }).click();
+  await expect(page).toHaveURL(/#rituals$/);
+  await page.locator("#countdown").getByRole("button", { name: "Scratch here" }).click();
+  await expect(page.locator("#countdown canvas")).toHaveCSS("opacity", "0");
 });

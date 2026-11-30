@@ -76,6 +76,10 @@ export async function saveEvent(weddingId: string, eventId: string | null, _prev
 
   const supabase = await createClient();
   const row = eventRow(parsed.data);
+  if (row.image_upload_id) {
+    const { data: owned } = await (await createClient()).from("uploads").select("id").eq("id", row.image_upload_id).eq("wedding_id", weddingId).maybeSingle();
+    if (!owned) return { error: "That photo doesn't belong to this project.", values };
+  }
   const { error } = eventId
     ? await supabase.from("wedding_events").update(row).eq("id", eventId).eq("wedding_id", weddingId)
     : await supabase.from("wedding_events").insert({ ...row, wedding_id: weddingId });

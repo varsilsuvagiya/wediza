@@ -1,4 +1,5 @@
 import type { WeddingData } from "./engine/types";
+import { ritualPresets } from "@/features/site/rituals";
 
 /**
  * Sample wedding used for template previews and the design gallery.
@@ -36,10 +37,10 @@ export const sampleWedding: WeddingData = {
   blessing: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
   events: [
     { id: "e1", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-01-21T10:00:00+05:30", endsAt: "2027-01-21T14:00:00+05:30", venue: "Patel Residence", address: "Alkapuri, Vadodara", mapsUrl: "https://maps.google.com/?q=Alkapuri+Vadodara", dressCode: "Shades of green", description: { en: "Mehndi ka rang gehra ho, aur pyaar usse bhi gehra." } },
-    { id: "e2", kind: "garba", name: { en: "Garba Night", gu: "ગરબા", hi: "गरबा" }, startsAt: "2027-01-21T20:00:00+05:30", endsAt: "2027-01-21T23:30:00+05:30", venue: "Shree Party Plot", address: "Gotri Road, Vadodara", mapsUrl: "https://maps.google.com/?q=Gotri+Road+Vadodara", dressCode: "Chaniya choli & kediyu", description: { en: "Dandiya ki taal pe, aaj poora parivar saath naache!" } },
+    { id: "e2", tagline: { en: "The night before the haldi" }, program: [{ time: "8:00 PM", title: { en: "Aarti and the first garba" } }, { time: "9:00 PM", title: { en: "Dinner" } }, { time: "10:00 PM onward", title: { en: "Dandiya till late" } }], colors: [{ name: "Peacock", hex: "#0f6e66" }, { name: "Rani pink", hex: "#c2185b" }, { name: "Marigold", hex: "#f39c12" }], kind: "garba", name: { en: "Garba Night", gu: "ગરબા", hi: "गरबा" }, startsAt: "2027-01-21T20:00:00+05:30", endsAt: "2027-01-21T23:30:00+05:30", venue: "Shree Party Plot", address: "Gotri Road, Vadodara", mapsUrl: "https://maps.google.com/?q=Gotri+Road+Vadodara", dressCode: "Chaniya choli & kediyu", description: { en: "Dandiya ki taal pe, aaj poora parivar saath naache!" } },
     { id: "e3", kind: "haldi", name: { en: "Haldi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2027-01-22T09:00:00+05:30", endsAt: "2027-01-22T12:00:00+05:30", venue: "Patel Residence", address: "Alkapuri, Vadodara", mapsUrl: null, dressCode: "Yellow", description: { en: "Thodi si haldi, dher saari hansi." } },
-    { id: "e4", kind: "ceremony", name: { en: "Wedding Ceremony", gu: "લગ્નવિધિ", hi: "विवाह संस्कार" }, startsAt: "2027-01-23T18:30:00+05:30", endsAt: null, venue: "Laxmi Vilas Gardens", address: "Nehru Marg, Vadodara", mapsUrl: "https://maps.google.com/?q=Laxmi+Vilas+Palace+Vadodara", dressCode: "Traditional", description: { en: "Saat phere, saat vachan, ek nayi kahani." } },
-    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-01-24T19:30:00+05:30", endsAt: "2027-01-24T23:00:00+05:30", venue: "The Grand Ballroom", address: "Race Course Circle, Vadodara", mapsUrl: "https://maps.google.com/?q=Race+Course+Circle+Vadodara", dressCode: "Indo-western", description: { en: "Ek shaam, dher saari duaon ke naam." } },
+    { id: "e4", tagline: { en: "The auspicious hour" }, program: [{ time: "6:30 PM", title: { en: "Jaan arrives and the welcome" } }, { time: "7:15 PM", title: { en: "Hasta melap and pheras" } }, { time: "8:30 PM onward", title: { en: "Dinner with both families" } }], colors: [{ name: "Ivory", hex: "#f3ead8" }, { name: "Gold", hex: "#c9a14a" }, { name: "Kesar", hex: "#e8742a" }], kind: "ceremony", name: { en: "Wedding Ceremony", gu: "લગ્નવિધિ", hi: "विवाह संस्कार" }, startsAt: "2027-01-23T18:30:00+05:30", endsAt: null, venue: "Laxmi Vilas Gardens", address: "Nehru Marg, Vadodara", mapsUrl: "https://maps.google.com/?q=Laxmi+Vilas+Palace+Vadodara", dressCode: "Traditional", description: { en: "Saat phere, saat vachan, ek nayi kahani." } },
+    { id: "e5", tagline: { en: "An evening with everyone" }, colors: [{ name: "Midnight", hex: "#1f2a44" }, { name: "Champagne", hex: "#e6d3a7" }], kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-01-24T19:30:00+05:30", endsAt: "2027-01-24T23:00:00+05:30", venue: "The Grand Ballroom", address: "Race Course Circle, Vadodara", mapsUrl: "https://maps.google.com/?q=Race+Course+Circle+Vadodara", dressCode: "Indo-western", description: { en: "Ek shaam, dher saari duaon ke naam." } },
   ],
   venue: { name: "Laxmi Vilas Gardens", address: "Nehru Marg, Vadodara, Gujarat", mapsUrl: "https://maps.google.com/?q=Laxmi+Vilas+Palace+Vadodara" },
   gallery: [],
@@ -54,4 +55,16 @@ export const sampleWedding: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2027-01-10" },
   hashtag: "#DhruvKiKavya",
+  storyMilestones: [
+    { label: { en: "Navratri 2019 · Vadodara" }, title: { en: "Where we first met" }, text: { en: "A friend's garba, one borrowed dandiya, and an argument about the right steps that lasted all night." }, photos: [] },
+    { label: { en: "Ahmedabad & Pune" }, title: { en: "Two cities, one story" }, text: { en: "Work took Kavya to Pune: four years of night buses, long calls and weekends that were never long enough." }, photos: [] },
+    { label: { en: "Diwali 2025" }, title: { en: "A promise by the diyas" }, text: { en: "On the terrace at home, between rangoli and fireworks, Dhruv asked. Kavya said yes before he finished." }, photos: [] },
+  ],
+  rituals: ["ganesh_sthapana", "mameru", "hasta_melap", "mangal_phera", "saptapadi"].map((k) => ({ title: ritualPresets[k].title, native: ritualPresets[k].native, text: ritualPresets[k].text })),
+  travel: [
+    { icon: "plane", title: { en: "Flying in" }, text: { en: "Vadodara Airport (BDQ) is 20 minutes from the venues. Ahmedabad airport is a two-hour drive." } },
+    { icon: "hotel", title: { en: "Where to stay" }, text: { en: "We have rooms held near Alkapuri. Mention it in your RSVP and we will book one for you." } },
+    { icon: "weather", title: { en: "January in Vadodara" }, text: { en: "Warm days and cool evenings: bring a light shawl for the garba night." } },
+  ],
+  closing: { en: "Your love, blessings and presence will make our celebration complete. We cannot wait to celebrate with you!", gu: "આપનો સ્નેહ, આશીર્વાદ અને હાજરી જ અમારી ઉજવણીને પૂર્ણ કરશે. આપની રાહ જોઈએ છીએ!", hi: "आपका स्नेह, आशीर्वाद और उपस्थिति ही हमारे उत्सव को पूर्ण करेगी। आपकी प्रतीक्षा है!" },
 };

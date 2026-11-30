@@ -9,7 +9,11 @@ const refId = (v: string | null | undefined) => (v && v.startsWith("upload:") ? 
 
 /** Upload ids referenced anywhere in the snapshot. */
 export function referencedUploads(d: WeddingData): string[] {
-  const ids = [refId(d.heroImage), refId(d.bride.photo), refId(d.groom.photo), ...d.gallery.map((g) => refId(g.url))];
+  const ids = [
+    refId(d.heroImage), refId(d.bride.photo), refId(d.groom.photo), ...d.gallery.map((g) => refId(g.url)),
+    ...d.events.map((e) => refId(e.image)),
+    ...(d.storyMilestones ?? []).flatMap((m) => m.photos.map((u) => refId(u))),
+  ];
   return [...new Set(ids.filter((x): x is string => !!x))];
 }
 
@@ -25,5 +29,7 @@ export function hydratePhotos(d: WeddingData, urlFor: (uploadId: string) => stri
     bride: { ...d.bride, photo: map(d.bride.photo) },
     groom: { ...d.groom, photo: map(d.groom.photo) },
     gallery: d.gallery.map((g) => ({ ...g, url: map(g.url) })).filter((g): g is { url: string } => !!g.url),
+    events: d.events.map((e) => ({ ...e, image: map(e.image) })),
+    storyMilestones: d.storyMilestones?.map((m) => ({ ...m, photos: m.photos.map((u) => map(u)).filter((u): u is string => !!u) })),
   };
 }
