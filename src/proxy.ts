@@ -11,8 +11,26 @@ const intl = createIntlMiddleware(routing);
  * Everything else in the matcher: locale routing for the marketing site.
  */
 export async function proxy(request: NextRequest) {
+  const sub = weddingSubdomain(request.headers.get("host"));
+  if (sub) {
+    // rahul-weds-priya.<root> → /w/rahul-weds-priya (no DB lookup; the page 404s unknown slugs).
+    const url = request.nextUrl.clone();
+    url.pathname = `/w/${sub}${url.pathname === "/" ? "" : url.pathname}`;
+    return NextResponse.rewrite(url);
+  }
   if (request.nextUrl.pathname.startsWith("/admin")) return adminProxy(request);
   return intl(request);
+}
+
+/** Wedding slug from a subdomain of NEXT_PUBLIC_ROOT_DOMAIN, or null. */
+export function weddingSubdomain(host: string | null): string | null {
+  const root = process.env.NEXT_PUBLIC_ROOT_DOMAIN?.toLowerCase();
+  if (!root || !host) return null;
+  const h = host.toLowerCase().split(":")[0];
+  if (!h.endsWith(`.${root}`)) return null;
+  const sub = h.slice(0, -(root.length + 1));
+  if (!sub || sub.includes(".") || ["www", "admin", "app", "api"].includes(sub)) return null;
+  return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(sub) && sub.length <= 60 ? sub : null;
 }
 
 async function adminProxy(request: NextRequest) {

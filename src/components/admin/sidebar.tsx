@@ -32,7 +32,7 @@ const groups: { label?: string; items: Item[] }[] = [
       { href: "/admin/deliveries", label: "Deliveries", icon: Truck },
     ],
   },
-  { items: [{ href: "/admin/settings", label: "Settings", icon: Settings, phase: 12 }] },
+  { items: [{ href: "/admin/settings", label: "Settings", icon: Settings }] },
 ];
 
 export function Sidebar({ footer }: { footer: React.ReactNode }) {
