@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { getPublishedSite, isExpired, isUnlocked, type PublishedSite } from "@/features/site/published";
 import { WeddingSite } from "@/templates/engine/render";
 import { longDate, siteStyle, tr } from "@/templates/engine/style";
@@ -49,6 +50,7 @@ async function Wedding({ params, searchParams }: PageProps<"/w/[slug]">) {
   const locale: SiteLocale =
     (siteLocales as readonly string[]).includes(requested) && snapshot.languages.includes(requested as SiteLocale) ? (requested as SiteLocale) : snapshot.primary;
 
+  await connection(); // expiry and the unlock cookie are request-time checks
   if (isExpired(site)) return <Notice site={site} locale={locale} kind="expired" />;
   if (!(await isUnlocked(site))) return <Notice site={site} locale={locale} kind="locked" />;
 

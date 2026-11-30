@@ -10,6 +10,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * Admin pages are per-request (session check + live data), so there is no useful static shell.
+ * `false` at the top of the admin tree opts these routes out of instant/static-shell validation.
+ */
+export const instant = false;
+
 /** Separate root layout for the admin area: English only, no marketing chrome. */
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (

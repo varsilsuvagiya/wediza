@@ -81,7 +81,7 @@ export async function getProject(id: string): Promise<ProjectDetail | null> {
     .select(
       `${LIST_COLS}, customer_id, package_id, primary_language, languages, internal_notes, content, slug, published_at, expires_at, created_at, ` +
         "events:wedding_events(id, kind, name, starts_at, ends_at, venue_name, address, maps_url, dress_code, description, sort_order), " +
-        "uploads(id, kind, path, bucket), " +
+        "uploads:uploads!uploads_wedding_id_fkey(id, kind, path, bucket), " +
         "history:wedding_status_history(id, from_status, to_status, note, created_at), " +
         "forms:inquiry_forms(id, status, submitted_at)",
     )

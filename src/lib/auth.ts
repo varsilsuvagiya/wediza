@@ -1,11 +1,13 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/lib/db/server";
 
 export type Admin = { userId: string; email: string | undefined; displayName: string };
 
 /** Returns the active admin or null. Verifies the session with Supabase (getUser), not just the cookie. */
 export async function getAdmin(): Promise<Admin | null> {
+  await connection(); // auth is always request-time; never prerendered
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;

@@ -2,6 +2,7 @@ import "server-only";
 import type { ProjectDetail } from "@/features/projects/queries";
 import { blessingText, siteContentSchema, type SiteContent } from "@/features/site/schema";
 import { signedUrls } from "@/lib/storage";
+import { toE164 } from "@/lib/phone";
 import type { L10n, WeddingData } from "./engine/types";
 
 type FormContent = {
@@ -69,7 +70,7 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     venue: c.venue?.name || c.venue?.address ? { name: c.venue.name ?? null, address: c.venue.address ?? null, mapsUrl: c.venue.maps_url ?? null } : null,
     gallery: plan.gallery.map((id) => photoUrl(id)).filter((u): u is string => !!u).map((url) => ({ url })),
     families: site?.families ?? [],
-    contacts: site ? site.contacts : c.contact?.phone && c.contact.person ? [{ name: c.contact.person, phone: c.contact.phone }] : [],
+    contacts: site ? site.contacts : c.contact?.phone && c.contact.person && toE164(c.contact.phone) ? [{ name: c.contact.person, phone: toE164(c.contact.phone)! }] : [],
     music: musicUrl ? { url: musicUrl, title: site?.music_title } : null,
     rsvp: { enabled: site?.rsvp_enabled ?? true, deadline: site?.rsvp_deadline ?? null },
   };

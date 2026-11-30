@@ -9,6 +9,7 @@ import type { SiteContentInput } from "@/features/site/schema";
 import { signedUrls } from "@/lib/storage";
 import { formatDate } from "@/lib/format";
 import { weddingSlug } from "@/lib/slug";
+import { toE164 } from "@/lib/phone";
 import { site as siteConfig } from "@/lib/site";
 import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
 import { ContentEditor } from "./content-editor";
@@ -44,7 +45,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
     invitation: {},
     blessing: "ganesh",
     families: [],
-    contacts: c.contact?.person && c.contact.phone ? [{ name: c.contact.person, phone: c.contact.phone, role: {} }] : [],
+    contacts: c.contact?.person && c.contact.phone && toE164(c.contact.phone) ? [{ name: c.contact.person, phone: toE164(c.contact.phone)!, role: {} }] : [],
     rsvp_enabled: true,
     rsvp_deadline: null,
     hero_upload_id: photos.find((u) => u.kind === "couple")?.id ?? null,
