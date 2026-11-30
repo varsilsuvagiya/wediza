@@ -117,7 +117,7 @@ export function Timeline(p: SectionProps) {
             <li key={e.id} className="w-surface w-radius border border-[var(--w-line)] p-7 text-center">
               {d && (
                 <div className="mx-auto mb-4 w-fit border-b border-[var(--w-accent)] pb-2">
-                  <p className="w-display text-4xl leading-none text-[var(--w-accent)]">{d.day}</p>
+                  <p className="w-display text-4xl leading-none w-accent-text">{d.day}</p>
                   <p className="w-label mt-1">{d.month}</p>
                 </div>
               )}

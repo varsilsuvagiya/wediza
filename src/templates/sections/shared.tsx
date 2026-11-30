@@ -52,7 +52,7 @@ export function Ornament({ kind = "lotus", className }: { kind?: "lotus" | "line
       </svg>
     );
   return (
-    <svg viewBox="0 0 60 24" className={cn("mx-auto h-6 w-16 text-[var(--w-accent)]", className)} aria-hidden>
+    <svg viewBox="0 0 60 24" className={cn("mx-auto h-6 w-16 w-accent-text", className)} aria-hidden>
       <path d="M30 2c4 5 4 11 0 18-4-7-4-13 0-18zM30 20c-6-1-11-5-13-11 6 0 11 4 13 11zM30 20c6-1 11-5 13-11-6 0-11 4-13 11z" fill="currentColor" opacity="0.85" />
       <path d="M2 21h20M38 21h20" stroke="currentColor" strokeWidth="0.8" />
     </svg>
@@ -62,7 +62,7 @@ export function Ornament({ kind = "lotus", className }: { kind?: "lotus" | "line
 /** Ganesh mark: simple line drawing, used where a traditional invocation is expected. */
 export function GaneshMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={cn("size-14 text-[var(--w-accent)]", className)} aria-hidden>
+    <svg viewBox="0 0 64 64" className={cn("size-14 w-accent-text", className)} aria-hidden>
       <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6" />
       <path d="M32 14c-7 0-12 5-12 11 0 4 2 6 4 8-2 2-3 5-2 8 1 4 5 6 8 5m2-32c7 0 12 5 12 11 0 4-2 6-4 8m-8-19v6m-5 11c2 3 6 3 8 0m-1 3c0 6-2 11-7 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <circle cx="27" cy="25" r="1.2" fill="currentColor" />
@@ -75,7 +75,7 @@ export function GaneshMark({ className }: { className?: string }) {
 export function Monogram({ a, b, className }: { a: string; b: string; className?: string }) {
   const first = (s: string) => Array.from(s.trim())[0] ?? "";
   return (
-    <div className={cn("w-display grid place-items-center rounded-full border border-[var(--w-accent)] text-[var(--w-accent)]", className)} aria-hidden>
+    <div className={cn("w-display grid place-items-center rounded-full border border-[var(--w-accent)] w-accent-text", className)} aria-hidden>
       <span>
         {first(a)}
         <span className="mx-1 text-[0.6em] opacity-70">·</span>
@@ -88,7 +88,7 @@ export function Monogram({ a, b, className }: { a: string; b: string; className?
 export function PersonPhoto({ src, name, className }: { src?: string | null; name: string; className?: string }) {
   if (!src)
     return (
-      <div className={cn("w-display grid place-items-center bg-[color-mix(in_oklab,var(--w-accent)_12%,var(--w-surface))] text-[var(--w-accent)]", className)} aria-hidden>
+      <div className={cn("w-display grid place-items-center bg-[color-mix(in_oklab,var(--w-accent)_12%,var(--w-surface))] w-accent-text", className)} aria-hidden>
         <span className="text-4xl">{Array.from(name.trim())[0] ?? ""}</span>
       </div>
     );

@@ -63,7 +63,7 @@ export function Invitation(p: SectionProps) {
     <Shell id="invitation" narrow className="text-center">
       {l === "ornate" && <GaneshMark className="mx-auto size-12" />}
       {p.data.blessing && (
-        <p lang="sa" className="w-display mt-6 text-lg leading-loose whitespace-pre-line text-[var(--w-accent)]">
+        <p lang="sa" className="w-display mt-6 text-lg leading-loose whitespace-pre-line w-accent-text">
           {p.data.blessing}
         </p>
       )}
@@ -131,7 +131,7 @@ export function Family(p: SectionProps) {
       <div className={cn("mt-12 grid gap-10", p.data.families.length > 1 && "sm:grid-cols-2")}>
         {p.data.families.map((f, i) => (
           <div key={i} className={cn(l === "ornate" ? "w-surface w-radius border border-[var(--w-line)] p-8" : "border-t border-[var(--w-line)] pt-6")}>
-            <h3 className="w-display text-2xl text-[var(--w-accent)]">{tr(f.title, p.locale)}</h3>
+            <h3 className="w-display text-2xl w-accent-text">{tr(f.title, p.locale)}</h3>
             <ul className="mt-4 space-y-1.5">
               {f.members.map((m) => (
                 <li key={m}>{m}</li>

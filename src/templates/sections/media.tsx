@@ -109,7 +109,7 @@ export function Footer(p: SectionProps) {
       </p>
       <p className="w-muted mt-1 text-sm">{longDate(p.data.date, p.locale)}</p>
       <Ornament kind="line" className="mt-8 opacity-50" />
-      <p className="w-muted mt-6 text-[0.7rem] opacity-70">{p.t.madeWith}</p>
+      <p className="w-muted mt-6 text-[0.7rem]">{p.t.madeWith}</p>
     </footer>
   );
 }

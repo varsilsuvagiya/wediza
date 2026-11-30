@@ -10,8 +10,11 @@ export type DesignKey = (typeof designKeys)[number];
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
   const Comp = { rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
   return (
-    <div className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
-      <Comp />
+    <div role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
+      {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}
+      <div aria-hidden className="absolute inset-0">
+        <Comp />
+      </div>
     </div>
   );
 }

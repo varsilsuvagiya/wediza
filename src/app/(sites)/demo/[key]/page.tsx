@@ -11,7 +11,11 @@ import { sampleWedding } from "@/templates/sample";
 export async function generateMetadata({ params }: PageProps<"/demo/[key]">): Promise<Metadata> {
   const { key } = await params;
   const meta = themeMeta[key as ThemeKey];
-  return { title: meta ? `${meta.name} · Sample invitation · Wediza` : "Wediza", robots: { index: false, follow: true } };
+  return {
+    title: meta ? `${meta.name} · Sample invitation · Wediza` : "Wediza",
+    description: meta ? `A live sample of the ${meta.name} (${meta.style}) wedding invitation website by Wediza, with sample names and functions.` : undefined,
+    robots: { index: false, follow: true },
+  };
 }
 
 export default function DemoPage(props: PageProps<"/demo/[key]">) {

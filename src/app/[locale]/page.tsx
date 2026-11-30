@@ -34,12 +34,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="relative overflow-hidden">
         <Container className="grid items-center gap-14 pt-10 pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-28">
           <div>
-            <Reveal>
+            <div>
               <p className="eyebrow">{t("hero.eyebrow")}</p>
               <h1 className="font-display mt-4 text-balance text-[3rem] leading-[0.98] text-ink sm:text-7xl">{t("hero.title")}</h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">{t("hero.lede")}</p>
-            </Reveal>
-            <Reveal delay={0.1}>
+            </div>
+            <div>
               <div className="mt-9 flex flex-wrap gap-3">
                 <PrimaryCta label={t("hero.primary")} />
                 <ButtonLink href="/designs" variant="secondary">
@@ -47,9 +47,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 </ButtonLink>
               </div>
               <p className="mt-5 text-sm text-muted-foreground">{t("hero.note")}</p>
-            </Reveal>
+            </div>
           </div>
-          <Reveal delay={0.15} className="relative mx-auto h-[480px] w-full max-w-[460px] sm:h-[560px]">
+          <div className="relative mx-auto h-[480px] w-full max-w-[460px] sm:h-[560px]">
             <PhoneFrame className="absolute top-12 left-0 w-[44%] -rotate-[7deg]">
               <InvitationMock design="kesariya" />
             </PhoneFrame>
@@ -59,7 +59,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <PhoneFrame className="absolute top-12 right-0 w-[44%] rotate-[7deg]">
               <InvitationMock design="gulbahar" />
             </PhoneFrame>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
@@ -70,7 +70,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
             {(t.raw("services.items") as Item[]).map((item, i) => (
               <div key={item.title} className="bg-paper p-7">
-                <p className="font-display text-3xl text-gold">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-display text-3xl text-kumkum">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-6 text-lg font-medium text-ink">{item.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{item.body}</p>
               </div>
@@ -121,7 +121,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <SectionHeading eyebrow={t("website.eyebrow")} title={t("website.title")} lede={t("website.lede")} />
             <CheckList items={t.raw("website.points") as string[]} className="mt-8" />
             <Link href="/websites" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-kumkum hover:underline">
-              {tc("learnMore")} <ArrowRight className="size-4" aria-hidden />
+              {tc("learnMore")}<span className="sr-only">: {t("website.eyebrow")}</span> <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
         </Container>
@@ -134,7 +134,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <SectionHeading eyebrow={t("kankotri.eyebrow")} title={t("kankotri.title")} lede={t("kankotri.lede")} />
             <CheckList items={t.raw("kankotri.points") as string[]} className="mt-8" />
             <Link href="/kankotri" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-kumkum hover:underline">
-              {tc("learnMore")} <ArrowRight className="size-4" aria-hidden />
+              {tc("learnMore")}<span className="sr-only">: {t("kankotri.eyebrow")}</span> <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <Reveal>
@@ -164,7 +164,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               ))}
             </ul>
             <Link href="/animated" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#e9dcc3] hover:underline">
-              {tc("learnMore")} <ArrowRight className="size-4" aria-hidden />
+              {tc("learnMore")}<span className="sr-only">: {t("animated.eyebrow")}</span> <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <Reveal>

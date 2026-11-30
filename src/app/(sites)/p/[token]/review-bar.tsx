@@ -73,7 +73,7 @@ export function ReviewBar(p: Props) {
             {t.preview} {p.number}
             {p.status === "approved" && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">✓ {t.approved}</span>}
           </p>
-          <p className="hidden truncate text-xs text-black/50 sm:block">{p.status === "superseded" ? t.superseded : t.notPublished}</p>
+          <p className="hidden truncate text-xs text-black/60 sm:block">{p.status === "superseded" ? t.superseded : t.notPublished}</p>
         </div>
         {p.languages.length > 1 && (
           <div className="flex gap-0.5 text-xs">
@@ -132,7 +132,7 @@ export function ReviewBar(p: Props) {
                 }}
               >
                 <p className="text-sm text-black/60">{t.feedbackHint}</p>
-                <p className="text-xs text-black/45">{t.rounds(p.changeRounds + (p.status === "sent" ? 1 : 0), p.revisionsIncluded)}</p>
+                <p className="text-xs text-black/60">{t.rounds(p.changeRounds + (p.status === "sent" ? 1 : 0), p.revisionsIncluded)}</p>
                 <select name="section" className="h-11 w-full rounded-lg border border-black/15 bg-white px-3 text-sm" aria-label={t.section} defaultValue="">
                   <option value="">{t.anywhere}</option>
                   {sections.map((s) => (

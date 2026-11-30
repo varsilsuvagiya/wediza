@@ -16,7 +16,7 @@ export function RsvpForm({ slug, events, t }: { slug: string; events: { id: stri
   if (result === "ok")
     return (
       <p role="status" className="w-surface w-radius mx-auto mt-10 flex max-w-sm items-center justify-center gap-2 border border-[var(--w-line)] p-6">
-        <Check className="size-5 text-[var(--w-accent)]" aria-hidden /> {t.rsvpThanks}
+        <Check className="size-5 w-accent-text" aria-hidden /> {t.rsvpThanks}
       </p>
     );
 
@@ -73,7 +73,7 @@ export function RsvpForm({ slug, events, t }: { slug: string; events: { id: stri
         {t.send}
       </button>
       {result && (
-        <p role="alert" className="text-center text-sm text-[var(--w-accent)]">
+        <p role="alert" className="text-center text-sm w-accent-text">
           {result === "closed" ? t.rsvpClosed : result === "rate" ? t.tooMany : t.rsvpError}
         </p>
       )}
@@ -118,7 +118,7 @@ export function SiteControls({ music, shareUrl, shareText, t }: { music: string 
           <button
             type="button"
             onClick={() => (playing ? audio.current?.pause() : audio.current?.play())}
-            className="grid size-12 place-items-center rounded-full border border-[var(--w-line)] bg-[var(--w-surface)] text-[var(--w-accent)] shadow-lg"
+            className="grid size-12 place-items-center rounded-full border border-[var(--w-line)] bg-[var(--w-surface)] w-accent-text shadow-lg"
             aria-label={playing ? t.pauseMusic : t.playMusic}
             aria-pressed={playing}
           >

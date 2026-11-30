@@ -64,7 +64,7 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
       {!alwaysShow && (
         <script
           // Runs before paint so returning guests never see the intro flash. Key is a fixed-format string.
-          dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem(${JSON.stringify(storageKey)}))document.documentElement.dataset.introSeen="1"}catch(e){}` }}
+          dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem(${JSON.stringify(storageKey).replace(/</g, "\u003c")}))document.documentElement.dataset.introSeen="1"}catch(e){}` }}
         />
       )}
       <AnimatePresence>
@@ -88,7 +88,7 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
               animate={opening ? { opacity: 0, scale: reduce ? 1 : 1.04 } : { opacity: 1, scale: 1 }}
               transition={{ duration: reduce ? 0.2 : kind === "title" ? 1.1 : 0.6, ease }}
             >
-              <div className={kind === "envelope" ? "text-[var(--w-text)]" : "text-[var(--w-accent)]"} style={kind === "doors" || kind === "curtain" ? { textShadow: "0 1px 12px rgba(0,0,0,0.35)" } : undefined}>
+              <div className={kind === "envelope" ? "text-[var(--w-text)]" : "w-accent-text"} style={kind === "doors" || kind === "curtain" ? { textShadow: "0 1px 12px rgba(0,0,0,0.35)" } : undefined}>
                 <motion.p
                   className="w-script text-[calc(3.4rem*var(--w-scale))] leading-none"
                   initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -140,7 +140,7 @@ function Doors({ opening, t, reduce }: Art) {
       animate={opening ? (reduce ? { opacity: 0 } : { rotateY: side === "left" ? -100 : 100 }) : { rotateY: 0, opacity: 1 }}
       transition={t}
     >
-      <svg viewBox="0 0 100 200" preserveAspectRatio="none" className="size-full text-[var(--w-accent)]" aria-hidden>
+      <svg viewBox="0 0 100 200" preserveAspectRatio="none" className="size-full w-accent-text" aria-hidden>
         <rect x="8" y="8" width="84" height="184" fill="none" stroke="currentColor" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
         <path d="M18 190V70C18 40 34 22 50 16c16 6 32 24 32 54v120" fill="none" stroke="currentColor" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
         {[60, 100, 140].map((y) => (

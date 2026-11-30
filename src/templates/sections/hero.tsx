@@ -15,7 +15,7 @@ function Royal(p: SectionProps) {
   const { groom, bride } = names(p);
   return (
     <header id="hero" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 py-16 text-center">
-      <svg viewBox="0 0 200 300" preserveAspectRatio="none" className="absolute inset-x-[6%] top-[4%] h-[92%] w-[88%] text-[var(--w-accent)] sm:inset-x-[22%] sm:w-[56%]" fill="none" aria-hidden>
+      <svg viewBox="0 0 200 300" preserveAspectRatio="none" className="absolute inset-x-[6%] top-[4%] h-[92%] w-[88%] w-accent-text sm:inset-x-[22%] sm:w-[56%]" fill="none" aria-hidden>
         <path d="M6 300V118C6 58 58 14 100 4c42 10 94 54 94 114v182" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         <path d="M18 300V122C18 70 62 30 100 18c38 12 82 52 82 104v178" stroke="currentColor" strokeWidth="0.5" vectorEffect="non-scaling-stroke" opacity="0.6" />
       </svg>
@@ -23,9 +23,9 @@ function Royal(p: SectionProps) {
         <p className="w-label">{p.t.saveTheDate}</p>
         <Ornament className="mt-6" />
         <h1 className="mt-8">
-          <span className="w-script block text-[calc(4.2rem*var(--w-scale))] leading-none text-[var(--w-accent)]">{groom}</span>
+          <span className="w-script block text-[calc(4.2rem*var(--w-scale))] leading-none w-accent-text">{groom}</span>
           <span className="w-display my-3 block text-lg w-track opacity-70">{p.t.weds}</span>
-          <span className="w-script block text-[calc(4.2rem*var(--w-scale))] leading-none text-[var(--w-accent)]">{bride}</span>
+          <span className="w-script block text-[calc(4.2rem*var(--w-scale))] leading-none w-accent-text">{bride}</span>
         </h1>
         <Ornament kind="diamond" className="mt-10" />
         <p className="w-display mt-6 text-xl">{longDate(p.data.date, p.locale)}</p>
@@ -42,11 +42,11 @@ function Traditional(p: SectionProps) {
       <div className="mx-auto max-w-xl border-2 border-[var(--w-accent2)] p-2">
         <div className="w-surface border border-[var(--w-accent)] px-6 py-14 text-center">
           <GaneshMark className="mx-auto" />
-          <p lang="gu" className="mt-4 text-sm text-[var(--w-accent)]">॥ શ્રી ગણેશાય નમઃ ॥</p>
+          <p lang="gu" className="mt-4 text-sm w-accent-text">॥ શ્રી ગણેશાય નમઃ ॥</p>
           <p className="w-muted mt-10 text-sm">{p.t.invite}</p>
           <h1 className="w-display mt-8 text-[calc(3rem*var(--w-scale))] leading-tight text-[var(--w-text)]">
             {groom}
-            <span className="w-script mx-auto my-2 block text-2xl text-[var(--w-accent)]">{p.t.weds}</span>
+            <span className="w-script mx-auto my-2 block text-2xl w-accent-text">{p.t.weds}</span>
             {bride}
           </h1>
           <div className="mx-auto mt-10 flex max-w-xs items-center gap-3 text-[var(--w-accent2)]">
@@ -79,7 +79,7 @@ function Floral(p: SectionProps) {
         <p className="w-label">{p.t.withFamilies}</p>
         <h1 className="mt-10">
           <span className="w-script block text-[calc(5rem*var(--w-scale))] leading-[0.95]">{groom}</span>
-          <span className="w-display block py-2 text-2xl italic text-[var(--w-accent)]">{p.t.and}</span>
+          <span className="w-display block py-2 text-2xl italic w-accent-text">{p.t.and}</span>
           <span className="w-script block text-[calc(5rem*var(--w-scale))] leading-[0.95]">{bride}</span>
         </h1>
         <Ornament kind="leaf" className="mt-10" />
@@ -103,7 +103,7 @@ function Editorial(p: SectionProps) {
       {d && (
         <p className="w-display mt-4 text-[calc(clamp(6rem,26vw,15rem)*var(--w-scale))] leading-[0.8] tracking-tight" aria-hidden>
           {d}
-          <span className="text-[var(--w-accent)]">.</span>
+          <span className="w-accent-text">.</span>
           {m}
         </p>
       )}
@@ -140,7 +140,7 @@ function Cinematic(p: SectionProps) {
       <div className="relative bg-[var(--w-bg)] px-6 pt-8 pb-[9vh]">
         <p className="w-label">{p.t.saveTheDate}</p>
         <h1 className="w-display w-h1 mt-4">
-          {groom} <span className="text-[var(--w-accent)]">{p.t.and}</span> {bride}
+          {groom} <span className="w-accent-text">{p.t.and}</span> {bride}
         </h1>
         <p className="w-muted mt-4 text-sm">
           {longDate(p.data.date, p.locale)} · {tr(p.data.city, p.locale)}

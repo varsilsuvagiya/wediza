@@ -22,7 +22,8 @@ export function pageMetadata({
 }): Metadata {
   const languages = Object.fromEntries(locales.map((l) => [l, localizedPath(l, path)]));
   return {
-    title,
+    // Omit title when not given so the layout's default title applies (an explicit undefined clears it).
+    ...(title ? { title } : {}),
     description,
     alternates: {
       canonical: localizedPath(locale, path),

@@ -1,0 +1,97 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const fakeToken = "x".repeat(43);
+
+test.describe("public pages", () => {
+  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/sitemap.xml", "/robots.txt"]) {
+    test(`${path} renders`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test("Gujarati home is in Gujarati", async ({ page }) => {
+    await page.goto("/gu");
+    await expect(page.locator("html")).toHaveAttribute("lang", "gu");
+    await expect(page.locator("h1")).toContainText("કંકોત્રી");
+  });
+});
+
+test.describe("security", () => {
+  test("security headers are set", async ({ request }) => {
+    const res = await request.get("/");
+    const h = res.headers();
+    expect(h["content-security-policy"]).toContain("object-src 'none'");
+    expect(h["content-security-policy"]).toContain("frame-ancestors 'self'");
+    expect(h["x-content-type-options"]).toBe("nosniff");
+    expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  });
+
+  test("customer links never leak tokens via Referer", async ({ request }) => {
+    for (const path of [`/f/${fakeToken}`, `/p/${fakeToken}`]) {
+      const h = (await request.get(path)).headers();
+      expect(h["referrer-policy"]).toBe("no-referrer");
+      expect(h["cache-control"]).toContain("no-store");
+    }
+  });
+
+  test("invalid customer and preview links show a friendly page", async ({ page }) => {
+    await page.goto(`/f/${fakeToken}`);
+    await expect(page.getByText("This link isn't valid")).toBeVisible();
+    await page.goto(`/p/${fakeToken}`);
+    await expect(page.getByText("This preview link isn't valid")).toBeVisible();
+  });
+
+  test("print pages require a token or admin session", async ({ page }) => {
+    await page.goto(`/print/kankotri/${crypto.randomUUID()}`);
+    await expect(page.getByText("could not be found")).toBeVisible();
+    await page.goto(`/print/receipt/${crypto.randomUUID()}?t=forged`);
+    await expect(page.getByText("could not be found")).toBeVisible();
+  });
+
+  test("admin API routes require login", async ({ request }) => {
+    const id = crypto.randomUUID();
+    for (const [method, path] of [["GET", `/api/admin/qr/${id}`], ["GET", `/api/admin/payments/${id}/receipt`], ["GET", `/api/admin/deliverables/${id}/download`], ["POST", `/api/admin/kankotri/${id}`], ["POST", `/api/admin/projects/${id}/music`]] as const) {
+      const res = method === "GET" ? await request.get(path, { maxRedirects: 0 }) : await request.post(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(401);
+    }
+  });
+
+  test("admin pages redirect to login", async ({ page }) => {
+    await page.goto("/admin/projects");
+    await expect(page).toHaveURL(/\/admin\/login$/);
+  });
+
+  test("uploads with a bad token are rejected", async ({ request }) => {
+    expect((await request.post(`/api/f/${fakeToken}/upload`, { multipart: { field: "couple_photos" } })).status()).toBe(404);
+  });
+
+  test("unsigned Razorpay webhooks are rejected", async ({ request }) => {
+    const res = await request.post("/api/webhooks/razorpay", {
+      data: JSON.stringify({ event: "payment_link.paid" }),
+      headers: { "Content-Type": "application/json", "x-razorpay-event-id": "evt_smoke", "x-razorpay-signature": "0".repeat(64) },
+    });
+    expect([401, 503]).toContain(res.status()); // 503 when no webhook secret is configured
+  });
+
+  test("cron requires its secret", async ({ request }) => {
+    expect((await request.get("/api/cron/daily")).status()).toBe(401);
+    expect((await request.get("/api/cron/daily", { headers: { Authorization: "Bearer wrong" } })).status()).toBe(401);
+  });
+});
+
+test.describe("accessibility (WCAG 2 AA, serious/critical)", () => {
+  for (const path of ["/", "/gu", "/pricing", "/demo/kesariya?lang=gu", "/demo/gulbahar", "/demo/noor?lang=hi", "/admin/login"]) {
+    test(path, async ({ page }) => {
+      await page.goto(path);
+      // Decorative invitation miniatures (role="img") are artwork; the intro overlay is a dialog over the page.
+      const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude('[role="img"]').exclude(".w-intro").analyze();
+      const serious = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
+    });
+  }
+});

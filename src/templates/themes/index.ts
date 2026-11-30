@@ -37,7 +37,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 
   // Elegant floral: watercolour blush and sage, script names.
   gulbahar: {
-    palette: { bg: "#fbf4f1", surface: "#ffffff", text: "#4a3b3a", muted: "#8c7773", accent: "#c98a84", accent2: "#7f9a78", line: "#ead6d1" },
+    palette: { bg: "#fbf4f1", surface: "#ffffff", text: "#4a3b3a", muted: "#75615d", accent: "#c98a84", accent2: "#7f9a78", line: "#ead6d1" },
     typography: { display: "cormorant", body: "jost", script: "great-vibes", gu: "noto-serif-gujarati", hi: "noto-serif-devanagari", scale: 1.05, labelCase: "upper" },
     radius: "round",
     background: { pattern: "petals", frame: "none" },

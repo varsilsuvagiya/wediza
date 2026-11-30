@@ -13,8 +13,8 @@ export default function PayThanks() {
         <p className="text-2xl" style={{ fontFamily: "var(--wf-cormorant), Georgia, serif" }}>Wediza</p>
         <h1 className="mt-8 text-2xl font-medium">Thank you!</h1>
         <p className="mt-3 text-black/60">If your payment went through, we&apos;ll confirm it on WhatsApp shortly. You can close this page.</p>
-        <p lang="gu" className="mt-6 text-sm text-black/50">આભાર! ચુકવણી થઈ હશે તો અમે WhatsApp પર જાણ કરીશું.</p>
-        <p lang="hi" className="mt-1 text-sm text-black/50">धन्यवाद! भुगतान होने पर हम WhatsApp पर सूचित करेंगे।</p>
+        <p lang="gu" className="mt-6 text-sm text-black/65">આભાર! ચુકવણી થઈ હશે તો અમે WhatsApp પર જાણ કરીશું.</p>
+        <p lang="hi" className="mt-1 text-sm text-black/65">धन्यवाद! भुगतान होने पर हम WhatsApp पर सूचित करेंगे।</p>
       </div>
     </main>
   );
