@@ -1,45 +1,59 @@
 import "server-only";
 import type { ProjectDetail } from "@/features/projects/queries";
+import { blessingText, siteContentSchema, type SiteContent } from "@/features/site/schema";
 import { signedUrls } from "@/lib/storage";
-import { createServiceClient } from "@/lib/db/service";
 import type { L10n, WeddingData } from "./engine/types";
 
-type Content = {
+type FormContent = {
   families?: { bride_parents?: string | null; groom_parents?: string | null };
   contact?: { person?: string | null; phone?: string | null };
   venue?: { name?: string | null; address?: string | null; maps_url?: string | null };
   message?: string | null;
-  site?: { welcome?: L10n; story?: L10n; invitation?: L10n; blessing?: string | null; rsvp_deadline?: string | null; rsvp_enabled?: boolean };
+  site?: unknown;
 };
 
 const l = (s: string | null | undefined): L10n => (s ? { en: s } : {});
+const merge = (fallback: L10n, override: L10n | undefined): L10n => ({ ...fallback, ...(override ?? {}) });
+
+/** Saved site content, or null if none / invalid. */
+export function siteContentOf(p: ProjectDetail): SiteContent | null {
+  const parsed = siteContentSchema.safeParse((p.content as FormContent)?.site);
+  return parsed.success ? parsed.data : null;
+}
+
+/** Upload ids used by the site, in display roles. Falls back to upload order when not chosen. */
+export function photoPlan(p: ProjectDetail, site: SiteContent | null) {
+  const photos = p.uploads.filter((u) => u.bucket === "customer-private" && ["couple", "gallery", "family", "event", "custom"].includes(u.kind));
+  const ids = new Set(photos.map((u) => u.id));
+  const pick = (id: string | null | undefined) => (id && ids.has(id) ? id : null);
+  const couple = photos.filter((u) => u.kind === "couple").map((u) => u.id);
+  return {
+    hero: pick(site?.hero_upload_id) ?? (site ? null : couple[0] ?? null),
+    bride: pick(site?.bride_photo_id),
+    groom: pick(site?.groom_photo_id),
+    gallery: site ? site.gallery_upload_ids.filter((id) => ids.has(id)) : couple,
+  };
+}
 
 /**
- * Build renderer input from a project. Photos come from the private bucket via signed URLs
- * (preview) or from the public bucket (published sites, Phase 7).
+ * Build renderer input from a project.
+ * `photoUrl` maps an upload id to a displayable URL (signed for previews, public for published sites).
  */
-export async function weddingDataFromProject(p: ProjectDetail, { photoSource }: { photoSource: "signed" | "public" }): Promise<WeddingData> {
-  const c = (p.content ?? {}) as Content;
-  const photos = p.uploads.filter((u) => ["couple", "gallery"].includes(u.kind));
-  let urls = new Map<string, string>();
-  if (photoSource === "signed") {
-    urls = await signedUrls("customer-private", photos.filter((u) => u.bucket === "customer-private").map((u) => u.path), 3600);
-  } else {
-    const storage = createServiceClient().storage.from("wedding-public");
-    for (const u of photos.filter((x) => x.bucket === "wedding-public")) urls.set(u.path, storage.getPublicUrl(u.path).data.publicUrl);
-  }
-  const gallery = photos.map((u) => urls.get(u.path)).filter((x): x is string => !!x);
+export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string | null) => string | null, musicUrl: string | null): WeddingData {
+  const c = (p.content ?? {}) as FormContent;
+  const site = siteContentOf(p);
+  const plan = photoPlan(p, site);
 
   return {
-    bride: { name: l(p.bride_name), parents: l(c.families?.bride_parents) },
-    groom: { name: l(p.groom_name), parents: l(c.families?.groom_parents) },
+    bride: { name: merge(l(p.bride_name), site?.names.bride), parents: merge(l(c.families?.bride_parents), site?.parents.bride), photo: photoUrl(plan.bride) },
+    groom: { name: merge(l(p.groom_name), site?.names.groom), parents: merge(l(c.families?.groom_parents), site?.parents.groom), photo: photoUrl(plan.groom) },
     date: p.wedding_date,
-    city: l(p.city),
-    heroImage: gallery[0] ?? null,
-    welcome: c.site?.welcome ?? l(c.message),
-    story: c.site?.story ?? {},
-    invitation: c.site?.invitation ?? {},
-    blessing: c.site?.blessing ?? null,
+    city: merge(l(p.city), site?.city),
+    heroImage: photoUrl(plan.hero),
+    welcome: site && Object.keys(site.welcome).length ? site.welcome : l(c.message),
+    story: site?.story ?? {},
+    invitation: site?.invitation ?? {},
+    blessing: site ? blessingText(site) : null,
     events: p.events.map((e) => ({
       id: e.id,
       kind: e.kind,
@@ -53,10 +67,22 @@ export async function weddingDataFromProject(p: ProjectDetail, { photoSource }: 
       description: e.description ?? {},
     })),
     venue: c.venue?.name || c.venue?.address ? { name: c.venue.name ?? null, address: c.venue.address ?? null, mapsUrl: c.venue.maps_url ?? null } : null,
-    gallery: gallery.map((url) => ({ url })),
-    families: [],
-    contacts: c.contact?.phone && c.contact.person ? [{ name: c.contact.person, phone: c.contact.phone }] : [],
-    music: null,
-    rsvp: { enabled: c.site?.rsvp_enabled ?? true, deadline: c.site?.rsvp_deadline ?? null },
+    gallery: plan.gallery.map((id) => photoUrl(id)).filter((u): u is string => !!u).map((url) => ({ url })),
+    families: site?.families ?? [],
+    contacts: site ? site.contacts : c.contact?.phone && c.contact.person ? [{ name: c.contact.person, phone: c.contact.phone }] : [],
+    music: musicUrl ? { url: musicUrl, title: site?.music_title } : null,
+    rsvp: { enabled: site?.rsvp_enabled ?? true, deadline: site?.rsvp_deadline ?? null },
   };
+}
+
+/** Preview data: private photos via short-lived signed URLs. */
+export async function previewWeddingData(p: ProjectDetail, publicUrl: (path: string) => string): Promise<WeddingData> {
+  const byId = new Map(p.uploads.map((u) => [u.id, u]));
+  const urls = await signedUrls("customer-private", p.uploads.filter((u) => u.bucket === "customer-private").map((u) => u.path), 3600);
+  const site = siteContentOf(p);
+  return buildWeddingData(
+    p,
+    (id) => (id ? (urls.get(byId.get(id)?.path ?? "") ?? null) : null),
+    site?.music_path ? publicUrl(site.music_path) : null,
+  );
 }

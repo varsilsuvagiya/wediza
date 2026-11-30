@@ -1,0 +1,230 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { Music, Trash2 } from "lucide-react";
+import { saveSiteContent } from "@/features/site/actions";
+import { blessingPresets, type SiteContentInput } from "@/features/site/schema";
+import { Button, Card, inputClass, Notice, textareaClass } from "@/components/admin/ui";
+import { cn } from "@/lib/utils";
+
+type Lang = "en" | "gu" | "hi";
+type L10n = Partial<Record<Lang, string>>;
+type Photo = { id: string; kind: string; url: string | null };
+const langNames: Record<Lang, string> = { en: "English", gu: "Gujarati", hi: "Hindi" };
+
+export function ContentEditor({ weddingId, initial, languages, photos, musicPublicBase }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicPublicBase: string }) {
+  const router = useRouter();
+  const [c, setC] = useState<SiteContentInput>(initial);
+  const [lang, setLang] = useState<Lang>((languages.includes("gu") ? "gu" : languages[0] ?? "en") as Lang);
+  const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  const [pending, start] = useTransition();
+  const [uploading, setUploading] = useState(false);
+  const tabs = (["en", "gu", "hi"] as Lang[]).filter((l) => l === "en" || languages.includes(l));
+
+  const set = <K extends keyof SiteContentInput>(k: K, v: SiteContentInput[K]) => setC((x) => ({ ...x, [k]: v }));
+  const l10n = (value: L10n | undefined, onChange: (v: L10n) => void, opts: { multiline?: boolean; rows?: number; placeholder?: string } = {}) => {
+    const props = { lang, value: value?.[lang] ?? "", placeholder: lang !== "en" && value?.en ? value.en : opts.placeholder, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange({ ...value, [lang]: e.target.value }) };
+    return opts.multiline ? <textarea rows={opts.rows ?? 3} className={textareaClass} {...props} /> : <input className={inputClass} {...props} />;
+  };
+
+  const save = () =>
+    start(async () => {
+      const r = await saveSiteContent(weddingId, c);
+      setMsg(r.error ? { tone: "error", text: r.error } : { tone: "success", text: "Saved. Republish to update the live site." });
+      if (r.ok) router.refresh();
+    });
+
+  const uploadMusic = async (file: File) => {
+    setUploading(true);
+    setMsg(null);
+    const body = new FormData();
+    body.set("file", file);
+    const res = await fetch(`/api/admin/projects/${weddingId}/music`, { method: "POST", body });
+    const json = await res.json().catch(() => ({}));
+    setUploading(false);
+    if (!res.ok) setMsg({ tone: "error", text: json.error === "unsupported_type" ? "Please upload an MP3 file." : json.error === "too_large" ? "Max 10 MB." : "Upload failed." });
+    else setC((x) => ({ ...x, music_path: json.path, music_title: x.music_title || file.name.replace(/\.mp3$/i, "") }));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="sticky top-14 z-10 flex items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-white/95 px-4 py-2.5 backdrop-blur lg:top-2">
+        <div className="flex gap-1" role="tablist" aria-label="Content language">
+          {tabs.map((l) => (
+            <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => setLang(l)} className={cn("rounded-md px-3 py-1.5 text-sm", l === lang ? "bg-ink text-white" : "text-black/60 hover:bg-black/[0.04]")}>
+              {langNames[l]}
+            </button>
+          ))}
+        </div>
+        <Button onClick={save} disabled={pending}>
+          {pending ? "Saving…" : "Save content"}
+        </Button>
+      </div>
+      {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
+
+      <Card title={`Names & families (${langNames[lang]})`}>
+        <div className="grid gap-4 p-5 sm:grid-cols-2">
+          <Labeled label="Groom">{l10n(c.names.groom, (v) => set("names", { ...c.names, groom: v }))}</Labeled>
+          <Labeled label="Bride">{l10n(c.names.bride, (v) => set("names", { ...c.names, bride: v }))}</Labeled>
+          <Labeled label="Groom's parents">{l10n(c.parents.groom, (v) => set("parents", { ...c.parents, groom: v }))}</Labeled>
+          <Labeled label="Bride's parents">{l10n(c.parents.bride, (v) => set("parents", { ...c.parents, bride: v }))}</Labeled>
+          <Labeled label="City">{l10n(c.city, (v) => set("city", v))}</Labeled>
+        </div>
+      </Card>
+
+      <Card title={`Words (${langNames[lang]})`}>
+        <div className="space-y-4 p-5">
+          <Labeled label="Welcome message">{l10n(c.welcome, (v) => set("welcome", v), { multiline: true })}</Labeled>
+          <Labeled label="Invitation wording" hint="Formal nimantran from the family.">{l10n(c.invitation, (v) => set("invitation", v), { multiline: true, rows: 4 })}</Labeled>
+          <Labeled label="Couple story">{l10n(c.story, (v) => set("story", v), { multiline: true, rows: 4 })}</Labeled>
+          <Labeled label="Blessing / shloka">
+            <select value={c.blessing} onChange={(e) => set("blessing", e.target.value as SiteContentInput["blessing"])} className={inputClass}>
+              {Object.entries(blessingPresets).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v.label}
+                </option>
+              ))}
+              <option value="custom">Custom text</option>
+              <option value="none">None</option>
+            </select>
+          </Labeled>
+          {c.blessing === "custom" && <textarea rows={3} maxLength={500} value={c.blessing_custom ?? ""} onChange={(e) => set("blessing_custom", e.target.value)} className={textareaClass} aria-label="Custom blessing" />}
+          {c.blessing !== "custom" && c.blessing !== "none" && <p lang="sa" className="rounded-lg bg-black/[0.03] p-3 text-sm whitespace-pre-line">{blessingPresets[c.blessing].text}</p>}
+        </div>
+      </Card>
+
+      <Card title="Family members" actions={c.families.length < 4 && <button type="button" onClick={() => set("families", [...c.families, { title: {}, members: [] }])} className="text-sm text-kumkum hover:underline">Add group</button>}>
+        <div className="space-y-4 p-5">
+          {c.families.length === 0 && <p className="text-sm text-black/45">No family groups. Add one to show a “With blessings from” section.</p>}
+          {c.families.map((f, i) => (
+            <div key={i} className="rounded-lg border border-black/[0.06] p-3">
+              <div className="flex gap-2">
+                <div className="flex-1">{l10n(f.title, (v) => set("families", c.families.map((x, j) => (j === i ? { ...x, title: v } : x))), { placeholder: "e.g. Patel family" })}</div>
+                <button type="button" onClick={() => set("families", c.families.filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove group">
+                  <Trash2 className="size-4" />
+                </button>
+              </div>
+              <textarea
+                rows={3}
+                value={f.members.join("\n")}
+                onChange={(e) => set("families", c.families.map((x, j) => (j === i ? { ...x, members: e.target.value.split("\n").map((m) => m.trimStart()).slice(0, 30) } : x)))}
+                onBlur={() => set("families", c.families.map((x, j) => (j === i ? { ...x, members: x.members.map((m) => m.trim()).filter(Boolean) } : x)))}
+                placeholder="One name per line"
+                className={cn(textareaClass, "mt-2")}
+                aria-label="Members"
+              />
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card title="Contacts for guests" actions={c.contacts.length < 4 && <button type="button" onClick={() => set("contacts", [...c.contacts, { name: "", phone: "+91", role: {} }])} className="text-sm text-kumkum hover:underline">Add contact</button>}>
+        <div className="space-y-3 p-5">
+          {c.contacts.length === 0 && <p className="text-sm text-black/45">No contacts shown.</p>}
+          {c.contacts.map((ct, i) => (
+            <div key={i} className="grid gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
+              <input value={ct.name} onChange={(e) => set("contacts", c.contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Name" className={inputClass} aria-label="Contact name" />
+              <input value={ct.phone} onChange={(e) => set("contacts", c.contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value.replace(/[^\d+]/g, "") } : x)))} placeholder="+919800000000" className={inputClass} aria-label="Contact phone" />
+              {l10n(ct.role, (v) => set("contacts", c.contacts.map((x, j) => (j === i ? { ...x, role: v } : x))), { placeholder: "Role, e.g. Bride's brother" })}
+              <button type="button" onClick={() => set("contacts", c.contacts.filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove contact">
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card title="Photos">
+        <div className="p-5">
+          {photos.length === 0 ? (
+            <p className="text-sm text-black/45">No photos uploaded for this project yet.</p>
+          ) : (
+            <>
+              <p className="mb-3 text-xs text-black/50">Only selected photos are copied to the public site when you publish.</p>
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+                {photos.map((p) => {
+                  const inGallery = c.gallery_upload_ids.includes(p.id);
+                  return (
+                    <div key={p.id} className={cn("overflow-hidden rounded-lg border", inGallery || c.hero_upload_id === p.id ? "border-kumkum" : "border-black/[0.06]")}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- signed URL */}
+                      {p.url ? <img src={p.url} alt="" className="aspect-square w-full object-cover" /> : <div className="aspect-square bg-black/[0.04]" />}
+                      <div className="space-y-1 p-2 text-xs">
+                        <label className="flex items-center gap-1.5">
+                          <input type="checkbox" checked={inGallery} onChange={(e) => set("gallery_upload_ids", e.target.checked ? [...c.gallery_upload_ids, p.id].slice(0, 24) : c.gallery_upload_ids.filter((x) => x !== p.id))} className="accent-kumkum" /> Gallery
+                        </label>
+                        <label className="flex items-center gap-1.5">
+                          <input type="radio" name="hero" checked={c.hero_upload_id === p.id} onChange={() => set("hero_upload_id", p.id)} className="accent-kumkum" /> Hero
+                        </label>
+                        <select value={c.groom_photo_id === p.id ? "groom" : c.bride_photo_id === p.id ? "bride" : ""} onChange={(e) => setC((x) => ({ ...x, groom_photo_id: e.target.value === "groom" ? p.id : x.groom_photo_id === p.id ? null : x.groom_photo_id, bride_photo_id: e.target.value === "bride" ? p.id : x.bride_photo_id === p.id ? null : x.bride_photo_id }))} className="h-7 w-full rounded border border-black/10 bg-white text-xs" aria-label="Portrait">
+                          <option value="">Portrait…</option>
+                          <option value="groom">Groom portrait</option>
+                          <option value="bride">Bride portrait</option>
+                        </select>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {c.hero_upload_id && (
+                <button type="button" onClick={() => set("hero_upload_id", null)} className="mt-3 text-xs text-black/50 hover:underline">
+                  Clear hero photo
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </Card>
+
+      <Card title="Music & RSVP">
+        <div className="space-y-4 p-5">
+          <div>
+            <p className="text-sm font-medium">Background music</p>
+            <p className="text-xs text-black/50">Guests start it with a button. It never autoplays. MP3, max 10 MB.</p>
+            {c.music_path ? (
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <audio controls src={`${musicPublicBase}${c.music_path}`} className="h-9" preload="none" />
+                <input value={c.music_title ?? ""} onChange={(e) => set("music_title", e.target.value)} placeholder="Song title" className={`${inputClass} max-w-xs`} aria-label="Song title" />
+                <Button variant="ghost" onClick={() => setC((x) => ({ ...x, music_path: null, music_title: "" }))}>
+                  Remove
+                </Button>
+              </div>
+            ) : (
+              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-sm hover:bg-black/[0.03]">
+                <Music className="size-4" /> {uploading ? "Uploading…" : "Upload MP3"}
+                <input type="file" accept="audio/mpeg,.mp3" className="sr-only" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadMusic(e.target.files[0])} />
+              </label>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-4 border-t border-black/[0.06] pt-4">
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={c.rsvp_enabled} onChange={(e) => set("rsvp_enabled", e.target.checked)} className="accent-kumkum" /> Collect RSVPs
+            </label>
+            {c.rsvp_enabled && (
+              <label className="flex items-center gap-2 text-sm">
+                Reply by
+                <input type="date" value={c.rsvp_deadline ?? ""} onChange={(e) => set("rsvp_deadline", e.target.value || null)} className={`${inputClass} w-44`} />
+              </label>
+            )}
+          </div>
+        </div>
+      </Card>
+
+      <div className="flex justify-end">
+        <Button onClick={save} disabled={pending}>
+          {pending ? "Saving…" : "Save content"}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function Labeled({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-sm font-medium">{label}</p>
+      {hint && <p className="text-xs text-black/45">{hint}</p>}
+      <div className="mt-1.5">{children}</div>
+    </div>
+  );
+}

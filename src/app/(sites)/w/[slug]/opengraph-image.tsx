@@ -1,0 +1,34 @@
+import { ImageResponse } from "next/og";
+import { getPublishedSite } from "@/features/site/published";
+
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+export const alt = "Wedding invitation";
+
+/**
+ * Link-preview card (WhatsApp, iMessage, social). Uses the English names: the bundled OG renderer
+ * has no Gujarati/Devanagari font. Password-protected sites show names only.
+ */
+export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const site = await getPublishedSite(slug);
+  const p = site?.snapshot.config.palette ?? { bg: "#f8f3ea", text: "#2a1d17", accent: "#8e1b23", muted: "#8a7a70", line: "#d8c9b5" };
+  const d = site?.snapshot.data;
+  const groom = d?.groom.name.en ?? "";
+  const bride = d?.bride.name.en ?? "";
+  const date =
+    d?.date && site?.visibility !== "password"
+      ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))
+      : "";
+
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: p.bg, color: p.text, fontFamily: "serif", border: `14px solid ${p.accent}` }}>
+        <div style={{ fontSize: 28, letterSpacing: 8, color: p.accent, textTransform: "uppercase" }}>Wedding invitation</div>
+        <div style={{ fontSize: groom && bride ? 104 : 72, marginTop: 36, display: "flex" }}>{groom && bride ? `${groom} & ${bride}` : "Wediza"}</div>
+        {date && <div style={{ fontSize: 36, marginTop: 28, color: p.muted }}>{date}</div>}
+      </div>
+    ),
+    size,
+  );
+}

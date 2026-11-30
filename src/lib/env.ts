@@ -23,7 +23,9 @@ let cached: ServerEnv | undefined;
 /** Validated server env. Throws with a clear list of missing/invalid keys. */
 export function env(): ServerEnv {
   if (cached) return cached;
-  const parsed = serverSchema.safeParse(process.env);
+  // Treat empty strings (e.g. `KEY=` in .env) as unset so optional keys don't fail validation.
+  const raw = Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== ""));
+  const parsed = serverSchema.safeParse(raw);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
     throw new Error(`Invalid environment variables:\n${issues.join("\n")}`);

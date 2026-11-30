@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/auth";
+import { createClient } from "@/lib/db/server";
+import { getProject } from "@/features/projects/queries";
+import { siteContentOf } from "@/templates/data.server";
+import type { SiteContentInput } from "@/features/site/schema";
+import { signedUrls } from "@/lib/storage";
+import { formatDate } from "@/lib/format";
+import { weddingSlug } from "@/lib/slug";
+import { site as siteConfig } from "@/lib/site";
+import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { ContentEditor } from "./content-editor";
+import { PublishPanel } from "./publish-panel";
+
+export const metadata: Metadata = { title: "Website" };
+
+export default async function SitePage({ params }: PageProps<"/admin/projects/[id]/site">) {
+  await requireAdmin();
+  const { id } = await params;
+  if (!z.string().uuid().safeParse(id).success) notFound();
+  const project = await getProject(id);
+  if (!project) notFound();
+
+  const db = await createClient();
+  const [{ data: pub }, { data: rsvps }, { count: designs }] = await Promise.all([
+    db.from("weddings").select("slug, visibility, published_at, expires_at, password_hash").eq("id", id).single(),
+    db.from("rsvps").select("id, guest_name, phone, guests_count, status, event_ids, message, created_at").eq("wedding_id", id).order("created_at", { ascending: false }).limit(500),
+    db.from("customization_configs").select("id", { count: "exact", head: true }).eq("wedding_id", id),
+  ]);
+
+  const photos = project.uploads.filter((u) => u.bucket === "customer-private");
+  const urls = await signedUrls("customer-private", photos.map((u) => u.path), 1800);
+  const c = (project.content ?? {}) as { families?: { bride_parents?: string; groom_parents?: string }; contact?: { person?: string; phone?: string }; message?: string };
+
+  const saved = siteContentOf(project);
+  const initial: SiteContentInput = saved ?? {
+    names: { bride: { en: project.bride_name ?? "" }, groom: { en: project.groom_name ?? "" } },
+    parents: { bride: { en: c.families?.bride_parents ?? "" }, groom: { en: c.families?.groom_parents ?? "" } },
+    city: { en: project.city ?? "" },
+    welcome: { en: c.message ?? "" },
+    story: {},
+    invitation: {},
+    blessing: "ganesh",
+    families: [],
+    contacts: c.contact?.person && c.contact.phone ? [{ name: c.contact.person, phone: c.contact.phone, role: {} }] : [],
+    rsvp_enabled: true,
+    rsvp_deadline: null,
+    hero_upload_id: photos.find((u) => u.kind === "couple")?.id ?? null,
+    bride_photo_id: null,
+    groom_photo_id: null,
+    gallery_upload_ids: photos.filter((u) => u.kind === "couple").map((u) => u.id),
+    music_path: null,
+  };
+
+  const attending = (rsvps ?? []).filter((r) => r.status === "attending");
+  const headcount = attending.reduce((n, r) => n + r.guests_count, 0);
+  const eventName = new Map(project.events.map((e) => [e.id, e.name.en]));
+  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
+
+  return (
+    <AdminPage className="max-w-[1200px]">
+      <PageTitle title="Website" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+        <ContentEditor
+          weddingId={id}
+          initial={initial}
+          languages={project.languages}
+          photos={photos.map((u) => ({ id: u.id, kind: u.kind, url: urls.get(u.path) ?? null }))}
+          musicPublicBase={`${process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""}/storage/v1/object/public/wedding-public/`}
+        />
+        <aside className="space-y-6">
+          <PublishPanel
+            weddingId={id}
+            hasDesign={(designs ?? 0) > 0}
+            initialSlug={pub?.slug ?? weddingSlug(project.groom_name ?? "", project.bride_name ?? "")}
+            visibility={pub?.visibility ?? "unlisted"}
+            hasPassword={!!pub?.password_hash}
+            publishedAt={pub?.published_at ?? null}
+            expiresAt={pub?.expires_at ?? null}
+            siteUrl={siteConfig.url}
+          />
+          <Card title={`RSVPs (${rsvps?.length ?? 0})`}>
+            {!rsvps?.length ? (
+              <p className="px-5 py-8 text-center text-sm text-black/45">No replies yet.</p>
+            ) : (
+              <>
+                <p className="px-5 pt-4 text-sm">
+                  <strong>{headcount}</strong> guests attending · {(rsvps.length - attending.length)} declined
+                </p>
+                <ul className="max-h-[480px] divide-y divide-black/[0.05] overflow-y-auto">
+                  {rsvps.map((r) => (
+                    <li key={r.id} className="px-5 py-3 text-sm">
+                      <p className="flex justify-between gap-2">
+                        <span className="font-medium">{r.guest_name}</span>
+                        <span className={r.status === "attending" ? "text-emerald-700" : "text-black/45"}>{r.status === "attending" ? `+${r.guests_count}` : "Declined"}</span>
+                      </p>
+                      <p className="text-xs text-black/50">
+                        {[r.phone, (r.event_ids as string[]).map((e) => eventName.get(e)).filter(Boolean).join(", "), formatDate(r.created_at)].filter(Boolean).join(" · ")}
+                      </p>
+                      {r.message && <p className="mt-1 text-black/70">“{r.message}”</p>}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </Card>
+        </aside>
+      </div>
+    </AdminPage>
+  );
+}

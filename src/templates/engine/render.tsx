@@ -1,12 +1,13 @@
 import type { ComponentType } from "react";
 import type { ResolvedConfig, SectionKey, SiteLocale, WeddingData } from "./types";
-import { siteStyle } from "./style";
 import { siteStrings } from "./strings";
 import type { SectionProps } from "../sections/shared";
 import { Hero } from "../sections/hero";
 import { Couple, Family, Invitation, Story, Welcome } from "../sections/content";
 import { Countdown, Timeline, Venue } from "../sections/schedule";
 import { Contact, Footer, Gallery, Rsvp } from "../sections/media";
+import { LanguageBar, SiteControls } from "../sections/live";
+import { safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
 const registry: Record<SectionKey, ComponentType<SectionProps>> = {
@@ -30,7 +31,7 @@ const registry: Record<SectionKey, ComponentType<SectionProps>> = {
  * = rendered wedding site. Server-renderable; only the countdown is a client component.
  * Sections with no data render nothing.
  */
-export function WeddingSite({ config, data, locale, mode }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live" }) {
+export function WeddingSite({ config, data, locale, mode, live }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live"; live?: SectionProps["live"] }) {
   const t = siteStrings(locale);
   const pattern = config.background.pattern !== "none" ? `w-pattern-${config.background.pattern}` : undefined;
 
@@ -45,9 +46,11 @@ export function WeddingSite({ config, data, locale, mode }: { config: ResolvedCo
           .filter((s) => s.enabled)
           .map((s) => {
             const Section = registry[s.key];
-            return <Section key={s.key} variant={s.variant} data={data} locale={locale} t={t} config={config} mode={mode} />;
+            return <Section key={s.key} variant={s.variant} data={data} locale={locale} t={t} config={config} mode={mode} live={live} />;
           })}
       </main>
+      {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
+      <SiteControls music={safeUrl(data.music?.url)} shareUrl={live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />
     </div>
   );
 }

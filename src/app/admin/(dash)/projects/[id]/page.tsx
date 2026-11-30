@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
       <PageTitle
         title={title}
         back={{ href: "/admin/projects", label: "Projects" }}
-        actions={<LinkButton href={`/admin/projects/${id}/design`}>Design</LinkButton>}
+        actions={<><LinkButton variant="secondary" href={`/admin/projects/${id}/site`}>Website</LinkButton><LinkButton href={`/admin/projects/${id}/design`}>Design</LinkButton></>}
         description={
           <span className="inline-flex flex-wrap items-center gap-2">
             {project.code} · <StatusBadge status={project.status} />

@@ -1,6 +1,7 @@
 import { MessageCircle, Phone } from "lucide-react";
 import { longDate, safeUrl, tr } from "../engine/style";
 import { Heading, Monogram, Ornament, Shell, type SectionProps } from "./shared";
+import { RsvpForm } from "./live";
 import { cn } from "@/lib/utils";
 
 export function Gallery(p: SectionProps) {
@@ -50,6 +51,9 @@ export function Rsvp(p: SectionProps) {
           {p.t.rsvpBy} {longDate(p.data.rsvp.deadline, p.locale)}
         </p>
       )}
+      {p.live ? (
+        <RsvpForm slug={p.live.slug} t={p.t} events={p.data.events.map((e) => ({ id: e.id, name: tr(e.name, p.locale) }))} />
+      ) : (
       <form className="mx-auto mt-10 max-w-sm space-y-3 text-left">
         <fieldset disabled className="space-y-3 opacity-70">
           <input className="w-input" placeholder={p.t.name} aria-label={p.t.name} />
@@ -61,6 +65,7 @@ export function Rsvp(p: SectionProps) {
         </fieldset>
         <p className="w-muted pt-2 text-center text-xs">{p.t.rsvpPreview}</p>
       </form>
+      )}
     </Shell>
   );
 }

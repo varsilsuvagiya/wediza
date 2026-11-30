@@ -10,6 +10,8 @@ export type SectionProps = {
   t: SiteStrings;
   config: ResolvedConfig;
   mode: "preview" | "live";
+  /** Present only on published sites. */
+  live?: { slug: string; url: string; languages: SiteLocale[] };
 };
 
 export function Shell({ id, children, className, narrow }: { id: string; children: ReactNode; className?: string; narrow?: boolean }) {
