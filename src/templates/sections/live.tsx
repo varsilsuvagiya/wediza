@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { OPEN_EVENT } from "./intro";
 import { Check, Music, Pause, Share2 } from "lucide-react";
 import { submitRsvp } from "@/features/site/guest-actions";
 import type { SiteStrings } from "../engine/strings";
@@ -85,6 +86,14 @@ export function SiteControls({ music, shareUrl, shareText, t }: { music: string 
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Opening the invitation is a user gesture, so music may start then (never on page load).
+  useEffect(() => {
+    if (!music) return;
+    const start = () => audio.current?.play().catch(() => {});
+    window.addEventListener(OPEN_EVENT, start);
+    return () => window.removeEventListener(OPEN_EVENT, start);
+  }, [music]);
 
   const share = async () => {
     if (!shareUrl) return;

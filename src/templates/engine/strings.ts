@@ -3,6 +3,7 @@ import type { SiteLocale } from "./types";
 /** Fixed labels used by section variants. */
 const strings = {
   en: {
+    openInvitation: "Open invitation",
    phone: "Phone (optional)", message: "A note for the couple (optional)", whichEvents: "Which celebrations?", rsvpThanks: "Thank you! Your reply has been sent.", rsvpError: "Couldn't send. Please try again.", rsvpClosed: "RSVP is closed.", tooMany: "Too many attempts. Please try later.", protectedTitle: "This invitation is private", protectedBody: "Please enter the password shared with you.", password: "Password", unlock: "Open invitation", wrongPassword: "That password isn't right.", unavailableTitle: "This invitation is no longer available", unavailableBody: "The link may have expired or been taken down.", playMusic: "Play music", pauseMusic: "Pause music", copied: "Link copied", language: "Language",
     weds: "weds", and: "&", saveTheDate: "Save the date", invite: "You are cordially invited", withFamilies: "Together with their families",
     days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", untilWedding: "Until we say I do", married: "Just married",
@@ -13,6 +14,7 @@ const strings = {
     rsvpPreview: "RSVP opens when the invitation is published.", name: "Your name", guests: "Guests", attending: "Will you attend?", yes: "Joyfully accept", no: "Regretfully decline", send: "Send reply",
   },
   gu: {
+    openInvitation: "આમંત્રણ ખોલો",
    phone: "ફોન (વૈકલ્પિક)", message: "યુગલ માટે સંદેશ (વૈકલ્પિક)", whichEvents: "કયા પ્રસંગોમાં?", rsvpThanks: "આભાર! આપનો જવાબ મોકલાઈ ગયો.", rsvpError: "મોકલી શકાયું નહીં. ફરી પ્રયાસ કરો.", rsvpClosed: "RSVP બંધ છે.", tooMany: "ઘણા પ્રયાસ થયા. થોડી વાર પછી પ્રયાસ કરો.", protectedTitle: "આ આમંત્રણ ખાનગી છે", protectedBody: "આપને આપેલો પાસવર્ડ લખો.", password: "પાસવર્ડ", unlock: "આમંત્રણ ખોલો", wrongPassword: "પાસવર્ડ ખોટો છે.", unavailableTitle: "આ આમંત્રણ હવે ઉપલબ્ધ નથી", unavailableBody: "લિંકની મુદત પૂરી થઈ હોય અથવા દૂર કરાઈ હોય.", playMusic: "સંગીત વગાડો", pauseMusic: "સંગીત રોકો", copied: "લિંક કૉપી થઈ", language: "ભાષા",
     weds: "સંગ", and: "અને", saveTheDate: "તારીખ યાદ રાખજો", invite: "આપને સહકુટુંબ ભાવભર્યું આમંત્રણ", withFamilies: "પરિવારજનો સાથે",
     days: "દિવસ", hours: "કલાક", minutes: "મિનિટ", seconds: "સેકન્ડ", untilWedding: "શુભ ઘડી સુધી", married: "શુભ લગ્ન સંપન્ન",
@@ -23,6 +25,7 @@ const strings = {
     rsvpPreview: "આમંત્રણ પ્રકાશિત થયા પછી RSVP ખુલશે.", name: "આપનું નામ", guests: "મહેમાનો", attending: "આપ પધારશો?", yes: "હા, જરૂર આવીશું", no: "માફ કરશો, નહીં આવી શકીએ", send: "જવાબ મોકલો",
   },
   hi: {
+    openInvitation: "निमंत्रण खोलें",
    phone: "फ़ोन (वैकल्पिक)", message: "जोड़े के लिए संदेश (वैकल्पिक)", whichEvents: "किन समारोहों में?", rsvpThanks: "धन्यवाद! आपका जवाब भेज दिया गया।", rsvpError: "भेजा नहीं जा सका। फिर से प्रयास करें।", rsvpClosed: "RSVP बंद है।", tooMany: "बहुत सारे प्रयास। थोड़ी देर बाद प्रयास करें।", protectedTitle: "यह निमंत्रण निजी है", protectedBody: "कृपया आपको दिया गया पासवर्ड लिखें।", password: "पासवर्ड", unlock: "निमंत्रण खोलें", wrongPassword: "पासवर्ड सही नहीं है।", unavailableTitle: "यह निमंत्रण अब उपलब्ध नहीं है", unavailableBody: "लिंक की अवधि समाप्त हो गई या हटा दिया गया।", playMusic: "संगीत चलाएँ", pauseMusic: "संगीत रोकें", copied: "लिंक कॉपी हो गया", language: "भाषा",
     weds: "संग", and: "और", saveTheDate: "तारीख याद रखें", invite: "आपको सपरिवार सादर आमंत्रण", withFamilies: "परिवारजनों के साथ",
     days: "दिन", hours: "घंटे", minutes: "मिनट", seconds: "सेकंड", untilWedding: "शुभ घड़ी तक", married: "शुभ विवाह संपन्न",

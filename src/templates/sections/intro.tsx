@@ -1,0 +1,195 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { Motion } from "../engine/types";
+
+export const OPEN_EVENT = "wediza:open";
+
+type Props = {
+  kind: Motion["intro"];
+  groom: string;
+  bride: string;
+  date: string;
+  label: { open: string; and: string };
+  /** Unique per site; the intro plays once per browser session. */
+  storageKey: string;
+  /** Previews always replay. */
+  alwaysShow?: boolean;
+};
+
+const ease = [0.65, 0, 0.35, 1] as const;
+
+/**
+ * Opening animation shown over the site until the guest taps "Open".
+ * - Server-rendered so there is no flash of the site first; <noscript> hides it if JS is off.
+ * - Reduced-motion users get a simple fade instead of the full animation.
+ * - The tap dispatches OPEN_EVENT so the music player can start (a genuine user gesture).
+ */
+export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow }: Props) {
+  const reduce = useReducedMotion();
+  const [state, setState] = useState<"closed" | "opening" | "done">("closed");
+
+  // Seen this session: hide immediately (the inline script below already hid it before paint).
+  useEffect(() => {
+    if (alwaysShow || !sessionStorage.getItem(storageKey)) return;
+    const id = window.setTimeout(() => setState("done"), 0);
+    return () => window.clearTimeout(id);
+  }, [alwaysShow, storageKey]);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = state === "done" ? "" : "hidden";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [state]);
+
+  if (kind === "none") return null;
+
+  const open = () => {
+    window.dispatchEvent(new Event(OPEN_EVENT));
+    sessionStorage.setItem(storageKey, "1");
+    setState("opening");
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : 1900);
+  };
+
+  const opening = state === "opening";
+  const t = reduce ? { duration: 0.3 } : { duration: 1.6, ease };
+
+  return (
+    <>
+      <noscript>
+        <style>{`.w-intro{display:none!important}`}</style>
+      </noscript>
+      {!alwaysShow && (
+        <script
+          // Runs before paint so returning guests never see the intro flash. Key is a fixed-format string.
+          dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem(${JSON.stringify(storageKey)}))document.documentElement.dataset.introSeen="1"}catch(e){}` }}
+        />
+      )}
+      <AnimatePresence>
+        {state !== "done" && (
+          <motion.div
+            className="w-intro fixed inset-0 z-50 overflow-hidden"
+            initial={false}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            role="dialog"
+            aria-label={`${groom} ${label.and} ${bride}`}
+          >
+            {kind === "doors" && <Doors opening={opening} t={t} reduce={!!reduce} />}
+            {kind === "curtain" && <Curtain opening={opening} t={t} reduce={!!reduce} />}
+            {kind === "envelope" && <Envelope opening={opening} t={t} reduce={!!reduce} />}
+            {kind === "title" && <div className="absolute inset-0 bg-black" />}
+
+            {/* Title + button sit above the artwork and fade as it opens. */}
+            <motion.div
+              className={`absolute inset-0 flex flex-col items-center px-6 text-center ${kind === "envelope" ? "justify-end pb-[5vh]" : "justify-center"}`}
+              animate={opening ? { opacity: 0, scale: reduce ? 1 : 1.04 } : { opacity: 1, scale: 1 }}
+              transition={{ duration: reduce ? 0.2 : kind === "title" ? 1.1 : 0.6, ease }}
+            >
+              <div className={kind === "envelope" ? "text-[var(--w-text)]" : "text-[var(--w-accent)]"} style={kind === "doors" || kind === "curtain" ? { textShadow: "0 1px 12px rgba(0,0,0,0.35)" } : undefined}>
+                <motion.p
+                  className="w-script text-[calc(3.4rem*var(--w-scale))] leading-none"
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2, duration: 0.9 }}
+                >
+                  {groom}
+                </motion.p>
+                <p className="w-display my-2 text-lg opacity-80">{label.and}</p>
+                <motion.p
+                  className="w-script text-[calc(3.4rem*var(--w-scale))] leading-none"
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.45, duration: 0.9 }}
+                >
+                  {bride}
+                </motion.p>
+                {date && <p className="w-display mt-5 text-base opacity-80">{date}</p>}
+              </div>
+              <motion.button
+                type="button"
+                onClick={open}
+                disabled={opening}
+                className="mt-10 rounded-full border border-current px-7 py-3 text-sm backdrop-blur-sm"
+                style={{ color: "var(--w-accent)" }}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.9 }}
+                autoFocus
+              >
+                {label.open}
+              </motion.button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+type Art = { opening: boolean; t: object; reduce: boolean };
+
+/** Carved palace doors that swing open. */
+function Doors({ opening, t, reduce }: Art) {
+  const panel = (side: "left" | "right") => (
+    <motion.div
+      className="absolute inset-y-0 w-1/2 bg-[var(--w-accent2)]"
+      style={{ [side]: 0, transformOrigin: side === "left" ? "left center" : "right center", backfaceVisibility: "hidden" }}
+      animate={opening ? (reduce ? { opacity: 0 } : { rotateY: side === "left" ? -100 : 100 }) : { rotateY: 0, opacity: 1 }}
+      transition={t}
+    >
+      <svg viewBox="0 0 100 200" preserveAspectRatio="none" className="size-full text-[var(--w-accent)]" aria-hidden>
+        <rect x="8" y="8" width="84" height="184" fill="none" stroke="currentColor" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
+        <path d="M18 190V70C18 40 34 22 50 16c16 6 32 24 32 54v120" fill="none" stroke="currentColor" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+        {[60, 100, 140].map((y) => (
+          <circle key={y} cx={side === "left" ? 88 : 12} cy={y} r="2.2" fill="currentColor" />
+        ))}
+      </svg>
+    </motion.div>
+  );
+  return (
+    <div className="absolute inset-0 bg-[var(--w-bg)]" style={{ perspective: "1600px" }}>
+      {panel("left")}
+      {panel("right")}
+    </div>
+  );
+}
+
+/** Theatre curtains that draw aside. */
+function Curtain({ opening, t, reduce }: Art) {
+  const folds = "repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 6px, rgba(255,255,255,0.06) 6px 14px, rgba(0,0,0,0.1) 14px 22px)";
+  return (
+    <div className="absolute inset-0 bg-[var(--w-bg)]">
+      {(["left", "right"] as const).map((side) => (
+        <motion.div
+          key={side}
+          className="absolute inset-y-0 w-1/2"
+          style={{ [side]: 0, background: `${folds}, var(--w-accent2)` }}
+          animate={opening ? (reduce ? { opacity: 0 } : { x: side === "left" ? "-100%" : "100%", scaleX: 0.6 }) : { x: 0, scaleX: 1, opacity: 1 }}
+          transition={t}
+        />
+      ))}
+      <div className="absolute inset-x-0 top-0 h-10 bg-[var(--w-accent)] opacity-80" style={{ clipPath: "polygon(0 0,100% 0,100% 60%,95% 100%,90% 60%,85% 100%,80% 60%,75% 100%,70% 60%,65% 100%,60% 60%,55% 100%,50% 60%,45% 100%,40% 60%,35% 100%,30% 60%,25% 100%,20% 60%,15% 100%,10% 60%,5% 100%,0 60%)" }} />
+    </div>
+  );
+}
+
+/** Wax-sealed envelope whose flap opens and slides away. */
+function Envelope({ opening, t, reduce }: Art) {
+  return (
+    <motion.div className="absolute inset-0 bg-[var(--w-surface)]" animate={opening ? { y: reduce ? 0 : "100%", opacity: reduce ? 0 : 1 } : { y: 0 }} transition={{ ...t, delay: reduce ? 0 : 0.6 }}>
+      <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, transparent 49.6%, var(--w-line) 50%, transparent 50.4%), linear-gradient(-135deg, transparent 49.6%, var(--w-line) 50%, transparent 50.4%)" }} aria-hidden />
+      <motion.div
+        className="absolute inset-x-0 top-0 h-1/2 origin-top bg-[var(--w-bg)] shadow-md"
+        style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
+        animate={opening && !reduce ? { rotateX: 180 } : { rotateX: 0 }}
+        transition={{ duration: 0.7, ease }}
+      />
+      <div className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[var(--w-accent)] shadow-lg" aria-hidden>
+        <span className="w-display text-xl text-[var(--w-bg)]">✦</span>
+      </div>
+    </motion.div>
+  );
+}
