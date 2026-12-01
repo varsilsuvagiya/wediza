@@ -1,0 +1,148 @@
+/* The Minimal Edit styles. Owned by this template folder; imported from globals.css. */
+
+.wzm-root {
+  /* Hairlines strong enough to read on white and ivory; champagne ink for large type only (≥ 3:1). */
+  --w-line-strong: #d6d3ca;
+  --w-accent-ink: #9c7f50;
+}
+.wzm-wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 640px) {
+  .wzm-wrap {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .wzm-wrap {
+    padding-inline: 5.5rem;
+  }
+}
+
+/* Metadata: Inter small capitals, widely spaced (Latin only; Indic keeps its own spacing). */
+.wzm-meta {
+  font-family: var(--w-font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--w-muted);
+}
+.wzm-meta:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+}
+.wzm-btn {
+  font-family: var(--w-font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.wzm-btn:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+.wzm-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.wzm-break,
+.wzm-names .wzm-line {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.wzm-names {
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+/* Indic scripts need more height and no negative tracking. */
+.wzm-names:lang(gu),
+.wzm-names:lang(hi) {
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.wzm-vlabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+/* Photographs: monochrome plates; typographic panels on soft stone when there is no photo. */
+.wzm-plate {
+  background-color: #eae8e1;
+  color: #171717;
+}
+.wzm-mono {
+  filter: grayscale(1) contrast(1.05);
+}
+.wzm-mark {
+  color: color-mix(in oklab, #171717 82%, #eae8e1);
+}
+.wzm-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 85%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s ease;
+}
+.wzm-link:hover {
+  background-size: 0% 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Countdown: each new number slides up. */
+  .wzm-tick {
+    animation: wzm-tick 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes wzm-tick {
+    from {
+      transform: translateY(40%);
+      opacity: 0;
+    }
+  }
+  .wzm-fade {
+    animation: wzm-fade 0.45s ease-out;
+  }
+  @keyframes wzm-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Hairlines draw across as they scroll in. */
+    .wzm-rule {
+      transform-origin: left;
+      animation: wzm-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes wzm-rule {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    /* Photographs unveil top to bottom. */
+    .wzm-plate {
+      animation: wzm-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes wzm-unveil {
+      from {
+        clip-path: inset(0 0 100% 0);
+      }
+    }
+  }
+}
+
+/* Never slant Gujarati/Devanagari (no true italics; synthetic oblique hurts legibility). */
+.wzm-root:is(:lang(gu), :lang(hi)) .italic,
+.wzm-root .italic:is(:lang(gu), :lang(hi)) {
+  font-style: normal;
+}
+.wzm-meta:is(:lang(gu), :lang(hi)),
+.wzm-btn:is(:lang(gu), :lang(hi)) {
+  font-size: 0.82rem;
+}

@@ -8,6 +8,7 @@
 @import "../templates/sections/peony/peony.css";
 @import "../templates/sections/glasshouse/glasshouse.css";
 @import "../templates/sections/lavender/lavender.css";
+@import "../templates/sections/minimal/minimal.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

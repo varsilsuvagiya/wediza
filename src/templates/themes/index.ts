@@ -6,6 +6,7 @@ import { orchidMeta, orchidTheme } from "../sections/orchid/theme";
 import { peonyMeta, peonyTheme } from "../sections/peony/theme";
 import { glasshouseMeta, glasshouseTheme } from "../sections/glasshouse/theme";
 import { lavenderMeta, lavenderTheme } from "../sections/lavender/theme";
+import { minimalMeta, minimalTheme } from "../sections/minimal/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -156,6 +157,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
   peony: peonyTheme,
   glasshouse: glasshouseTheme,
   lavender: lavenderTheme,
+  minimal: minimalTheme,
 
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
@@ -186,6 +188,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   peony: peonyMeta,
   glasshouse: glasshouseMeta,
   lavender: lavenderMeta,
+  minimal: minimalMeta,
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

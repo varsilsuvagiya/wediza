@@ -1,7 +1,7 @@
 import {
   Bodoni_Moda, Cinzel, Cormorant_Garamond, Fraunces, Great_Vibes, Hind, Hind_Vadodara, Instrument_Sans, Italiana, Jost, Lora,
   Manrope, Marcellus, Mukta_Vaani, Noto_Serif_Devanagari, Noto_Serif_Gujarati, Pinyon_Script, Playfair_Display, Rozha_One,
-  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa, Prata, Gilda_Display, Libre_Caslon_Display, Rufina, Cormorant_Infant, DM_Sans, Instrument_Serif, Newsreader, Castoro,
+  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa, Prata, Gilda_Display, Libre_Caslon_Display, Rufina, Cormorant_Infant, DM_Sans, Instrument_Serif, Newsreader, Castoro, Noto_Serif_Display, Inter,
 } from "next/font/google";
 
 /*
@@ -50,7 +50,10 @@ const newsreader = Newsreader({ subsets: ["latin"], weight: ["300", "400", "500"
 
 const castoro = Castoro({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--wf-castoro", preload: false });
 
-const all = [castoro, newsreader, instrumentSerif, cormorantInfant, dmSans, gilda, libreCaslon, rufina, prata, gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
+const notoDisplay = Noto_Serif_Display({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--wf-noto-serif-display", preload: false });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--wf-inter", preload: false });
+
+const all = [notoDisplay, inter, castoro, newsreader, instrumentSerif, cormorantInfant, dmSans, gilda, libreCaslon, rufina, prata, gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
 
 /** Put on <html> of any layout that renders wedding sites. */
 export const templateFontVariables = all.map((f) => f.variable).join(" ");

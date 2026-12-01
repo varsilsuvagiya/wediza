@@ -22,6 +22,7 @@ import { orchidSections } from "../sections/orchid/registry";
 import { peonySections } from "../sections/peony/registry";
 import { glasshouseSections } from "../sections/glasshouse/registry";
 import { lavenderSections } from "../sections/lavender/registry";
+import { minimalSections } from "../sections/minimal/registry";
 import { SiteNav } from "../sections/site-nav";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
@@ -93,6 +94,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   peony: { sections: peonySections, fallback: "shwet" },
   glasshouse: { sections: glasshouseSections, fallback: "shwet" },
   lavender: { sections: lavenderSections, fallback: "shwet" },
+  minimal: { sections: minimalSections, fallback: "shwet" },
 };
 
 function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentType<SectionProps>; base: BaseVariant } {

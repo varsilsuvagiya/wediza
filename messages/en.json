@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "minimal": {
+        "name": "The Minimal Edit",
+        "style": "Swiss editorial",
+        "tagline": "A wedding issue of a luxury magazine: oversized serif names, monochrome photography, a typographic reveal and a programme set like a fashion show.",
+        "suits": "Modern, urban and minimal weddings"
+      },
       "lavender": {
         "name": "Lavender Dreams",
         "style": "Twilight lavender estate",
