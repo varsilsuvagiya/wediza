@@ -15,6 +15,7 @@ import { RoseIntro } from "./rose/intro";
 import { OrchidIntro } from "./orchid/intro";
 import { PeonyIntro } from "./peony/intro";
 import { GlasshouseIntro } from "./glasshouse/intro";
+import { LavenderIntro } from "./lavender/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -25,6 +26,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   orchidenvelope: OrchidIntro,
   bloom: PeonyIntro,
   glassdoors: GlasshouseIntro,
+  nightfall: LavenderIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";

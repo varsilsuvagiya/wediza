@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "lavender": {
+        "name": "Lavender Dreams",
+        "style": "Twilight lavender estate",
+        "tagline": "The moon rises over a lavender estate at twilight and fireflies light the path to your invitation: a dreamlike destination wedding with a moonlit finale.",
+        "suits": "Destination, evening and romantic weddings"
+      },
       "glasshouse": {
         "name": "Garden Romance",
         "style": "Botanical glasshouse",
