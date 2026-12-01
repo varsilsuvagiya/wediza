@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // Royal & Luxury collection: Ivory Dynasty and Velvet Maharaja (Midnight has its own spec).
-for (const key of ["ivory", "velvet"] as const) {
+for (const key of ["ivory", "velvet", "rose"] as const) {
   test(`${key}: opening skips and enters; no horizontal scroll; Kankotri renders`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -18,7 +18,7 @@ for (const key of ["ivory", "velvet"] as const) {
   });
 }
 
-for (const path of ["/demo/midnight?lang=gu", "/demo/ivory", "/demo/velvet?lang=hi"]) {
+for (const path of ["/demo/midnight?lang=gu", "/demo/ivory", "/demo/velvet?lang=hi", "/demo/rose", "/demo/rose?lang=gu"]) {
   test(`a11y ${path}`, async ({ page }) => {
     await page.goto(path);
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude(".w-intro").analyze();

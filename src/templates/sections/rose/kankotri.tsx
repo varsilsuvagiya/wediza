@@ -27,6 +27,8 @@ function Frame() {
       aria-hidden
       style={{ position: "absolute", inset: 0, background: "var(--w-bg)" }}
     >
+      {/* Dusty rose is too light for printed text (≈2.8:1): accent text uses a rose deepened toward rosewood. */}
+      <style>{`.k-accent{color:color-mix(in oklab,var(--w-accent) 45%,var(--w-text))}`}</style>
       <div
         style={{
           position: "absolute",
