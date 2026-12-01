@@ -2,8 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test("Midnight Royale: celestial opening enters the site; Kankotri uses the Midnight style", async ({ page }) => {
   await page.goto("/demo/midnight");
-  await expect(page.getByRole("button", { name: "Skip" })).toBeVisible();
-  await page.getByRole("button", { name: "Skip" }).click();
+  // Skip is hidden with reduced motion (the suite runs with it): the final frame shows at once.
+  const skip = page.getByRole("button", { name: "Skip" });
+  if (await skip.isVisible()) await skip.click();
   await page.getByRole("button", { name: "Enter" }).click();
   await expect(page.locator(".w-intro")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

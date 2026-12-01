@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+// Royal & Luxury collection: Ivory Dynasty and Velvet Maharaja (Midnight has its own spec).
+for (const key of ["ivory", "velvet"] as const) {
+  test(`${key}: opening skips and enters; no horizontal scroll; Kankotri renders`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`/demo/${key}`);
+    await page.getByRole("button", { name: "Skip" }).click();
+    await page.getByRole("button", { name: "Enter" }).click();
+    await expect(page.locator(".w-intro")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Dhruv");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await page.goto(`/print/kankotri/demo?theme=${key}&lang=gu`);
+    await expect(page.locator(".k-page").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const path of ["/demo/midnight?lang=gu", "/demo/ivory", "/demo/velvet?lang=hi"]) {
+  test(`a11y ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude(".w-intro").analyze();
+    const serious = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
+  });
+}
