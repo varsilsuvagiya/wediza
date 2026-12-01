@@ -39,29 +39,26 @@ function useInk(flat?: boolean) {
   const s = `${id}s`;
   const defs = flat ? null : (
     <defs>
-      <radialGradient id={p} cx="50%" cy="60%" r="65%">
+      {/* Petal: luminous white heart fading to porcelain and a cool grey rim (reads on white paper). */}
+      <radialGradient id={p} cx="50%" cy="42%" r="62%">
         <stop offset="0" stopColor={C.white} />
-        <stop offset="0.55" stopColor={C.white} />
-        <stop offset="0.85" stopColor={C.ivory} />
+        <stop offset="0.5" stopColor={C.white} />
+        <stop offset="0.82" stopColor={C.ivory} />
         <stop offset="1" stopColor={C.grey} />
       </radialGradient>
-      <radialGradient id={l} cx="50%" cy="30%" r="70%">
-        <stop offset="0" stopColor={C.sage} />
-        <stop offset="0.6" stopColor={C.ivory} />
-        <stop offset="1" stopColor={C.grey} />
+      {/* Lip: champagne-gold throat with a whisper of sage. */}
+      <radialGradient id={l} cx="50%" cy="25%" r="75%">
+        <stop offset="0" stopColor="color-mix(in oklab, var(--w-line) 85%, #fff)" />
+        <stop offset="0.45" stopColor="color-mix(in oklab, var(--w-line) 40%, #fff)" />
+        <stop offset="1" stopColor={C.ivory} />
       </radialGradient>
       <linearGradient id={b} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor={C.white} />
         <stop offset="1" stopColor={C.grey} />
       </linearGradient>
-      <filter id={s} x="-30%" y="-30%" width="160%" height="170%">
-        <feDropShadow
-          dx="0"
-          dy="1.6"
-          stdDeviation="1.8"
-          floodColor="#343630"
-          floodOpacity="0.16"
-        />
+      {/* Soft natural shadow in the bloom's own (unit) scale; generous region so it never clips. */}
+      <filter id={s} x="-60%" y="-60%" width="220%" height="230%" colorInterpolationFilters="sRGB">
+        <feDropShadow dx="0" dy="0.05" stdDeviation="0.06" floodColor="#343630" floodOpacity="0.14" />
       </filter>
     </defs>
   );
@@ -105,84 +102,42 @@ export function Art({
   );
 }
 
-/** Front-view Phalaenopsis bloom, unit radius ~1 scaled by r. */
-export function Bloom({
-  k,
-  x,
-  y,
-  r,
-  rot = 0,
-}: {
-  k: Ink;
-  x: number;
-  y: number;
-  r: number;
-  rot?: number;
-}) {
-  const edge = { stroke: C.edge, strokeWidth: 0.025, fill: k.petal };
+/**
+ * Front-view Phalaenopsis bloom (unit radius ~1, scaled by r): slim dorsal and lateral sepals,
+ * two broad rounded petals, faint radiating veins, a three-lobed lip with a champagne throat and
+ * fine tendrils, and the column at the centre. No hard outline: edges are a hairline in porcelain grey.
+ */
+export function Bloom({ k, x, y, r, rot = 0 }: { k: Ink; x: number; y: number; r: number; rot?: number }) {
+  const edge = { stroke: C.edge, strokeWidth: 0.012, strokeOpacity: 0.55, fill: k.petal };
+  const sepal = "M0 0C-.2-.12-.26-.55-.12-.86C-.06-.98.06-.98.12-.86C.26-.55.2-.12 0 0Z";
+  const petal = "M.04-.02C.18-.36.56-.5.86-.36C1.06-.26 1.06.08.86.24C.6.42.2.3.04-.02Z";
+  const veins = (flip: 1 | -1) => (
+    <g transform={`scale(${flip} 1)`} style={ink(C.edge, 0.008)} opacity="0.45">
+      <path d="M.08-.02C.32-.14.58-.2.86-.18" />
+      <path d="M.08 0C.34-.02.6 0 .9.02" />
+      <path d="M.08.02C.3.1.52.18.74.2" />
+    </g>
+  );
   return (
-    <g
-      transform={`translate(${x} ${y}) rotate(${rot}) scale(${r})`}
-      filter={k.shadow}
-    >
-      {/* sepals: dorsal + two laterals */}
-      <ellipse cx="0" cy="-0.52" rx="0.28" ry="0.5" style={edge} />
-      <ellipse
-        cx="0"
-        cy="-0.52"
-        rx="0.28"
-        ry="0.5"
-        transform="rotate(128)"
-        style={edge}
-      />
-      <ellipse
-        cx="0"
-        cy="-0.52"
-        rx="0.28"
-        ry="0.5"
-        transform="rotate(-128)"
-        style={edge}
-      />
-      {/* broad lateral petals */}
-      <ellipse
-        cx="0.5"
-        cy="-0.08"
-        rx="0.5"
-        ry="0.43"
-        transform="rotate(-12 0.5 -0.08)"
-        style={edge}
-      />
-      <ellipse
-        cx="-0.5"
-        cy="-0.08"
-        rx="0.5"
-        ry="0.43"
-        transform="rotate(12 -0.5 -0.08)"
-        style={edge}
-      />
-      {/* fine veins */}
-      <path
-        d="M.1-.05C.35-.12.62-.1.85-.02M-.1-.05C-.35-.12-.62-.1-.85-.02"
-        style={ink(C.edge, 0.012)}
-        opacity="0.7"
-      />
-      {/* lip with sage throat */}
-      <path
-        d="M0 .05C-.2 .05-.24 .3-.12 .44C-.06 .52 .06 .52 .12 .44C.24 .3 .2 .05 0 .05Z"
-        style={{ fill: k.lip, stroke: C.edge, strokeWidth: 0.02 }}
-      />
-      <path
-        d="M-.14 .1C-.26 .02-.22-.08-.12-.04M.14 .1C.26 .02 .22-.08 .12-.04"
-        style={ink(C.sage, 0.03)}
-      />
-      <ellipse
-        cx="0"
-        cy="0.02"
-        rx="0.06"
-        ry="0.09"
-        style={{ fill: C.ivory, stroke: C.edge, strokeWidth: 0.015 }}
-      />
-      <circle cx="0" cy="0.17" r="0.035" style={{ fill: C.sage }} />
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${r})`} filter={k.shadow}>
+      {/* sepals: dorsal + two laterals, behind the petals */}
+      <path d={sepal} style={edge} />
+      <path d={sepal} transform="rotate(132)" style={edge} />
+      <path d={sepal} transform="rotate(-132)" style={edge} />
+      {/* broad petals */}
+      <path d={petal} style={edge} />
+      <path d={petal} transform="scale(-1 1)" style={edge} />
+      {veins(1)}
+      {veins(-1)}
+      {/* lip: two side lobes, a mid lobe with tendrils, champagne throat */}
+      <path d="M-.06.06C-.26 0-.34.2-.22.3C-.14.36-.08.24-.04.16Z" style={{ fill: k.lip, stroke: C.edge, strokeWidth: 0.01 }} />
+      <path d="M.06.06C.26 0 .34.2 .22.3C.14.36 .08.24 .04.16Z" style={{ fill: k.lip, stroke: C.edge, strokeWidth: 0.01 }} />
+      <path d="M0 .08C-.12.12-.14.32-.08.44C-.04.5.04.5.08.44C.14.32.12.12 0 .08Z" style={{ fill: k.lip, stroke: C.edge, strokeWidth: 0.01 }} />
+      <path d="M-.05.46C-.12.54-.16.5-.18.44M.05.46C.12.54.16.5.18.44" style={ink(C.gold, 0.012)} />
+      <path d="M-.03.14C-.01.2.01.2.03.14" style={ink("color-mix(in oklab, var(--w-line) 60%, var(--w-text))", 0.02)} />
+      {/* column */}
+      <ellipse cx="0" cy="0.02" rx="0.055" ry="0.08" style={{ fill: C.white, stroke: C.edge, strokeWidth: 0.01 }} />
+      <circle cx="0" cy="0.07" r="0.022" style={{ fill: C.sage }} />
     </g>
   );
 }
@@ -280,13 +235,13 @@ function Roots({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 // Seven blooms cascading along an arching stem, buds at the tip (viewBox 0 0 300 620).
 const STEM = "M30 30C120 40 210 110 222 220S190 420 150 520S120 590 128 612";
 const CASCADE: [number, number, number, number][] = [
-  [150, 80, 40, -8],
-  [210, 150, 42, 6],
-  [228, 238, 40, -4],
-  [214, 322, 37, 10],
-  [190, 400, 33, -6],
-  [166, 470, 28, 4],
-  [150, 528, 23, -10],
+  [150, 82, 52, -8],
+  [212, 152, 50, 6],
+  [228, 242, 52, -4],
+  [212, 330, 47, 10],
+  [188, 408, 41, -6],
+  [164, 476, 34, 4],
+  [148, 532, 27, -10],
 ];
 
 /** Large cascading orchid branch: leaves and roots at the base, seven blooms and buds. */

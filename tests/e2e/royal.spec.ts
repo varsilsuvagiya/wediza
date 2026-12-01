@@ -26,3 +26,27 @@ for (const path of ["/demo/midnight?lang=gu", "/demo/ivory", "/demo/velvet?lang=
     expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
   });
 }
+
+test("orchid: Skip then Open Invitation enters; long Gujarati page has no overflow; Kankotri renders", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/demo/orchid?lang=gu");
+  await page.locator(".w-intro button").first().click();
+  await page.locator(".w-intro").getByRole("button").last().click();
+  await expect(page.locator(".w-intro")).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/print/kankotri/demo?theme=orchid&lang=hi");
+  await expect(page.locator(".k-page").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+for (const path of ["/demo/orchid", "/demo/orchid?lang=hi"]) {
+  test(`a11y ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude(".w-intro").analyze();
+    const serious = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
+  });
+}

@@ -3,17 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { TemplateIntroProps } from "../extension";
-import { Art, Bloom, Bud, GoldOrchid, SideBloom } from "./art";
+import { Art, Bloom, Bud, BotanicalStem,
+  GoldOrchid, SideBloom } from "./art";
 import { initial, orchidStrings } from "./strings";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 
 /** Blooms along the growing branch: [x, y, r, side-view]. Fixed (hydration-stable). */
 const BLOOMS: [number, number, number, boolean][] = [
-  [70, 34, 15, false],
-  [118, 46, 17, true],
-  [168, 40, 16, false],
-  [214, 52, 13, true],
+  [58, 44, 26, false],
+  [112, 60, 24, true],
+  [166, 56, 27, false],
+  [218, 76, 19, true],
 ];
 
 /**
@@ -58,13 +59,13 @@ export function OrchidIntro({
       <div className="wzo-stage absolute top-1/2 left-1/2 w-[min(88vw,400px)] -translate-x-1/2 -translate-y-1/2">
         {/* Orchid branch grows across the top (1.6–2.2s) */}
         <Art
-          viewBox="0 0 260 80"
-          className={`relative z-20 mx-auto -mb-6 w-[92%] ${still}`}
+          viewBox="0 0 260 112"
+          className={`relative z-20 mx-auto -mb-14 w-[104%] -translate-x-[2%] overflow-visible ${still}`}
         >
           {(k) => (
             <>
               <motion.path
-                d="M8 20C60 30 110 36 160 34S230 44 252 60"
+                d="M4 26C60 40 110 50 160 48S230 62 252 90"
                 className="wzo-grow"
                 style={{
                   fill: "none",
@@ -97,7 +98,7 @@ export function OrchidIntro({
                 animate={{ opacity: 1 }}
                 transition={tr(2.1, 0.3)}
               >
-                <Bud k={k} x={248} y={64} s={0.9} rot={20} />
+                <Bud k={k} x={250} y={96} s={1.2} rot={20} />
               </motion.g>
             </>
           )}
@@ -123,6 +124,10 @@ export function OrchidIntro({
             aria-hidden
           >
             <div className="wzo-shadow absolute inset-0 border border-[var(--w-line)] bg-[var(--w-surface)]" />
+            {/* Liner revealed as the flap opens: fine gold frame and a botanical orchid stem */}
+            <div className="absolute inset-[6%] grid place-items-center border border-[color-mix(in_oklab,var(--w-line)_70%,transparent)]">
+              <BotanicalStem className="h-[86%] w-auto opacity-70" />
+            </div>
             {/* Side flap hinged at the left edge swings open like a book (1.0–1.6s) */}
             <motion.div
               className="wzo-flap absolute inset-0 grid place-items-center border border-[var(--w-line)] bg-[var(--w-bg)]"

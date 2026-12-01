@@ -13,7 +13,6 @@ import {
   Divider,
   GoldOrchid,
   LeavesRoots,
-  OrchidIcon,
   SingleBloom,
 } from "./art";
 import { OrchidCountdown } from "./countdown";
@@ -92,54 +91,41 @@ export function OrchidHero(p: SectionProps) {
   return (
     <header
       id="hero"
-      className="wzo-pearl wzo-root relative overflow-hidden px-5 pt-4 pb-20 sm:px-8 lg:min-h-[100svh] lg:pt-0"
+      className="wzo-pearl wzo-root relative grid min-h-[100svh] overflow-hidden lg:grid-cols-[minmax(0,44%)_1fr]"
     >
-      {/* Branch: top-right on mobile, cascading down the left edge on desktop */}
-      <div className="relative -mr-6 ml-auto w-[min(54vw,230px)] lg:absolute lg:top-0 lg:left-0 lg:mr-0 lg:ml-0 lg:w-[min(34vw,460px)]">
-        <Branch className="wzo-sway w-full" />
+      {/* Branch: a tall cascade down the left on desktop; on phones a lighter spray across the top. */}
+      <div className="pointer-events-none relative h-[44svh] lg:h-auto" aria-hidden>
+        <Branch className="wzo-sway absolute overflow-visible -top-[4%] left-1/2 h-[118%] w-auto max-w-none -translate-x-[18%] lg:top-[-2%] lg:left-[30%] lg:h-[104%] lg:translate-x-0" />
       </div>
-      <div className="relative mx-auto -mt-10 max-w-6xl lg:mt-0 lg:flex lg:min-h-[100svh] lg:items-center lg:justify-end">
-        <div className="relative max-w-2xl text-right sm:pr-6 lg:py-16 lg:pr-12">
-          {/* fine gold frame line: top + right */}
-          <span
-            className="pointer-events-none absolute -top-4 right-0 h-[calc(100%+2rem)] w-px bg-[var(--w-line)]"
-            aria-hidden
-          />
-          <span
-            className="pointer-events-none absolute -top-4 right-0 h-px w-2/3 bg-[var(--w-line)]"
-            aria-hidden
-          />
-          <p className="wzo-tag pr-5 sm:pr-0">{s.youAreInvited}</p>
-          <h1 className="w-display wzo-wrap mt-6 pr-5 leading-[0.95] font-light text-[var(--w-text)] sm:pr-0">
-            <span className="block text-[calc(clamp(3rem,11vw,7.2rem)*var(--w-scale))]">
-              {groom}
-            </span>
-            <span className="wzo-head my-2 block text-[calc(clamp(1.5rem,3.6vw,2.2rem)*var(--w-scale))] italic">
+      <div className="relative flex items-start justify-end px-6 pt-6 pb-20 sm:px-10 lg:items-center lg:px-0 lg:pt-0 lg:pr-[12vw] lg:pb-0">
+        <div className="relative w-full max-w-xl pt-2 pr-6 text-right lg:py-20 lg:pr-12">
+          {/* fine gold frame: top rule and right rule */}
+          <span className="pointer-events-none absolute top-0 right-0 h-full w-px bg-[var(--w-line)]" aria-hidden />
+          <span className="pointer-events-none absolute top-0 right-0 h-px w-1/2 bg-[var(--w-line)]" aria-hidden />
+          <p className="wzo-tag pt-6">{s.youAreInvited}</p>
+          <h1 className="w-display wzo-wrap mt-6 leading-[0.92] font-light text-[var(--w-text)]">
+            <span className="block text-[calc(clamp(3rem,10.5vw,7.4rem)*var(--w-scale))]">{groom}</span>
+            <span className="wzo-head my-1 block text-[calc(clamp(1.6rem,3.4vw,2.4rem)*var(--w-scale))] text-[var(--w-accent)] italic">
               &amp;
             </span>
-            <span className="block text-[calc(clamp(3rem,11vw,7.2rem)*var(--w-scale))]">
-              {bride}
-            </span>
+            <span className="block text-[calc(clamp(3rem,10.5vw,7.4rem)*var(--w-scale))]">{bride}</span>
           </h1>
+          <div className="mt-8 ml-auto flex items-center justify-end gap-3" aria-hidden>
+            <span className="h-px w-12 bg-[var(--w-line)]" />
+            <GoldOrchid className="size-5" />
+          </div>
           {p.data.date && (
-            <p className="mt-8 pr-5 sm:pr-0">
-              <span
-                className="w-display wzo-num block text-[calc(clamp(1.4rem,3vw,2rem)*var(--w-scale))]"
-                aria-hidden
-              >
+            <p className="mt-5">
+              <span className="w-display wzo-num block text-[calc(clamp(1.5rem,3vw,2.1rem)*var(--w-scale))]" aria-hidden>
                 {dotDate(p.data.date)}
               </span>
               <span className="sr-only">{longDate(p.data.date, p.locale)}</span>
-              {city && (
-                <span className="w-body w-muted mt-2 block text-sm">
-                  {city}
-                </span>
-              )}
+              {city && <span className="w-body w-muted mt-1 block text-sm">{city}</span>}
             </p>
           )}
-          <p className="w-body w-muted mt-4 ml-auto max-w-sm pr-5 text-sm leading-relaxed sm:pr-0">
-            {p.t.ourWedding}
-          </p>
+          {tr(p.data.welcome, p.locale) && (
+            <p className="w-display w-muted mt-6 ml-auto max-w-sm text-lg leading-relaxed italic">{tr(p.data.welcome, p.locale)}</p>
+          )}
         </div>
       </div>
     </header>
@@ -166,7 +152,10 @@ function Portrait({
   const parents = tr(person.parents, p.locale);
   return (
     <article className="flex min-w-0 flex-col items-center text-center">
-      <div className="w-[min(64vw,260px)] border border-[var(--w-line)] p-2">
+      <div className="relative w-[min(64vw,260px)] border border-[var(--w-line)] p-2">
+        {/* A bloom tucked over the top corner and leaves at the foot, like a pressed specimen */}
+        <SingleBloom className="pointer-events-none absolute -top-9 -right-9 z-10 w-24 rotate-12 overflow-visible md:w-28" />
+        <LeavesRoots className="pointer-events-none absolute -bottom-6 -left-8 z-10 w-24 -scale-x-100 opacity-90" />
         <div className="aspect-[3/4] bg-[var(--w-surface)]">
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element -- storage URLs; optimised at upload time
@@ -357,7 +346,7 @@ function EventCard({ e, p }: { e: WeddingEventData; p: SectionProps }) {
   const tagline = tr(e.tagline, p.locale);
   return (
     <article className="wzo-card relative min-w-0 border-t-2 border-t-[var(--w-accent2)] bg-[var(--w-bg)] px-6 pt-8 pb-8 sm:px-9">
-      <OrchidIcon className="absolute top-6 right-6 size-9" />
+      <SingleBloom className="pointer-events-none absolute -top-8 -right-6 w-20 rotate-[18deg] overflow-visible sm:w-24" />
       {img && (
         <div className="mb-6 aspect-[16/10] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element -- storage URLs; optimised at upload time */}
@@ -427,8 +416,10 @@ export function OrchidTimeline(p: SectionProps) {
     <Section id="timeline" alt>
       <Title label={p.t.programme} title={p.t.events} align="center" />
       <div className="mx-auto mt-16 grid max-w-5xl gap-10 md:grid-cols-2 md:gap-8">
-        {p.data.events.map((e) => (
-          <EventCard key={e.id} e={e} p={p} />
+        {p.data.events.map((e, i, all) => (
+          <div key={e.id} className={cn("min-w-0", all.length % 2 === 1 && i === all.length - 1 && "md:col-span-2 md:mx-auto md:w-[calc(50%-1rem)]")}>
+            <EventCard e={e} p={p} />
+          </div>
         ))}
       </div>
     </Section>
@@ -573,7 +564,7 @@ export function OrchidFooter(p: SectionProps) {
   return (
     <footer className="wzo-pearl wzo-root relative overflow-hidden px-5 pt-20 pb-10 text-center sm:px-8">
       <div className="relative mx-auto max-w-3xl">
-        <Arrangement className="mx-auto w-[min(80vw,340px)]" />
+        <Arrangement className="mx-auto w-[min(92vw,540px)]" />
         <p className="w-display wzo-head mt-8 text-3xl italic">
           {p.t.thankYou}
         </p>
