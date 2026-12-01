@@ -8,12 +8,15 @@ import { blessingPresets, type SiteContentInput } from "@/features/site/schema";
 import { ritualPresets } from "@/features/site/rituals";
 import { Button, Card, inputClass, Notice, textareaClass } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
+import type { PhotoTreatment } from "@/templates/engine/types";
 
 type Lang = "en" | "gu" | "hi";
 type L10n = Partial<Record<Lang, string>>;
 type Photo = { id: string; kind: string; url: string | null };
 const langNames: Record<Lang, string> = { en: "English", gu: "Gujarati", hi: "Hindi" };
 
+
+const treatmentNames: Record<PhotoTreatment, string> = { original: "Original colour", bw: "Black & white", contrast: "High contrast", soft: "Soft monochrome" };
 export function ContentEditor({ weddingId, initial, languages, photos, musicPublicBase }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicPublicBase: string }) {
   const router = useRouter();
   const [c, setC] = useState<SiteContentInput>(initial);
@@ -146,6 +149,16 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
           ) : (
             <>
               <p className="mb-3 text-xs text-black/50">Only selected photos are copied to the public site when you publish.</p>
+              <Labeled label="Photo treatment" hint="How photos are shown (originals are never changed). Templates without a treatment style ignore this.">
+                <select value={c.photo_treatment ?? ""} onChange={(e) => set("photo_treatment", (e.target.value || undefined) as SiteContentInput["photo_treatment"])} className={cn(inputClass, "mb-4 max-w-xs")}>
+                  <option value="">Template default</option>
+                  {Object.entries(treatmentNames).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </Labeled>
               <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                 {photos.map((p) => {
                   const inGallery = c.gallery_upload_ids.includes(p.id);
@@ -164,6 +177,26 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
                           <option value="">Portrait…</option>
                           <option value="groom">Groom portrait</option>
                           <option value="bride">Bride portrait</option>
+                        </select>
+                        <select
+                          value={c.photo_treatments?.[p.id] ?? ""}
+                          onChange={(e) =>
+                            setC((x) => {
+                              const next = { ...(x.photo_treatments ?? {}) };
+                              if (e.target.value) next[p.id] = e.target.value as PhotoTreatment;
+                              else delete next[p.id];
+                              return { ...x, photo_treatments: next };
+                            })
+                          }
+                          className="h-7 w-full rounded border border-black/10 bg-white text-xs"
+                          aria-label="Treatment for this photo"
+                        >
+                          <option value="">Treatment: site</option>
+                          {Object.entries(treatmentNames).map(([k, v]) => (
+                            <option key={k} value={k}>
+                              {v}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </div>

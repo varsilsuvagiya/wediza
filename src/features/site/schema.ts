@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { travelIcons } from "@/templates/engine/types";
+import { photoTreatments, travelIcons } from "@/templates/engine/types";
 
 /** Localized text: each language optional. */
 const l10n = (max: number) =>
@@ -45,6 +45,9 @@ export const siteContentSchema = z.object({
   travel: z.array(z.object({ icon: z.enum(travelIcons), title: l10n(80), text: l10n(500) })).max(6).optional(),
   closing: l10n(400).optional(),
   hashtag: z.string().trim().max(40).regex(/^(#[\p{L}\p{N}_]+)?$/u, "Use one hashtag, e.g. #DhruvKiKavya").optional(),
+  /** Site-wide photo treatment and per-photo overrides (keyed by upload id). Display only. */
+  photo_treatment: z.enum(photoTreatments).optional(),
+  photo_treatments: z.record(uuid, z.enum(photoTreatments)).optional(),
 });
 export type SiteContent = z.output<typeof siteContentSchema>;
 export type SiteContentInput = z.input<typeof siteContentSchema>;

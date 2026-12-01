@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { eventDateParts, longDate, safeUrl, siteStyle, tr } from "../engine/style";
+import { eventDateParts, longDate, photoTreatment, safeUrl, siteStyle, tr } from "../engine/style";
 import type { ResolvedConfig, SiteLocale, WeddingData, WeddingEventData } from "../engine/types";
 import { GaneshMark } from "../sections/shared";
 import { kankotriSizes, kankotriStrings, type KankotriFormat, type KankotriSize } from "./strings";
@@ -16,8 +16,9 @@ import { glasshouseKankotri } from "../sections/glasshouse/kankotri";
 import { lavenderKankotri } from "../sections/lavender/kankotri";
 import { minimalKankotri } from "../sections/minimal/kankotri";
 import { terraKankotri } from "../sections/terra/kankotri";
+import { monoKankotri } from "../sections/mono/kankotri";
 
-const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri];
+const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri, monoKankotri];
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
 const extraStyle = (c: ResolvedConfig) => extraStyles.find((s) => s.match(c));
 
@@ -139,7 +140,7 @@ function buildPages(p: Props, s: S): ReactNode[] {
         <p className="k-accent k-display" style={{ fontSize: "1.2em" }}>{s.title}</p>
         {cover && (
           // eslint-disable-next-line @next/next/no-img-element -- printed by Chromium
-          <img src={cover} alt="" style={{ width: "55%", aspectRatio: "4/5", objectFit: "cover", margin: "1.2em auto 0", display: "block", borderRadius: "40% 40% 0 0", border: "0.4mm solid var(--w-accent)" }} />
+          <img src={cover} alt="" className="k-cover" data-treatment={p.data.photoTreatment ? photoTreatment(p.data, cover, "original") : undefined} style={{ width: "55%", aspectRatio: "4/5", objectFit: "cover", margin: "1.2em auto 0", display: "block", borderRadius: "40% 40% 0 0", border: "0.4mm solid var(--w-accent)" }} />
         )}
         {names}
         {date}

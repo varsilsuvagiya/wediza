@@ -1,7 +1,7 @@
 import {
   Bodoni_Moda, Cinzel, Cormorant_Garamond, Fraunces, Great_Vibes, Hind, Hind_Vadodara, Instrument_Sans, Italiana, Jost, Lora,
   Manrope, Marcellus, Mukta_Vaani, Noto_Serif_Devanagari, Noto_Serif_Gujarati, Pinyon_Script, Playfair_Display, Rozha_One,
-  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa, Prata, Gilda_Display, Libre_Caslon_Display, Rufina, Cormorant_Infant, DM_Sans, Instrument_Serif, Newsreader, Castoro, Noto_Serif_Display, Inter, Young_Serif, Figtree,
+  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa, Prata, Gilda_Display, Libre_Caslon_Display, Rufina, Cormorant_Infant, DM_Sans, Instrument_Serif, Newsreader, Castoro, Noto_Serif_Display, Inter, Young_Serif, Figtree, Antic_Didone, Hanken_Grotesk, IBM_Plex_Mono,
 } from "next/font/google";
 
 /*
@@ -56,7 +56,11 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variabl
 const youngSerif = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--wf-young-serif", preload: false });
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--wf-figtree", preload: false });
 
-const all = [youngSerif, figtree, notoDisplay, inter, castoro, newsreader, instrumentSerif, cormorantInfant, dmSans, gilda, libreCaslon, rufina, prata, gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
+const anticDidone = Antic_Didone({ subsets: ["latin"], weight: "400", variable: "--wf-antic-didone", preload: false });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--wf-hanken-grotesk", preload: false });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--wf-ibm-plex-mono", preload: false });
+
+const all = [anticDidone, hanken, plexMono, youngSerif, figtree, notoDisplay, inter, castoro, newsreader, instrumentSerif, cormorantInfant, dmSans, gilda, libreCaslon, rufina, prata, gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
 
 /** Put on <html> of any layout that renders wedding sites. */
 export const templateFontVariables = all.map((f) => f.variable).join(" ");

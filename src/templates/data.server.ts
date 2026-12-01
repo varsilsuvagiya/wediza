@@ -94,6 +94,17 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     rituals: (site?.rituals ?? []).map((r) => ({ title: r.title, native: r.native || null, text: r.text })),
     travel: site?.travel ?? [],
     closing: site?.closing ?? {},
+    photoTreatment:
+      site?.photo_treatment || site?.photo_treatments
+        ? {
+            default: site.photo_treatment ?? "original",
+            byUrl: Object.fromEntries(
+              Object.entries(site.photo_treatments ?? {})
+                .map(([id, t]) => [photoUrl(id), t] as const)
+                .filter(([u]) => !!u),
+            ),
+          }
+        : undefined,
   };
 }
 

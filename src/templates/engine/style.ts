@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { FontKey, L10n, ResolvedConfig, SiteLocale } from "./types";
+import type { FontKey, L10n, PhotoTreatment, ResolvedConfig, SiteLocale, WeddingData } from "./types";
 
 const v = (k: FontKey) => `var(--wf-${k})`;
 
@@ -53,6 +53,13 @@ export function eventDateParts(iso: string | null, locale: SiteLocale) {
     date: new Intl.DateTimeFormat(`${locale}-IN`, { ...opt, day: "numeric", month: "long", year: "numeric" }).format(d),
     time: new Intl.DateTimeFormat(`${locale}-IN`, { ...opt, hour: "numeric", minute: "2-digit" }).format(d),
   };
+}
+
+/** Effective display treatment for one photo (per-photo override, else the site default, else `fallback`). */
+export function photoTreatment(data: Pick<WeddingData, "photoTreatment">, url: string | null | undefined, fallback: PhotoTreatment): PhotoTreatment {
+  const t = data.photoTreatment;
+  if (!t) return fallback;
+  return (url && t.byUrl[url]) || t.default;
 }
 
 /** Only https URLs are rendered as links/images. Everything else is dropped. */

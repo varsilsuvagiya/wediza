@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "mono": {
+        "name": "Monochrome Love",
+        "style": "Cinematic black & white",
+        "tagline": "A love story told like a black-and-white film: a title-sequence opening, a film-strip story, a contact-sheet gallery and dramatic light.",
+        "suits": "Modern, urban and photography-led weddings"
+      },
       "terra": {
         "name": "Terra Modern",
         "style": "Architectural organic",
