@@ -1,0 +1,195 @@
+/* Terra Modern styles. Owned by this template folder; imported from globals.css. */
+
+.wzt-root {
+  --w-line-strong: #cfb796;
+  --w-bronze: #a98260;
+  /* Terracotta deep enough for small text on cream/limestone (≥ 4.5:1); #B76549 is for large type and fills. */
+  --w-terra-ink: #9a4f37;
+}
+.wzt-plaster {
+  background-color: var(--w-bg);
+  color: var(--w-text);
+}
+.wzt-limestone {
+  background-color: var(--w-surface);
+  color: var(--w-text);
+}
+/* Solid terracotta block with cream type (cream on #A0553B ≈ 5:1). */
+.wzt-terracotta {
+  background-color: #a0553b;
+  color: #f7f1e7;
+  --w-muted: #f3e7d8;
+}
+.wzt-stone {
+  background-color: var(--w-surface);
+}
+.wzt-clay {
+  background-color: color-mix(in oklab, #d38e70 40%, #f7f1e7);
+}
+.wzt-linen {
+  background-color: #faf5ec;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(72 53 44 / 0.025) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(72 53 44 / 0.02) 0 1px,
+      transparent 1px 4px
+    );
+}
+.wzt-plate {
+  background-color: var(--w-bg);
+}
+/* Fine plaster grain over every surface. */
+.wzt-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.9;
+}
+/* Sunlight from the upper left: a soft diagonal beam with the shade beside it. */
+.wzt-sun {
+  background:
+    linear-gradient(
+      118deg,
+      transparent 18%,
+      rgb(255 244 222 / 0.55) 34%,
+      rgb(255 244 222 / 0.1) 48%,
+      transparent 56%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 56%,
+      rgb(72 53 44 / 0.06) 66%,
+      transparent 86%
+    );
+  mix-blend-mode: soft-light;
+}
+
+.wzt-meta {
+  font-family: var(--w-font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--w-muted);
+}
+.wzt-meta:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+.wzt-meta:is(:lang(gu), :lang(hi)) {
+  font-size: 0.85rem;
+}
+.wzt-btn {
+  font-family: var(--w-font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.wzt-btn:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+.wzt-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.wzt-break {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+:is(:lang(gu), :lang(hi)) .w-display.wzt-break,
+.w-display.wzt-break:is(:lang(gu), :lang(hi)) {
+  line-height: 1.3;
+}
+.wzt-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 85%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s ease;
+}
+.wzt-link:hover {
+  background-size: 0% 1px;
+}
+.wzt-tile {
+  background-color: #d9c2a0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The beam drifts slowly across the plaster, as the sun moves. */
+  .wzt-sun {
+    animation: wzt-sun 18s ease-in-out infinite alternate;
+  }
+  @keyframes wzt-sun {
+    from {
+      transform: translateX(-12%);
+    }
+    to {
+      transform: translateX(12%);
+    }
+  }
+  .wzt-tick {
+    animation: wzt-tick 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes wzt-tick {
+    from {
+      transform: translateY(40%);
+      opacity: 0;
+    }
+  }
+  .wzt-fade {
+    animation: wzt-fade 0.45s ease-out;
+  }
+  @keyframes wzt-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Arch windows rise out of the wall as they scroll in. */
+    .wzt-reveal {
+      animation: wzt-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes wzt-rise {
+      from {
+        clip-path: inset(18% 0 0 0);
+        transform: translateY(24px);
+      }
+    }
+    /* Event panels slide in a little, like walking past an arcade. */
+    .wzt-reveal-x {
+      animation: wzt-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    .wzt-reveal-x:nth-child(even) {
+      animation-name: wzt-slide-r;
+    }
+    @keyframes wzt-slide {
+      from {
+        transform: translateX(-28px);
+        opacity: 0.4;
+      }
+    }
+    @keyframes wzt-slide-r {
+      from {
+        transform: translateX(28px);
+        opacity: 0.4;
+      }
+    }
+    /* Final page: the golden light deepens as it comes into view. */
+    .wzt-dusk {
+      animation: wzt-dusk linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes wzt-dusk {
+      from {
+        filter: saturate(0.7) brightness(1.1);
+      }
+    }
+  }
+}

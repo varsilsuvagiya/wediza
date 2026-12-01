@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "terra": {
+        "name": "Terra Modern",
+        "style": "Architectural organic",
+        "tagline": "A sunlit sandstone arch, terracotta and limestone surfaces and slow-moving shadows: an architectural editorial for modern couples.",
+        "suits": "Modern, destination and design-led weddings"
+      },
       "minimal": {
         "name": "The Minimal Edit",
         "style": "Swiss editorial",

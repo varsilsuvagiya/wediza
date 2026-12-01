@@ -17,6 +17,7 @@ import { PeonyIntro } from "./peony/intro";
 import { GlasshouseIntro } from "./glasshouse/intro";
 import { LavenderIntro } from "./lavender/intro";
 import { MinimalIntro } from "./minimal/intro";
+import { TerraIntro } from "./terra/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -29,6 +30,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   glassdoors: GlasshouseIntro,
   nightfall: LavenderIntro,
   typeset: MinimalIntro,
+  sunarch: TerraIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";

@@ -9,6 +9,7 @@
 @import "../templates/sections/glasshouse/glasshouse.css";
 @import "../templates/sections/lavender/lavender.css";
 @import "../templates/sections/minimal/minimal.css";
+@import "../templates/sections/terra/terra.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
