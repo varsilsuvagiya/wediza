@@ -1,1 +1,33 @@
 /* Midnight Royale styles. Owned by this template folder; imported from globals.css. */
+
+@keyframes wzm-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+@keyframes wzm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes wzm-spin { to { transform: rotate(360deg); } }
+@keyframes wzm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wzm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wzm-twinkle { animation: wzm-twinkle 5s ease-in-out infinite; }
+  .wzm-float { animation: wzm-float 7s ease-in-out infinite; }
+  .wzm-spin { animation: wzm-spin 240s linear infinite; }
+  .wzm-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wzm-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+  .wzm-fade { animation: wzm-fade 0.4s ease-out both; }
+}
+
+/* Gallery frames: small rings at the four corners. */
+.wzm-frame::before,
+.wzm-frame::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--w-accent);
+  border-radius: 999px;
+  background: var(--w-bg);
+}
+.wzm-frame::before { top: -5px; left: -5px; }
+.wzm-frame::after { right: -5px; bottom: -5px; }
+
+/* Visible focus on the dark grounds. */
+.wzm-focus:focus-visible,
+.wzm-frame:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 3px; }
