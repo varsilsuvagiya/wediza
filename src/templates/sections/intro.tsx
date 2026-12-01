@@ -6,11 +6,24 @@ import type { Motion } from "../engine/types";
 import { StorybookScene } from "./storybook-scene";
 import { Loom } from "./patola/loom";
 import { ArchIntro } from "./emerald/arch-intro";
+import type { SiteLocale } from "../engine/types";
+import type { TemplateIntroProps } from "./extension";
+import { MidnightIntro } from "./midnight/intro";
+import { IvoryIntro } from "./ivory/intro";
+import { VelvetIntro } from "./velvet/intro";
+
+/** Openings owned by self-contained template folders. */
+const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
+  celestial: MidnightIntro,
+  card: IvoryIntro,
+  velvetbox: VelvetIntro,
+};
 
 export const OPEN_EVENT = "wediza:open";
 
 type Props = {
   kind: Motion["intro"];
+  locale?: SiteLocale;
   groom: string;
   bride: string;
   date: string;
@@ -29,7 +42,7 @@ const ease = [0.65, 0, 0.35, 1] as const;
  * - Reduced-motion users get a simple fade instead of the full animation.
  * - The tap dispatches OPEN_EVENT so the music player can start (a genuine user gesture).
  */
-export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow }: Props) {
+export function Intro({ kind, locale = "en", groom, bride, date, label, storageKey, alwaysShow }: Props) {
   const reduce = useReducedMotion();
   const [state, setState] = useState<"closed" | "opening" | "done">("closed");
 
@@ -53,7 +66,7 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind in templateIntros ? 900 : 1900);
   };
 
   const opening = state === "opening";
@@ -86,11 +99,15 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
             {kind === "title" && <div className="absolute inset-0 bg-black" />}
             {kind === "seal" && <Seal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} hint={label.tapSeal ?? label.open} onOpen={open} scene />}
             {kind === "invite" && <InviteThenSeal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
+            {(() => {
+              const T = templateIntros[kind];
+              return T ? <T opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} locale={locale} onOpen={open} /> : null;
+            })()}
             {kind === "arch" && <ArchIntro opening={opening} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {kind === "loom" && <Loom opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} topLine={label.youAreInvited} hint={label.tapUnfold ?? label.open} onOpen={open} />}
 
             {/* Title + button sit above the artwork and fade as it opens. */}
-            {kind !== "seal" && kind !== "invite" && kind !== "loom" && kind !== "arch" && (
+            {kind !== "seal" && kind !== "invite" && kind !== "loom" && kind !== "arch" && !(kind in templateIntros) && (
             <motion.div
               className={`absolute inset-0 flex flex-col items-center px-6 text-center ${kind === "envelope" ? "justify-end pb-[5vh]" : "justify-center"}`}
               animate={opening ? { opacity: 0, scale: reduce ? 1 : 1.04 } : { opacity: 1, scale: 1 }}

@@ -14,6 +14,9 @@ import { DressCode, Rituals, Travel } from "../sections/extras";
 import { ToranCountdown, ToranFooter, ToranGallery, ToranHero, ToranInvitation, ToranStory, ToranTimeline } from "../sections/toran";
 import { PatolaCountdown, PatolaCouple, PatolaFooter, PatolaGallery, PatolaHero, PatolaInvitation, PatolaTimeline, PatolaVenue } from "../sections/patola/sections";
 import { EmeraldCouple, EmeraldFooter, EmeraldGallery, EmeraldHero, EmeraldInvitation, EmeraldStory, EmeraldTimeline, EmeraldVenue } from "../sections/emerald/sections";
+import { midnightSections } from "../sections/midnight/registry";
+import { ivorySections } from "../sections/ivory/registry";
+import { velvetSections } from "../sections/velvet/registry";
 import { SiteNav } from "../sections/site-nav";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
@@ -77,6 +80,9 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
   emerald: { sections: emeraldRegistry, fallback: "shwet" },
+  midnight: { sections: midnightSections, fallback: "noor" },
+  ivory: { sections: ivorySections, fallback: "shwet" },
+  velvet: { sections: velvetSections, fallback: "shwet" },
 };
 
 function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentType<SectionProps>; base: BaseVariant } {
@@ -103,6 +109,7 @@ export function WeddingSite({ config, data, locale, mode, live }: { config: Reso
       {config.motion.intro !== "none" && (
         <Intro
           kind={config.motion.intro}
+          locale={locale}
           groom={tr(data.groom.name, locale)}
           bride={tr(data.bride.name, locale)}
           date={longDate(data.date, locale)}

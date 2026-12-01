@@ -1,3 +1,6 @@
+import { midnightMeta, midnightTheme } from "../sections/midnight/theme";
+import { ivoryMeta, ivoryTheme } from "../sections/ivory/theme";
+import { velvetMeta, velvetTheme } from "../sections/velvet/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -138,6 +141,11 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
     ],
   },
 
+  // Royal & Luxury collection: configs live in their template folders.
+  midnight: midnightTheme,
+  ivory: ivoryTheme,
+  velvet: velvetTheme,
+
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
     palette: { bg: "#0d0f14", surface: "#161a22", text: "#ece0c8", muted: "#9f927a", accent: "#c9ab76", accent2: "#5f6b84", line: "#2c313d" },
@@ -159,6 +167,9 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   toran: { name: "Toran", style: "Marigold Heritage" },
   patola: { name: "Patola", style: "Woven Heritage" },
   emerald: { name: "Emerald Mahal", style: "Royal & Luxury" },
+  midnight: midnightMeta,
+  ivory: ivoryMeta,
+  velvet: velvetMeta,
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

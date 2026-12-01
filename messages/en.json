@@ -170,6 +170,24 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "velvet": {
+        "name": "Velvet Maharaja",
+        "style": "Heirloom royal",
+        "tagline": "An heirloom velvet box opens to reveal the invitation: burgundy velvet, parchment and engraved gold, with cameo portraits.",
+        "suits": "Traditional royal and heritage weddings"
+      },
+      "ivory": {
+        "name": "Ivory Dynasty",
+        "style": "Editorial royal",
+        "tagline": "Cotton paper, embossed borders and fine gold foil: a folding card opens onto an editorial invitation with names set like a magazine cover.",
+        "suits": "Modern couples who love quiet luxury"
+      },
+      "midnight": {
+        "name": "Midnight Royale",
+        "style": "Celestial royal",
+        "tagline": "Stars gather and gold astrolabe rings draw around your names: moon phases, constellations and a night-sky Kankotri.",
+        "suits": "Evening, destination and black-tie weddings"
+      },
       "emerald": {
         "name": "Emerald Mahal",
         "style": "Royal & luxury",

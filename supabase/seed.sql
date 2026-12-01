@@ -46,6 +46,9 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('midnight', 'Midnight Royale', 'Midnight Royale (royal-003): celestial night sky, astrolabe gold rings, moon phases and constellations, champagne gold on navy.', 599900, 'draft', 0),
+  ('ivory', 'Ivory Dynasty', 'Ivory Dynasty (royal-004): cotton paper, embossed borders and fine gold foil, editorial asymmetric layouts, folding card opening.', 599900, 'draft', 0),
+  ('velvet', 'Velvet Maharaja', 'Velvet Maharaja (royal-005): heirloom velvet box opening, burgundy velvet and parchment, engraved gold linework, cameo portraits.', 599900, 'draft', 0),
   ('emerald', 'Emerald Mahal', 'Emerald Mahal (royal-002): Mughal arched doors opening, ivory marble with emerald and gold inlay, arched portraits, events in a royal garden grid.', 599900, 'draft', 0),
   ('patola', 'Patola', 'Woven heritage: loom opening, Patola border bands, names in an ikat diamond, silk-swatch functions on a thread, diamond photo lattice and tassels.', 499900, 'draft', 0),
   ('toran', 'Toran', 'Marigold heritage: invite-and-seal opening, monogram wreath, story thread, rich event cards and rituals explained.', 499900, 'draft', 0),
@@ -59,6 +62,9 @@ on conflict (key) do update set name = excluded.name, description = excluded.des
 
 insert into public.template_category_links (template_id, category_id)
 select t.id, c.id from public.templates t join public.template_categories c on (t.key, c.slug) in (
+  ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
+  ('ivory', 'royal'), ('ivory', 'luxury'), ('ivory', 'wedding'),
+  ('velvet', 'royal'), ('velvet', 'luxury'), ('velvet', 'wedding'),
   ('emerald', 'royal'), ('emerald', 'luxury'), ('emerald', 'hindu'), ('emerald', 'wedding'),
   ('patola', 'traditional'), ('patola', 'gujarati'), ('patola', 'hindu'), ('patola', 'wedding'),
   ('toran', 'traditional'), ('toran', 'gujarati'), ('toran', 'hindu'), ('toran', 'wedding'),
