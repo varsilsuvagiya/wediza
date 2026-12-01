@@ -1,1 +1,174 @@
 /* Blush Bloom styles. Owned by this template folder; imported from globals.css. */
+
+/* Mood backgrounds. Rosewood text stays AA on cream, blush and sage tints. */
+.wzp-cream {
+  background-color: var(--w-bg);
+}
+.wzp-blush {
+  background-color: color-mix(in oklab, var(--w-accent) 13%, var(--w-bg));
+}
+.wzp-sage {
+  background-color: color-mix(in oklab, var(--w-accent2) 16%, var(--w-bg));
+}
+/* Deep evening mauve (≈ #432A36) with cream text (> 11:1). */
+.wzp-night {
+  --wzp-night: color-mix(in oklab, var(--w-text) 62%, #000);
+  background-color: var(--wzp-night);
+  background-image: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    color-mix(in oklab, var(--w-text) 80%, #000),
+    transparent 75%
+  );
+  color: var(--w-bg);
+  --w-muted: color-mix(in oklab, var(--w-bg) 78%, var(--wzp-night));
+}
+.wzp-night .wzp-soft {
+  color: var(--w-muted);
+}
+
+/* Hero: warm radial glow (cream → blush → peach) with bokeh. */
+.wzp-hero {
+  background-color: var(--w-bg);
+  background-image:
+    radial-gradient(
+      ellipse 55% 60% at 72% 42%,
+      color-mix(in oklab, var(--w-accent) 26%, var(--w-bg)),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 20% 85%,
+      color-mix(in oklab, #f4c6a5 35%, var(--w-bg)),
+      transparent 70%
+    );
+}
+.wzp-bokeh {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 0.75),
+    rgb(242 196 206 / 0.25) 60%,
+    transparent 70%
+  );
+  filter: blur(6px);
+}
+
+.wzp-drop {
+  filter: drop-shadow(0 28px 34px rgb(117 73 87 / 0.22));
+}
+.wzp-night .wzp-drop {
+  filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.45));
+}
+.wzp-blur {
+  filter: blur(7px);
+}
+.wzp-arch {
+  border-radius: 999px 999px 1.5rem 1.5rem;
+}
+
+.wzp-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.wzp-numeral,
+.wzp-amp {
+  color: color-mix(in oklab, var(--w-accent) 55%, var(--w-text));
+}
+.wzp-night .wzp-numeral,
+.wzp-night .wzp-amp {
+  color: var(--w-line);
+}
+
+/* Small labels: muted rosewood (AA); letter-spacing only for Latin. */
+.wzp-tag {
+  font-family: var(--w-font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--w-muted);
+}
+.wzp-tag:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+.wzp-wrap {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.wzp-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--w-line);
+  text-underline-offset: 0.3em;
+}
+.wzp-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.wzp-root a:focus-visible,
+.wzp-root button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.wzp-ring {
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wzp-drift {
+    animation: wzp-drift 14s ease-in-out infinite alternate;
+  }
+  .wzp-drift-2 {
+    animation-duration: 18s;
+    animation-delay: -6s;
+  }
+  .wzp-drift-3 {
+    animation-duration: 16s;
+    animation-delay: -3s;
+  }
+  @keyframes wzp-drift {
+    from {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate(-40px, 70px) rotate(70deg);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Light parallax on the hero bloom as the header scrolls away. */
+    .wzp-parallax {
+      animation: wzp-parallax linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes wzp-parallax {
+      to {
+        transform: translateY(14%) scale(1.04);
+      }
+    }
+    /* Final bloom grows as it scrolls into view. */
+    .wzp-grow {
+      animation: wzp-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    @keyframes wzp-grow {
+      from {
+        transform: scale(0.6);
+        opacity: 0.4;
+      }
+      to {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzp-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
