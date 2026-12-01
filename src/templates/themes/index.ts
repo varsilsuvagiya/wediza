@@ -1,6 +1,7 @@
 import { midnightMeta, midnightTheme } from "../sections/midnight/theme";
 import { ivoryMeta, ivoryTheme } from "../sections/ivory/theme";
 import { velvetMeta, velvetTheme } from "../sections/velvet/theme";
+import { roseMeta, roseTheme } from "../sections/rose/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -145,6 +146,8 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
   midnight: midnightTheme,
   ivory: ivoryTheme,
   velvet: velvetTheme,
+  // Floral & Romantic collection.
+  rose: roseTheme,
 
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
@@ -170,6 +173,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   midnight: midnightMeta,
   ivory: ivoryMeta,
   velvet: velvetMeta,
+  rose: roseMeta,
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

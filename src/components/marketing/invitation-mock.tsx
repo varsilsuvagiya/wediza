@@ -5,8 +5,9 @@ import { ArchOutline, archStyle, EmeraldSeal, Jaali } from "@/templates/sections
 import { MidnightMock } from "@/templates/sections/midnight/mock";
 import { IvoryMock } from "@/templates/sections/ivory/mock";
 import { VelvetMock } from "@/templates/sections/velvet/mock";
+import { RoseMock } from "@/templates/sections/rose/mock";
 
-export const designKeys = ["velvet", "ivory", "midnight", "emerald", "patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export const designKeys = ["rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
@@ -14,7 +15,7 @@ export type DesignKey = (typeof designKeys)[number];
  * Sample couples and dates are illustrative. The real renderer (template engine) arrives in Phase 6.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
+  const Comp = { rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
   return (
     <div role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}

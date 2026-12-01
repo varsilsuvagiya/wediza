@@ -3,6 +3,7 @@
 @import "../templates/sections/midnight/midnight.css";
 @import "../templates/sections/ivory/ivory.css";
 @import "../templates/sections/velvet/velvet.css";
+@import "../templates/sections/rose/rose.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

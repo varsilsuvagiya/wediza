@@ -11,12 +11,14 @@ import type { TemplateIntroProps } from "./extension";
 import { MidnightIntro } from "./midnight/intro";
 import { IvoryIntro } from "./ivory/intro";
 import { VelvetIntro } from "./velvet/intro";
+import { RoseIntro } from "./rose/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
   celestial: MidnightIntro,
   card: IvoryIntro,
   velvetbox: VelvetIntro,
+  roseenvelope: RoseIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";

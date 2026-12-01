@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "rose": {
+        "name": "Rose Garden",
+        "style": "Floral & romantic",
+        "tagline": "A rose-sealed envelope opens onto watercolour roses on warm ivory: your love story on a climbing vine and every function on a garden card.",
+        "suits": "Garden, day and romantic pastel weddings"
+      },
       "velvet": {
         "name": "Velvet Maharaja",
         "style": "Heirloom royal",
