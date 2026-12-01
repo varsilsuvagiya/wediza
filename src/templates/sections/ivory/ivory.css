@@ -1,1 +1,78 @@
 /* Ivory Dynasty styles. Owned by this template folder; imported from globals.css. */
+
+/* Cotton-paper grain: a faint SVG noise tile over the page colour. */
+.wzi-paper {
+  background-color: var(--w-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.33 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wzi-cream { background-color: var(--w-accent2); }
+
+/* Blind emboss: a raised border made from light and shadow only. */
+.wzi-emboss-frame { position: relative; }
+.wzi-emboss-frame::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  box-shadow:
+    inset 1px 1px 0 rgb(116 105 92 / 0.16),
+    inset -1px -1px 0 rgb(255 255 255 / 0.95),
+    1px 1px 0 rgb(255 255 255 / 0.95),
+    -1px -1px 0 rgb(116 105 92 / 0.12);
+}
+.wzi-card-shadow { box-shadow: 0 1px 2px rgb(41 39 34 / 0.06), 0 18px 40px -18px rgb(41 39 34 / 0.28); }
+
+.wzi-emboss-seal {
+  border-radius: 999px 999px 0.4rem 0.4rem;
+  background: var(--w-surface);
+  box-shadow:
+    inset 2px 2px 3px rgb(116 105 92 / 0.16),
+    inset -2px -2px 3px rgb(255 255 255 / 1),
+    0 0 0 1px color-mix(in oklab, var(--w-line) 55%, transparent);
+}
+.wzi-emboss-text {
+  color: var(--w-surface);
+  text-shadow: -1px -1px 0 rgb(116 105 92 / 0.35), 1px 1px 0 rgb(255 255 255 / 1);
+}
+
+/* Gold foil hairline. */
+.wzi-foil {
+  background: linear-gradient(90deg, transparent, var(--w-line) 18%, color-mix(in oklab, var(--w-line) 55%, #fff) 50%, var(--w-line) 82%, transparent);
+}
+
+/* Giant outlined numerals (decorative). */
+.wzi-outline-num {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--w-line);
+  font-variant-numeric: lining-nums;
+  line-height: 0.85;
+}
+
+/* Thin numerals (dates, countdown). */
+.wzi-thin { font-weight: 300; font-variant-numeric: tabular-nums lining-nums; }
+
+/* Small tracked Latin labels; never letter-space Gujarati or Devanagari. */
+.wzi-tag { font-size: 0.7rem; color: var(--w-accent-strong); font-family: var(--w-font-body); font-weight: 600; }
+.wzi-tag:lang(en) { text-transform: uppercase; letter-spacing: 0.24em; }
+
+.wzi-link { color: var(--w-text); text-decoration: underline; text-decoration-color: var(--w-line); text-underline-offset: 0.3em; }
+.wzi-link:hover { text-decoration-color: var(--w-text); }
+
+.wzi-root a:focus-visible,
+.wzi-root button:focus-visible,
+.wzi-intro a:focus-visible,
+.wzi-intro button:focus-visible {
+  outline: 2px solid var(--w-text);
+  outline-offset: 3px;
+}
+
+/* Opening card: the front flap hinges back like a two-panel invitation. */
+.wzi-stage { perspective: 1600px; }
+.wzi-flap { transform-origin: left center; backface-visibility: hidden; }
+
+/* Kankotri programme numbering (counter is reset by the frame drawn before each page's content). */
+.wzi-k-num::before { counter-increment: wzi-ev; content: counter(wzi-ev, decimal-leading-zero); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wzi-root *, .wzi-intro * { transition: none !important; animation: none !important; }
+}
