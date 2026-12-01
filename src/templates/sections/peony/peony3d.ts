@@ -60,7 +60,7 @@ function petalGeometry(length: number, width: number, cup: number, seed: number,
       const u = (i / segU) * 2 - 1;
       const x = u * w;
       // Lengthwise: the petal curls slightly back near its tip.
-      let y = v * length;
+      const y = v * length;
       let z = -0.18 * length * Math.pow(v, 2.2);
       // Cup across the width (deeper mid-petal), plus ruffled edges near the tip.
       z += cup * width * 0.32 * (u * u) * Math.sin(Math.PI * Math.min(1, v * 1.15));

@@ -31,9 +31,12 @@ export function PeonyCanvas({ mode, play = true, complete = false, duration = 26
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const state = useRef({ play, complete, start: 0, bloomed: false, onBloomed });
-  state.current.play = play;
-  state.current.complete = complete;
-  state.current.onBloomed = onBloomed;
+  // Keep the animation loop's view of the props current without re-creating the scene.
+  useEffect(() => {
+    state.current.play = play;
+    state.current.complete = complete;
+    state.current.onBloomed = onBloomed;
+  }, [play, complete, onBloomed]);
 
   useEffect(() => {
     const el = host.current;
