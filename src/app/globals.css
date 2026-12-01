@@ -5,6 +5,7 @@
 @import "../templates/sections/velvet/velvet.css";
 @import "../templates/sections/rose/rose.css";
 @import "../templates/sections/orchid/orchid.css";
+@import "../templates/sections/peony/peony.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

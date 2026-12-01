@@ -3,6 +3,7 @@ import { ivoryMeta, ivoryTheme } from "../sections/ivory/theme";
 import { velvetMeta, velvetTheme } from "../sections/velvet/theme";
 import { roseMeta, roseTheme } from "../sections/rose/theme";
 import { orchidMeta, orchidTheme } from "../sections/orchid/theme";
+import { peonyMeta, peonyTheme } from "../sections/peony/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -150,6 +151,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
   // Floral & Romantic collection.
   rose: roseTheme,
   orchid: orchidTheme,
+  peony: peonyTheme,
 
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
@@ -177,6 +179,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   velvet: velvetMeta,
   rose: roseMeta,
   orchid: orchidMeta,
+  peony: peonyMeta,
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

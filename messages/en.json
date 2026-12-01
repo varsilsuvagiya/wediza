@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "peony": {
+        "name": "Blush Bloom",
+        "style": "Cinematic floral",
+        "tagline": "A giant 3D peony blooms open to reveal your invitation: a golden-hour peony garden, your love story in chapters and a final bloom.",
+        "suits": "Couples who want an unforgettable, cinematic invitation"
+      },
       "orchid": {
         "name": "Orchid Elegance",
         "style": "Floral & romantic",

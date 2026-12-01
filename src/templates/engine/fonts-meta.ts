@@ -7,7 +7,7 @@ export const fontLabels: Record<FontKey, string> = {
   instrument: "Instrument Sans", jost: "Jost", manrope: "Manrope", lora: "Lora",
   "noto-serif-gujarati": "Noto Serif Gujarati", "mukta-vaani": "Mukta Vaani", "hind-vadodara": "Hind Vadodara",
   "noto-serif-devanagari": "Noto Serif Devanagari", "tiro-devanagari": "Tiro Devanagari", hind: "Hind", yatra: "Yatra One",
-  gloock: "Gloock", prata: "Prata", gilda: "Gilda Display", "libre-caslon-display": "Libre Caslon Display", rufina: "Rufina", "cormorant-infant": "Cormorant Infant", "dm-sans": "DM Sans", rasa: "Rasa (Latin + Gujarati)",
+  gloock: "Gloock", prata: "Prata", gilda: "Gilda Display", "libre-caslon-display": "Libre Caslon Display", rufina: "Rufina", "cormorant-infant": "Cormorant Infant", "dm-sans": "DM Sans", "instrument-serif": "Instrument Serif", rasa: "Rasa (Latin + Gujarati)",
 };
 
 export const fontScripts: Record<FontKey, "latin" | "gu" | "hi"> = {
@@ -15,7 +15,7 @@ export const fontScripts: Record<FontKey, "latin" | "gu" | "hi"> = {
   rozha: "latin", "great-vibes": "latin", pinyon: "latin", instrument: "latin", jost: "latin", manrope: "latin", lora: "latin",
   "noto-serif-gujarati": "gu", "mukta-vaani": "gu", "hind-vadodara": "gu",
   "noto-serif-devanagari": "hi", "tiro-devanagari": "hi", hind: "hi", yatra: "hi",
-  gloock: "latin", prata: "latin", gilda: "latin", "libre-caslon-display": "latin", rufina: "latin", "cormorant-infant": "latin", "dm-sans": "latin", rasa: "latin",
+  gloock: "latin", prata: "latin", gilda: "latin", "libre-caslon-display": "latin", rufina: "latin", "cormorant-infant": "latin", "dm-sans": "latin", "instrument-serif": "latin", rasa: "latin",
 };
 
 /** Fonts that also cover another script (offered in that script's picker too). */
