@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const fakeToken = "x".repeat(43);
 
 test.describe("public pages", () => {
-  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/mahal", "/demo/toran", "/demo/patola", "/demo/patola?lang=hi", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/print/kankotri/demo?theme=patola&lang=gu&format=booklet", "/sitemap.xml", "/robots.txt"]) {
+  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/mahal", "/demo/toran", "/demo/patola", "/demo/patola?lang=hi", "/demo/emerald", "/demo/emerald?lang=gu", "/print/kankotri/demo?theme=emerald&lang=gu", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/print/kankotri/demo?theme=patola&lang=gu&format=booklet", "/sitemap.xml", "/robots.txt"]) {
     test(`${path} renders`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -85,7 +85,7 @@ test.describe("security", () => {
 });
 
 test.describe("accessibility (WCAG 2 AA, serious/critical)", () => {
-  for (const path of ["/", "/gu", "/pricing", "/demo/kesariya?lang=gu", "/demo/gulbahar", "/demo/noor?lang=hi", "/demo/patola", "/demo/patola?lang=gu", "/admin/login"]) {
+  for (const path of ["/", "/gu", "/pricing", "/demo/kesariya?lang=gu", "/demo/gulbahar", "/demo/noor?lang=hi", "/demo/patola", "/demo/patola?lang=gu", "/demo/emerald", "/demo/emerald?lang=hi", "/admin/login"]) {
     test(path, async ({ page }) => {
       await page.goto(path);
       // Decorative invitation miniatures (role="img") are artwork; the intro overlay is a dialog over the page.
@@ -133,5 +133,16 @@ test("Patola: the loom unfolds into the woven site; Kankotri uses the Patola sty
   await expect(page.locator(".k-page")).toHaveCount(2);
   // Border bands (vector) frame each page; programme rows carry function motifs.
   await expect(page.locator(".k-page").first().locator("svg use").first()).toBeAttached();
+  await expect(page.locator(".k-events tr").first().locator("td").first().locator("svg")).toBeAttached();
+});
+
+test("Emerald Mahal: arch opening continues into the site; Kankotri uses the Emerald style", async ({ page }) => {
+  await page.goto("/demo/emerald");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.locator(".w-intro")).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Dhruv");
+  await expect(page.getByRole("heading", { name: "Celebrations" })).toBeAttached();
+  await page.goto("/print/kankotri/demo?theme=emerald&lang=gu");
+  await expect(page.locator(".k-page")).toHaveCount(2);
   await expect(page.locator(".k-events tr").first().locator("td").first().locator("svg")).toBeAttached();
 });

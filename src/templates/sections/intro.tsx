@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Motion } from "../engine/types";
 import { StorybookScene } from "./storybook-scene";
 import { Loom } from "./patola/loom";
+import { ArchIntro } from "./emerald/arch-intro";
 
 export const OPEN_EVENT = "wediza:open";
 
@@ -13,7 +14,7 @@ type Props = {
   groom: string;
   bride: string;
   date: string;
-  label: { open: string; and: string; tapSeal?: string; tapInvite?: string; youAreInvited?: string; tapUnfold?: string };
+  label: { open: string; and: string; tapSeal?: string; tapInvite?: string; youAreInvited?: string; tapUnfold?: string; enter?: string; skip?: string };
   /** Unique per site; the intro plays once per browser session. */
   storageKey: string;
   /** Previews always replay. */
@@ -52,7 +53,7 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : 1900);
   };
 
   const opening = state === "opening";
@@ -85,10 +86,11 @@ export function Intro({ kind, groom, bride, date, label, storageKey, alwaysShow 
             {kind === "title" && <div className="absolute inset-0 bg-black" />}
             {kind === "seal" && <Seal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} hint={label.tapSeal ?? label.open} onOpen={open} scene />}
             {kind === "invite" && <InviteThenSeal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
+            {kind === "arch" && <ArchIntro opening={opening} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {kind === "loom" && <Loom opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} topLine={label.youAreInvited} hint={label.tapUnfold ?? label.open} onOpen={open} />}
 
             {/* Title + button sit above the artwork and fade as it opens. */}
-            {kind !== "seal" && kind !== "invite" && kind !== "loom" && (
+            {kind !== "seal" && kind !== "invite" && kind !== "loom" && kind !== "arch" && (
             <motion.div
               className={`absolute inset-0 flex flex-col items-center px-6 text-center ${kind === "envelope" ? "justify-end pb-[5vh]" : "justify-center"}`}
               animate={opening ? { opacity: 0, scale: reduce ? 1 : 1.04 } : { opacity: 1, scale: 1 }}

@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "emerald": {
+        "name": "Emerald Mahal",
+        "style": "Royal & luxury",
+        "tagline": "Carved palace doors open onto ivory marble inlaid with emerald and gold: arched portraits, events in a royal garden and a matching Kankotri.",
+        "suits": "Royal, destination and black-tie Indian weddings"
+      },
       "patola": {
         "name": "Patola",
         "style": "Woven heritage",

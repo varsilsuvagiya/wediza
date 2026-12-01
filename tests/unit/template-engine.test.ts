@@ -4,6 +4,7 @@ import { normalizeSections, resolveConfig } from "@/templates/engine/resolve";
 import { overridesSchema, sectionKeys, templateConfigSchema, themeKeys } from "@/templates/engine/types";
 import { builtInThemes } from "@/templates/themes";
 import { isPatola } from "@/templates/kankotri/patola";
+import { isEmerald } from "@/templates/kankotri/emerald";
 
 const lookup = (k: (typeof themeKeys)[number]) => builtInThemes[k];
 
@@ -63,6 +64,22 @@ describe("Patola", () => {
     expect(isPatola(resolveConfig("shwet", { sections }, lookup))).toBe(true);
     // The new motion values are valid per-project overrides.
     expect(overridesSchema.safeParse({ motion: { preset: "weave", intro: "loom" } }).success).toBe(true);
+  });
+});
+
+describe("Emerald Mahal", () => {
+  it("opens through the Mughal arch with Prata and Jost", () => {
+    expect(resolveConfig("emerald", {}, lookup)).toMatchObject({
+      layout: "scroll",
+      motion: { intro: "arch" },
+      typography: { display: "prata", body: "jost", gu: "hind-vadodara", hi: "hind" },
+      palette: { bg: "#F8F3E8", accent: "#064E3B", accent2: "#D6B46A", text: "#252820" },
+    });
+  });
+  it("switches the Kankotri style only for Emerald designs", () => {
+    expect(isEmerald(resolveConfig("emerald", {}, lookup))).toBe(true);
+    expect(isEmerald(resolveConfig("rajwada", {}, lookup))).toBe(false);
+    expect(isPatola(resolveConfig("emerald", {}, lookup))).toBe(false);
   });
 });
 

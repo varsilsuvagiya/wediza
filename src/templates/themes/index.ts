@@ -120,6 +120,24 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
     ],
   },
 
+  // Emerald Mahal (royal-002): Mughal palace, pietra-dura inlay on ivory marble, emerald and
+  // champagne gold used sparingly. Arched lattice doors opening, charbagh events and venue.
+  emerald: {
+    palette: { bg: "#F8F3E8", surface: "#FFFCF5", text: "#252820", muted: "#5B5E52", accent: "#064E3B", accent2: "#D6B46A", line: "#B89A58" },
+    typography: { display: "prata", body: "jost", script: "prata", gu: "hind-vadodara", hi: "hind", scale: 1, labelCase: "upper" },
+    radius: "none",
+    background: { pattern: "none", frame: "none" },
+    motion: { preset: "gentle", intro: "arch" },
+    layout: "scroll",
+    nav: false,
+    sections: [
+      s("hero", "emerald"), s("invitation", "emerald"), s("couple", "emerald"), s("story", "emerald"), s("timeline", "emerald"),
+      s("venue", "emerald"), s("gallery", "emerald"), s("rsvp", "emerald"), s("contact", "emerald"), s("footer", "emerald"),
+      s("countdown", "emerald", false), s("welcome", "emerald", false), s("family", "emerald", false),
+      s("rituals", "emerald", false), s("dresscode", "emerald", false), s("travel", "emerald", false),
+    ],
+  },
+
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
     palette: { bg: "#0d0f14", surface: "#161a22", text: "#ece0c8", muted: "#9f927a", accent: "#c9ab76", accent2: "#5f6b84", line: "#2c313d" },
@@ -140,6 +158,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   mahal: { name: "Mahal", style: "Storybook Palace" },
   toran: { name: "Toran", style: "Marigold Heritage" },
   patola: { name: "Patola", style: "Woven Heritage" },
+  emerald: { name: "Emerald Mahal", style: "Royal & Luxury" },
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

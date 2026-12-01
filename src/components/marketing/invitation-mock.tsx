@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { bandTones, DiamondFrame, PatolaBand } from "@/templates/sections/patola/art";
+import { ArchOutline, archStyle, EmeraldSeal, Jaali } from "@/templates/sections/emerald/art";
 
-export const designKeys = ["patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export const designKeys = ["emerald", "patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
@@ -10,7 +11,7 @@ export type DesignKey = (typeof designKeys)[number];
  * Sample couples and dates are illustrative. The real renderer (template engine) arrives in Phase 6.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { patola: Patola, toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
+  const Comp = { emerald: Emerald, patola: Patola, toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
   return (
     <div role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}
@@ -207,6 +208,27 @@ function Patola() {
         <p className="mt-0.5 text-[0.55rem] text-[#585f7e]">Patan, Gujarat</p>
       </div>
       <PatolaBand tone={bandTones[1]} className="h-[9%] w-full shrink-0" />
+    </div>
+  );
+}
+
+function Emerald() {
+  const vars = { "--w-bg": "#f8f3e8", "--w-surface": "#fffcf5", "--w-text": "#252820", "--w-accent": "#064e3b", "--w-accent2": "#d6b46a", "--w-line": "#b89a58" } as CSSProperties;
+  return (
+    <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#064e3b] text-center" style={vars}>
+      <Jaali className="absolute inset-0 size-full" opacity={0.12} />
+      <div className="relative aspect-[100/140] w-[78%]">
+        <div className="absolute inset-0 bg-[#f8f3e8]" style={archStyle()} />
+        <ArchOutline className="absolute -inset-[3%] size-[106%]" />
+        <div className="absolute inset-x-[10%] top-[14%] flex flex-col items-center">
+          <EmeraldSeal a="Aryan" b="Zoya" className="size-10 text-sm" />
+          <p lang="hi" className="mt-2 text-[0.5rem] text-[#b89a58]">॥ शुभ विवाह ॥</p>
+          <p className="font-display mt-[22%] text-[1.4rem] leading-none text-[#064e3b]">Aryan</p>
+          <p className="my-1 text-[0.55rem] text-[#b89a58]">&amp;</p>
+          <p className="font-display text-[1.4rem] leading-none text-[#064e3b]">Zoya</p>
+          <p className="mt-[16%] text-[0.55rem] text-[#252820]">18 · 11 · 2027</p>
+        </div>
+      </div>
     </div>
   );
 }

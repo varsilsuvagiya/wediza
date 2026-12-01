@@ -1,7 +1,7 @@
 import {
   Bodoni_Moda, Cinzel, Cormorant_Garamond, Fraunces, Great_Vibes, Hind, Hind_Vadodara, Instrument_Sans, Italiana, Jost, Lora,
   Manrope, Marcellus, Mukta_Vaani, Noto_Serif_Devanagari, Noto_Serif_Gujarati, Pinyon_Script, Playfair_Display, Rozha_One,
-  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa,
+  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa, Prata,
 } from "next/font/google";
 
 /*
@@ -35,7 +35,9 @@ const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--wf-glooc
 // Rasa (Rosetta): one family designed for both Gujarati and Latin.
 const rasa = Rasa({ subsets: ["latin", "gujarati"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--wf-rasa", preload: false });
 
-const all = [gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
+const prata = Prata({ subsets: ["latin"], weight: "400", variable: "--wf-prata", preload: false });
+
+const all = [prata, gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
 
 /** Put on <html> of any layout that renders wedding sites. */
 export const templateFontVariables = all.map((f) => f.variable).join(" ");
