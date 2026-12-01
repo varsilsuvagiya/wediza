@@ -1,1 +1,255 @@
 /* Lavender Dreams styles. Owned by this template folder; imported from globals.css. */
+
+/* Surfaces. Midnight plum text (#342544) is AA on ivory, mist tint and white. */
+.wzl-ivory {
+  background-color: var(--w-bg);
+}
+.wzl-mist {
+  background-color: color-mix(in oklab, #d9c8ed 32%, var(--w-bg));
+}
+.wzl-card {
+  background-color: var(--w-surface);
+  color: var(--w-text);
+  border: 1px solid color-mix(in oklab, var(--w-line) 70%, transparent);
+  box-shadow:
+    0 0 0 6px rgb(217 200 237 / 0.35),
+    0 30px 60px -40px rgb(52 37 68 / 0.45);
+}
+/* Cinematic midnight plum → twilight blue with ivory text (≥ 6:1 at the lightest stop). */
+.wzl-night {
+  background-color: #342544;
+  background-image: linear-gradient(180deg, #342544, #59617f);
+  color: #fbf7f0;
+  --w-muted: #e4dcec;
+}
+.wzl-night .wzl-tag,
+.wzl-night .wzl-soft {
+  color: var(--w-muted);
+}
+/* Champagne for names/large type on plum; a paler champagne keeps small labels AA. */
+.wzl-gold {
+  color: #e3cc95;
+}
+.wzl-tag.wzl-gold,
+.wzl-night .wzl-tag.wzl-gold {
+  color: #f0e2bf;
+}
+.wzl-violet {
+  color: var(--w-accent);
+}
+
+/* Hero: plum fallback behind the photo; plum veil over the sky for the names. */
+.wzl-hero {
+  background-color: #342544;
+  background-image: linear-gradient(180deg, #342544, #59617f);
+}
+.wzl-hero-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(36 24 50 / 0.82),
+    rgb(52 37 68 / 0.55) 45%,
+    rgb(52 37 68 / 0.1) 70%,
+    rgb(36 24 50 / 0.45)
+  );
+}
+@media (min-width: 768px) {
+  .wzl-hero-shade {
+    background:
+      linear-gradient(90deg, rgb(36 24 50 / 0.72), transparent 62%),
+      linear-gradient(
+        180deg,
+        rgb(36 24 50 / 0.5),
+        transparent 55%,
+        rgb(36 24 50 / 0.4)
+      );
+  }
+}
+.wzl-names {
+  color: #e3cc95;
+  text-shadow: 0 2px 24px rgb(20 12 30 / 0.55);
+}
+
+/* Arched portrait frame with a fine champagne outline. */
+.wzl-arch {
+  border-radius: 999px 999px 0.5rem 0.5rem;
+  outline: 1px solid var(--w-line);
+  outline-offset: 6px;
+}
+
+/* Countdown: the dusk close-up fades in from the bottom. */
+.wzl-fade-up {
+  -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent);
+  mask-image: linear-gradient(0deg, #000 30%, transparent);
+}
+
+/* Footer: night photo, a darkening veil, a rising moon glow and a readable bottom shade. */
+.wzl-footer {
+  background-color: #241832;
+}
+.wzl-darken {
+  background: rgb(20 14 32 / 0.35);
+}
+.wzl-moonglow {
+  background: radial-gradient(
+    ellipse 45% 35% at 50% 12%,
+    rgb(240 226 191 / 0.28),
+    transparent 70%
+  );
+}
+.wzl-footer-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(36 24 50 / 0.15),
+    rgb(36 24 50 / 0.78) 30%,
+    rgb(36 24 50 / 0.9)
+  );
+}
+
+/* Fireflies: warm soft dots. */
+.wzl-glow {
+  background: #ffe7a8;
+  box-shadow:
+    0 0 6px 2px rgb(255 214 130 / 0.7),
+    0 0 14px 6px rgb(255 200 110 / 0.25);
+}
+.wzl-fly {
+  opacity: 0.35;
+}
+
+.wzl-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Small labels: muted (AA); letter-spacing only for Latin. */
+.wzl-tag {
+  font-family: var(--w-font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--w-muted);
+}
+.wzl-tag:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.wzl-wrap {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.wzl-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--w-line);
+  text-underline-offset: 0.3em;
+}
+.wzl-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.wzl-root a:focus-visible,
+.wzl-root button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wzl-fly {
+    animation: wzl-fly 10s ease-in-out infinite alternate;
+  }
+  @keyframes wzl-fly {
+    0% {
+      opacity: 0.1;
+      translate: 0 0;
+    }
+    40% {
+      opacity: 0.95;
+    }
+    70% {
+      opacity: 0.4;
+    }
+    100% {
+      opacity: 0.85;
+      translate: 14px -22px;
+    }
+  }
+  .wzl-bob {
+    animation: wzl-bob 2.4s ease-in-out infinite;
+  }
+  @keyframes wzl-bob {
+    50% {
+      translate: 0 4px;
+    }
+  }
+  .wzl-ring {
+    transition: stroke-dasharray 0.8s ease;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Hero: the field drifts slower as the header scrolls away. */
+    .wzl-parallax {
+      animation: wzl-parallax linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes wzl-parallax {
+      to {
+        transform: translateY(12%) scale(1.05);
+      }
+    }
+
+    /* Story: the lavender path draws as the section scrolls. */
+    .wzl-draw {
+      animation: wzl-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 70%;
+    }
+    @keyframes wzl-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Footer: the field darkens and the moon glow rises as it scrolls in. */
+    .wzl-darken {
+      animation: wzl-darken linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes wzl-darken {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    .wzl-moonglow {
+      animation: wzl-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes wzl-rise {
+      from {
+        opacity: 0;
+        transform: translateY(18%);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzl-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .wzl-fly {
+    opacity: 0.3;
+  }
+}
