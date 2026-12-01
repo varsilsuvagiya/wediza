@@ -73,3 +73,26 @@ for (const path of ["/demo/peony", "/demo/peony?lang=hi"]) {
     expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
   });
 }
+
+test("glasshouse: glass-door opening enters the garden; no overflow at 320px; Kankotri renders", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/demo/glasshouse?lang=hi");
+  await page.locator(".w-intro").getByRole("button").nth(0).click({ timeout: 15000 });
+  await expect(page.locator(".w-intro")).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/print/kankotri/demo?theme=glasshouse&lang=gu");
+  await expect(page.locator(".k-page").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+for (const path of ["/demo/glasshouse", "/demo/glasshouse?lang=gu"]) {
+  test(`a11y ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude(".w-intro").analyze();
+    const serious = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
+  });
+}

@@ -12,7 +12,6 @@ import {
   LeafDivider,
   LeafMark,
   LeafShadow,
-  Monstera,
   OliveBranch,
   Photo,
 } from "./art";
@@ -161,10 +160,11 @@ export function GlasshouseHero(p: SectionProps) {
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
         aria-hidden
       >
-        <div className="wzg-parallax-fg absolute -bottom-[8%] -left-[12%] w-[min(52vw,420px)]">
-          <Monstera className="w-full rotate-[18deg] drop-shadow-[0_20px_30px_rgb(14_34_25/0.35)]" />
+        {/* Left corner: a fern sweeping in from below, kept clear of the text (hidden on phones). */}
+        <div className="wzg-parallax-fg absolute -bottom-[10%] -left-[6%] hidden w-[min(26vw,260px)] sm:block">
+          <Fern className="w-full rotate-[32deg] -scale-x-100 drop-shadow-[0_20px_30px_rgb(14_34_25/0.3)]" fill="#173A2D" />
         </div>
-        <div className="wzg-parallax-fg wzg-parallax-fg-2 absolute -right-[8%] -bottom-[6%] w-[min(38vw,300px)]">
+        <div className="wzg-parallax-fg wzg-parallax-fg-2 absolute -right-[8%] -bottom-[6%] w-[min(30vw,300px)]">
           <Fern className="w-full -rotate-[28deg]" fill="#244B3A" />
         </div>
       </div>
@@ -494,12 +494,11 @@ function EventCard({
             className="size-full object-cover"
           />
         ) : (
+          // No event photo: each card shows a different view of the glasshouse.
           <Photo
-            kind="interior"
+            kind={(["exterior", "interior", "ceiling", "golden"] as const)[i % 4]}
             className="size-full object-cover"
-            style={{
-              objectPosition: `${[50, 20, 80, 35][i % 4]}% ${[60, 40, 70, 50][i % 4]}%`,
-            }}
+            style={{ objectPosition: ["62% 45%", "50% 60%", "50% 40%", "60% 50%"][i % 4] }}
           />
         )}
         <span

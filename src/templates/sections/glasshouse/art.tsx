@@ -27,7 +27,6 @@ export const GLASS = {
     w: 1920,
     h: 1080,
   },
-  arch: { src: "/templates/glasshouse/arch.webp", m: null, w: 1200, h: 1500 },
 } as const;
 
 /** Decorative photograph (aria-hidden) with a portrait variant for small screens. */
