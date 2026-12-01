@@ -1,1 +1,113 @@
 /* Orchid Elegance styles. Owned by this template folder; imported from globals.css. */
+
+/* Pearl paper: faint shimmer (soft radial sheens) and a whisper of grain, drawn in code. */
+.wzo-pearl {
+  background-color: var(--w-bg);
+  background-image:
+    radial-gradient(
+      ellipse 60% 40% at 18% 12%,
+      rgb(255 255 255 / 0.9),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 85% 70%,
+      rgb(232 228 238 / 0.35),
+      transparent 70%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.36 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Porcelain alternate sections. */
+.wzo-porcelain {
+  background-color: var(--w-surface);
+}
+
+.wzo-shadow,
+.wzo-card {
+  box-shadow:
+    0 1px 2px rgb(52 54 48 / 0.05),
+    0 24px 48px -28px rgb(52 54 48 / 0.28);
+}
+.wzo-num {
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Small labels in muted taupe; letter-spacing only for Latin. */
+.wzo-tag {
+  font-size: 0.72rem;
+  color: var(--w-muted);
+  font-family: var(--w-font-body);
+  font-weight: 600;
+}
+.wzo-tag:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+/* Headings and accents in deep sage. */
+.wzo-head {
+  color: var(--w-accent);
+}
+/* Gold-foil monogram (large text only). */
+.wzo-foil {
+  color: color-mix(in oklab, var(--w-line) 55%, var(--w-text));
+}
+.wzo-wrap {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.wzo-link {
+  color: var(--w-text);
+  text-decoration: underline;
+  text-decoration-color: var(--w-line);
+  text-underline-offset: 0.3em;
+}
+.wzo-link:hover {
+  text-decoration-color: var(--w-text);
+}
+
+.wzo-root a:focus-visible,
+.wzo-root button:focus-visible,
+.wzo-intro a:focus-visible,
+.wzo-intro button:focus-visible {
+  outline: 2px solid var(--w-text);
+  outline-offset: 3px;
+}
+
+/* Side flap swings open like a book cover, hinged on the left edge. */
+.wzo-stage {
+  perspective: 1400px;
+}
+.wzo-flap {
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+/* Barely-there sway for the hero branch (motion only when allowed). */
+@media (prefers-reduced-motion: no-preference) {
+  .wzo-sway {
+    animation: wzo-sway 10s ease-in-out infinite alternate;
+    transform-origin: 10% 0%;
+  }
+  @keyframes wzo-sway {
+    from {
+      transform: rotate(-0.6deg);
+    }
+    to {
+      transform: rotate(0.6deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzo-root *,
+  .wzo-intro * {
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Show the grown branch still. */
+  .wzo-intro .wzo-grow {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
