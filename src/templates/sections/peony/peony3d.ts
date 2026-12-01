@@ -44,6 +44,8 @@ function petalGeometry(length: number, width: number, cup: number, seed: number,
   const ruffleA = 0.05 + r() * 0.05;
   const ruffleF = 3 + r() * 2.5;
   const phase = r() * Math.PI * 2;
+  const scallop = 0.035 + r() * 0.035;
+  const waves = 2 + Math.round(r() * 2);
   const pos: number[] = [];
   const col: number[] = [];
   const idx: number[] = [];
@@ -60,8 +62,9 @@ function petalGeometry(length: number, width: number, cup: number, seed: number,
       const u = (i / segU) * 2 - 1;
       const x = u * w;
       // Lengthwise: the petal curls slightly back near its tip.
-      const y = v * length;
-      let z = -0.18 * length * Math.pow(v, 2.2);
+      // Frilled crown: the top edge is scalloped into soft waves (peony petals are never cut straight).
+      const y = v * length - scallop * length * (1 - Math.cos(u * Math.PI * waves)) * 0.5 * smooth(0.78, 1, v);
+      let z = -0.12 * length * Math.pow(v, 2.4);
       // Cup across the width (deeper mid-petal), plus ruffled edges near the tip.
       z += cup * width * 0.32 * (u * u) * Math.sin(Math.PI * Math.min(1, v * 1.15));
       z += ruffleA * smooth(0.55, 1, v) * Math.sin(u * ruffleF + phase) * (0.5 + 0.5 * Math.abs(u)) * length;

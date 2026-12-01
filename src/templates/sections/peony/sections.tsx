@@ -205,9 +205,9 @@ function Portrait({
           )}
         </div>
         <Peony
-          kind="bud"
+          kind="half"
           className={cn(
-            "wzp-drop pointer-events-none absolute -bottom-8 w-32 sm:w-40",
+            "wzp-drop pointer-events-none absolute -bottom-10 w-40 sm:w-52",
             flip
               ? "-left-10 -scale-x-100 rotate-[10deg]"
               : "-right-10 rotate-[-10deg]",
@@ -410,11 +410,17 @@ function Chapter({
               />
             </div>
           ) : (
+            // Each chapter shows the peony from a different view and angle, so no two look alike.
             <Peony
-              kind={i % 2 ? "half" : "bloom"}
+              kind={(["top", "bloom", "half"] as const)[i % 3]}
               className={cn(
-                "wzp-drop mx-auto h-auto w-[min(92%,520px)]",
-                flip ? "rotate-[6deg]" : "-rotate-[6deg]",
+                "wzp-drop mx-auto h-auto",
+                [
+                  "w-[min(94%,540px)] -rotate-[10deg]",
+                  "w-[min(86%,500px)] rotate-[5deg]",
+                  "w-[min(78%,440px)] rotate-[14deg]",
+                ][i % 3],
+                flip && "-scale-x-100",
               )}
             />
           )}
