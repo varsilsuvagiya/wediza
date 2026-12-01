@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "glasshouse": {
+        "name": "Garden Romance",
+        "style": "Botanical glasshouse",
+        "tagline": "Glass doors open onto a secret sunlit conservatory: lush greenery, a winding stone path for your story and a golden-hour finale.",
+        "suits": "Garden, destination and daytime weddings"
+      },
       "peony": {
         "name": "Blush Bloom",
         "style": "Cinematic floral",
