@@ -376,8 +376,13 @@ export function LavenderCountdownSection(p: SectionProps) {
   const s = lavenderStrings[p.locale];
   return (
     <Section id="countdown" mood="night" className="sm:py-36" inner="max-w-5xl">
+      {/* Lavender close-up glowing up from below, feathered on every edge (no hard rectangle). */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+        style={{
+          maskImage: "radial-gradient(ellipse 60% 55% at 50% 55%, #000 30%, transparent 72%)",
+          WebkitMaskImage: "radial-gradient(ellipse 60% 55% at 50% 55%, #000 30%, transparent 72%)",
+        }}
         aria-hidden
       >
         <Photo
