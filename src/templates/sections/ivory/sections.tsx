@@ -361,12 +361,14 @@ export function IvoryGallery(p: SectionProps) {
 
 export function IvoryFamily(p: SectionProps) {
   const s = ivoryStrings[p.locale];
+  // Parents belong to the bride and groom; family groups carry their own titles (their order
+  // in the data is not guaranteed, so they are never labelled bride's / groom's side).
   const fams = p.data.families;
   const cols = [
-    { label: s.brideFamily, parents: tr(p.data.bride.parents, p.locale), fam: fams[0] },
-    { label: s.groomFamily, parents: tr(p.data.groom.parents, p.locale), fam: fams[1] },
-  ].filter((c) => c.parents || c.fam);
-  if (cols.length === 0 && !p.data.blessing) return null;
+    { label: s.brideFamily, parents: tr(p.data.bride.parents, p.locale) },
+    { label: s.groomFamily, parents: tr(p.data.groom.parents, p.locale) },
+  ].filter((c) => c.parents);
+  if (cols.length === 0 && fams.length === 0 && !p.data.blessing) return null;
   return (
     <Section id="family">
       <Title label={s.families} title={p.t.family} align="center" />
@@ -375,22 +377,32 @@ export function IvoryFamily(p: SectionProps) {
           {p.data.blessing}
         </p>
       )}
-      <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-0">
-        {cols.map((c, i) => (
-          <div key={c.label} className={cn("text-center md:px-12", i === 1 && "md:border-l md:border-[var(--w-line)]")}>
-            <p className="wzi-tag">{c.label}</p>
-            {c.fam && <h3 className="w-display mt-4 text-[calc(clamp(2rem,4.5vw,2.8rem)*var(--w-scale))] leading-tight">{tr(c.fam.title, p.locale)}</h3>}
-            {c.parents && <p className="w-script mt-4 text-xl italic">{c.parents}</p>}
-            {c.fam && c.fam.members.length > 0 && (
-              <ul className="w-body w-muted mt-5 space-y-1 text-sm">
-                {c.fam.members.map((m, j) => (
-                  <li key={j}>{m}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
-      </div>
+      {cols.length > 0 && (
+        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-0">
+          {cols.map((c, i) => (
+            <div key={c.label} className={cn("text-center md:px-12", i === 1 && "md:border-l md:border-[var(--w-line)]")}>
+              <p className="wzi-tag">{c.label}</p>
+              <p className="w-script mt-4 text-xl italic">{c.parents}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      {fams.length > 0 && (
+        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-0">
+          {fams.map((f, i) => (
+            <div key={i} className={cn("text-center md:px-12", i % 2 === 1 && "md:border-l md:border-[var(--w-line)]")}>
+              <h3 className="w-display text-[calc(clamp(2rem,4.5vw,2.8rem)*var(--w-scale))] leading-tight">{tr(f.title, p.locale)}</h3>
+              {f.members.length > 0 && (
+                <ul className="w-body w-muted mt-5 space-y-1 text-sm">
+                  {f.members.map((m, j) => (
+                    <li key={j}>{m}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
     </Section>
   );
 }
