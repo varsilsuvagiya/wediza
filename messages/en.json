@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "patola": {
+        "name": "Patola",
+        "style": "Woven heritage",
+        "tagline": "Opens on a loom, then a length of Patan Patola silk: border bands, your names in an ikat diamond, every function a silk swatch and photos in a diamond lattice.",
+        "suits": "Gujarati weddings and anyone who loves handloom textiles"
+      },
       "toran": {
         "name": "Toran",
         "style": "Marigold heritage",

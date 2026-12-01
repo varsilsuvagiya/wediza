@@ -12,11 +12,11 @@ import { z } from "zod";
 export const baseVariantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type BaseVariant = (typeof baseVariantKeys)[number];
 /** All variants. Newer ones (e.g. "toran") implement some sections and fall back to a base variant for the rest. */
-export const variantKeys = [...baseVariantKeys, "toran"] as const;
+export const variantKeys = [...baseVariantKeys, "toran", "patola"] as const;
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = [...baseVariantKeys, "mahal", "toran"] as const;
+export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
 
 export const sectionKeys = [
@@ -33,6 +33,7 @@ export const fontKeys = [
   "instrument", "jost", "manrope", "lora",
   "noto-serif-gujarati", "mukta-vaani", "hind-vadodara",
   "noto-serif-devanagari", "tiro-devanagari", "hind", "yatra",
+  "gloock", "rasa",
 ] as const;
 export type FontKey = (typeof fontKeys)[number];
 
@@ -70,8 +71,8 @@ export const backgroundSchema = z.object({
 export type Background = z.infer<typeof backgroundSchema>;
 
 export const motionSchema = z.object({
-  preset: z.enum(["none", "gentle", "royal", "cinematic", "petals"]),
-  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite"]),
+  preset: z.enum(["none", "gentle", "royal", "cinematic", "petals", "weave"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom"]),
 });
 export type Motion = z.infer<typeof motionSchema>;
 

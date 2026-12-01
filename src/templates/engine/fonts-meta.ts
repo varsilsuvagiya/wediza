@@ -7,6 +7,7 @@ export const fontLabels: Record<FontKey, string> = {
   instrument: "Instrument Sans", jost: "Jost", manrope: "Manrope", lora: "Lora",
   "noto-serif-gujarati": "Noto Serif Gujarati", "mukta-vaani": "Mukta Vaani", "hind-vadodara": "Hind Vadodara",
   "noto-serif-devanagari": "Noto Serif Devanagari", "tiro-devanagari": "Tiro Devanagari", hind: "Hind", yatra: "Yatra One",
+  gloock: "Gloock", rasa: "Rasa (Latin + Gujarati)",
 };
 
 export const fontScripts: Record<FontKey, "latin" | "gu" | "hi"> = {
@@ -14,4 +15,8 @@ export const fontScripts: Record<FontKey, "latin" | "gu" | "hi"> = {
   rozha: "latin", "great-vibes": "latin", pinyon: "latin", instrument: "latin", jost: "latin", manrope: "latin", lora: "latin",
   "noto-serif-gujarati": "gu", "mukta-vaani": "gu", "hind-vadodara": "gu",
   "noto-serif-devanagari": "hi", "tiro-devanagari": "hi", hind: "hi", yatra: "hi",
+  gloock: "latin", rasa: "latin",
 };
+
+/** Fonts that also cover another script (offered in that script's picker too). */
+export const fontAlsoScripts: Partial<Record<FontKey, ("latin" | "gu" | "hi")[]>> = { rasa: ["gu"] };

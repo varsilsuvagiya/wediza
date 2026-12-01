@@ -3,6 +3,7 @@ import { eventDateParts, longDate, safeUrl, siteStyle, tr } from "../engine/styl
 import type { ResolvedConfig, SiteLocale, WeddingData, WeddingEventData } from "../engine/types";
 import { GaneshMark } from "../sections/shared";
 import { kankotriSizes, kankotriStrings, type KankotriFormat, type KankotriSize } from "./strings";
+import { DiamondQr, isPatola, MotifMarker, PatolaFrame, PatolaInvocation } from "./patola";
 
 type Props = { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; format: KankotriFormat; size: KankotriSize; qrSvg: string | null };
 
@@ -14,6 +15,7 @@ export function Kankotri(p: Props) {
   const { w, h } = kankotriSizes[p.size];
   const s = kankotriStrings[p.locale];
   const pages = buildPages(p, s);
+  const patola = isPatola(p.config);
   // ≈ 10.5pt on A5, scaled with the page; single-page cards hold everything, so they run smaller.
   const base = (w / 148) * (p.format === "single" ? 3.15 : 3.7);
 
@@ -44,7 +46,7 @@ export function Kankotri(p: Props) {
       `}</style>
       {pages.map((content, i) => (
         <section key={i} className="k-page">
-          <Frame />
+          {patola ? <PatolaFrame page={i} /> : <Frame />}
           <div className="k-inner">{content}</div>
         </section>
       ))}
@@ -58,7 +60,7 @@ function buildPages(p: Props, s: S): ReactNode[] {
   const groom = tr(p.data.groom.name, p.locale);
   const bride = tr(p.data.bride.name, p.locale);
   const invitation = tr(p.data.invitation, p.locale) || s.defaultInvitation.replace("{groom}", groom).replace("{bride}", bride);
-  const header = <Invocation s={s} />;
+  const header = isPatola(p.config) ? <PatolaInvocation text={s.invocation} /> : <Invocation s={s} />;
   const names = <Names s={s} groom={groom} bride={bride} p={p} />;
   const date = (
     <p className="k-display" style={{ fontSize: "1.25em", marginTop: "0.6em" }}>
@@ -164,9 +166,12 @@ function Blessing({ text }: { text: string }) {
 
 function Names({ s, groom, bride, p }: { s: S; groom: string; bride: string; p: Props }) {
   const parents = (x: WeddingData["groom"]) => tr(x.parents, p.locale);
+  // Patola sets names in its display serif; other designs use the script font.
+  const nameClass = isPatola(p.config) ? "k-display" : "k-script";
+  const nameSize = isPatola(p.config) ? "2.3em" : "2.6em";
   return (
     <div style={{ marginTop: "1em" }}>
-      <p className="k-script" style={{ fontSize: "2.6em" }}>
+      <p className={nameClass} style={{ fontSize: nameSize }}>
         {s.groomPrefix && <span style={{ fontSize: "0.45em" }}>{s.groomPrefix} </span>}
         {groom}
       </p>
@@ -174,7 +179,7 @@ function Names({ s, groom, bride, p }: { s: S; groom: string; bride: string; p: 
       <p className="k-accent k-display" style={{ fontSize: "1.1em", margin: "0.35em 0" }}>
         {s.weds}
       </p>
-      <p className="k-script" style={{ fontSize: "2.6em" }}>
+      <p className={nameClass} style={{ fontSize: nameSize }}>
         {s.bridePrefix && <span style={{ fontSize: "0.45em" }}>{s.bridePrefix} </span>}
         {bride}
       </p>
@@ -185,6 +190,7 @@ function Names({ s, groom, bride, p }: { s: S; groom: string; bride: string; p: 
 
 function Programme({ events, p, s, compact, title = true }: { events: WeddingEventData[]; p: Props; s: S; compact?: boolean; title?: boolean }) {
   if (events.length === 0) return null;
+  const marker = isPatola(p.config);
   return (
     <div style={{ width: "100%", marginTop: compact ? "0.4em" : "0.6em" }}>
       {title && (
@@ -198,6 +204,11 @@ function Programme({ events, p, s, compact, title = true }: { events: WeddingEve
             const d = eventDateParts(e.startsAt, p.locale);
             return (
               <tr key={e.id}>
+                {marker && (
+                  <td style={{ width: "1.9em", paddingRight: 0 }}>
+                    <MotifMarker kind={e.kind} />
+                  </td>
+                )}
                 <td className="k-when">{d ? `${d.date} · ${d.time}` : ""}</td>
                 <td>
                   <span className="k-display" style={{ fontSize: "1.1em" }}>{tr(e.name, p.locale)}</span>
@@ -248,7 +259,13 @@ function Closing({ p, s, compact }: { p: Props; s: S; compact?: boolean }) {
           </p>
         )}
       </div>
-      {p.qrSvg && (
+      {p.qrSvg && isPatola(p.config) && (
+        <div style={{ width: compact ? "26%" : "32%", flexShrink: 0, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <DiamondQr svg={p.qrSvg} width="100%" />
+          <p className="k-muted" style={{ fontSize: "0.7em", marginTop: "0.1em" }}>{s.scan}</p>
+        </div>
+      )}
+      {p.qrSvg && !isPatola(p.config) && (
         <div style={{ width: compact ? "18%" : "22%", flexShrink: 0, textAlign: "center" }}>
           <div className="k-qr" style={{ background: "#fff", padding: "4%", borderRadius: "1mm" }} dangerouslySetInnerHTML={{ __html: p.qrSvg }} />
           <p className="k-muted" style={{ fontSize: "0.7em", marginTop: "0.3em" }}>{s.scan}</p>

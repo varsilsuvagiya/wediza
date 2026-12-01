@@ -102,6 +102,24 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
     ],
   },
 
+  // Woven heritage: Patan Patola double-ikat. Natural-dye palette (madder, indigo, turmeric, parrot
+  // green), original pixel-grid motifs, loom opening, thread-wipe entrances, diamond lattice gallery.
+  patola: {
+    palette: { bg: "#F7EFE2", surface: "#FFF9F0", text: "#1E2A4F", muted: "#585F7E", accent: "#A11D33", accent2: "#2E7A4E", line: "#D6A23A" },
+    typography: { display: "gloock", body: "rasa", script: "rasa", gu: "rasa", hi: "tiro-devanagari", scale: 1, labelCase: "upper" },
+    radius: "soft",
+    background: { pattern: "none", frame: "none" },
+    motion: { preset: "weave", intro: "loom" },
+    layout: "scroll",
+    nav: false,
+    sections: [
+      s("hero", "patola"), s("invitation", "patola"), s("couple", "patola"), s("countdown", "patola"), s("timeline", "patola"),
+      s("venue", "patola"), s("gallery", "patola"), s("rsvp", "patola"), s("contact", "patola"), s("footer", "patola"),
+      s("welcome", "patola", false), s("story", "patola", false), s("family", "patola", false),
+      s("rituals", "patola", false), s("dresscode", "patola", false), s("travel", "patola", false),
+    ],
+  },
+
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
     palette: { bg: "#0d0f14", surface: "#161a22", text: "#ece0c8", muted: "#9f927a", accent: "#c9ab76", accent2: "#5f6b84", line: "#2c313d" },
@@ -121,6 +139,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   mahal: { name: "Mahal", style: "Storybook Palace" },
   toran: { name: "Toran", style: "Marigold Heritage" },
+  patola: { name: "Patola", style: "Woven Heritage" },
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

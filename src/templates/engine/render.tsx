@@ -12,6 +12,7 @@ import { Petals } from "../sections/petals";
 import { StorybookSite } from "../sections/storybook";
 import { DressCode, Rituals, Travel } from "../sections/extras";
 import { ToranCountdown, ToranFooter, ToranGallery, ToranHero, ToranInvitation, ToranStory, ToranTimeline } from "../sections/toran";
+import { PatolaCountdown, PatolaCouple, PatolaFooter, PatolaGallery, PatolaHero, PatolaInvitation, PatolaTimeline, PatolaVenue } from "../sections/patola/sections";
 import { SiteNav } from "../sections/site-nav";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
@@ -46,9 +47,28 @@ const toranRegistry: Partial<Record<SectionKey, ComponentType<SectionProps>>> = 
   footer: ToranFooter,
 };
 
+/** Sections with a dedicated "patola" design; RSVP, contacts and the rest fall back to Kesariya. */
+const patolaRegistry: Partial<Record<SectionKey, ComponentType<SectionProps>>> = {
+  hero: PatolaHero,
+  invitation: PatolaInvitation,
+  couple: PatolaCouple,
+  countdown: PatolaCountdown,
+  timeline: PatolaTimeline,
+  venue: PatolaVenue,
+  gallery: PatolaGallery,
+  footer: PatolaFooter,
+};
+
+/** Variants with their own components, and the base design their other sections fall back to. */
+const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<SectionKey, ComponentType<SectionProps>>>; fallback: BaseVariant }>> = {
+  toran: { sections: toranRegistry, fallback: "kesariya" },
+  patola: { sections: patolaRegistry, fallback: "kesariya" },
+};
+
 function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentType<SectionProps>; base: BaseVariant } {
-  if (variant === "toran") return { Section: toranRegistry[key] ?? registry[key], base: "kesariya" };
-  return { Section: registry[key], base: variant };
+  const extra = extraVariants[variant];
+  if (extra) return { Section: extra.sections[key] ?? registry[key], base: extra.fallback };
+  return { Section: registry[key], base: variant as BaseVariant };
 }
 
 /**
@@ -72,7 +92,7 @@ export function WeddingSite({ config, data, locale, mode, live }: { config: Reso
           groom={tr(data.groom.name, locale)}
           bride={tr(data.bride.name, locale)}
           date={longDate(data.date, locale)}
-          label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal, tapInvite: t.tapInvite, youAreInvited: t.youAreInvited }}
+          label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal, tapInvite: t.tapInvite, youAreInvited: t.youAreInvited, tapUnfold: t.tapUnfold }}
           storageKey={`wz-intro-${live?.slug ?? "preview"}`}
           alwaysShow={mode === "preview"}
         />

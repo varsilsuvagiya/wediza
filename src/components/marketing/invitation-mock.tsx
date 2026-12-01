@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { bandTones, DiamondFrame, PatolaBand } from "@/templates/sections/patola/art";
 
-export const designKeys = ["toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export const designKeys = ["patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
@@ -8,7 +10,7 @@ export type DesignKey = (typeof designKeys)[number];
  * Sample couples and dates are illustrative. The real renderer (template engine) arrives in Phase 6.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
+  const Comp = { patola: Patola, toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
   return (
     <div role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}
@@ -181,6 +183,30 @@ function Toran() {
         <span className="font-display text-4xl">S<span className="text-[#a8802f]">K</span></span>
       </div>
       <p className="font-display relative mt-[10%] text-[1.5rem] italic">Sahil &amp; Kiara</p>
+    </div>
+  );
+}
+
+function Patola() {
+  // The Patola artwork reads palette variables, so the miniature sets them.
+  const vars = { "--w-bg": "#f7efe2", "--w-surface": "#fff9f0", "--w-text": "#1e2a4f", "--w-accent": "#a11d33", "--w-accent2": "#2e7a4e", "--w-line": "#d6a23a" } as CSSProperties;
+  return (
+    <div className="absolute inset-0 flex flex-col overflow-hidden bg-[#f7efe2] text-center text-[#1e2a4f]" style={vars}>
+      <PatolaBand className="h-[9%] w-full shrink-0" />
+      <div className="relative flex flex-1 flex-col items-center justify-center">
+        <div className="relative aspect-square w-[86%]">
+          <DiamondFrame className="absolute inset-0 size-full" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <p lang="gu" className="text-[0.5rem] text-[#a11d33]">॥ શ્રી ગણેશાય નમઃ ॥</p>
+            <p className="font-display mt-1.5 text-[1.4rem] leading-none">Neel</p>
+            <p className="text-[0.65rem] text-[#a11d33] italic">&amp;</p>
+            <p className="font-display text-[1.4rem] leading-none">Riya</p>
+          </div>
+        </div>
+        <p className="mt-[6%] text-[0.6rem] tracking-[0.2em]">14 · 02 · 2027</p>
+        <p className="mt-0.5 text-[0.55rem] text-[#585f7e]">Patan, Gujarat</p>
+      </div>
+      <PatolaBand tone={bandTones[1]} className="h-[9%] w-full shrink-0" />
     </div>
   );
 }

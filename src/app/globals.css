@@ -268,3 +268,40 @@ html[data-intro-seen] .w-intro { display: none !important; }
 
 /* Seal hint: tracked capitals in Latin only (letter-spacing breaks Indic scripts). */
 .w-seal-hint:lang(en) { letter-spacing: 0.25em; text-transform: uppercase; }
+
+/* ───────────── Patola (woven heritage) ───────────── */
+/* "weave" motion preset: sections enter with a horizontal wipe, like a weft thread passing across. */
+@keyframes w-reveal-weave {
+  from { clip-path: inset(-20% 100% -20% -20%); opacity: 0.35; }
+  to { clip-path: inset(-20% -20% -20% -20%); opacity: 1; }
+}
+/* The functions thread draws as you scroll. Complete by default (no support / reduced motion). */
+@keyframes wzp-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .w-site[data-motion="weave"] .reveal { animation-name: w-reveal-weave; animation-range: entry 0% entry 75%; }
+    .wzp-thread { animation: wzp-draw linear both; animation-timeline: view(); animation-range: cover 8% cover 72%; }
+  }
+}
+.wzp-thread {
+  transform-origin: top;
+  background: repeating-linear-gradient(180deg, var(--w-accent) 0 14px, var(--w-line) 14px 18px, var(--w-text) 18px 30px, var(--w-line) 30px 34px, var(--w-accent2) 34px 46px, var(--w-line) 46px 50px);
+}
+/* Silk sheen drifting across the hero medallion. */
+@keyframes wzp-sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+.wzp-silk::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 30%, color-mix(in oklab, #fff 60%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: wzp-sheen 8s ease-in-out infinite;
+}
+/* Tassels sway; the venue pin breathes. */
+@keyframes wzp-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.wzp-tassel { transform-origin: 50% 0; animation: wzp-sway 4s ease-in-out infinite alternate; }
+@keyframes wzp-pulse { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+.wzp-pulse { animation: wzp-pulse 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .wzp-silk::after { display: none; }
+  .wzp-tassel, .wzp-pulse { animation: none !important; }
+  .wzp-pulse { opacity: 0.5; }
+}

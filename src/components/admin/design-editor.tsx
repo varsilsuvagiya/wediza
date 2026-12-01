@@ -1,12 +1,12 @@
 "use client";
 
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { fontLabels, fontScripts } from "@/templates/engine/fonts-meta";
+import { fontAlsoScripts, fontLabels, fontScripts } from "@/templates/engine/fonts-meta";
 import { fontKeys, themeKeys, variantKeys, type FontKey, type Palette, type SectionKey, type TemplateConfig, type ThemeKey, type VariantKey } from "@/templates/engine/types";
 import { inputClass } from "./ui";
 import { cn } from "@/lib/utils";
 
-const themeNames: Record<ThemeKey, string> = { rajwada: "Rajwada", kesariya: "Kesariya", gulbahar: "Gulbahar", shwet: "Shwet", noor: "Noor", mahal: "Mahal", toran: "Toran" };
+const themeNames: Record<ThemeKey, string> = { rajwada: "Rajwada", kesariya: "Kesariya", gulbahar: "Gulbahar", shwet: "Shwet", noor: "Noor", mahal: "Mahal", toran: "Toran", patola: "Patola" };
 const sectionNames: Record<SectionKey, string> = {
   hero: "Hero", welcome: "Welcome message", couple: "Bride & groom", story: "Couple story", countdown: "Countdown", timeline: "Event timeline",
   venue: "Venue & map", gallery: "Gallery", family: "Families", invitation: "Invitation & blessing", rsvp: "RSVP", contact: "Contacts", footer: "Footer",
@@ -39,7 +39,7 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
       <span className="text-black/60">{label}</span>
       <select value={value.typography[k]} onChange={(e) => set("typography", { ...value.typography, [k]: e.target.value as FontKey })} className={cn(inputClass, "mt-1")}>
         {fontKeys
-          .filter((f) => fontScripts[f] === script)
+          .filter((f) => fontScripts[f] === script || fontAlsoScripts[f]?.includes(script))
           .map((f) => (
             <option key={f} value={f}>
               {fontLabels[f]}
@@ -95,10 +95,10 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
         <Select label="Corners" value={value.radius} options={{ none: "Sharp", soft: "Soft", round: "Round" }} onChange={(v) => set("radius", v as TemplateConfig["radius"])} />
         <Select label="Pattern" value={value.background.pattern} options={{ none: "None", dots: "Dots", bandhani: "Bandhani", jaali: "Jaali", grain: "Film grain", petals: "Petals" }} onChange={(v) => set("background", { ...value.background, pattern: v as TemplateConfig["background"]["pattern"] })} />
         <Select label="Frame" value={value.background.frame} options={{ none: "None", arch: "Arch", border: "Border", double: "Double border" }} onChange={(v) => set("background", { ...value.background, frame: v as TemplateConfig["background"]["frame"] })} />
-        <Select label="Motion" value={value.motion.preset} options={{ none: "None", gentle: "Gentle", royal: "Royal", cinematic: "Cinematic", petals: "Petals" }} onChange={(v) => set("motion", { ...value.motion, preset: v as TemplateConfig["motion"]["preset"] })} />
+        <Select label="Motion" value={value.motion.preset} options={{ none: "None", gentle: "Gentle", royal: "Royal", cinematic: "Cinematic", petals: "Petals", weave: "Weave (thread wipe)" }} onChange={(v) => set("motion", { ...value.motion, preset: v as TemplateConfig["motion"]["preset"] })} />
         <Select label="Layout" value={value.layout ?? "scroll"} options={{ scroll: "Scrolling page", storybook: "Storybook (turn pages)" }} onChange={(v) => set("layout", v as TemplateConfig["layout"])} />
         <Select label="Header menu" value={value.nav ? "on" : "off"} options={{ off: "No header", on: "Sticky header with menu" }} onChange={(v) => set("nav", v === "on")} />
-        <Select label="Opening animation" value={value.motion.intro} options={{ none: "None", invite: "Invite + wax seal", seal: "Wax seal", doors: "Palace doors", envelope: "Envelope", curtain: "Curtain", title: "Title card" }} onChange={(v) => set("motion", { ...value.motion, intro: v as TemplateConfig["motion"]["intro"] })} />
+        <Select label="Opening animation" value={value.motion.intro} options={{ none: "None", loom: "Loom (woven)", invite: "Invite + wax seal", seal: "Wax seal", doors: "Palace doors", envelope: "Envelope", curtain: "Curtain", title: "Title card" }} onChange={(v) => set("motion", { ...value.motion, intro: v as TemplateConfig["motion"]["intro"] })} />
       </fieldset>
 
       <fieldset>

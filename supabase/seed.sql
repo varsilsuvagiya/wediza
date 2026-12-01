@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('patola', 'Patola', 'Woven heritage: loom opening, Patola border bands, names in an ikat diamond, silk-swatch functions on a thread, diamond photo lattice and tassels.', 499900, 'draft', 0),
   ('toran', 'Toran', 'Marigold heritage: invite-and-seal opening, monogram wreath, story thread, rich event cards and rituals explained.', 499900, 'draft', 0),
   ('mahal', 'Mahal', 'Storybook palace: wax-seal opening, pages turned like a book over a lakeside palace scene.', 549900, 'draft', 0),
   ('rajwada', 'Rajwada', 'Royal Indian: palace arches, deep maroon and antique gold, ceremonial pacing.', 449900, 'draft', 1),
@@ -57,6 +58,7 @@ on conflict (key) do update set name = excluded.name, description = excluded.des
 
 insert into public.template_category_links (template_id, category_id)
 select t.id, c.id from public.templates t join public.template_categories c on (t.key, c.slug) in (
+  ('patola', 'traditional'), ('patola', 'gujarati'), ('patola', 'hindu'), ('patola', 'wedding'),
   ('toran', 'traditional'), ('toran', 'gujarati'), ('toran', 'hindu'), ('toran', 'wedding'),
   ('mahal', 'royal'), ('mahal', 'luxury'), ('mahal', 'marwari'), ('mahal', 'wedding'),
   ('rajwada', 'royal'), ('rajwada', 'marwari'), ('rajwada', 'wedding'),

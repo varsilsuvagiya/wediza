@@ -3,6 +3,7 @@ import { buildOverrides } from "@/templates/engine/diff";
 import { normalizeSections, resolveConfig } from "@/templates/engine/resolve";
 import { overridesSchema, sectionKeys, templateConfigSchema, themeKeys } from "@/templates/engine/types";
 import { builtInThemes } from "@/templates/themes";
+import { isPatola } from "@/templates/kankotri/patola";
 
 const lookup = (k: (typeof themeKeys)[number]) => builtInThemes[k];
 
@@ -34,6 +35,34 @@ describe("built-in themes", () => {
     expect(resolveConfig("toran", {}, lookup)).toMatchObject({ nav: true, motion: { intro: "invite" } });
     expect(resolveConfig("toran", { nav: false }, lookup).nav).toBe(false);
     expect(resolveConfig("shwet", {}, lookup).nav).toBe(false);
+  });
+});
+
+describe("Patola", () => {
+  it("opens on the loom, enters with the weave wipe and uses Gloock + Rasa", () => {
+    expect(resolveConfig("patola", {}, lookup)).toMatchObject({
+      layout: "scroll",
+      nav: false,
+      motion: { intro: "loom", preset: "weave" },
+      typography: { display: "gloock", body: "rasa", gu: "rasa", hi: "tiro-devanagari" },
+      background: { pattern: "none", frame: "none" },
+    });
+  });
+
+  it("uses only its own variant, so unused sections fall back to Kesariya when enabled", () => {
+    expect(new Set(builtInThemes.patola.sections.map((s) => s.variant))).toEqual(new Set(["patola"]));
+    const on = builtInThemes.patola.sections.filter((s) => s.enabled).map((s) => s.key);
+    expect(on).toEqual(["hero", "invitation", "couple", "countdown", "timeline", "venue", "gallery", "rsvp", "contact", "footer"]);
+  });
+
+  it("switches the Kankotri style only for Patola designs", () => {
+    expect(isPatola(resolveConfig("patola", {}, lookup))).toBe(true);
+    expect(isPatola(resolveConfig("toran", {}, lookup))).toBe(false);
+    // A Patola hero on another base keeps the matching Kankotri.
+    const sections = builtInThemes.shwet.sections.map((s) => (s.key === "hero" ? { ...s, variant: "patola" as const } : s));
+    expect(isPatola(resolveConfig("shwet", { sections }, lookup))).toBe(true);
+    // The new motion values are valid per-project overrides.
+    expect(overridesSchema.safeParse({ motion: { preset: "weave", intro: "loom" } }).success).toBe(true);
   });
 });
 
