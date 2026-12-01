@@ -80,9 +80,11 @@ export function PeonyCanvas({ mode, play = true, complete = false, duration = 26
           const h = el.clientHeight || 1;
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
-          const dist = view === "high" ? 6.4 : 6.8;
+          // Portrait screens: pull back so the whole bloom fits, and frame it in the upper part.
+          const portrait = camera.aspect < 1;
+          const dist = (view === "high" ? 6.4 : 6.8) * (portrait ? Math.min(2.1, 1.25 / camera.aspect) : 1);
           camera.position.set(0, view === "high" ? dist * 0.78 : dist * 0.5, view === "high" ? dist * 0.62 : dist * 0.86);
-          camera.lookAt(0, 0.35, 0);
+          camera.lookAt(0, portrait ? -0.9 : 0.35, 0);
           camera.updateProjectionMatrix();
         };
         frame();
