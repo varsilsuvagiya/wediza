@@ -1,1 +1,102 @@
 /* Rose Garden styles. Owned by this template folder; imported from globals.css. */
+
+/* Warm handmade paper: faint fibrous grain over the ivory. */
+.wzr-paper {
+  background-color: var(--w-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.3 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Pale cream alternate sections (never pink). */
+.wzr-cream {
+  background-color: color-mix(in oklab, var(--w-bg) 82%, #e9dccf);
+  background-image: inherit;
+}
+
+.wzr-shadow {
+  box-shadow:
+    0 1px 2px rgb(98 67 74 / 0.06),
+    0 22px 44px -24px rgb(98 67 74 / 0.32);
+}
+.wzr-num {
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Small labels in deep green; letter-spacing only for Latin. */
+.wzr-tag {
+  font-size: 0.72rem;
+  color: var(--w-muted);
+  font-family: var(--w-font-body);
+  font-weight: 600;
+}
+.wzr-tag:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.wzr-accent {
+  color: var(--w-accent-strong);
+}
+.wzr-wrap {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.wzr-link {
+  color: var(--w-text);
+  text-decoration: underline;
+  text-decoration-color: var(--w-line);
+  text-underline-offset: 0.3em;
+}
+.wzr-link:hover {
+  text-decoration-color: var(--w-text);
+}
+
+/* Oval portrait masks and arched event windows. */
+.wzr-oval {
+  border-radius: 50%;
+  overflow: hidden;
+}
+.wzr-arch {
+  border-radius: 999px 999px 0.75rem 0.75rem;
+  overflow: hidden;
+}
+
+.wzr-root a:focus-visible,
+.wzr-root button:focus-visible,
+.wzr-intro a:focus-visible,
+.wzr-intro button:focus-visible {
+  outline: 2px solid var(--w-text);
+  outline-offset: 3px;
+}
+
+/* Envelope flap hinges upward. */
+.wzr-stage {
+  perspective: 1400px;
+}
+.wzr-flap {
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+
+/* Gentle sway for the hero arrangement (motion only when allowed). */
+@media (prefers-reduced-motion: no-preference) {
+  .wzr-sway {
+    animation: wzr-sway 9s ease-in-out infinite alternate;
+    transform-origin: 80% 0%;
+  }
+  @keyframes wzr-sway {
+    from {
+      transform: rotate(-0.8deg);
+    }
+    to {
+      transform: rotate(0.8deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzr-root *,
+  .wzr-intro * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
