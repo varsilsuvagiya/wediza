@@ -18,6 +18,7 @@ import { midnightSections } from "../sections/midnight/registry";
 import { ivorySections } from "../sections/ivory/registry";
 import { velvetSections } from "../sections/velvet/registry";
 import { roseSections } from "../sections/rose/registry";
+import { orchidSections } from "../sections/orchid/registry";
 import { SiteNav } from "../sections/site-nav";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
@@ -85,6 +86,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   ivory: { sections: ivorySections, fallback: "shwet" },
   velvet: { sections: velvetSections, fallback: "shwet" },
   rose: { sections: roseSections, fallback: "shwet" },
+  orchid: { sections: orchidSections, fallback: "shwet" },
 };
 
 function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentType<SectionProps>; base: BaseVariant } {

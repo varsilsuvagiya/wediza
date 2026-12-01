@@ -1,7 +1,7 @@
 import {
   Bodoni_Moda, Cinzel, Cormorant_Garamond, Fraunces, Great_Vibes, Hind, Hind_Vadodara, Instrument_Sans, Italiana, Jost, Lora,
   Manrope, Marcellus, Mukta_Vaani, Noto_Serif_Devanagari, Noto_Serif_Gujarati, Pinyon_Script, Playfair_Display, Rozha_One,
-  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa, Prata, Gilda_Display, Libre_Caslon_Display, Rufina,
+  Tiro_Devanagari_Hindi, Yatra_One, Gloock, Rasa, Prata, Gilda_Display, Libre_Caslon_Display, Rufina, Cormorant_Infant, DM_Sans,
 } from "next/font/google";
 
 /*
@@ -41,7 +41,10 @@ const gilda = Gilda_Display({ subsets: ["latin"], weight: "400", variable: "--wf
 const libreCaslon = Libre_Caslon_Display({ subsets: ["latin"], weight: "400", variable: "--wf-libre-caslon-display", preload: false });
 const rufina = Rufina({ subsets: ["latin"], weight: ["400", "700"], variable: "--wf-rufina", preload: false });
 
-const all = [gilda, libreCaslon, rufina, prata, gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
+const cormorantInfant = Cormorant_Infant({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--wf-cormorant-infant", preload: false });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--wf-dm-sans", preload: false });
+
+const all = [cormorantInfant, dmSans, gilda, libreCaslon, rufina, prata, gloock, rasa, cormorant, cinzel, marcellus, italiana, playfair, bodoni, fraunces, rozha, greatVibes, pinyon, instrument, jost, manrope, lora, notoGu, muktaVaani, hindVadodara, notoHi, tiro, hind, yatra];
 
 /** Put on <html> of any layout that renders wedding sites. */
 export const templateFontVariables = all.map((f) => f.variable).join(" ");

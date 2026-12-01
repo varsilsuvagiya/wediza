@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "orchid": {
+        "name": "Orchid Elegance",
+        "style": "Floral & romantic",
+        "tagline": "A side-opening pearl envelope reveals a white orchid branch: quiet-luxury editorial pages, champagne gold and botanical art.",
+        "suits": "Modern couples who love calm, timeless elegance"
+      },
       "rose": {
         "name": "Rose Garden",
         "style": "Floral & romantic",

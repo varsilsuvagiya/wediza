@@ -12,6 +12,7 @@ import { MidnightIntro } from "./midnight/intro";
 import { IvoryIntro } from "./ivory/intro";
 import { VelvetIntro } from "./velvet/intro";
 import { RoseIntro } from "./rose/intro";
+import { OrchidIntro } from "./orchid/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -19,6 +20,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   card: IvoryIntro,
   velvetbox: VelvetIntro,
   roseenvelope: RoseIntro,
+  orchidenvelope: OrchidIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";

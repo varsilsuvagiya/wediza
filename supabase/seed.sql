@@ -48,6 +48,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
   ('midnight', 'Midnight Royale', 'Midnight Royale (royal-003): celestial night sky, astrolabe gold rings, moon phases and constellations, champagne gold on navy.', 599900, 'draft', 0),
   ('ivory', 'Ivory Dynasty', 'Ivory Dynasty (royal-004): cotton paper, embossed borders and fine gold foil, editorial asymmetric layouts, folding card opening.', 599900, 'draft', 0),
+  ('orchid', 'Orchid Elegance', 'Orchid Elegance (floral-002): white Phalaenopsis orchids on pearl paper, side-opening envelope, editorial botanical layout, champagne gold.', 449900, 'draft', 0),
   ('rose', 'Rose Garden', 'Rose Garden (floral-001): romantic watercolour roses on warm ivory, rose-sealed envelope opening, love-story vine, garden event cards.', 449900, 'draft', 0),
   ('velvet', 'Velvet Maharaja', 'Velvet Maharaja (royal-005): heirloom velvet box opening, burgundy velvet and parchment, engraved gold linework, cameo portraits.', 599900, 'draft', 0),
   ('emerald', 'Emerald Mahal', 'Emerald Mahal (royal-002): Mughal arched doors opening, ivory marble with emerald and gold inlay, arched portraits, events in a royal garden grid.', 599900, 'draft', 0),
@@ -65,6 +66,7 @@ insert into public.template_category_links (template_id, category_id)
 select t.id, c.id from public.templates t join public.template_categories c on (t.key, c.slug) in (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('ivory', 'royal'), ('ivory', 'luxury'), ('ivory', 'wedding'),
+  ('orchid', 'floral'), ('orchid', 'wedding'), ('orchid', 'engagement'),
   ('rose', 'floral'), ('rose', 'wedding'), ('rose', 'engagement'),
   ('velvet', 'royal'), ('velvet', 'luxury'), ('velvet', 'wedding'),
   ('emerald', 'royal'), ('emerald', 'luxury'), ('emerald', 'hindu'), ('emerald', 'wedding'),

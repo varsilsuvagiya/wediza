@@ -10,8 +10,9 @@ import { midnightKankotri } from "../sections/midnight/kankotri";
 import { ivoryKankotri } from "../sections/ivory/kankotri";
 import { velvetKankotri } from "../sections/velvet/kankotri";
 import { roseKankotri } from "../sections/rose/kankotri";
+import { orchidKankotri } from "../sections/orchid/kankotri";
 
-const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri];
+const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri];
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
 const extraStyle = (c: ResolvedConfig) => extraStyles.find((s) => s.match(c));
 
