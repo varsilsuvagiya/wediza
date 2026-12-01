@@ -1,1 +1,252 @@
 /* Garden Romance styles. Owned by this template folder; imported from globals.css. */
+
+/* Surfaces. Forest text (#244B3A) is AA on ivory, linen and white. */
+.wzg-ivory {
+  background-color: var(--w-bg);
+}
+.wzg-linen {
+  background-color: #e9e1d2;
+}
+.wzg-surface {
+  background-color: var(--w-surface);
+  color: var(--w-text);
+  --w-muted: #4f5e52;
+}
+/* Cinematic deep botanical with ivory text (> 11:1). */
+.wzg-forest {
+  background-color: #173a2d;
+  color: #f8f5ec;
+  --w-muted: #d9d6c8;
+}
+.wzg-forest .wzg-tag,
+.wzg-forest .wzg-soft {
+  color: var(--w-muted);
+}
+
+/* Hero: ivory fallback behind the photo; sun glow; text shade for the panel side. */
+.wzg-hero {
+  background-color: #e9e1d2;
+}
+.wzg-sun {
+  background:
+    radial-gradient(
+      ellipse 50% 45% at 78% 12%,
+      rgb(255 244 214 / 0.55),
+      transparent 70%
+    ),
+    linear-gradient(180deg, rgb(255 248 230 / 0.12), transparent 40%);
+}
+.wzg-hero-shade {
+  background: linear-gradient(0deg, rgb(14 34 25 / 0.35), transparent 45%);
+}
+@media (min-width: 768px) {
+  .wzg-hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgb(248 245 236 / 0.35),
+      transparent 55%
+    );
+  }
+}
+/* Ivory glass panel: opaque enough that forest text stays AA over any photo. */
+.wzg-panel {
+  background: rgb(248 245 236 / 0.9);
+  border: 1px solid rgb(203 180 134 / 0.7);
+  box-shadow: 0 30px 70px -40px rgb(14 34 25 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Leaf shadows over the light. */
+.wzg-shadow {
+  filter: blur(14px);
+}
+
+/* Glass-pane portrait frame: arched top with champagne mullions. */
+.wzg-pane {
+  border-radius: 999px 999px 0.5rem 0.5rem;
+  outline: 1px solid var(--w-line);
+  outline-offset: 6px;
+}
+.wzg-mullions {
+  border-radius: inherit;
+  border: 2px solid rgb(203 180 134 / 0.9);
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 1px),
+      rgb(203 180 134 / 0.85) calc(50% - 1px),
+      rgb(203 180 134 / 0.85) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(
+      0deg,
+      transparent calc(38% - 1px),
+      rgb(203 180 134 / 0.85) calc(38% - 1px),
+      rgb(203 180 134 / 0.85) calc(38% + 1px),
+      transparent calc(38% + 1px)
+    ),
+    linear-gradient(160deg, rgb(255 255 255 / 0.18), transparent 40%);
+}
+
+/* Countdown: ceiling photo under a darkened forest veil. */
+.wzg-veil {
+  background: linear-gradient(
+    180deg,
+    rgb(23 58 45 / 0.82),
+    rgb(14 34 25 / 0.9)
+  );
+}
+
+/* Footer: golden-hour photo; warm overlay; bottom shade keeps ivory text AA. */
+.wzg-golden {
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    rgb(255 196 120 / 0.35),
+    transparent 70%
+  );
+}
+.wzg-footer-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(14 34 25 / 0.25),
+    rgb(14 34 25 / 0.82) 22%,
+    rgb(14 34 25 / 0.92)
+  );
+}
+
+.wzg-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.wzg-amp {
+  color: #788b64;
+}
+.wzg-forest .wzg-amp {
+  color: var(--w-line);
+}
+
+/* Small labels: muted (AA); letter-spacing only for Latin. */
+.wzg-tag {
+  font-family: var(--w-font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--w-muted);
+}
+.wzg-tag:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.wzg-wrap {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.wzg-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--w-line);
+  text-underline-offset: 0.3em;
+}
+.wzg-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.wzg-root a:focus-visible,
+.wzg-root button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wzg-sway {
+    animation: wzg-sway 16s ease-in-out infinite alternate;
+    transform-origin: 30% 0%;
+  }
+  .wzg-sway-2 {
+    animation-duration: 20s;
+    animation-delay: -7s;
+  }
+  .wzg-sway-3 {
+    animation-duration: 18s;
+    animation-delay: -4s;
+  }
+  @keyframes wzg-sway {
+    from {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    to {
+      translate: 18px 10px;
+      rotate: 4deg;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Hero: the facade drifts slower, the foreground leaves faster as the header scrolls away. */
+    .wzg-parallax-bg {
+      animation: wzg-bg linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes wzg-bg {
+      to {
+        transform: translateY(12%) scale(1.05);
+      }
+    }
+    .wzg-parallax-fg {
+      animation: wzg-fg linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .wzg-parallax-fg-2 {
+      animation-name: wzg-fg-2;
+    }
+    @keyframes wzg-fg {
+      to {
+        transform: translate(-6%, -22%);
+      }
+    }
+    @keyframes wzg-fg-2 {
+      to {
+        transform: translate(6%, -28%);
+      }
+    }
+
+    /* Story: the stepping-stone path draws as the section scrolls. */
+    .wzg-draw {
+      animation: wzg-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 70%;
+    }
+    @keyframes wzg-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Footer: the golden light brightens as it scrolls in. */
+    .wzg-golden {
+      animation: wzg-glow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes wzg-glow {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzg-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
