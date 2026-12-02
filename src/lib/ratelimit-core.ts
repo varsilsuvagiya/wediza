@@ -1,12 +1,8 @@
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
-
 type Window = `${number} ${"s" | "m" | "h"}`;
 export type LimitResult = { success: boolean; reset: number };
 
-const limiters = new Map<string, Ratelimit>();
 const memory = new Map<string, { count: number; reset: number }>();
-let warned = false;
+let lastSweep = 0;
 
 function windowMs(window: Window): number {
   const [n, unit] = window.split(" ") as [string, "s" | "m" | "h"];
@@ -14,34 +10,23 @@ function windowMs(window: Window): number {
 }
 
 /**
- * Sliding-window rate limit. Uses Upstash Redis when configured (required in production:
- * serverless instances don't share memory). Falls back to an in-process map for local dev.
+ * Fixed-window rate limit kept in this server process's memory.
+ * Counts are per instance: on a single server that is exact; on serverless with many instances
+ * each one counts separately, so pair it with edge rate limiting (Cloudflare / Vercel Firewall).
  */
 export async function rateLimit(name: string, key: string, limit: number, window: Window): Promise<LimitResult> {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-
-  if (url && token) {
-    const id = `${name}:${limit}:${window}`;
-    let rl = limiters.get(id);
-    if (!rl) {
-      rl = new Ratelimit({ redis: new Redis({ url, token }), limiter: Ratelimit.slidingWindow(limit, window), prefix: `wediza:${name}` });
-      limiters.set(id, rl);
-    }
-    const r = await rl.limit(key);
-    return { success: r.success, reset: r.reset };
-  }
-
-  if (process.env.NODE_ENV === "production" && !warned) {
-    warned = true;
-    console.warn("[ratelimit] UPSTASH_REDIS_REST_URL not set — using per-instance memory limiter (not effective on serverless).");
-  }
   const now = Date.now();
-  const k = `${name}:${key}`;
+  // Drop expired entries once a minute so the map can't grow without bound.
+  if (now - lastSweep > 60_000) {
+    lastSweep = now;
+    for (const [k, v] of memory) if (v.reset <= now) memory.delete(k);
+  }
+  const k = `${name}:${limit}:${window}:${key}`;
   const entry = memory.get(k);
   if (!entry || entry.reset <= now) {
-    memory.set(k, { count: 1, reset: now + windowMs(window) });
-    return { success: true, reset: now + windowMs(window) };
+    const reset = now + windowMs(window);
+    memory.set(k, { count: 1, reset });
+    return { success: true, reset };
   }
   entry.count += 1;
   return { success: entry.count <= limit, reset: entry.reset };

@@ -6,7 +6,7 @@ A done-for-you digital wedding invitation studio. The studio designs and publish
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · next-intl (en/gu/hi) · Framer Motion · Supabase (Postgres, Auth, Storage, RLS) · Razorpay Payment Links · Resend · Upstash rate limiting · headless Chromium for PDFs · Vercel.
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · next-intl (en/gu/hi) · Framer Motion · Supabase (Postgres, Auth, Storage, RLS) · Razorpay Payment Links · Resend · in-memory rate limiting · headless Chromium for PDFs · Vercel.
 
 ## What's where
 

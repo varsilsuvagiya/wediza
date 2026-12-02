@@ -32,7 +32,7 @@ Premium done-for-you Indian wedding invitation studio. Admin builds everything; 
 | R7 | Token-link abuse (forms/previews) | 32-byte random tokens, stored **hashed** (SHA-256), expiry, revocable, rate-limited. |
 | R8 | Many published sites = heavy DB load | ISR / `revalidateTag('wedding:<slug>')` on publish. Pages served from cache. |
 | R9 | Supabase RLS complexity | Admin ops via server-only code using user session + RLS `is_admin()`; anonymous token flows via server code with service role, scoped by validated token. Service key never in client bundle (`server-only` import). |
-| R10 | Rate limiting on Vercel (stateless) | Upstash Redis + `@upstash/ratelimit` (free tier). |
+| R10 | Rate limiting | In-process memory limiter (`src/lib/ratelimit-core.ts`); edge rate limiting (Cloudflare / Vercel Firewall) for multi-instance deployments. |
 
 ## 3. System architecture
 
@@ -47,7 +47,7 @@ Premium done-for-you Indian wedding invitation studio. Admin builds everything; 
                     └───────┬───────────────┬──────────────┬───────────────┬─────────────────────┘
                             │               │              │               │
                    Supabase Postgres  Supabase Storage  Razorpay        Resend (email)
-                   (RLS, migrations)  (private+public)  (orders+webhook) Upstash (rate limit)
+                   (RLS, migrations)  (private+public)  (orders+webhook)
                                                                          Chromium (PDF render)
 ```
 
@@ -222,7 +222,6 @@ render(ResolvedConfig, WeddingData, locale) → <WeddingSite/>
 | Supabase | DB/Auth/Storage | Free tier for dev; Pro $25/mo for prod (backups, no pausing) |
 | Razorpay | Payments | No setup fee; ~2% per transaction (+GST) |
 | Resend | Email | Free 3k/mo; $20/mo beyond |
-| Upstash Redis | Rate limiting | Free tier sufficient |
 | Domain | brand domain | ~₹800–1,500/yr |
 | Fonts | Noto/Google fonts | Free (OFL) |
 | Remotion (later) | MP4 | Free ≤3-person company; Lambda usage pennies/video |
@@ -232,7 +231,7 @@ render(ResolvedConfig, WeddingData, locale) → <WeddingSite/>
 
 ## 11. Security summary
 
-Supabase Auth (email+password, admin-only, signups disabled) · middleware + server-side `requireAdmin()` on every admin action · RLS on all tables · zod on every action/route · hashed random tokens w/ expiry for form/preview links · Upstash rate limits on public endpoints (form save, upload, RSVP, feedback, unlock, login) · file validation by magic bytes + size (images ≤10MB, jpg/png/webp/heic) and re-encoding via `sharp` · Razorpay HMAC webhook verification + idempotency · `server-only` guard for service key, zod-validated env · React escaping, no `dangerouslySetInnerHTML` for user content, sanitized rich text · strict CSP headers · append-only audit log · Server Actions have built-in origin check (CSRF).
+Supabase Auth (email+password, admin-only, signups disabled) · middleware + server-side `requireAdmin()` on every admin action · RLS on all tables · zod on every action/route · hashed random tokens w/ expiry for form/preview links · in-memory rate limits on public endpoints (form save, upload, RSVP, feedback, unlock, login) · file validation by magic bytes + size (images ≤10MB, jpg/png/webp/heic) and re-encoding via `sharp` · Razorpay HMAC webhook verification + idempotency · `server-only` guard for service key, zod-validated env · React escaping, no `dangerouslySetInnerHTML` for user content, sanitized rich text · strict CSP headers · append-only audit log · Server Actions have built-in origin check (CSRF).
 
 ## 12. Phases (delivery plan)
 

@@ -10,7 +10,6 @@ One Next.js app on **Vercel** + one **Supabase** project. Every wedding site is 
 | Supabase | **Pro** | Daily backups, no project pausing |
 | Razorpay | Live account (KYC) | Payments |
 | Resend | Free → paid as volume grows | Emails; verify your sending domain |
-| Upstash Redis | Free | Rate limiting shared across serverless instances |
 
 ## 2. Supabase
 
@@ -43,7 +42,6 @@ One Next.js app on **Vercel** + one **Supabase** project. Every wedding site is 
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✅ | anon / publishable key |
 | `SUPABASE_SERVICE_ROLE_KEY` | ✅ | **secret**: server only, never `NEXT_PUBLIC_` |
 | `TOKEN_SECRET` | ✅ | 64 hex chars: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | ✅ | without them rate limits are per-instance only |
 | `CRON_SECRET` | ✅ | random string; Vercel sends it to the cron route |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | ✅ for payments | use **test** keys first |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | recommended | `EMAIL_FROM` must use a domain verified in Resend |

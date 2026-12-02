@@ -45,12 +45,12 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   cacheComponents: true,
+  images: { qualities: [75, 90] },
   // Headless Chromium for PDF rendering must not be bundled.
   serverExternalPackages: ["playwright-core", "@sparticuz/chromium"],
   partialPrefetching: true,
   turbopack: {
     rules: {
-  images: { qualities: [75, 90] },
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
