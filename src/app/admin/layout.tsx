@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
+import "@/fonts/app.css";
 import "../globals.css";
 
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-display" });
-const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: { default: "Studio · Wediza", template: "%s · Wediza Studio" },
@@ -19,7 +17,7 @@ export const instant = false;
 /** Separate root layout for the admin area: English only, no marketing chrome. */
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className="fonts-site">
       <body className="min-h-dvh bg-[#f6f4f0] text-ink">{children}</body>
     </html>
   );

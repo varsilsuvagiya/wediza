@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Cormorant_Garamond, Instrument_Sans, Noto_Serif_Devanagari, Noto_Serif_Gujarati } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
@@ -8,12 +7,10 @@ import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { ContentGuard } from "@/components/content-guard";
+import { appFontPreloads } from "@/fonts/preload";
+import "@/fonts/app.css";
 import "../globals.css";
 
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-display" });
-const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
-const gujarati = Noto_Serif_Gujarati({ subsets: ["gujarati"], weight: ["400", "500", "600"], variable: "--font-gujarati", preload: false });
-const devanagari = Noto_Serif_Devanagari({ subsets: ["devanagari"], weight: ["400", "500", "600"], variable: "--font-devanagari", preload: false });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -37,8 +34,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale as Locale);
 
   return (
-    <html lang={locale} className={`${display.variable} ${sans.variable} ${gujarati.variable} ${devanagari.variable}`}>
+    <html lang={locale} className="fonts-site">
       <body className="flex min-h-dvh flex-col">
+        {/* React hoists these into <head>: hero fonts start downloading before the CSS is parsed. */}
+        {appFontPreloads.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <ContentGuard />
         <NextIntlClientProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">
