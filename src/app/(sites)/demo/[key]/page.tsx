@@ -33,5 +33,5 @@ async function Demo({ params, searchParams }: PageProps<"/demo/[key]">) {
   const sp = await searchParams;
   const locale = (siteLocales as readonly string[]).includes(String(sp.lang)) ? (sp.lang as SiteLocale) : "en";
   const config = resolveConfig(key as ThemeKey, {}, await themeLookup());
-  return <WeddingSite config={config} data={sampleWedding} locale={locale} mode="preview" />;
+  return <WeddingSite config={config} data={sampleWedding} locale={locale} mode="preview" watermark="WEDIZA · SAMPLE" />;
 }

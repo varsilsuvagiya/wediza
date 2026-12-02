@@ -54,7 +54,8 @@ async function Preview({ params, searchParams }: PageProps<"/p/[token]">) {
         changeRounds={p.changeRounds}
       />
       <div className="pt-14">
-        <WeddingSite config={p.config} data={p.data} locale={locale} mode="preview" />
+        {/* Watermarked until the customer approves the final design. */}
+        <WeddingSite config={p.config} data={p.data} locale={locale} mode="preview" watermark={p.approvedAt ? undefined : "WEDIZA · PREVIEW"} />
       </div>
     </>
   );

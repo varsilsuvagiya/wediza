@@ -55,7 +55,7 @@ export const privacy: LegalDoc = {
 };
 
 export const terms: LegalDoc = {
-  updated: "30 November 2026",
+  updated: "2 December 2026",
   sections: [
     {
       heading: "The service",
@@ -91,6 +91,15 @@ export const terms: LegalDoc = {
       heading: "Our designs",
       body: [
         "Templates, layouts, illustrations and code remain the property of Wediza. Your finished invitation is licensed to you for personal, non-commercial use.",
+      ],
+    },
+    {
+      heading: "Copyright and acceptable use",
+      body: [
+        "All designs, templates, sample invitations, illustrations, animations, text, graphics and source code on this website are the copyrighted work of Wediza and are protected under the Copyright Act, 1957 and applicable international law.",
+        "You may not copy, reproduce, download, resell, redistribute, adapt or create derivative works from any part of this website or its designs, whether by hand, screenshot or automated means, without our prior written permission.",
+        "Automated access is prohibited. This includes scraping, crawling, data mining, bots, and using our content to train machine-learning or AI models. We may block access and take legal action, including claims for damages, against any infringement.",
+        "To report a copy of our work, or to request a licence, write to us using the contact details on this website.",
       ],
     },
     {

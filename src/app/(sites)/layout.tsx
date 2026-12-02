@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import { templateFontVariables } from "@/templates/engine/fonts";
+import { ContentGuard } from "@/components/content-guard";
 import "../globals.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -8,7 +9,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function SitesLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={templateFontVariables}>
-      <body>{children}</body>
+      <body>
+        <ContentGuard />
+        {children}
+      </body>
     </html>
   );
 }

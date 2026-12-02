@@ -114,7 +114,24 @@ function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentT
  * = rendered wedding site. Server-renderable; only the countdown is a client component.
  * Sections with no data render nothing.
  */
-export function WeddingSite({ config, data, locale, mode, live }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live"; live?: SectionProps["live"] }) {
+/**
+ * Tiled diagonal text over the whole site, for sample and unpaid-proof pages. Sits above the content
+ * with pointer-events off, so the page stays usable but screenshots are marked.
+ */
+function Watermark({ text }: { text: string }) {
+  const label = text.replace(/[<>&"']/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(-30 160 100)" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="rgba(0,0,0,0.11)">${label}</text></svg>`;
+  return (
+    <div
+      aria-hidden
+      data-watermark
+      className="pointer-events-none fixed inset-0 z-[2147483000] select-none mix-blend-multiply print:block"
+      style={{ backgroundImage: `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`, backgroundRepeat: "repeat" }}
+    />
+  );
+}
+
+export function WeddingSite({ config, data, locale, mode, live, watermark }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live"; live?: SectionProps["live"]; watermark?: string }) {
   const t = siteStrings(locale);
   const pattern = config.background.pattern !== "none" ? `w-pattern-${config.background.pattern}` : undefined;
 
@@ -170,6 +187,7 @@ export function WeddingSite({ config, data, locale, mode, live }: { config: Reso
       </main>
       )}
       {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
+      {watermark && <Watermark text={watermark} />}
       <SiteControls music={safeUrl(data.music?.url)} shareUrl={live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />
     </div>
   );

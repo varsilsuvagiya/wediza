@@ -7,6 +7,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { ContentGuard } from "@/components/content-guard";
 import "../globals.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-display" });
@@ -38,6 +39,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} className={`${display.variable} ${sans.variable} ${gujarati.variable} ${devanagari.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        <ContentGuard />
         <NextIntlClientProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">
             Skip to content
