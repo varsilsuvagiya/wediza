@@ -97,6 +97,8 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     rituals: (site?.rituals ?? []).map((r) => ({ title: r.title, native: r.native || null, text: r.text })),
     travel: site?.travel ?? [],
     closing: site?.closing ?? {},
+    blessedBy: site?.blessed_by ?? {},
+    grandparents: site?.grandparents ?? {},
     photoTreatment:
       site?.photo_treatment || site?.photo_treatments
         ? {

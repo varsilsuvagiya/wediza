@@ -3,7 +3,6 @@ import { Navigation } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { longDate, safeUrl, tr } from "../../engine/style";
 import type { WeddingEventData } from "../../engine/types";
-import { CountdownClock } from "../countdown-clock";
 import { ScratchCard } from "../scratch-card";
 import type { SectionProps } from "../shared";
 import { Card, Divider, Marigolds, Slot } from "./art";
@@ -56,13 +55,17 @@ export function VrindavanInvitation(p: SectionProps) {
   const s = vrindavanStrings[p.locale];
   const { groom, bride } = names(p);
   const text = tr(p.data.invitation, p.locale);
+  const blessedBy = p.data.blessedBy ? tr(p.data.blessedBy, p.locale) : "";
+  const grandparents = p.data.grandparents ? tr(p.data.grandparents, p.locale) : "";
   const bp = tr(p.data.bride.parents, p.locale);
   const gp = tr(p.data.groom.parents, p.locale);
   return (
     <Shell id="invitation" narrow>
       <Card src="card-invite.webp">
         <Slot box={[0.17, 0.27, 0.83, 0.9]}>
-          {text && <p className="wzv-body wzv-italic whitespace-pre-line">{text}</p>}
+          {blessedBy && <p className="wzv-body whitespace-pre-line">{blessedBy}</p>}
+          {grandparents && <p className="wzv-body mt-[2.5cqw] whitespace-pre-line">{grandparents}</p>}
+          {text && <p className={`wzv-body wzv-italic whitespace-pre-line${blessedBy || grandparents ? " mt-[2.5cqw]" : ""}`}>{text}</p>}
           <p className="wzv-script wzv-name mt-[5cqw]">{bride}</p>
           {bp && (
             <p className="wzv-body">
@@ -83,17 +86,17 @@ export function VrindavanInvitation(p: SectionProps) {
   );
 }
 
-/** Poem card: the welcome message. */
+/** Poem card: the painted Gujarati "Mari dikri" poem, signed live by the bride's parents. */
 export function VrindavanWelcome(p: SectionProps) {
-  const text = tr(p.data.welcome, p.locale);
-  if (!text) return null;
+  const parents = tr(p.data.bride.parents, p.locale);
   return (
     <Shell id="welcome" narrow>
       <Card src="card-poem.webp">
-        <Slot box={[0.19, 0.14, 0.82, 0.7]}>
-          <p className="wzv-script wzv-title-sm">{p.t.welcome}</p>
-          <p className="wzv-body wzv-poem mt-[4cqw] whitespace-pre-line">{text}</p>
-        </Slot>
+        {parents && (
+          <Slot box={[0.15, 0.683, 0.85, 0.727]}>
+            <p className="wzv-body">— {parents} —</p>
+          </Slot>
+        )}
       </Card>
     </Shell>
   );
@@ -103,7 +106,7 @@ export function VrindavanCountdown(p: SectionProps) {
   if (!p.data.date) return null;
   const s = vrindavanStrings[p.locale];
   const { groom, bride } = names(p);
-  const target = p.data.events.find((e) => e.startsAt)?.startsAt ?? `${p.data.date}T00:00:00+05:30`;
+  
   return (
     <Shell id="countdown" narrow className="text-center">
       <Divider />
@@ -113,19 +116,16 @@ export function VrindavanCountdown(p: SectionProps) {
           <p className="wzv-script wzv-reveal mt-1">{longDate(p.data.date, p.locale)}</p>
         </div>
       </ScratchCard>
-      <div className="wzv-clock mx-auto mt-8">
-        <CountdownClock target={target} labels={{ days: p.t.days, hours: p.t.hours, minutes: p.t.minutes, seconds: p.t.seconds, married: p.t.married }} style="boxes" />
-      </div>
     </Shell>
   );
 }
 
 /** Where each card keeps its title and details (fractions of the card), from the painted layout. */
-const layout: Record<CardArt, { src: string; title: [number, number, number, number]; body: [number, number, number, number]; align: "left" | "center" }> = {
-  arrival: { src: "card-arrival.webp", title: [0.08, 0.08, 0.62, 0.235], body: [0.09, 0.245, 0.74, 0.62], align: "left" },
-  raas: { src: "card-raas.webp", title: [0.2, 0.15, 0.85, 0.275], body: [0.2, 0.32, 0.82, 0.66], align: "center" },
-  haldi: { src: "card-haldi.webp", title: [0.3, 0.13, 0.8, 0.33], body: [0.27, 0.335, 0.73, 0.62], align: "center" },
-  fera: { src: "card-fera.webp", title: [0.1, 0.08, 0.66, 0.27], body: [0.05, 0.275, 0.57, 0.555], align: "left" },
+const layout: Record<CardArt, { src: string; body: [number, number, number, number]; align: "left" | "center" }> = {
+  arrival: { src: "card-arrival.webp", body: [0.09, 0.245, 0.74, 0.62], align: "left" },
+  raas: { src: "card-raas.webp", body: [0.21, 0.315, 0.81, 0.69], align: "center" },
+  haldi: { src: "card-haldi.webp", body: [0.25, 0.362, 0.75, 0.64], align: "center" },
+  fera: { src: "card-fera.webp", body: [0.05, 0.275, 0.57, 0.555], align: "left" },
 };
 
 function EventCard({ p, e }: { p: SectionProps; e: WeddingEventData }) {
@@ -139,9 +139,7 @@ function EventCard({ p, e }: { p: SectionProps; e: WeddingEventData }) {
   return (
     <li>
       <Card src={l.src} className="wzv-event">
-        <Slot box={l.title} align={l.align} className="justify-end">
-          <h3 className="wzv-script wzv-event-title">{tr(e.name, p.locale)}</h3>
-        </Slot>
+        <h3 className="sr-only">{tr(e.name, p.locale)}</h3>
         <Slot box={l.body} align={l.align} className="justify-start">
           {d && (
             <>

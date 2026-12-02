@@ -44,6 +44,9 @@ export const siteContentSchema = z.object({
   rituals: z.array(z.object({ title: l10n(80), native: z.string().trim().max(60).optional(), text: l10n(600) })).max(14).optional(),
   travel: z.array(z.object({ icon: z.enum(travelIcons), title: l10n(80), text: l10n(500) })).max(6).optional(),
   closing: l10n(400).optional(),
+  /** Invitation extras some templates print: whose blessings (deity, kuldevi) and the grandparents who invite. */
+  blessed_by: l10n(200).optional(),
+  grandparents: l10n(300).optional(),
   hashtag: z.string().trim().max(40).regex(/^(#[\p{L}\p{N}_]+)?$/u, "Use one hashtag, e.g. #DhruvKiKavya").optional(),
   /** Site-wide photo treatment and per-photo overrides (keyed by upload id). Display only. */
   photo_treatment: z.enum(photoTreatments).optional(),

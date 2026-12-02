@@ -63,12 +63,12 @@
 }
 
 .wzv-body {
-  font-size: 3.1cqw;
+  font-size: 3.6cqw;
   line-height: 1.45;
 }
 
 .wzv-small {
-  font-size: 2.8cqw;
+  font-size: 3.3cqw;
   opacity: 0.9;
 }
 
@@ -93,7 +93,7 @@
 }
 
 .wzv-name {
-  font-size: 7.5cqw;
+  font-size: 10.5cqw;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
@@ -126,20 +126,14 @@
   text-transform: uppercase;
 }
 
-.wzv-event-title {
-  font-size: 11cqw;
-  line-height: 1.05;
-  overflow-wrap: anywhere;
-}
-
 .wzv-weekday {
-  font-size: 3.4cqw;
+  font-size: 4cqw;
   font-weight: 600;
 }
 
 .wzv-day {
   font-family: var(--w-font-display);
-  font-size: 9cqw;
+  font-size: 10cqw;
   font-style: italic;
   line-height: 1;
 }

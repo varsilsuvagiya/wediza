@@ -30,6 +30,8 @@ describe("Vrindavan", () => {
     expect(hero).toContain("#DhruvKiKavya");
     const inv = render("invitation", props());
     expect(inv).toContain("Daughter of Smt. Nisha");
+    expect(inv).toContain("With the blessings of Lord Krishna");
+    expect(inv.indexOf("Late Shri Ramesh")).toBeLessThan(inv.indexOf("Shri Rajesh Patel and family"));
     expect(inv.indexOf("Kavya")).toBeLessThan(inv.indexOf("Dhruv</p>"));
   });
 
@@ -47,11 +49,13 @@ describe("Vrindavan", () => {
 
   it("renders family, welcome, venue and footer, and nothing without data", () => {
     expect(render("family", props())).toContain("Sharing the Joy");
-    expect(render("welcome", props())).toContain("card-poem.webp");
+    const poem = render("welcome", props());
+    expect(poem).toContain("card-poem.webp");
+    expect(poem).toContain("Smt. Nisha");
     expect(render("venue", props())).toContain("https://maps.google.com/");
     expect(render("footer", props())).toContain("#DhruvKiKavya");
     const empty = { ...sampleWedding, date: "", events: [], venue: undefined, families: [], welcome: {} } as unknown as typeof sampleWedding;
-    for (const key of ["countdown", "timeline", "family", "welcome", "venue"] as const) expect(render(key, props(empty))).toBe("");
+    for (const key of ["countdown", "timeline", "family", "venue"] as const) expect(render(key, props(empty))).toBe("");
   });
 
   it("renders in Gujarati and Hindi with complete labels", () => {

@@ -5,8 +5,8 @@ const s = (key: SectionKey, enabled = true): SectionConfig => ({ key, variant: "
 /** Vrindavan: Pichwai paintings (Krishna, cows, peacocks) on cream paper, maroon ink and marigolds. */
 export const vrindavanTheme: TemplateConfig = {
   palette: {
-    bg: "#fbf3e4",
-    surface: "#fffaf0",
+    bg: "#f2debd",
+    surface: "#f8e8cc",
     text: "#4a1212",
     muted: "#7a5a4a",
     accent: "#7a1f1f",

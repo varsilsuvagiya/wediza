@@ -83,6 +83,8 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
       <Card title={`Words (${langNames[lang]})`}>
         <div className="space-y-4 p-5">
           <Labeled label="Welcome message">{l10n(c.welcome, (v) => set("welcome", v), { multiline: true })}</Labeled>
+          <Labeled label="With the blessings of" hint="Optional. E.g. “With the blessings of Lord Shiva and Kuldevi Bahuchar Maa”. Shown by Vrindavan.">{l10n(c.blessed_by ?? {}, (v) => set("blessed_by", v), { multiline: true, rows: 2 })}</Labeled>
+          <Labeled label="Grandparents" hint="Optional. E.g. “Late Chimanlal Somnath Trivedi & Kokilaben Chimanlal Trivedi”. Shown by Vrindavan.">{l10n(c.grandparents ?? {}, (v) => set("grandparents", v), { multiline: true, rows: 2 })}</Labeled>
           <Labeled label="Invitation wording" hint="Formal nimantran from the family.">{l10n(c.invitation, (v) => set("invitation", v), { multiline: true, rows: 4 })}</Labeled>
           <Labeled label="Couple story">{l10n(c.story, (v) => set("story", v), { multiline: true, rows: 4 })}</Labeled>
           <Labeled label="Blessing / shloka">

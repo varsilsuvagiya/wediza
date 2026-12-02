@@ -66,6 +66,8 @@ export const sampleWedding: WeddingData = {
     { icon: "hotel", title: { en: "Where to stay" }, text: { en: "We have rooms held near Alkapuri. Mention it in your RSVP and we will book one for you." } },
     { icon: "weather", title: { en: "January in Vadodara" }, text: { en: "Warm days and cool evenings: bring a light shawl for the garba night." } },
   ],
+  blessedBy: { en: "With the blessings of Lord Krishna\nand Kuldevi Ambe Maa", gu: "શ્રી કૃષ્ણ અને કુળદેવી અંબે માના આશીર્વાદથી", hi: "श्री कृष्ण और कुलदेवी अंबे माँ के आशीर्वाद से" },
+  grandparents: { en: "Late Shri Ramesh Patel\n& Smt. Kanta Patel", gu: "સ્વ. શ્રી રમેશભાઈ પટેલ\nઅને શ્રીમતી કાંતાબેન પટેલ", hi: "स्व. श्री रमेश पटेल\nएवं श्रीमती कांता पटेल" },
   closing: { en: "Your love, blessings and presence will make our celebration complete. We cannot wait to celebrate with you!", gu: "આપનો સ્નેહ, આશીર્વાદ અને હાજરી જ અમારી ઉજવણીને પૂર્ણ કરશે. આપની રાહ જોઈએ છીએ!", hi: "आपका स्नेह, आशीर्वाद और उपस्थिति ही हमारे उत्सव को पूर्ण करेगी। आपकी प्रतीक्षा है!" },
 };
 

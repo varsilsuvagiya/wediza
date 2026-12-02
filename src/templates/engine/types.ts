@@ -168,6 +168,10 @@ export type WeddingData = {
   rituals?: { title: L10n; native: string | null; text: L10n }[];
   travel?: { icon: TravelIcon; title: L10n; text: L10n }[];
   closing?: L10n;
+  /** "With the blessings of …" line (deity, kuldevi). */
+  blessedBy?: L10n;
+  /** Grandparents who invite, e.g. "Late Chimanlal & Kokilaben Trivedi". */
+  grandparents?: L10n;
   /** How photos are presented (originals are never changed). Absent: templates use their own default. */
   photoTreatment?: { default: PhotoTreatment; byUrl: Record<string, PhotoTreatment> };
 };
