@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
+import { setWeddingStatus } from "@/features/payments/server";
 import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { audit } from "@/lib/audit";
@@ -34,16 +35,15 @@ export async function submitPreviewFeedback(token: string, input: unknown): Prom
   const parsed = feedbackSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "validation" };
 
-  const db = createServiceClient();
-  const { error } = await db.from("customer_feedback").insert({ design_revision_id: p.revisionId, message: parsed.data.message, section_key: parsed.data.section ?? null, author_name: parsed.data.name || null });
-  if (error) return { ok: false, error: "server" };
+  try {
+    await sql`insert into customer_feedback (design_revision_id, message, section_key, author_name) values (${p.revisionId}, ${parsed.data.message}, ${parsed.data.section ?? null}, ${parsed.data.name || null})`;
+  } catch {
+    return { ok: false, error: "server" };
+  }
 
   if (p.status === "sent") {
-    await db.from("design_revisions").update({ status: "changes_requested", changes_requested_at: new Date().toISOString() }).eq("id", p.revisionId).eq("status", "sent");
-    await db.rpc("set_wedding_status", { p_wedding_id: p.weddingId, p_status: "revision_in_progress", p_note: `Changes requested on preview ${p.number}` }).then(
-      () => undefined,
-      () => undefined,
-    );
+    await sql`update design_revisions set status = 'changes_requested', changes_requested_at = ${new Date().toISOString()} where id = ${p.revisionId} and status = 'sent'`.catch(() => undefined);
+    await setWeddingStatus(p.weddingId, "revision_in_progress", `Changes requested on preview ${p.number}`, null).catch(() => undefined);
   }
   await audit({ actorType: "customer_token", action: "preview.feedback", entity: "weddings", entityId: p.weddingId, diff: { revision: p.number } });
   await notifyAdmin(`Changes requested (preview ${p.number})`, [parsed.data.name ? `From: ${parsed.data.name}` : "", parsed.data.section ? `Section: ${parsed.data.section}` : "", "", parsed.data.message].filter(Boolean), p.weddingId);
@@ -59,21 +59,21 @@ export async function approvePreview(token: string, input: unknown): Promise<Pre
   const parsed = approveSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "validation" };
 
-  const db = createServiceClient();
   const now = new Date().toISOString();
-  const { data, error } = await db
-    .from("design_revisions")
-    .update({ status: "approved", approved_at: now, approved_by_name: parsed.data.name, approved_ip: ip === "unknown" ? null : ip })
-    .eq("id", p.revisionId)
-    .in("status", ["sent", "changes_requested"])
-    .select("id");
-  if (error || !data?.length) return { ok: false, error: error ? "server" : "closed" };
+  let updated: { id: string }[];
+  try {
+    updated = await sql<{ id: string }[]>`
+      update design_revisions
+      set status = 'approved', approved_at = ${now}, approved_by_name = ${parsed.data.name}, approved_ip = ${ip === "unknown" ? null : ip}
+      where id = ${p.revisionId} and status in ('sent', 'changes_requested')
+      returning id`;
+  } catch {
+    return { ok: false, error: "server" };
+  }
+  if (!updated.length) return { ok: false, error: "closed" };
 
-  // set_wedding_status runs as the caller; with the service role, RLS is bypassed and auth.uid() is null (history shows no admin).
-  await db.rpc("set_wedding_status", { p_wedding_id: p.weddingId, p_status: "final_approval", p_note: `Approved by ${parsed.data.name} (preview ${p.number})` }).then(
-    () => undefined,
-    () => undefined,
-  );
+  // No actor: the customer approved via the token link (history shows no admin).
+  await setWeddingStatus(p.weddingId, "final_approval", `Approved by ${parsed.data.name} (preview ${p.number})`, null).catch(() => undefined);
   await audit({ actorType: "customer_token", action: "preview.approve", entity: "weddings", entityId: p.weddingId, diff: { revision: p.number, name: parsed.data.name } });
   await notifyAdmin(`Design approved (preview ${p.number})`, [`Approved by ${parsed.data.name} on ${new Date(now).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}.`], p.weddingId);
   return { ok: true };

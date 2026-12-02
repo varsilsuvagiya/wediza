@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { themeKeys } from "@/templates/engine/types";
 import { themeMeta } from "@/templates/themes";
 import { InvitationMock } from "@/components/marketing/invitation-mock";
@@ -12,9 +12,10 @@ export const metadata: Metadata = { title: "Templates" };
 
 export default async function TemplatesPage() {
   await requireAdmin();
-  const db = await createClient();
-  const { data } = await db.from("templates").select("key, status, template_versions(version)").is("deleted_at", null);
-  const info = new Map((data ?? []).map((t) => [t.key, { status: t.status as string, versions: (t.template_versions as { version: number }[]).length }]));
+  const data = await sql<{ key: string; status: string; versions: number }[]>`
+    select t.key, t.status::text as status, (select count(*)::int from template_versions tv where tv.template_id = t.id) as versions
+    from templates t where t.deleted_at is null`;
+  const info = new Map(data.map((t) => [t.key, { status: t.status, versions: t.versions }]));
 
   return (
     <AdminPage>

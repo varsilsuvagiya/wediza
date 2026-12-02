@@ -1,5 +1,6 @@
 import "server-only";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
+import { signedUrls } from "@/lib/storage";
 import { hashToken, isWellFormedToken } from "@/lib/tokens";
 import { overridesSchema, siteLocales, templateConfigSchema, themeKeys, type ResolvedConfig, type SiteLocale, type ThemeKey, type WeddingData } from "@/templates/engine/types";
 import { resolveConfig } from "@/templates/engine/resolve";
@@ -27,20 +28,23 @@ export type LoadedPreview =
       changeRounds: number;
     };
 
-/** Resolve a preview from its raw token (service client, scoped to that one revision). */
+/** Resolve a preview from its raw token (direct query, scoped to that one revision by its token hash). */
 export async function loadPreview(token: string, { markViewed = false } = {}): Promise<LoadedPreview> {
   if (!isWellFormedToken(token)) return { state: "invalid" };
-  const db = createServiceClient();
-  const { data: rev } = await db
-    .from("design_revisions")
-    .select(
-      "id, wedding_id, number, status, message, expires_at, revoked_at, approved_at, approved_by_name, first_viewed_at, data_snapshot, pdf_deliverable_id, " +
-        "customization:customization_configs(overrides, template_versions(config, templates(key))), " +
-        "wedding:weddings(languages, primary_language, deleted_at, package:packages(revisions_included)), " +
-        "feedback:customer_feedback(id, message, section_key, created_at, author_name)",
-    )
-    .eq("preview_token_hash", hashToken(token))
-    .maybeSingle();
+  const [rev] = await sql`
+    select dr.id, dr.wedding_id, dr.number, dr.status::text as status, dr.message, dr.expires_at, dr.revoked_at, dr.approved_at, dr.approved_by_name,
+      dr.first_viewed_at, dr.data_snapshot, dr.pdf_deliverable_id,
+      (select json_build_object('overrides', cc.overrides, 'template_versions',
+          (select json_build_object('config', tv.config, 'templates', (select json_build_object('key', t.key) from templates t where t.id = tv.template_id))
+           from template_versions tv where tv.id = cc.base_template_version_id))
+       from customization_configs cc where cc.id = dr.customization_config_id) as customization,
+      (select json_build_object('languages', w.languages, 'primary_language', w.primary_language, 'deleted_at', w.deleted_at,
+          'package', (select json_build_object('revisions_included', pk.revisions_included) from packages pk where pk.id = w.package_id))
+       from weddings w where w.id = dr.wedding_id) as wedding,
+      coalesce((select json_agg(json_build_object('id', f.id, 'message', f.message, 'section_key', f.section_key, 'created_at', f.created_at, 'author_name', f.author_name))
+       from customer_feedback f where f.design_revision_id = dr.id), '[]'::json) as feedback
+    from design_revisions dr
+    where dr.preview_token_hash = ${hashToken(token)}`;
   if (!rev) return { state: "invalid" };
   const r = rev as unknown as {
     id: string; wedding_id: string; number: number; status: string; message: string | null; expires_at: string | null; revoked_at: string | null;
@@ -64,19 +68,22 @@ export async function loadPreview(token: string, { markViewed = false } = {}): P
   const ids = referencedUploads(r.data_snapshot);
   const urls = new Map<string, string>();
   if (ids.length) {
-    const { data: ups } = await db.from("uploads").select("id, path").eq("wedding_id", r.wedding_id).eq("bucket", "customer-private").in("id", ids);
-    if (ups?.length) {
-      const { data: signed } = await db.storage.from("customer-private").createSignedUrls(ups.map((u) => u.path), 3600);
-      ups.forEach((u, i) => signed?.[i]?.signedUrl && urls.set(u.id, signed[i].signedUrl));
+    const ups = await sql<{ id: string; path: string }[]>`select id, path from uploads where wedding_id = ${r.wedding_id} and bucket = 'customer-private' and id = any(${ids}::uuid[])`;
+    if (ups.length) {
+      const signed = await signedUrls("customer-private", ups.map((u) => u.path), 3600);
+      ups.forEach((u) => {
+        const s = signed.get(u.path);
+        if (s) urls.set(u.id, s);
+      });
     }
   }
 
   if (markViewed) {
     const now = new Date().toISOString();
-    await db.from("design_revisions").update({ last_viewed_at: now, ...(r.first_viewed_at ? {} : { first_viewed_at: now }) }).eq("id", r.id);
+    await sql`update design_revisions set last_viewed_at = ${now}, first_viewed_at = coalesce(first_viewed_at, ${now}) where id = ${r.id}`.catch(() => undefined);
   }
 
-  const { count } = await db.from("design_revisions").select("id", { count: "exact", head: true }).eq("wedding_id", r.wedding_id).not("changes_requested_at", "is", null);
+  const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from design_revisions where wedding_id = ${r.wedding_id} and changes_requested_at is not null`;
   const languages = r.wedding.languages.filter((l): l is SiteLocale => (siteLocales as readonly string[]).includes(l));
   return {
     state: "ok",

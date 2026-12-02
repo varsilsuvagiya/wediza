@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
 import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
@@ -27,16 +27,19 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
   const project = await getProject(id);
   if (!project) notFound();
 
-  const db = await createClient();
-  const [{ data: revisions }, { data: pkg }, { count: designs }, { count: pdfs }] = await Promise.all([
-    db
-      .from("design_revisions")
-      .select("id, number, status, sent_at, expires_at, revoked_at, first_viewed_at, last_viewed_at, approved_at, approved_by_name, approved_ip, message, changes_requested_at, customization:customization_configs(revision), feedback:customer_feedback(id, message, section_key, author_name, created_at, resolved_at)")
-      .eq("wedding_id", id)
-      .order("number", { ascending: false }),
-    db.from("weddings").select("package:packages(name, revisions_included)").eq("id", id).single(),
-    db.from("customization_configs").select("id", { count: "exact", head: true }).eq("wedding_id", id),
-    db.from("deliverables").select("id", { count: "exact", head: true }).eq("wedding_id", id).eq("kind", "pdf"),
+  const [revisions, [pkg], [{ designs }], [{ pdfs }]] = await Promise.all([
+    sql`
+      select dr.id, dr.number, dr.status::text as status, dr.sent_at, dr.expires_at, dr.revoked_at, dr.first_viewed_at, dr.last_viewed_at, dr.approved_at,
+        dr.approved_by_name, dr.approved_ip::text as approved_ip, dr.message, dr.changes_requested_at,
+        (select json_build_object('revision', cc.revision) from customization_configs cc where cc.id = dr.customization_config_id) as customization,
+        coalesce((select json_agg(json_build_object('id', f.id, 'message', f.message, 'section_key', f.section_key, 'author_name', f.author_name, 'created_at', f.created_at, 'resolved_at', f.resolved_at))
+          from customer_feedback f where f.design_revision_id = dr.id), '[]'::json) as feedback
+      from design_revisions dr where dr.wedding_id = ${id} order by dr.number desc`,
+    sql<{ package: unknown }[]>`
+      select (select json_build_object('name', pk.name, 'revisions_included', pk.revisions_included) from packages pk where pk.id = w.package_id) as package
+      from weddings w where w.id = ${id}`,
+    sql<{ designs: number }[]>`select count(*)::int as designs from customization_configs where wedding_id = ${id}`,
+    sql<{ pdfs: number }[]>`select count(*)::int as pdfs from deliverables where wedding_id = ${id} and kind = 'pdf'`,
   ]);
 
   const rows = (revisions ?? []) as unknown as {

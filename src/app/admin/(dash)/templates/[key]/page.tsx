@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { templateConfigSchema, themeKeys, type ThemeKey } from "@/templates/engine/types";
 import { builtInThemes, themeMeta } from "@/templates/themes";
 import { formatDate } from "@/lib/format";
@@ -16,8 +16,11 @@ export default async function TemplatePage({ params }: PageProps<"/admin/templat
   if (!(themeKeys as readonly string[]).includes(key)) notFound();
   const k = key as ThemeKey;
 
-  const db = await createClient();
-  const { data: tpl } = await db.from("templates").select("id, status, template_versions(id, version, changelog, created_at, config)").eq("key", k).maybeSingle();
+  const [tpl] = await sql<{ id: string; status: string; template_versions: unknown[] }[]>`
+    select t.id, t.status::text as status,
+      coalesce((select json_agg(json_build_object('id', tv.id, 'version', tv.version, 'changelog', tv.changelog, 'created_at', tv.created_at, 'config', tv.config))
+        from template_versions tv where tv.template_id = t.id), '[]'::json) as template_versions
+    from templates t where t.key = ${k}`;
   const versions = ((tpl?.template_versions ?? []) as { id: string; version: number; changelog: string | null; created_at: string; config: unknown }[]).sort((a, b) => b.version - a.version);
   const latest = versions.map((v) => templateConfigSchema.safeParse(v.config)).find((r) => r.success);
   const config = latest?.success ? latest.data : builtInThemes[k];
