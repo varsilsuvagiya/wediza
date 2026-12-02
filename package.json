@@ -12,14 +12,13 @@
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "db:link": "supabase link",
-    "db:push": "supabase db push --include-seed",
-    "db:types": "supabase gen types typescript --linked --schema public > src/lib/db/types.ts"
+    "db:push": "supabase db push --include-seed"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1183.0",
+    "@aws-sdk/s3-request-presigner": "^3.1183.0",
     "@base-ui/react": "^1.9.0",
     "@sparticuz/chromium": "^158.0.0",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.119.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
@@ -28,6 +27,7 @@
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "playwright-core": "^1.65.1",
+    "postgres": "^4.2.0",
     "qrcode": "^1.5.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
