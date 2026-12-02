@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -32,6 +32,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale as Locale);
+  const messages = await getMessages();
 
   return (
     <html lang={locale} className="fonts-site">
@@ -41,7 +42,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
         ))}
         <ContentGuard />
-        <NextIntlClientProvider>
+        {/* Only namespaces used by client components (site-header: "nav"). Sending everything adds ~200KB to every page. */}
+        <NextIntlClientProvider messages={{ nav: messages.nav }}>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">
             Skip to content
           </a>

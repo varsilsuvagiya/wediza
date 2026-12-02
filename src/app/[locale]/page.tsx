@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { pageMetadata } from "@/lib/seo";
+import { localizedPath, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { designKeys, InvitationMock } from "@/components/marketing/invitation-mock";
 import { ButtonLink, CheckList, Container, PhoneFrame, Section, SectionHeading } from "@/components/marketing/ui";
 import { Reveal } from "@/components/marketing/reveal";
@@ -236,6 +237,25 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </Section>
 
       <CtaBand />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd(locale)).replace(/</g, "\\u003c") }} />
     </>
   );
+}
+
+/** Organization + WebSite structured data, so search engines show the brand name, logo and contact. */
+function homeJsonLd(locale: string) {
+  const url = new URL(localizedPath(locale as Locale, "/"), site.url).toString();
+  const org = {
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    url: site.url,
+    logo: new URL("/icon.svg", site.url).toString(),
+    ...(site.email ? { email: site.email } : {}),
+    ...(site.whatsapp ? { contactPoint: { "@type": "ContactPoint", telephone: `+${site.whatsapp.replace(/\D/g, "")}`, contactType: "customer service", availableLanguage: ["English", "Gujarati", "Hindi"] } } : {}),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [org, { "@type": "WebSite", "@id": `${site.url}/#website`, url, name: site.name, inLanguage: locale, publisher: { "@id": org["@id"] } }],
+  };
 }

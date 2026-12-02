@@ -60,6 +60,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Font files have content-hashed names: cache forever. Template art changes rarely: cache a week.
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/templates/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
       // Customer token links: never leak the token via Referer, never cache.
       ...["/f/:path*", "/p/:path*"].map((source) => ({
         source,

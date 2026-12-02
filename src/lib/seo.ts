@@ -37,6 +37,8 @@ export function pageMetadata({
       locale: { en: "en_IN", gu: "gu_IN", hi: "hi_IN" }[locale],
       type: "website",
     },
+    // The image comes from app/[locale]/opengraph-image.tsx; Twitter/X reuses it.
+    twitter: { card: "summary_large_image", title: title ? `${title} · ${site.name}` : site.name, description },
   };
 }
 

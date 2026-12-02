@@ -1,8 +1,12 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { createServiceClient } from "@/lib/db/service";
 import { builtInThemes } from "./themes";
 import { templateConfigSchema, themeKeys, type TemplateConfig, type ThemeKey } from "./engine/types";
 import type { ConfigLookup } from "./engine/resolve";
+
+/** Cache tag for template versions; saveTemplateVersion calls updateTag(templatesTag). */
+export const templatesTag = "templates";
 
 export type TemplateVersionInfo = { id: string; version: number; config: TemplateConfig };
 
@@ -10,8 +14,12 @@ export type TemplateVersionInfo = { id: string; version: number; config: Templat
  * Latest published version of each template from the database, falling back to the built-in
  * config. Template configs are not sensitive (no customer data), so the service client is used
  * to make them available to public demo pages too.
+ * Cached (one DB query instead of one per page view) until a template is saved.
  */
 export async function latestTemplateVersions(): Promise<Partial<Record<ThemeKey, TemplateVersionInfo>>> {
+  "use cache";
+  cacheTag(templatesTag);
+  cacheLife("hours");
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.NEXT_PUBLIC_SUPABASE_URL) return {};
   try {
     const { data, error } = await createServiceClient()

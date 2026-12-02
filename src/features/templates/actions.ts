@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { templatesTag } from "@/templates/registry.server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/db/server";
@@ -32,6 +33,7 @@ export async function saveTemplateVersion(key: string, config: unknown, changelo
   if (error) return { error: error.message };
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "template.version", entity: "templates", entityId: tpl.id, diff: { version } });
+  updateTag(templatesTag);
   revalidatePath("/admin/templates");
   revalidatePath(`/admin/templates/${key}`);
   return { ok: true, version };
