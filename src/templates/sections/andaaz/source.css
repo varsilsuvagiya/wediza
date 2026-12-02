@@ -1,0 +1,690 @@
+@font-face {
+  font-family: "Andaaz Alex Brush";
+  src: url("/templates/andaaz/fonts/alex-brush.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andaaz Cormorant";
+  src: url("/templates/andaaz/fonts/cormorant-500.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andaaz Cormorant";
+  src: url("/templates/andaaz/fonts/cormorant-600.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andaaz Cormorant";
+  src: url("/templates/andaaz/fonts/cormorant-700.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andaaz Montserrat";
+  src: url("/templates/andaaz/fonts/montserrat-300.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andaaz Montserrat";
+  src: url("/templates/andaaz/fonts/montserrat-400.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andaaz Montserrat";
+  src: url("/templates/andaaz/fonts/montserrat-600.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Andaaz Montserrat";
+  src: url("/templates/andaaz/fonts/montserrat-700.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.w-site[data-template="andaaz"] {
+  background: #f7f1e5;
+  color: #35312b;
+  font-family: "Andaaz Montserrat", Montserrat, sans-serif;
+}
+
+.andaaz-page,
+.andaaz-section,
+.andaaz-footer {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  font-family: "Andaaz Montserrat", Montserrat, sans-serif;
+}
+
+.andaaz-hero {
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #eee7d7;
+}
+
+.andaaz-hero-video {
+  background: #eee7d7;
+  object-position: center;
+}
+
+.andaaz-hero-wash {
+  z-index: 0;
+  background: linear-gradient(180deg, rgb(250 246 236 / 0.08), rgb(250 246 236 / 0.24));
+}
+
+.andaaz-chandelier {
+  z-index: 1;
+  width: min(62vw, 245px);
+  filter: drop-shadow(0 8px 12px rgb(84 62 18 / 0.13));
+}
+
+.andaaz-hero-copy {
+  z-index: 2;
+  color: #555149;
+}
+
+.andaaz-kicker {
+  margin-inline: auto;
+  max-width: 18rem;
+  color: #8d887d;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 2;
+  text-transform: uppercase;
+}
+
+.andaaz-hero-title,
+.andaaz-gate-title {
+  color: #625c50;
+  font-family: "Andaaz Alex Brush", cursive;
+  font-weight: 400;
+}
+
+.andaaz-gate-title {
+  color: #765707;
+}
+
+.andaaz-hero-title {
+  margin: 0 auto;
+  max-width: 100%;
+  font-size: clamp(4.2rem, 14vw, 6rem);
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.andaaz-scroll-cue {
+  z-index: 2;
+  color: #987320;
+}
+
+.andaaz-gate {
+  background: rgb(247 242 231 / 0.1);
+  transition: opacity 650ms ease, visibility 650ms ease;
+}
+
+.andaaz-gate.is-opening {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.andaaz-gate-card {
+  min-height: 466px;
+  padding-top: 44px;
+  padding-bottom: 4px;
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: 22px;
+  background: rgb(255 252 246 / 0.82);
+  box-shadow: 0 18px 45px rgb(72 58 30 / 0.15), inset 0 1px 0 #fff;
+  backdrop-filter: blur(5px);
+}
+
+.andaaz-gate-frame {
+  border: 1px solid rgb(197 163 88 / 0.68);
+  outline: 1px dashed rgb(197 163 88 / 0.38);
+  outline-offset: -7px;
+  border-radius: 15px;
+}
+
+.andaaz-gate-kicker,
+.andaaz-gate-family {
+  color: #856315;
+  font-family: "Andaaz Montserrat", Montserrat, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.andaaz-gate-title {
+  font-size: clamp(3.2rem, 13vw, 4rem);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.andaaz-gate-ceremony {
+  color: #8d7546;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.33em;
+  text-transform: uppercase;
+}
+
+.andaaz-key-seal {
+  color: #fff8dc;
+  border: 2px solid #fff;
+  background: radial-gradient(circle at 34% 28%, #e1bc47, #c59c27 72%);
+  box-shadow: 0 0 0 5px rgb(229 199 113 / 0.18), 0 10px 22px rgb(100 72 11 / 0.2);
+}
+
+.andaaz-open-button,
+.andaaz-reveal-button,
+.andaaz-location-button {
+  border: 1px solid #d4ad3c;
+  border-radius: 999px;
+  background: #604300;
+  color: #fff9e9;
+  box-shadow: 0 7px 18px rgb(109 77 7 / 0.2);
+  font-family: "Andaaz Montserrat", Montserrat, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.andaaz-open-button:hover,
+.andaaz-reveal-button:hover,
+.andaaz-location-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgb(109 77 7 / 0.25);
+}
+
+.andaaz-open-button:focus-visible,
+.andaaz-reveal-button:focus-visible,
+.andaaz-location-button:focus-visible,
+.andaaz-rsvp-section button:focus-visible {
+  outline: 2px solid #735107;
+  outline-offset: 3px;
+}
+
+.andaaz-paper-bg {
+  background-color: #f7f1e5;
+  background-image:
+    linear-gradient(rgb(255 250 240 / 0.78), rgb(255 250 240 / 0.78)),
+    url("/templates/andaaz/paper.jpg");
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.andaaz-section {
+  padding-inline: 22px;
+}
+
+.andaaz-invitation-section {
+  display: flex;
+  min-height: 690px;
+  align-items: center;
+  justify-content: center;
+  padding-block: 66px 54px;
+}
+
+.andaaz-flower-wash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("/templates/andaaz/vintage-flowers.png") center / contain no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.andaaz-invitation-content {
+  width: 100%;
+  max-width: 480px;
+}
+
+.andaaz-blessing {
+  color: #99752a;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.75;
+}
+
+.andaaz-blessing::first-line {
+  color: #795707;
+  font-family: "Andaaz Cormorant", Georgia, serif;
+  font-size: 1.45rem;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.andaaz-invitation-lead,
+.andaaz-invitation-copy {
+  margin-inline: auto;
+  max-width: 390px;
+  color: #55524f;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 2;
+}
+
+.andaaz-invitation-lead {
+  margin-top: 32px;
+}
+
+.andaaz-ceremony-title {
+  margin-top: 28px;
+  color: #795707;
+  font-size: clamp(1.55rem, 6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.andaaz-ceremony-tagline {
+  margin-top: 8px;
+  color: #c49e45;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.andaaz-invitation-copy {
+  margin-top: 26px;
+}
+
+.andaaz-ceremony-details {
+  margin-top: 38px;
+}
+
+.andaaz-detail-label {
+  color: #a2884f;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.andaaz-detail-date {
+  margin-top: 5px;
+  color: #5e5b55;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.andaaz-countdown-section {
+  display: flex;
+  min-height: 780px;
+  align-items: center;
+  justify-content: center;
+  padding-block: 80px;
+}
+
+.andaaz-scratch-panel {
+  width: 100%;
+  max-width: 440px;
+}
+
+.andaaz-scratch-hint {
+  color: #9b8d7d;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.andaaz-scratch-instruction {
+  color: #89671d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.andaaz-scratch-home {
+  width: min(27vw, 96px);
+  height: min(25vw, 90px);
+  min-width: 76px;
+  min-height: 72px;
+  color: #bd9022;
+}
+
+.andaaz-house-outline {
+  color: #bd9022;
+  filter: drop-shadow(0 2px 3px rgb(98 69 8 / 0.1));
+}
+
+.andaaz-scratch-date {
+  color: #76530c;
+  font-family: "Andaaz Cormorant", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.andaaz-scratch-foil {
+  clip-path: polygon(50% 0, 100% 39%, 100% 100%, 0 100%, 0 39%);
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 500ms ease;
+}
+
+.andaaz-scratch-foil.is-revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.andaaz-house-key {
+  color: #fff9db;
+  filter: drop-shadow(0 1px 1px rgb(67 43 0 / 0.4));
+}
+
+.andaaz-venue-section {
+  min-height: 740px;
+  padding-block: 72px 58px;
+}
+
+.andaaz-venue-heading {
+  color: #76570e;
+  font-family: "Andaaz Cormorant", Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+}
+
+.andaaz-venue-name,
+.andaaz-venue-address {
+  color: #87631b;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.andaaz-venue-name {
+  margin-top: 16px;
+  font-size: 1.1rem;
+}
+
+.andaaz-venue-times {
+  width: max-content;
+  min-width: 220px;
+  color: #655b46;
+}
+
+.andaaz-venue-times p {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.andaaz-time-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid #d7b85e;
+  border-radius: 50%;
+  color: #a77b1e;
+  font-size: 1.1rem;
+}
+
+.andaaz-venue-times strong,
+.andaaz-venue-times small {
+  display: block;
+}
+
+.andaaz-venue-times strong {
+  color: #886719;
+  font-size: 0.84rem;
+}
+
+.andaaz-venue-times small {
+  margin-top: 2px;
+  color: #827b70;
+  font-size: 0.87rem;
+}
+
+.andaaz-venue-art {
+  width: 100%;
+  max-height: 300px;
+  border: 1px solid rgb(197 163 88 / 0.27);
+  border-radius: 18px;
+  background: rgb(255 251 244 / 0.28);
+  object-fit: contain;
+}
+
+.andaaz-location-button {
+  padding-inline: 24px;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.andaaz-rsvp-section {
+  max-width: 600px;
+  margin-inline: auto;
+  padding-block: 62px 45px;
+}
+
+.andaaz-rsvp-heading {
+  color: #76570e;
+  font-size: clamp(1.45rem, 5.7vw, 1.8rem);
+  font-weight: 700;
+}
+
+.andaaz-rsvp-copy {
+  color: #9b7730;
+  font-size: 0.9rem;
+}
+
+.andaaz-rsvp-actions button {
+  min-height: 46px;
+  border: 1px solid #d1bf96;
+  border-radius: 8px;
+  background: #eee5d2;
+  color: #876a2b;
+  font-size: 0.95rem;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.andaaz-rsvp-actions .andaaz-rsvp-yes,
+.andaaz-rsvp-actions button.is-selected {
+  border-color: #785809;
+  background: #785809;
+  color: #fff9eb;
+}
+
+.andaaz-rsvp-form .w-input {
+  border-color: #d5c398;
+  border-radius: 7px;
+  background: rgb(255 251 242 / 0.8);
+}
+
+.andaaz-rsvp-form .w-btn,
+.andaaz-rsvp-form .w-btn-solid {
+  border-color: #785809;
+  border-radius: 8px;
+  background: #785809;
+  color: #fff9eb;
+}
+
+.andaaz-rsvp-thanks {
+  color: #785809;
+  font-size: 0.9rem;
+}
+
+.andaaz-family-section {
+  min-height: 610px;
+  padding-block: 48px 60px;
+}
+
+.andaaz-compliments-title,
+.andaaz-footer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #77736d;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.andaaz-footer-link {
+  color: #88713d;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.andaaz-compliments-title span,
+.andaaz-footer-credit > span:first-child,
+.andaaz-footer-credit > span:last-child {
+  width: 40px;
+  height: 1px;
+  flex: 1 1 auto;
+  background: #c9a755;
+}
+
+.andaaz-family-flourish {
+  margin-top: 12px;
+  color: #c6a144;
+  font-size: 1.8rem;
+}
+
+.andaaz-family-list {
+  position: relative;
+  margin-top: 12px;
+}
+
+.andaaz-family-list::before {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 50%;
+  width: 1px;
+  background: rgb(197 163 88 / 0.56);
+  content: "";
+}
+
+.andaaz-family-person {
+  position: relative;
+  z-index: 1;
+  padding: 9px 0;
+  background: transparent;
+}
+
+.andaaz-family-person p {
+  color: #8c6c2b;
+  font-size: 1.18rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+.andaaz-family-person span {
+  display: block;
+  margin-top: 2px;
+  color: #8f7b4b;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.andaaz-family-stars {
+  margin-top: 12px;
+  color: #c7a24b;
+  letter-spacing: 0.12em;
+}
+
+.andaaz-family-signature {
+  margin-top: 12px;
+  color: #96918b;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.andaaz-footer {
+  padding: 24px 20px 26px;
+}
+
+.andaaz-thankyou-art {
+  width: min(86%, 350px);
+  height: auto;
+}
+
+.andaaz-closing {
+  color: #777169;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.andaaz-footer-credit {
+  gap: 12px;
+  color: #927322;
+  font-size: 0.64rem;
+  letter-spacing: 0.17em;
+}
+
+.andaaz-instagram-mark {
+  color: #c09a38;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.andaaz-footer-made {
+  color: #867b67;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 380px) {
+  .andaaz-gate-card {
+    min-height: 430px;
+  }
+
+  .andaaz-gate-title {
+    font-size: 3rem;
+  }
+
+  .andaaz-scratch-instruction {
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .andaaz-gate,
+  .andaaz-open-button,
+  .andaaz-reveal-button,
+  .andaaz-location-button {
+    transition-duration: 0.01ms;
+  }
+}

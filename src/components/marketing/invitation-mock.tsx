@@ -14,16 +14,18 @@ import { MinimalMock } from "@/templates/sections/minimal/mock";
 import { TerraMock } from "@/templates/sections/terra/mock";
 import { MonoMock } from "@/templates/sections/mono/mock";
 import { SageMock } from "@/templates/sections/sage/mock";
+import { AndaazMock } from "@/templates/sections/andaaz/mock";
+import { BellissimoMock } from "@/templates/sections/bellissimo/mock";
 
-export const designKeys = ["sage", "mono", "terra", "minimal", "lavender", "glasshouse", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
+export const designKeys = ["bellissimo", "andaaz", "sage", "mono", "terra", "minimal", "lavender", "glasshouse", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
- * Static, code-drawn previews of the five house designs, shown on the marketing site.
- * Sample couples and dates are illustrative. The real renderer (template engine) arrives in Phase 6.
+ * Static, code-drawn previews of the design catalog, shown on the marketing site.
+ * Sample couples and dates are illustrative.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { sage: SageMock, mono: MonoMock, terra: TerraMock, minimal: MinimalMock, lavender: LavenderMock, glasshouse: GlasshouseMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
+  const Comp = { bellissimo: BellissimoMock, andaaz: AndaazMock, sage: SageMock, mono: MonoMock, terra: TerraMock, minimal: MinimalMock, lavender: LavenderMock, glasshouse: GlasshouseMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, mahal: Mahal, rajwada: Rajwada, kesariya: Kesariya, gulbahar: Gulbahar, shwet: Shwet, noor: Noor }[design];
   return (
     <div role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}

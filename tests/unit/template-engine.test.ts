@@ -18,7 +18,8 @@ describe("built-in themes", () => {
   it("scrolling themes differ in more than colour", () => {
     const scroll = themeKeys.filter((k) => (builtInThemes[k].layout ?? "scroll") === "scroll");
     const heroes = new Set(scroll.map((k) => builtInThemes[k].sections.find((s) => s.key === "hero")!.variant));
-    const fonts = new Set(scroll.map((k) => builtInThemes[k].typography.display));
+    // A typeface may be shared (Bellissimo keeps its source Cormorant Garamond), the pairing may not.
+    const fonts = new Set(scroll.map((k) => `${builtInThemes[k].typography.display}/${builtInThemes[k].typography.body}/${builtInThemes[k].typography.script}`));
     const orders = new Set(themeKeys.map((k) => builtInThemes[k].sections.map((s) => s.key).join(",")));
     expect(heroes.size).toBe(scroll.length);
     expect(fonts.size).toBe(scroll.length);

@@ -27,6 +27,8 @@ import { terraSections } from "../sections/terra/registry";
 import { monoSections } from "../sections/mono/registry";
 import { sageSections } from "../sections/sage/registry";
 import { SiteNav } from "../sections/site-nav";
+import { andaazSections } from "../sections/andaaz/registry";
+import { bellissimoSections } from "../sections/bellissimo/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -86,6 +88,8 @@ const emeraldRegistry: Partial<Record<SectionKey, ComponentType<SectionProps>>> 
 
 /** Variants with their own components, and the base design their other sections fall back to. */
 const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<SectionKey, ComponentType<SectionProps>>>; fallback: BaseVariant }>> = {
+  andaaz: { sections: andaazSections, fallback: "gulbahar" },
+  bellissimo: { sections: bellissimoSections, fallback: "noor" },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
   emerald: { sections: emeraldRegistry, fallback: "shwet" },
@@ -134,14 +138,17 @@ function Watermark({ text }: { text: string }) {
 export function WeddingSite({ config, data, locale, mode, live, watermark }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live"; live?: SectionProps["live"]; watermark?: string }) {
   const t = siteStrings(locale);
   const pattern = config.background.pattern !== "none" ? `w-pattern-${config.background.pattern}` : undefined;
+  const music = config.base === "andaaz" && data.music?.url === "/templates/andaaz/music.mp3"
+    ? data.music.url
+    : safeUrl(data.music?.url);
 
   return (
-    <div lang={locale} className={cn("w-site relative min-h-dvh overflow-x-hidden", pattern)} style={siteStyle(config)} data-label-case={config.typography.labelCase} data-motion={config.motion.preset}>
+    <div lang={locale} className={cn("w-site relative min-h-dvh overflow-x-hidden", pattern)} style={siteStyle(config)} data-template={config.base} data-label-case={config.typography.labelCase} data-motion={config.motion.preset}>
       {config.background.frame === "border" && <div className="pointer-events-none fixed inset-3 z-10 border border-[var(--w-line)]" aria-hidden />}
       {config.background.frame === "double" && (
         <div className="pointer-events-none fixed inset-2.5 z-10 border-2 border-[var(--w-accent2)] outline outline-1 -outline-offset-[7px] outline-[var(--w-accent)] opacity-60" aria-hidden />
       )}
-      {config.motion.intro !== "none" && (
+      {config.motion.intro !== "none" && config.base !== "andaaz" && (
         <Intro
           kind={config.motion.intro}
           locale={locale}
@@ -188,7 +195,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark }: { c
       )}
       {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
       {watermark && <Watermark text={watermark} />}
-      <SiteControls music={safeUrl(data.music?.url)} shareUrl={live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />
+      <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />
     </div>
   );
 }

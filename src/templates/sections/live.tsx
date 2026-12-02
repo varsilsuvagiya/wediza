@@ -7,8 +7,8 @@ import { submitRsvp } from "@/features/site/guest-actions";
 import type { SiteStrings } from "../engine/strings";
 import type { SiteLocale } from "../engine/types";
 
-export function RsvpForm({ slug, events, t }: { slug: string; events: { id: string; name: string }[]; t: SiteStrings }) {
-  const [status, setStatus] = useState<"attending" | "declined">("attending");
+export function RsvpForm({ slug, events, t, initialStatus = "attending" }: { slug: string; events: { id: string; name: string }[]; t: SiteStrings; initialStatus?: "attending" | "declined" }) {
+  const [status, setStatus] = useState<"attending" | "declined">(initialStatus);
   const [selected, setSelected] = useState<string[]>(events.map((e) => e.id));
   const [result, setResult] = useState<"ok" | "error" | "closed" | "rate" | null>(null);
   const [pending, start] = useTransition();

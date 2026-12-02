@@ -68,3 +68,68 @@ export const sampleWedding: WeddingData = {
   ],
   closing: { en: "Your love, blessings and presence will make our celebration complete. We cannot wait to celebrate with you!", gu: "આપનો સ્નેહ, આશીર્વાદ અને હાજરી જ અમારી ઉજવણીને પૂર્ણ કરશે. આપની રાહ જોઈએ છીએ!", hi: "आपका स्नेह, आशीर्वाद और उपस्थिति ही हमारे उत्सव को पूर्ण करेगी। आपकी प्रतीक्षा है!" },
 };
+
+/** Original content captured with the Andaaz housewarming design, kept as its own editable sample. */
+export const sampleAndaaz: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    ...sampleWedding.bride,
+    name: { en: "Reena Begum" },
+    parents: { en: "Jahir Uddin & family" },
+    bio: {},
+  },
+  groom: {
+    ...sampleWedding.groom,
+    name: { en: "Jahir Uddin" },
+    parents: { en: "Reena Begum" },
+    bio: {},
+  },
+  date: "2026-07-13",
+  city: { en: "Srigouri, Assam" },
+  welcome: {
+    en: "With the blessings of Almighty Allah,\nWe joyfully invite you to celebrate the",
+  },
+  invitation: {
+    en: "Please join us for prayers and feast as we step into our new home and begin this beautiful new chapter together.",
+  },
+  blessing: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nIN THE NAME OF ALLAH, THE MOST GRACIOUS, THE MOST MERCIFUL",
+  events: [
+    {
+      id: "housewarming",
+      kind: "ceremony",
+      name: { en: "House Warming" },
+      startsAt: "2026-07-13T14:00:00+05:30",
+      endsAt: null,
+      venue: "Our New Residence",
+      address: "Srigouri, Ruposhibari Road, Assam",
+      mapsUrl: "https://maps.google.com/?q=Srigouri+Ruposhibari+Road+Assam",
+      dressCode: null,
+      description: { en: "Join us as we celebrate our new home" },
+      tagline: { en: "of our new residence" },
+    },
+  ],
+  venue: {
+    name: "Our New Residence",
+    address: "Srigouri, Ruposhibari Road, Assam",
+    mapsUrl: "https://maps.google.com/?q=Srigouri+Ruposhibari+Road+Assam",
+  },
+  families: [
+    {
+      title: { en: "Mr. Jahir Uddin & Family" },
+      members: [
+        "Jahir Uddin|Host",
+        "Reena Begum|Co-host",
+        "Jahangir Alam|Son",
+        "Md. Minhazul Alam|Son",
+        "Ruksana Alam|Daughter",
+      ],
+    },
+  ],
+  gallery: [],
+  contacts: [],
+  music: { url: "/templates/andaaz/music.mp3", title: "Invitation music" },
+  closing: { en: "" },
+  storyMilestones: [],
+  rituals: [],
+  travel: [],
+};

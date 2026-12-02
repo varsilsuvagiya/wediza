@@ -46,6 +46,8 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('bellissimo', 'Bellissimo', 'Bellissimo: navy and gold romance, wax-sealed envelope opening, lilac paper with gold foil, floral linework, love story timeline and a scratch-to-reveal date.', 549900, 'draft', 7),
+  ('andaaz', 'Andaaz', 'Andaaz: warm ivory invitation, carved doorway details, antique gold and a family led wedding layout.', 449900, 'draft', 6),
   ('midnight', 'Midnight Royale', 'Midnight Royale (royal-003): celestial night sky, astrolabe gold rings, moon phases and constellations, champagne gold on navy.', 599900, 'draft', 0),
   ('ivory', 'Ivory Dynasty', 'Ivory Dynasty (royal-004): cotton paper, embossed borders and fine gold foil, editorial asymmetric layouts, folding card opening.', 599900, 'draft', 0),
   ('sage', 'Sage & Silk', 'Sage & Silk (minimal-004): quiet organic luxury, ivory silk and handmade paper, sage satin ribbon opening, embossed initials, botanical linework.', 649900, 'draft', 0),
@@ -72,6 +74,8 @@ on conflict (key) do update set name = excluded.name, description = excluded.des
 insert into public.template_category_links (template_id, category_id)
 select t.id, c.id from public.templates t join public.template_categories c on (t.key, c.slug) in (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
+  ('andaaz', 'traditional'), ('andaaz', 'wedding'),
+  ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
   ('ivory', 'royal'), ('ivory', 'luxury'), ('ivory', 'wedding'),
   ('sage', 'minimal'), ('sage', 'luxury'), ('sage', 'wedding'),
   ('mono', 'minimal'), ('mono', 'luxury'), ('mono', 'wedding'),

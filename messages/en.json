@@ -66,7 +66,7 @@
     },
     "featured": {
       "eyebrow": "Designs",
-      "title": "Five starting points. Then we make it yours.",
+      "title": "23 starting points. Then we make it yours.",
       "lede": "Each design has its own layouts, type and motion. We can combine them — the hero of one, the colours of another — to suit your wedding."
     },
     "website": {
@@ -170,6 +170,18 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "bellissimo": {
+        "name": "Bellissimo",
+        "style": "Navy & gold romance",
+        "tagline": "A gold wax seal on a deep navy envelope opens to lilac paper, gold foil, soft floral linework and a love story timeline, with a scratch card that reveals your date.",
+        "suits": "Church, garden and romantic evening weddings"
+      },
+      "andaaz": {
+        "name": "Andaaz",
+        "style": "Warm heritage",
+        "tagline": "Ivory paper, a carved doorway and soft antique gold frame a family led wedding invitation, with your names, date and celebrations at the centre.",
+        "suits": "Heritage, family led and intimate weddings"
+      },
       "sage": {
         "name": "Sage & Silk",
         "style": "Quiet organic luxury",

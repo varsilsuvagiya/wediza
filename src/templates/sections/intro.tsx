@@ -20,6 +20,7 @@ import { MinimalIntro } from "./minimal/intro";
 import { TerraIntro } from "./terra/intro";
 import { MonoIntro } from "./mono/intro";
 import { SageIntro } from "./sage/intro";
+import { BellissimoIntro } from "./bellissimo/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -35,6 +36,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   sunarch: TerraIntro,
   weddingfilm: MonoIntro,
   silkribbon: SageIntro,
+  waxenvelope: BellissimoIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";

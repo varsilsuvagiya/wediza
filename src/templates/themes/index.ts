@@ -10,6 +10,8 @@ import { minimalMeta, minimalTheme } from "../sections/minimal/theme";
 import { terraMeta, terraTheme } from "../sections/terra/theme";
 import { monoMeta, monoTheme } from "../sections/mono/theme";
 import { sageMeta, sageTheme } from "../sections/sage/theme";
+import { andaazMeta, andaazTheme } from "../sections/andaaz/theme";
+import { bellissimoMeta, bellissimoTheme } from "../sections/bellissimo/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -19,6 +21,8 @@ const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig 
  * The database can hold newer versions edited in the admin; these are the defaults.
  */
 export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
+  bellissimo: bellissimoTheme,
+  andaaz: andaazTheme,
   // Royal Indian: palace arch, maroon and antique gold, ceremonial pacing.
   rajwada: {
     palette: { bg: "#4a0f16", surface: "#5c151d", text: "#f3e3c3", muted: "#cdb48a", accent: "#d4a955", accent2: "#8c2a2f", line: "#a8823f" },
@@ -182,6 +186,8 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 };
 
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
+  bellissimo: bellissimoMeta,
+  andaaz: andaazMeta,
   mahal: { name: "Mahal", style: "Storybook Palace" },
   toran: { name: "Toran", style: "Marigold Heritage" },
   patola: { name: "Patola", style: "Woven Heritage" },

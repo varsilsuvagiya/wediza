@@ -6,11 +6,15 @@ import { resolveConfig } from "@/templates/engine/resolve";
 import { siteLocales, themeKeys, type SiteLocale, type ThemeKey } from "@/templates/engine/types";
 import { themeLookup } from "@/templates/registry.server";
 import { themeMeta } from "@/templates/themes";
-import { sampleWedding } from "@/templates/sample";
+import { sampleAndaaz, sampleWedding } from "@/templates/sample";
+
+function demoThemeKey(key: string): string {
+  return key === "andaaz-" ? "andaaz" : key;
+}
 
 export async function generateMetadata({ params }: PageProps<"/demo/[key]">): Promise<Metadata> {
   const { key } = await params;
-  const meta = themeMeta[key as ThemeKey];
+  const meta = themeMeta[demoThemeKey(key) as ThemeKey];
   return {
     title: meta ? `${meta.name} · Sample invitation · Wediza` : "Wediza",
     description: meta ? `A live sample of the ${meta.name} (${meta.style}) wedding invitation website by Wediza, with sample names and functions.` : undefined,
@@ -28,10 +32,13 @@ export default function DemoPage(props: PageProps<"/demo/[key]">) {
 
 /** Public sample invitation for each house design (sample data only, no customer data). */
 async function Demo({ params, searchParams }: PageProps<"/demo/[key]">) {
-  const { key } = await params;
+  const { key: requestedKey } = await params;
+  const key = demoThemeKey(requestedKey);
   if (!(themeKeys as readonly string[]).includes(key)) notFound();
   const sp = await searchParams;
   const locale = (siteLocales as readonly string[]).includes(String(sp.lang)) ? (sp.lang as SiteLocale) : "en";
   const config = resolveConfig(key as ThemeKey, {}, await themeLookup());
-  return <WeddingSite config={config} data={sampleWedding} locale={locale} mode="preview" watermark="WEDIZA · SAMPLE" />;
+  const data = key === "andaaz" ? sampleAndaaz : sampleWedding;
+  const watermark = key === "andaaz" ? undefined : "WEDIZA · SAMPLE";
+  return <WeddingSite config={config} data={data} locale={locale} mode="preview" watermark={watermark} />;
 }
