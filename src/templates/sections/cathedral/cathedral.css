@@ -1,0 +1,898 @@
+/* Cathedral — black and white editorial: ink and paper sections, monochrome photography,
+   polaroids, and a black envelope sealed in gold. Colours come from the palette (--w-*). */
+.w-site {
+  --wzc-ink: var(--w-text);
+  --wzc-paper: var(--w-bg);
+}
+
+/* The site root clips horizontal overflow with overflow-x: hidden, which turns it into a scroll container
+   and breaks position: sticky. Clip instead (same look, no scroll container) when the stack is present. */
+.w-site:has(.wzc-stack) {
+  overflow-x: clip;
+}
+
+.wzc-root {
+  --wzc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--w-font-body);
+}
+
+.wzc-paper {
+  background-color: var(--wzc-paper);
+  color: var(--wzc-ink);
+}
+
+/* Ink sections swap the palette so shared pieces (countdown clock) follow. */
+.wzc-ink {
+  --w-text: var(--wzc-paper);
+  --w-bg: var(--wzc-ink);
+  --w-surface: rgb(255 255 255 / 0.06);
+  --w-line: rgb(255 255 255 / 0.2);
+  --w-muted: color-mix(in oklab, var(--wzc-paper) 60%, transparent);
+  --w-accent-strong: var(--wzc-paper);
+  background-color: var(--wzc-ink);
+  color: var(--wzc-paper);
+}
+
+.wzc-pad {
+  padding: 4rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .wzc-pad {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* ───── Type ───── */
+.wzc-kicker {
+  color: var(--w-muted);
+  font-size: 0.625rem;
+  line-height: 1.6;
+}
+
+.wzc-kicker:lang(en) {
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+}
+
+.wzc-tracked:lang(en) {
+  letter-spacing: 0.35em;
+}
+
+.wzc-h2 {
+  margin-top: 1.5rem;
+  font-size: calc(clamp(2.25rem, 6vw, 3.75rem) * var(--w-scale));
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.wzc-script {
+  font-family: var(--w-font-script);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.wzc-rule {
+  height: 1px;
+  background: color-mix(in oklab, currentColor 30%, transparent);
+}
+
+.wzc-copy {
+  color: var(--w-muted);
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.wzc-quote {
+  margin-top: 2.5rem;
+  font-family: var(--w-font-display);
+  font-size: calc(clamp(1.7rem, 4.6vw, 3rem) * var(--w-scale));
+  font-style: italic;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.wzc-quote-sm {
+  margin-top: 0;
+  font-size: calc(clamp(1.45rem, 3.4vw, 2.25rem) * var(--w-scale));
+  line-height: 1.6;
+}
+
+.wzc-couple {
+  font-family: var(--w-font-display);
+  font-size: calc(clamp(2.1rem, 5.4vw, 3.1rem) * var(--w-scale));
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.wzc-couple:lang(en) {
+  text-transform: uppercase;
+}
+
+.wzc-couple-amp {
+  font-family: var(--w-font-script);
+  font-size: 0.8em;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+/* ───── Hero ───── */
+.wzc-hero {
+  height: 100svh;
+  min-height: 34rem;
+}
+
+.wzc-hero-media img {
+  animation: wzc-zoom 18s linear both;
+}
+
+.wzc-hero-plain {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 28%, #2b2b2b 0%, #0a0a0a 62%, #000 100%);
+}
+
+.wzc-hero-shade {
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.6),
+    rgb(0 0 0 / 0.3),
+    rgb(0 0 0 / 0.8)
+  );
+}
+
+.wzc-bless {
+  margin-bottom: 3rem;
+  color: rgb(255 255 255 / 0.9);
+  font-family: var(--w-font-display);
+  font-size: clamp(1.3rem, 3.6vw, 2rem);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.wzc-kicker-hero {
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.65rem;
+}
+
+.wzc-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2.25rem;
+}
+
+.wzc-name {
+  font-family: var(--w-font-script);
+  font-size: calc(clamp(3.9rem, 15vw, 8rem) * var(--w-scale));
+  font-weight: 400;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.wzc-and {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.wzc-and i {
+  width: 4rem;
+  height: 1px;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.wzc-and em {
+  font-family: var(--w-font-display);
+  font-size: 0.9rem;
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+
+.wzc-request {
+  max-width: 48rem;
+  margin-top: 3rem;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.7rem;
+  line-height: 1.9;
+}
+
+.wzc-request:lang(en) {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.wzc-scroll {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: rgb(255 255 255 / 0.6);
+  transform: translateX(-50%);
+  transition: color 0.3s;
+  animation: wzc-bob 2.4s ease-in-out infinite;
+}
+
+.wzc-scroll:hover {
+  color: #fff;
+}
+
+/* ───── Countdown ───── */
+.wzc-specks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wzc-specks span {
+  position: absolute;
+  top: 70%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.4);
+  opacity: 0;
+  animation: wzc-speck linear infinite;
+}
+
+.wzc-specks span:nth-child(3n) {
+  top: 30%;
+}
+
+.wzc-specks span:nth-child(3n + 1) {
+  top: 50%;
+}
+
+.wzc-clock {
+  max-width: 24rem;
+}
+
+.wzc-clock [role="timer"] {
+  gap: 0.6rem;
+}
+
+.wzc-clock [role="timer"] > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0;
+  background: rgb(255 255 255 / 0.06);
+  aspect-ratio: 1;
+  backdrop-filter: blur(14px);
+}
+
+.wzc-clock [role="timer"] > div > p:first-child {
+  font-size: calc(clamp(1.6rem, 7vw, 2.2rem) * var(--w-scale));
+  font-weight: 400;
+}
+
+.w-site .wzc-clock [role="timer"] .w-label {
+  margin-top: 0.4rem;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.5rem;
+}
+
+.w-site .wzc-clock [role="timer"] .w-label:lang(en) {
+  letter-spacing: 0.12em;
+}
+
+@media (min-width: 640px) {
+  .wzc-clock {
+    max-width: 40rem;
+  }
+
+  .wzc-clock [role="timer"] {
+    gap: 1.25rem;
+  }
+
+  .wzc-clock [role="timer"] > div > p:first-child {
+    font-size: calc(clamp(2.4rem, 5vw, 3.75rem) * var(--w-scale));
+  }
+
+  .w-site .wzc-clock [role="timer"] .w-label {
+    font-size: 0.625rem;
+  }
+
+  .w-site .wzc-clock [role="timer"] .w-label:lang(en) {
+    letter-spacing: 0.3em;
+  }
+}
+
+/* ───── Events ───── */
+.wzc-event-photo {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+}
+
+.wzc-details {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  font-family: var(--w-font-display);
+}
+
+.wzc-detail {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.wzc-lines {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  font-family: var(--w-font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.wzc-sub {
+  margin-top: 0.4rem;
+  color: var(--w-muted);
+  font-size: 0.95rem;
+  font-style: normal;
+}
+
+.wzc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 1rem 2rem;
+  border: 1px solid transparent;
+  font-family: var(--w-font-body);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.5s,
+    color 0.5s,
+    border-color 0.5s;
+}
+
+.wzc-btn:lang(en) {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.wzc-btn-solid {
+  background: var(--wzc-ink);
+  color: var(--wzc-paper);
+}
+
+.wzc-btn-solid:hover {
+  background: var(--w-muted);
+}
+
+.wzc-btn-line {
+  border-color: rgb(255 255 255 / 0.7);
+  color: var(--wzc-paper);
+}
+
+.wzc-btn-line:hover {
+  background: var(--wzc-paper);
+  color: var(--wzc-ink);
+}
+
+.wzc-root a:focus-visible,
+.wzc-root button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ───── Polaroid stack ───── */
+.wzc-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.wzc-stack-head {
+  padding: 5rem 1.5rem 0;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .wzc-stack-head {
+    padding-top: 7rem;
+  }
+}
+
+.wzc-stack-head .wzc-h2 {
+  margin-top: 1rem;
+}
+
+.wzc-stage {
+  position: relative;
+  flex: 1;
+}
+
+.wzc-polaroid {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  margin: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y))
+    rotate(var(--rot));
+}
+
+@media (min-width: 640px) {
+  .wzc-polaroid {
+    top: 58%;
+  }
+}
+
+.wzc-polaroid-card {
+  --t: clamp(0, calc((var(--wzc-p, 0) - var(--f, 0)) / var(--span, 1)), 1);
+  padding: 1rem 1rem 4rem;
+  background: var(--wzc-paper);
+  box-shadow:
+    0 30px 60px -20px rgb(0 0 0 / 0.45),
+    0 10px 20px -10px rgb(0 0 0 / 0.3);
+  opacity: var(--t);
+  pointer-events: auto;
+  transform: translateY(calc((1 - var(--t)) * 80px))
+    scale(calc(0.7 + 0.3 * var(--t)));
+}
+
+.wzc-first .wzc-polaroid-card {
+  --t: 1;
+}
+
+.wzc-polaroid-photo {
+  width: 13rem;
+  height: 16rem;
+  overflow: hidden;
+  background: var(--wzc-ink);
+}
+
+.wzc-polaroid-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .wzc-polaroid-photo {
+    width: 15rem;
+    height: 18rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .wzc-polaroid-photo {
+    width: 17rem;
+    height: 20rem;
+  }
+}
+
+.wzc-polaroid-caption {
+  margin-top: 1rem;
+  color: var(--wzc-ink);
+  font-family: var(--w-font-script);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.wzc-extra {
+  padding: 2rem 1.5rem 5rem;
+}
+
+.wzc-extra-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.wzc-polaroid-flat {
+  --t: 1;
+}
+
+/* ───── Closing and colophon ───── */
+.wzc-closing {
+  padding: 4rem 1.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .wzc-closing {
+    padding-top: 6rem;
+  }
+}
+
+.wzc-closing-photo {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  height: 26rem;
+  margin: 0 auto 4rem;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .wzc-closing-photo {
+    height: 32rem;
+  }
+}
+
+.wzc-colophon {
+  padding: 3rem 1.5rem 6rem;
+  text-align: center;
+}
+
+.wzc-closing + .wzc-colophon {
+  padding-top: 5rem;
+}
+
+.wzc-footer-names {
+  font-size: calc(1.9rem * var(--w-scale));
+}
+
+/* ───── Opening: black envelope, gold seal ───── */
+.wzc-intro {
+  --wzc-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family: var(--w-font-body);
+}
+
+.wzc-noise,
+.wzc-face::after {
+  background-image: var(--wzc-noise);
+  background-size: 120px 120px;
+  mix-blend-mode: overlay;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.wzc-face {
+  position: absolute;
+  inset: 0;
+}
+
+.wzc-face::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.wzc-face-l {
+  border-right: 1px solid rgb(255 255 255 / 0.05);
+  background: linear-gradient(to right, #0d0d0d, #141414, #1e1e1e);
+  clip-path: polygon(0 0, 0 100%, 50.5% 50%);
+}
+
+.wzc-face-r {
+  border-left: 1px solid rgb(255 255 255 / 0.05);
+  background: linear-gradient(to left, #0d0d0d, #141414, #1e1e1e);
+  clip-path: polygon(100% 0, 100% 100%, 49.5% 50%);
+}
+
+.wzc-face-b {
+  border-top: 1px solid rgb(255 255 255 / 0.05);
+  background: linear-gradient(to top, #090909, #111, #1a1a1a);
+  clip-path: polygon(0 100%, 100% 100%, 50% 49.5%);
+}
+
+.wzc-flap-front {
+  background: linear-gradient(to bottom, #161616, #1c1c1c, #242424);
+  clip-path: polygon(0 0, 100% 0, 50% 50.5%);
+  backface-visibility: hidden;
+}
+
+.wzc-flap-back {
+  border-bottom: 1px solid rgb(212 175 55 / 0.1);
+  background: #070705;
+  clip-path: polygon(0 0, 100% 0, 50% 50.5%);
+  backface-visibility: hidden;
+  transform: rotateY(180deg) rotateZ(180deg);
+}
+
+.wzc-lining {
+  position: absolute;
+  inset: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40%;
+  background: linear-gradient(to bottom, rgb(212 175 55 / 0.03), transparent);
+}
+
+.wzc-lining > div {
+  width: 96%;
+  height: 95%;
+  border: 1px solid rgb(212 175 55 / 0.15);
+  border-radius: 2px 2px 0 0;
+}
+
+@media (min-width: 640px) {
+  .wzc-lining {
+    inset: 2.5rem;
+  }
+}
+
+.wzc-intro-initials {
+  color: rgb(212 175 55 / 0.05);
+  font-family: var(--w-font-display);
+  font-size: clamp(4rem, 15vw, 10rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+.wzc-seal-box {
+  width: clamp(7.5rem, 30vw, 9.5rem);
+  aspect-ratio: 1;
+}
+
+.wzc-sprig {
+  position: absolute;
+  bottom: 46%;
+  left: 50%;
+  z-index: 0;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(-2deg);
+  pointer-events: none;
+  animation: wzc-sway 6s ease-in-out infinite;
+}
+
+.wzc-seal-btn {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.wzc-seal-btn:hover {
+  transform: scale(1.08);
+}
+
+.wzc-seal-btn:active {
+  transform: scale(0.95);
+}
+
+.wzc-seal-btn:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 6px;
+}
+
+.wzc-seal-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: rgb(212 175 55 / 0.25);
+  filter: blur(12px);
+  animation: wzc-glow 2s ease-in-out infinite;
+}
+
+.wzc-seal {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.wzc-seal-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgb(0 0 0 / 0.65));
+}
+
+.wzc-seal-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5% 2% 0;
+  color: #6e4d0f;
+  font-family: var(--w-font-script);
+  font-size: 27cqw;
+  line-height: 1;
+  text-shadow:
+    0 1px 0 rgb(255 236 170 / 0.75),
+    0 -1px 1px rgb(70 42 4 / 0.55),
+    0 3px 4px rgb(70 42 4 / 0.3);
+}
+
+.wzc-seal-mark > span:first-child {
+  transform: translate(0.05em, -0.06em);
+}
+
+.wzc-seal-mark > span:last-child {
+  margin-left: -0.1em;
+  transform: translate(0, 0.08em);
+}
+
+.wzc-intro-hint {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  z-index: 35;
+  width: 100%;
+  max-width: 28rem;
+  padding: 0 1.5rem;
+  text-wrap: balance;
+  color: rgb(212 175 55 / 0.8);
+  font-size: 0.625rem;
+  line-height: 1.8;
+  text-align: center;
+  transform: translateX(-50%);
+  animation: wzc-hint 2.5s ease-in-out infinite;
+}
+
+.wzc-intro-hint:lang(en) {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.wzc-hint-off {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.3s;
+}
+
+@keyframes wzc-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes wzc-bob {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, 8px);
+  }
+}
+
+@keyframes wzc-speck {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+}
+
+@keyframes wzc-sway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  25% {
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  75% {
+    transform: translateX(-50%) rotate(3deg);
+  }
+}
+
+@keyframes wzc-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes wzc-hint {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Reduced motion: still, and the polaroids become a plain grid. */
+@media (prefers-reduced-motion: reduce) {
+  .wzc-hero-media img,
+  .wzc-scroll,
+  .wzc-specks span,
+  .wzc-sprig,
+  .wzc-seal-glow,
+  .wzc-intro-hint {
+    animation: none;
+  }
+
+  .wzc-scroll {
+    transform: translateX(-50%);
+  }
+
+  .wzc-stack {
+    height: auto !important;
+    padding: 5rem 1.5rem;
+  }
+
+  .wzc-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .wzc-stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  .wzc-polaroid {
+    position: static;
+    transform: rotate(var(--rot));
+  }
+
+  .wzc-polaroid .wzc-polaroid-card {
+    --t: 1;
+  }
+}
+
+/* ───── Marketing miniature ───── */
+.wzc-mock {
+  --w-font-display: var(--font-display, Georgia), Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 26%, #2b2b2b 0%, #0a0a0a 62%, #000 100%);
+  color: #fff;
+}
+
+.wzc-mock-seal {
+  --seal: 24%;
+}

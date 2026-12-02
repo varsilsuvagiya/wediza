@@ -29,6 +29,7 @@ import { sageSections } from "../sections/sage/registry";
 import { SiteNav } from "../sections/site-nav";
 import { andaazSections } from "../sections/andaaz/registry";
 import { bellissimoSections } from "../sections/bellissimo/registry";
+import { cathedralSections } from "../sections/cathedral/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -90,6 +91,7 @@ const emeraldRegistry: Partial<Record<SectionKey, ComponentType<SectionProps>>> 
 const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<SectionKey, ComponentType<SectionProps>>>; fallback: BaseVariant }>> = {
   andaaz: { sections: andaazSections, fallback: "gulbahar" },
   bellissimo: { sections: bellissimoSections, fallback: "noor" },
+  cathedral: { sections: cathedralSections, fallback: "shwet" },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
   emerald: { sections: emeraldRegistry, fallback: "shwet" },

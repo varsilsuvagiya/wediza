@@ -12,6 +12,7 @@ import { monoMeta, monoTheme } from "../sections/mono/theme";
 import { sageMeta, sageTheme } from "../sections/sage/theme";
 import { andaazMeta, andaazTheme } from "../sections/andaaz/theme";
 import { bellissimoMeta, bellissimoTheme } from "../sections/bellissimo/theme";
+import { cathedralMeta, cathedralTheme } from "../sections/cathedral/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -21,6 +22,7 @@ const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig 
  * The database can hold newer versions edited in the admin; these are the defaults.
  */
 export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
+  cathedral: cathedralTheme,
   bellissimo: bellissimoTheme,
   andaaz: andaazTheme,
   // Royal Indian: palace arch, maroon and antique gold, ceremonial pacing.
@@ -186,6 +188,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 };
 
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
+  cathedral: cathedralMeta,
   bellissimo: bellissimoMeta,
   andaaz: andaazMeta,
   mahal: { name: "Mahal", style: "Storybook Palace" },

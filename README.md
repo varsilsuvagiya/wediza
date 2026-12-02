@@ -17,7 +17,7 @@ Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind 
 | Customer details form | `src/app/f/[token]` |
 | Customer preview & approval | `src/app/(sites)/p/[token]` |
 | Published wedding sites | `src/app/(sites)/w/[slug]` |
-| Template engine & 23 designs | `src/templates` (`engine/`, `sections/`, `themes/`, `kankotri/`) |
+| Template engine & 24 designs | `src/templates` (`engine/`, `sections/`, `themes/`, `kankotri/`) |
 | Business logic | `src/features/*` |
 | Database migrations & seed | `supabase/` |
 | Docs | `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `docs/DEPLOYMENT.md` |

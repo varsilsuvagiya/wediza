@@ -66,7 +66,7 @@
     },
     "featured": {
       "eyebrow": "Designs",
-      "title": "23 starting points. Then we make it yours.",
+      "title": "24 starting points. Then we make it yours.",
       "lede": "Each design has its own layouts, type and motion. We can combine them — the hero of one, the colours of another — to suit your wedding."
     },
     "website": {
@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "cathedral": {
+        "name": "Cathedral",
+        "style": "Black & white editorial",
+        "tagline": "A black envelope sealed in gold opens onto monochrome photography, large script names, polaroids dealt out as you scroll and a hushed countdown in the dark.",
+        "suits": "Modern, photography-led and intimate weddings"
+      },
       "bellissimo": {
         "name": "Bellissimo",
         "style": "Navy & gold romance",

@@ -21,6 +21,7 @@ import { TerraIntro } from "./terra/intro";
 import { MonoIntro } from "./mono/intro";
 import { SageIntro } from "./sage/intro";
 import { BellissimoIntro } from "./bellissimo/intro";
+import { CATHEDRAL_OPEN_MS, CathedralIntro } from "./cathedral/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -37,6 +38,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   weddingfilm: MonoIntro,
   silkribbon: SageIntro,
   waxenvelope: BellissimoIntro,
+  noirenvelope: CathedralIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";
@@ -86,7 +88,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, label, storageK
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind in templateIntros ? 900 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind in templateIntros ? 900 : 1900);
   };
 
   const opening = state === "opening";
