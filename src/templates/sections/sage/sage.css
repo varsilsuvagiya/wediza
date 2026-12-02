@@ -1,0 +1,154 @@
+/* Sage & Silk styles (minimal-004). Owned by this template folder; imported from globals.css. */
+
+.wzs-root {
+  --wzs-ivory: #faf8f1;
+  --wzs-linen: #eae5d9;
+  --wzs-stone: #d5cbb9;
+  --wzs-sage: #a7b5a0;
+  --wzs-deep: #667b68;
+  --wzs-olive: #b9b99d;
+  --wzs-champagne: #c6ae82;
+  /* champagne for text: AA on ivory, linen and paper */
+  --wzs-gold: #85704a;
+  --wzs-charcoal: #3e433d;
+  /* AA on ivory and linen for small text */
+  --wzs-soft: #5c625a;
+  --wzs-deep-text: #56695a;
+  --w-line-strong: var(--wzs-stone);
+  color: var(--wzs-charcoal);
+}
+.wzs-ivory { background-color: var(--wzs-ivory); }
+.wzs-linen {
+  background-color: var(--wzs-linen);
+  background-image: url("/templates/sage/linen.webp");
+  background-size: 384px;
+}
+.wzs-sagebg { background-color: #5e7260; color: var(--wzs-ivory); }
+.wzs-paper {
+  background-color: #f6f2e7;
+  background-image: url("/templates/sage/paper.webp");
+  background-size: 512px;
+}
+
+/* Typography */
+.wzs-break { overflow-wrap: anywhere; word-break: normal; }
+.wzs-label {
+  font-family: var(--w-font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.26em;
+  color: var(--wzs-soft);
+}
+.wzs-label:lang(en) { text-transform: uppercase; }
+.wzs-label:is(:lang(gu), :lang(hi)) { letter-spacing: 0.02em; font-size: 0.85rem; font-weight: 500; }
+.wzs-sagebg .wzs-label { color: #e9ede4; }
+.wzs-heading { color: var(--wzs-deep-text); font-weight: 400; }
+.wzs-sagebg .wzs-heading { color: var(--wzs-ivory); }
+.wzs-num { font-variant-numeric: lining-nums tabular-nums; font-weight: 300; }
+:is(:lang(gu), :lang(hi)) .w-display.wzs-break,
+.w-display.wzs-break:is(:lang(gu), :lang(hi)) { line-height: 1.45; }
+:is(:lang(gu), :lang(hi)) .w-body,
+.w-body:is(:lang(gu), :lang(hi)) { line-height: 1.85; }
+.wzs-italic:lang(en) { font-style: italic; }
+
+/* Botanical line art: one hairline weight in olive mist; draws in when scrolled into view. */
+.wzs-line { fill: none; stroke: #9a9a78; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.wzs-line path { vector-effect: non-scaling-stroke; }
+.wzs-line .wzs-rib { stroke-opacity: 0.6; }
+.wzs-sagebg .wzs-line { stroke: #dfe5d8; }
+.wzs-leaf { fill: var(--wzs-sage); stroke: var(--wzs-deep); stroke-width: 0.8; }
+@keyframes wzs-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wzs-draw path {
+      stroke-dasharray: 1;
+      animation: wzs-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+/* Embossed initials: tone-on-tone highlight below, shadow above (pressed into paper). */
+.wzs-monogram {
+  background: radial-gradient(circle at 40% 35%, #fbf9f3, #f1ece0 70%);
+  box-shadow: inset 0 0 0 1px rgb(198 174 130 / 0.55), inset 0 0 0 7px #f6f2e7, inset 0 0 0 8px rgb(198 174 130 / 0.3);
+}
+.wzs-emboss {
+  color: #ebe5d6;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.95), 0 -1px 0 rgb(120 108 84 / 0.38);
+  font-size: 2.6rem;
+}
+
+/* Paper card with a soft natural shadow (no gloss). */
+.wzs-card {
+  box-shadow: 0 1px 1px rgb(62 67 61 / 0.05), 0 12px 32px -14px rgb(62 67 61 / 0.28), 0 40px 70px -40px rgb(62 67 61 / 0.25);
+}
+.wzs-hairframe { box-shadow: inset 0 0 0 1px rgb(198 174 130 / 0.6); }
+
+/* Satin ribbon band */
+.wzs-ribbon {
+  background: url("/templates/sage/ribbon.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 3px rgb(62 67 61 / 0.18));
+}
+.wzs-ribbon-v {
+  background-image: url("/templates/sage/ribbon.webp");
+  background-size: 100% 100%;
+  transform-origin: center;
+}
+
+/* Photo: linen mat with an inner hairline. */
+.wzs-photo { background-color: var(--wzs-linen); }
+.wzs-photo img { transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.wzs-photo:hover img { transform: scale(1.02); }
+
+/* Handmade paper sheet with a torn (deckled) edge top and bottom. */
+.wzs-deckle {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V4l9-2 7 3 11-3 8 2 13-2 6 3 12-3 10 2 9-1 11 2 8-3 12 2 7-1 10 3 9-3 13 2 6-1 11 2 10-3 8 3 12-2 9 1 11-2 7 2 12-2 9 3 10-3 8 2 13-1 9 2 7-3 11 2 10-1 8 2 12-3 9 2 11-1 8 2 12-2 6 2 10-2 13 3 9-3 8 2V10Z'/%3E%3C/svg%3E") top / 100% 10px no-repeat,
+    linear-gradient(#000, #000) center / 100% calc(100% - 20px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0v6l11 2 8-3 12 3 9-2 10 2 13-3 7 2 11-2 9 3 12-2 8 1 10-2 11 3 9-2 7 1 13-2 10 3 8-2 12 1 9-2 11 3 8-2 12 1 10-3 9 2 7-1 13 2 11-3 8 2 9-1 12 2 10-2 7 2 13-3 8 2 11-1 9 2 12-3 8 2 10-1 11 2 9-2 7 1V0Z'/%3E%3C/svg%3E") bottom / 100% 10px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V4l9-2 7 3 11-3 8 2 13-2 6 3 12-3 10 2 9-1 11 2 8-3 12 2 7-1 10 3 9-3 13 2 6-1 11 2 10-3 8 3 12-2 9 1 11-2 7 2 12-2 9 3 10-3 8 2 13-1 9 2 7-3 11 2 10-1 8 2 12-3 9 2 11-1 8 2 12-2 6 2 10-2 13 3 9-3 8 2V10Z'/%3E%3C/svg%3E") top / 100% 10px no-repeat,
+    linear-gradient(#000, #000) center / 100% calc(100% - 20px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0v6l11 2 8-3 12 3 9-2 10 2 13-3 7 2 11-2 9 3 12-2 8 1 10-2 11 3 9-2 7 1 13-2 10 3 8-2 12 1 9-2 11 3 8-2 12 1 10-3 9 2 7-1 13 2 11-3 8 2 9-1 12 2 10-2 7 2 13-3 8 2 11-1 9 2 12-3 8 2 10-1 11 2 9-2 7 1V0Z'/%3E%3C/svg%3E") bottom / 100% 10px no-repeat;
+}
+
+/* Links and buttons */
+.wzs-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.4s ease;
+}
+.wzs-link:hover { background-size: 40% 1px; }
+.wzs-btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 2rem;
+  background: var(--wzs-deep);
+  color: var(--wzs-ivory);
+  transition: background-color 0.3s ease;
+}
+.wzs-btn:hover { background: #56695a; }
+.wzs-btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.wzs-btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
+
+/* Countdown digits cross-fade */
+@keyframes wzs-fade { from { opacity: 0; transform: translateY(0.12em); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wzs-tick { animation: wzs-fade 0.6s ease both; }
+  .wzs-soft-in { animation: wzs-fade 0.5s ease both; }
+}
+
+/* Intro: light sweeping slowly across the silk once */
+@keyframes wzs-sweep { from { transform: translateX(-60%); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(60%); opacity: 0; } }
+.wzs-sweep {
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wzs-sweep { animation: wzs-sweep 3.2s 0.2s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wzs-sweep { display: none; }
+}

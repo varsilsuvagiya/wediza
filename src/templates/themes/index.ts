@@ -9,6 +9,7 @@ import { lavenderMeta, lavenderTheme } from "../sections/lavender/theme";
 import { minimalMeta, minimalTheme } from "../sections/minimal/theme";
 import { terraMeta, terraTheme } from "../sections/terra/theme";
 import { monoMeta, monoTheme } from "../sections/mono/theme";
+import { sageMeta, sageTheme } from "../sections/sage/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -162,6 +163,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
   minimal: minimalTheme,
   terra: terraTheme,
   mono: monoTheme,
+  sage: sageTheme,
 
   // Luxury cinematic: midnight and champagne, full-bleed imagery, title cards.
   noor: {
@@ -195,6 +197,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   minimal: minimalMeta,
   terra: terraMeta,
   mono: monoMeta,
+  sage: sageMeta,
   rajwada: { name: "Rajwada", style: "Royal Indian" },
   kesariya: { name: "Kesariya", style: "Traditional Gujarati" },
   gulbahar: { name: "Gulbahar", style: "Elegant Floral" },

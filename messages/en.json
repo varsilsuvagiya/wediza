@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "sage": {
+        "name": "Sage & Silk",
+        "style": "Quiet organic luxury",
+        "tagline": "Ivory silk, handmade paper and a sage satin ribbon: an invitation that feels like opening fine stationery, with embossed initials and delicate botanical linework.",
+        "suits": "Calm, elegant and nature-loving weddings"
+      },
       "mono": {
         "name": "Monochrome Love",
         "style": "Cinematic black & white",

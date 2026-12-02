@@ -11,6 +11,7 @@
 @import "../templates/sections/minimal/minimal.css";
 @import "../templates/sections/terra/terra.css";
 @import "../templates/sections/mono/mono.css";
+@import "../templates/sections/sage/sage.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

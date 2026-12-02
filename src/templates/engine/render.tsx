@@ -25,6 +25,7 @@ import { lavenderSections } from "../sections/lavender/registry";
 import { minimalSections } from "../sections/minimal/registry";
 import { terraSections } from "../sections/terra/registry";
 import { monoSections } from "../sections/mono/registry";
+import { sageSections } from "../sections/sage/registry";
 import { SiteNav } from "../sections/site-nav";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
@@ -99,6 +100,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   minimal: { sections: minimalSections, fallback: "shwet" },
   terra: { sections: terraSections, fallback: "shwet" },
   mono: { sections: monoSections, fallback: "shwet" },
+  sage: { sections: sageSections, fallback: "shwet" },
 };
 
 function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentType<SectionProps>; base: BaseVariant } {

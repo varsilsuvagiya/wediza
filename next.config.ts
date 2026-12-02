@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     rules: {
+  images: { qualities: [75, 90] },
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
