@@ -198,6 +198,24 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
                             </option>
                           ))}
                         </select>
+                        {inGallery && (
+                          <input
+                            type="text"
+                            maxLength={80}
+                            value={c.photo_captions?.[p.id] ?? ""}
+                            onChange={(e) =>
+                              setC((x) => {
+                                const next = { ...(x.photo_captions ?? {}) };
+                                if (e.target.value.trim()) next[p.id] = e.target.value;
+                                else delete next[p.id];
+                                return { ...x, photo_captions: next };
+                              })
+                            }
+                            placeholder="Caption"
+                            className="h-7 w-full rounded border border-black/10 bg-white px-1.5 text-xs"
+                            aria-label="Caption for this photo"
+                          />
+                        )}
                       </div>
                     </div>
                   );

@@ -48,6 +48,8 @@ export const siteContentSchema = z.object({
   /** Site-wide photo treatment and per-photo overrides (keyed by upload id). Display only. */
   photo_treatment: z.enum(photoTreatments).optional(),
   photo_treatments: z.record(uuid, z.enum(photoTreatments)).optional(),
+  /** Short caption per gallery photo (keyed by upload id); shown by templates that caption photos and used as the image's alt text. */
+  photo_captions: z.record(uuid, z.string().trim().max(80)).optional(),
 });
 export type SiteContent = z.output<typeof siteContentSchema>;
 export type SiteContentInput = z.input<typeof siteContentSchema>;

@@ -27,6 +27,13 @@ describe("siteContentSchema", () => {
     expect(siteContentSchema.safeParse({ ...base, music_path: "../../etc/passwd" }).success).toBe(false);
     expect(siteContentSchema.safeParse({ ...base, music_path: `w/${crypto.randomUUID()}/music-${crypto.randomUUID()}.mp3` }).success).toBe(true);
   });
+  it("accepts short photo captions keyed by upload id and trims them", () => {
+    const id = crypto.randomUUID();
+    expect(siteContentSchema.parse({ ...base, photo_captions: { [id]: "  the promise  " } }).photo_captions).toEqual({ [id]: "the promise" });
+    expect(siteContentSchema.safeParse({ ...base, photo_captions: { "not-a-uuid": "x" } }).success).toBe(false);
+    expect(siteContentSchema.safeParse({ ...base, photo_captions: { [id]: "x".repeat(81) } }).success).toBe(false);
+    expect(siteContentSchema.safeParse(base).success).toBe(true);
+  });
   it("resolves blessing text", () => {
     expect(blessingText({ blessing: "none" })).toBeNull();
     expect(blessingText({ blessing: "custom", blessing_custom: "ॐ" })).toBe("ॐ");

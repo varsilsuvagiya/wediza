@@ -79,7 +79,10 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
       colors: e.details?.colors ?? [],
     })),
     venue: c.venue?.name || c.venue?.address ? { name: c.venue.name ?? null, address: c.venue.address ?? null, mapsUrl: c.venue.maps_url ?? null } : null,
-    gallery: plan.gallery.map((id) => photoUrl(id)).filter((u): u is string => !!u).map((url) => ({ url })),
+    gallery: plan.gallery
+      .map((id) => ({ url: photoUrl(id), caption: site?.photo_captions?.[id] }))
+      .filter((g): g is { url: string; caption: string | undefined } => !!g.url)
+      .map((g) => (g.caption ? { url: g.url, alt: g.caption } : { url: g.url })),
     families: site?.families ?? [],
     contacts: site ? site.contacts : c.contact?.phone && c.contact.person && toE164(c.contact.phone) ? [{ name: c.contact.person, phone: toE164(c.contact.phone)! }] : [],
     music: musicUrl ? { url: musicUrl, title: site?.music_title } : null,
