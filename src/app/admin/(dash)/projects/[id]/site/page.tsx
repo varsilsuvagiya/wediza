@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { siteContentOf } from "@/templates/data.server";
 import type { SiteContentInput } from "@/features/site/schema";
-import { signedUrls } from "@/lib/storage";
+import { publicUrl, signedUrls } from "@/lib/storage";
 import { formatDate } from "@/lib/format";
 import { weddingSlug } from "@/lib/slug";
 import { toE164 } from "@/lib/phone";
@@ -24,11 +24,12 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
   const project = await getProject(id);
   if (!project) notFound();
 
-  const db = await createClient();
-  const [{ data: pub }, { data: rsvps }, { count: designs }] = await Promise.all([
-    db.from("weddings").select("slug, visibility, published_at, expires_at, password_hash").eq("id", id).single(),
-    db.from("rsvps").select("id, guest_name, phone, guests_count, status, event_ids, message, created_at").eq("wedding_id", id).order("created_at", { ascending: false }).limit(500),
-    db.from("customization_configs").select("id", { count: "exact", head: true }).eq("wedding_id", id),
+  const [[pub], rsvps, [{ designs }]] = await Promise.all([
+    sql<{ slug: string | null; visibility: "public" | "unlisted" | "password"; published_at: string | null; expires_at: string | null; password_hash: string | null }[]>`
+      select slug, visibility, published_at, expires_at, password_hash from weddings where id = ${id}`,
+    sql<{ id: string; guest_name: string; phone: string | null; guests_count: number; status: string; event_ids: string[]; message: string | null; created_at: string }[]>`
+      select id, guest_name, phone, guests_count, status, event_ids, message, created_at from rsvps where wedding_id = ${id} order by created_at desc limit 500`,
+    sql<{ designs: number }[]>`select count(*)::int as designs from customization_configs where wedding_id = ${id}`,
   ]);
 
   const photos = project.uploads.filter((u) => u.bucket === "customer-private");
@@ -69,7 +70,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
           initial={initial}
           languages={project.languages}
           photos={photos.map((u) => ({ id: u.id, kind: u.kind, url: urls.get(u.path) ?? null }))}
-          musicPublicBase={`${process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""}/storage/v1/object/public/wedding-public/`}
+          musicPublicBase={publicUrl("wedding-public", "")}
         />
         <aside className="space-y-6">
           <PublishPanel

@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
+import { uploadObject } from "@/lib/storage";
 import { audit } from "@/lib/audit";
 
 const MAX = 10 * 1024 * 1024;
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/p
   const { id } = await ctx.params;
   if (!z.string().uuid().safeParse(id).success) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
-  const { data: wedding } = await (await createClient()).from("weddings").select("id").eq("id", id).is("deleted_at", null).maybeSingle();
+  const [wedding] = await sql`select id from weddings where id = ${id} and deleted_at is null`;
   if (!wedding) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (Number(request.headers.get("content-length") ?? 0) > MAX + 64 * 1024) return NextResponse.json({ error: "too_large" }, { status: 413 });
 
@@ -32,8 +32,11 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/p
   if (!isMp3(buf)) return NextResponse.json({ error: "unsupported_type" }, { status: 415 });
 
   const path = `w/${id}/music-${crypto.randomUUID()}.mp3`;
-  const { error } = await createServiceClient().storage.from("wedding-public").upload(path, buf, { contentType: "audio/mpeg", cacheControl: "31536000" });
-  if (error) return NextResponse.json({ error: "server" }, { status: 500 });
+  try {
+    await uploadObject("wedding-public", path, buf, { contentType: "audio/mpeg", cacheControl: "31536000" });
+  } catch {
+    return NextResponse.json({ error: "server" }, { status: 500 });
+  }
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.music", entity: "weddings", entityId: id });
   return NextResponse.json({ path });

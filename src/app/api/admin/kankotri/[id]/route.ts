@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
+import { signedUrl, uploadObject } from "@/lib/storage";
 import { audit } from "@/lib/audit";
 import { renderPdf } from "@/lib/pdf";
 import { optionsSchema, printToken } from "@/features/kankotri/data";
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/k
   const body = await request.json().catch(() => ({}));
   const opts = optionsSchema.parse({ format: body.format, size: body.size, locale: body.locale });
 
-  const { data: wedding } = await (await createClient()).from("weddings").select("id, code").eq("id", id).is("deleted_at", null).maybeSingle();
+  const [wedding] = await sql<{ id: string; code: string }[]>`select id, code from weddings where id = ${id} and deleted_at is null`;
   if (!wedding) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
   // The renderer loads the print page over HTTP from this same deployment.
@@ -36,19 +36,26 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/k
     return NextResponse.json({ error: "render_failed" }, { status: 500 });
   }
 
-  const db = createServiceClient();
   const path = `kankotri/${id}/${wedding.code}-${opts.locale}-${opts.format}-${opts.size}-${Date.now()}.pdf`;
-  const { error: upErr } = await db.storage.from("deliverables").upload(path, pdf, { contentType: "application/pdf" });
-  if (upErr) return NextResponse.json({ error: "storage_failed" }, { status: 500 });
+  try {
+    await uploadObject("deliverables", path, pdf, { contentType: "application/pdf" });
+  } catch {
+    return NextResponse.json({ error: "storage_failed" }, { status: 500 });
+  }
 
-  const { data: upload } = await db
-    .from("uploads")
-    .insert({ wedding_id: id, kind: "deliverable", bucket: "deliverables", path, mime: "application/pdf", bytes: pdf.length })
-    .select("id")
-    .single();
-  await db.from("deliverables").insert({ wedding_id: id, kind: "pdf", status: "ready", upload_id: upload?.id ?? null, meta: { ...opts, bytes: pdf.length, overflowingPages } });
+  // Best effort, as before: the PDF is already stored.
+  try {
+    const [upload] = await sql<{ id: string }[]>`
+      insert into uploads (wedding_id, kind, bucket, path, mime, bytes)
+      values (${id}, 'deliverable', 'deliverables', ${path}, 'application/pdf', ${pdf.length}) returning id`;
+    await sql`
+      insert into deliverables (wedding_id, kind, status, upload_id, meta)
+      values (${id}, 'pdf', 'ready', ${upload?.id ?? null}, ${sql.json({ ...opts, bytes: pdf.length, overflowingPages } as never)})`;
+  } catch (e) {
+    console.error("[kankotri] record failed:", e instanceof Error ? e.message : e);
+  }
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "kankotri.generate", entity: "weddings", entityId: id, diff: opts });
-  const { data: signed } = await db.storage.from("deliverables").createSignedUrl(path, 600, { download: `${wedding.code}-kankotri-${opts.locale}.pdf` });
-  return NextResponse.json({ ok: true, url: signed?.signedUrl ?? null, bytes: pdf.length, overflowingPages });
+  const signed = await signedUrl("deliverables", path, 600, { download: `${wedding.code}-kankotri-${opts.locale}.pdf` }).catch(() => null);
+  return NextResponse.json({ ok: true, url: signed, bytes: pdf.length, overflowingPages });
 }

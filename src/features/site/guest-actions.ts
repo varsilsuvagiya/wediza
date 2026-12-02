@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { createServiceClient } from "@/lib/db/service";
+import { sql, dbError } from "@/lib/db/sql";
 import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { verifyPassword } from "@/lib/password";
@@ -53,20 +53,13 @@ export async function submitRsvp(slug: string, input: unknown): Promise<GuestRes
   const phone = parsed.data.phone ? toE164(parsed.data.phone) : null;
   const secret = process.env.TOKEN_SECRET ?? "";
 
-  const { error } = await createServiceClient()
-    .from("rsvps")
-    .insert({
-      wedding_id: site.id,
-      guest_name: parsed.data.name,
-      phone,
-      guests_count: parsed.data.guests,
-      status: parsed.data.status,
-      event_ids: eventIds,
-      message: parsed.data.message || null,
-      ip_hash: createHash("sha256").update(`${ip}:${secret}`).digest("hex").slice(0, 32),
-    });
-  if (error) {
-    console.error("[rsvp] insert failed:", error.message);
+  const ipHash = createHash("sha256").update(`${ip}:${secret}`).digest("hex").slice(0, 32);
+  try {
+    await sql`
+      insert into rsvps (wedding_id, guest_name, phone, guests_count, status, event_ids, message, ip_hash)
+      values (${site.id}, ${parsed.data.name}, ${phone}, ${parsed.data.guests}, ${parsed.data.status}, ${eventIds}, ${parsed.data.message || null}, ${ipHash})`;
+  } catch (e) {
+    console.error("[rsvp] insert failed:", dbError(e));
     return { ok: false, error: "server" };
   }
   return { ok: true };

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { loadKankotri, optionsSchema } from "@/features/kankotri/data";
@@ -16,6 +17,8 @@ export default function PrintKankotriPage(props: PageProps<"/print/kankotri/[id]
 
 /** Print-only HTML consumed by the PDF renderer (and shown as the admin preview). */
 async function Print({ params, searchParams }: PageProps<"/print/kankotri/[id]">) {
+  // Request-time only: direct DB reads give Next.js no dynamic signal (unlike fetch).
+  await connection();
   const { id } = await params;
   const sp = await searchParams;
   const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);

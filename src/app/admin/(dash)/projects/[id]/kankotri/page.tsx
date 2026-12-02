@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
 import { kankotriSizes } from "@/templates/kankotri/strings";
@@ -18,8 +18,8 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
   const project = await getProject(id);
   if (!project) notFound();
 
-  const db = await createClient();
-  const { data: pdfs } = await db.from("deliverables").select("id, meta, created_at").eq("wedding_id", id).eq("kind", "pdf").order("created_at", { ascending: false }).limit(30);
+  const pdfs = await sql<{ id: string; meta: unknown; created_at: string }[]>`
+    select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`;
   const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
   const langName: Record<string, string> = { gu: "Gujarati", hi: "Hindi", en: "English" };
   const formatName: Record<string, string> = { single: "Single page", two: "Two page", booklet: "Booklet" };

@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
 import { sign, verify } from "@/lib/tokens";
 import type { ResolvedConfig, SiteLocale, WeddingData } from "@/templates/engine/types";
 
@@ -29,14 +29,10 @@ export async function getPublishedSite(slug: string): Promise<PublishedSite | nu
   cacheTag(siteTag(slug));
   cacheLife("days");
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) return null;
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
-  const { data } = await createServiceClient()
-    .from("weddings")
-    .select("id, slug, visibility, password_hash, expires_at, published_at, published_snapshot")
-    .eq("slug", slug)
-    .not("published_at", "is", null)
-    .is("deleted_at", null)
-    .maybeSingle();
+  if (!process.env.DATABASE_URL) return null;
+  const [data] = await sql<{ id: string; slug: string | null; visibility: PublishedSite["visibility"]; password_hash: string | null; expires_at: string | null; published_at: string | null; published_snapshot: unknown }[]>`
+    select id, slug, visibility, password_hash, expires_at, published_at, published_snapshot
+    from weddings where slug = ${slug} and published_at is not null and deleted_at is null`;
   if (!data?.published_snapshot || !data.published_at) return null;
   return {
     id: data.id,

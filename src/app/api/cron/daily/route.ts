@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidateTag } from "next/cache";
 import { timingSafeEqual } from "node:crypto";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
 import { sendEmail } from "@/lib/email";
 import { site } from "@/lib/site";
 import { siteTag } from "@/features/site/published";
@@ -27,39 +27,55 @@ const title = (w: { groom_name: string | null; bride_name: string | null; code: 
  */
 export async function GET(req: NextRequest) {
   if (!authorized(req)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const db = createServiceClient();
   const now = new Date();
   const today = new Date(now.getTime() + 330 * 60_000).toISOString().slice(0, 10); // IST date
   const in15 = new Date(now.getTime() + 15 * 86_400_000).toISOString();
   const in8 = new Date(now.getTime() + 8 * 86_400_000).toISOString().slice(0, 10);
 
+  type W = { code: string; groom_name: string | null; bride_name: string | null };
+  const nowIso = now.toISOString();
   const [expiring, justExpired, weddings, deadlines, previews, links, sent] = await Promise.all([
-    db.from("weddings").select("id, code, groom_name, bride_name, slug, expires_at").is("deleted_at", null).not("published_at", "is", null).gte("expires_at", now.toISOString()).lte("expires_at", in15),
-    db.from("weddings").select("slug").is("deleted_at", null).not("published_at", "is", null).lt("expires_at", now.toISOString()).gte("expires_at", new Date(now.getTime() - 2 * 86_400_000).toISOString()),
-    db.from("weddings").select("id, code, groom_name, bride_name, wedding_date").is("deleted_at", null).neq("status", "cancelled").gte("wedding_date", today).lte("wedding_date", in8),
-    db.from("weddings").select("id, code, groom_name, bride_name, delivery_deadline").is("deleted_at", null).not("status", "in", "(completed,cancelled)").not("delivery_deadline", "is", null).lte("delivery_deadline", in8),
-    db.from("design_revisions").select("number, sent_at, wedding:weddings(id, code, groom_name, bride_name, deleted_at)").eq("status", "sent").is("revoked_at", null),
-    db.from("payments").select("id, amount_paise, link_expires_at, order:orders(wedding:weddings(code, groom_name, bride_name))").eq("status", "created").not("link_expires_at", "is", null).lte("link_expires_at", new Date(now.getTime() + 3 * 86_400_000).toISOString()),
-    db.from("notifications").select("template").like("template", "reminder:%").eq("status", "sent"),
+    sql<(W & { id: string; slug: string | null; expires_at: string | null })[]>`
+      select id, code, groom_name, bride_name, slug, expires_at from weddings
+      where deleted_at is null and published_at is not null and expires_at >= ${nowIso} and expires_at <= ${in15}`,
+    sql<{ slug: string | null }[]>`
+      select slug from weddings
+      where deleted_at is null and published_at is not null and expires_at < ${nowIso} and expires_at >= ${new Date(now.getTime() - 2 * 86_400_000).toISOString()}`,
+    sql<(W & { id: string; wedding_date: string | null })[]>`
+      select id, code, groom_name, bride_name, wedding_date from weddings
+      where deleted_at is null and status::text <> 'cancelled' and wedding_date >= ${today} and wedding_date <= ${in8}`,
+    sql<(W & { id: string; delivery_deadline: string | null })[]>`
+      select id, code, groom_name, bride_name, delivery_deadline from weddings
+      where deleted_at is null and status::text not in ('completed', 'cancelled') and delivery_deadline is not null and delivery_deadline <= ${in8}`,
+    sql<{ number: number; sent_at: string | null; wedding: (W & { id: string; deleted_at: string | null }) | null }[]>`
+      select r.number, r.sent_at, (select json_build_object('id', w.id, 'code', w.code, 'groom_name', w.groom_name, 'bride_name', w.bride_name, 'deleted_at', w.deleted_at) from weddings w where w.id = r.wedding_id) as wedding
+      from design_revisions r where r.status::text = 'sent' and r.revoked_at is null`,
+    sql<{ id: string; amount_paise: number; link_expires_at: string | null; order: { wedding: W | null } | null }[]>`
+      select p.id, p.amount_paise, p.link_expires_at,
+        (select json_build_object('wedding', (select json_build_object('code', w.code, 'groom_name', w.groom_name, 'bride_name', w.bride_name) from weddings w where w.id = o.wedding_id))
+         from orders o where o.id = p.order_id) as "order"
+      from payments p
+      where p.status::text = 'created' and p.link_expires_at is not null and p.link_expires_at <= ${new Date(now.getTime() + 3 * 86_400_000).toISOString()}`,
+    sql<{ template: string }[]>`select template from notifications where template like 'reminder:%' and status::text = 'sent'`,
   ]);
 
   // Expired since yesterday: drop cached copies so the "no longer available" page shows everywhere.
-  for (const w of justExpired.data ?? []) if (w.slug) revalidateTag(siteTag(w.slug), { expire: 0 });
+  for (const w of justExpired) if (w.slug) revalidateTag(siteTag(w.slug), { expire: 0 });
 
   const plan = planDigest({
     today,
-    expiring: (expiring.data ?? []).map((w) => ({ id: w.id, title: title(w), slug: w.slug, expires_at: w.expires_at! })),
-    weddings: (weddings.data ?? []).map((w) => ({ id: w.id, title: title(w), wedding_date: w.wedding_date! })),
-    deadlines: (deadlines.data ?? []).map((w) => ({ id: w.id, title: title(w), delivery_deadline: w.delivery_deadline! })),
-    stalePreviews: (previews.data ?? [])
-      .map((p) => ({ p, w: p.wedding as unknown as { id: string; code: string; groom_name: string | null; bride_name: string | null; deleted_at: string | null } }))
+    expiring: expiring.map((w) => ({ id: w.id, title: title(w), slug: w.slug, expires_at: w.expires_at! })),
+    weddings: weddings.map((w) => ({ id: w.id, title: title(w), wedding_date: w.wedding_date! })),
+    deadlines: deadlines.map((w) => ({ id: w.id, title: title(w), delivery_deadline: w.delivery_deadline! })),
+    stalePreviews: previews
+      .map((p) => ({ p, w: p.wedding }))
       .filter(({ w, p }) => w && !w.deleted_at && p.sent_at)
-      .map(({ p, w }) => ({ wedding_id: w.id, title: title(w), number: p.number, sent_at: p.sent_at! })),
-    expiringLinks: (links.data ?? []).map((l) => {
-      const w = (l.order as unknown as { wedding: { code: string; groom_name: string | null; bride_name: string | null } }).wedding;
+      .map(({ p, w }) => ({ wedding_id: w!.id, title: title(w!), number: p.number, sent_at: p.sent_at! })),
+    expiringLinks: links.map((l) => {
+      const w = l.order!.wedding!;
       return { id: l.id, title: title(w), amount_paise: l.amount_paise, link_expires_at: l.link_expires_at! };
     }),
-    alreadySent: new Set((sent.data ?? []).map((n) => n.template.slice("reminder:".length))),
+    alreadySent: new Set(sent.map((n) => n.template.slice("reminder:".length))),
   });
 
   let emailed = false;
@@ -70,8 +86,9 @@ export async function GET(req: NextRequest) {
   }
   // Record one-time reminders only once the email actually went out (otherwise retry tomorrow).
   if (emailed && plan.reminderKeys.length) {
-    await db.from("notifications").insert(plan.reminderKeys.map((k) => ({ channel: "email", recipient: to!, template: `reminder:${k}`, status: "sent", sent_at: now.toISOString() })));
+    const rows = plan.reminderKeys.map((k) => ({ channel: "email", recipient: to!, template: `reminder:${k}`, status: "sent", sent_at: nowIso }));
+    await sql`insert into notifications ${sql(rows, "channel", "recipient", "template", "status", "sent_at")}`.catch((e) => console.error("[cron] reminders insert failed:", e instanceof Error ? e.message : e));
   }
 
-  return NextResponse.json({ ok: true, today, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.data?.length ?? 0 });
+  return NextResponse.json({ ok: true, today, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
 }

@@ -3,7 +3,7 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql, dbError } from "@/lib/db/sql";
 import { audit } from "@/lib/audit";
 import { hashPassword } from "@/lib/password";
 import { site as siteConfig } from "@/lib/site";
@@ -24,21 +24,23 @@ export async function saveSiteContent(weddingId: string, input: unknown): Promis
     return { error: `${issue?.path.join(" › ") || "Content"}: ${issue?.message ?? "invalid"}` };
   }
 
-  const db = await createClient();
-  const { data: row } = await db.from("weddings").select("content").eq("id", weddingId).is("deleted_at", null).maybeSingle();
+  const [row] = await sql<{ content: unknown }[]>`select content from weddings where id = ${weddingId} and deleted_at is null`;
   if (!row) return { error: "Project not found." };
 
   // Photo ids must belong to this project.
   const ids = [parsed.data.hero_upload_id, parsed.data.bride_photo_id, parsed.data.groom_photo_id, ...parsed.data.gallery_upload_ids, ...(parsed.data.story_milestones ?? []).flatMap((m) => m.photo_ids)].filter((x): x is string => !!x);
   if (ids.length) {
-    const { data: owned } = await db.from("uploads").select("id").eq("wedding_id", weddingId).in("id", ids);
-    if ((owned?.length ?? 0) !== new Set(ids).size) return { error: "Some selected photos don't belong to this project." };
+    const owned = await sql`select id from uploads where wedding_id = ${weddingId} and id = any(${ids}::uuid[])`;
+    if (owned.length !== new Set(ids).size) return { error: "Some selected photos don't belong to this project." };
   }
   if (parsed.data.music_path && !parsed.data.music_path.startsWith(`w/${weddingId}/`)) return { error: "Invalid music file." };
 
   const content = { ...((row.content as Record<string, unknown>) ?? {}), site: parsed.data };
-  const { error } = await db.from("weddings").update({ content }).eq("id", weddingId);
-  if (error) return { error: error.message };
+  try {
+    await sql`update weddings set content = ${sql.json(content as never)} where id = ${weddingId}`;
+  } catch (e) {
+    return { error: dbError(e) };
+  }
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.content", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}/site`);
@@ -61,13 +63,15 @@ export async function publishSite(weddingId: string, input: unknown): Promise<Re
   const { slug, visibility, password } = parsed.data;
   if (reservedSlugs.has(slug)) return { error: "That address is reserved.", fieldErrors: { slug: "Reserved, choose another" } };
 
-  const db = await createClient();
-  const { data: clash } = await db.from("weddings").select("id").eq("slug", slug).neq("id", weddingId).maybeSingle();
+  const [clash] = await sql`select id from weddings where slug = ${slug} and id <> ${weddingId} limit 1`;
   if (clash) return { error: "That address is taken.", fieldErrors: { slug: "Already used by another wedding" } };
 
   const project = await getProject(weddingId);
   if (!project) return { error: "Project not found." };
-  const { data: current } = await db.from("weddings").select("slug, password_hash, expires_at, package:packages(hosting_days)").eq("id", weddingId).single();
+  const [current] = await sql<{ slug: string | null; password_hash: string | null; expires_at: string | null; package: { hosting_days: number | null } | null }[]>`
+    select w.slug, w.password_hash, w.expires_at,
+      (select json_build_object('hosting_days', p.hosting_days) from packages p where p.id = w.package_id) as package
+    from weddings w where w.id = ${weddingId}`;
 
   let passwordHash: string | null = current?.password_hash ?? null;
   if (visibility === "password") {
@@ -79,27 +83,35 @@ export async function publishSite(weddingId: string, input: unknown): Promise<Re
 
   let snapshot;
   try {
-    snapshot = await buildSnapshot(db, project);
+    snapshot = await buildSnapshot(project);
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Could not build the site." };
   }
 
-  const hostingDays = (current?.package as unknown as { hosting_days: number | null } | null)?.hosting_days ?? null;
+  const hostingDays = current?.package?.hosting_days ?? null;
   const expiresAt = current?.expires_at ?? (hostingDays ? new Date(Date.now() + hostingDays * 86_400_000).toISOString() : null);
   const now = new Date().toISOString();
 
-  const { error } = await db
-    .from("weddings")
-    .update({ slug, visibility, password_hash: passwordHash, published_snapshot: snapshot, published_at: now, expires_at: expiresAt })
-    .eq("id", weddingId);
-  if (error) return { error: error.message };
+  try {
+    await sql`
+      update weddings set slug = ${slug}, visibility = ${visibility}, password_hash = ${passwordHash}, published_snapshot = ${sql.json(snapshot as never)},
+        published_at = ${now}, expires_at = ${expiresAt}
+      where id = ${weddingId}`;
+  } catch (e) {
+    return { error: dbError(e) };
+  }
 
   const url = `${siteConfig.url}/w/${slug}`;
-  await db.from("deliverables").delete().eq("wedding_id", weddingId).in("kind", ["website", "qr"]);
-  await db.from("deliverables").insert([
-    { wedding_id: weddingId, kind: "website", status: "ready", url, meta: { visibility } },
-    { wedding_id: weddingId, kind: "qr", status: "ready", url: `/api/admin/qr/${weddingId}`, meta: { target: url } },
-  ]);
+  // Best effort, as before: a failure here doesn't undo the publish.
+  try {
+    await sql`delete from deliverables where wedding_id = ${weddingId} and kind::text in ('website', 'qr')`;
+    await sql`
+      insert into deliverables (wedding_id, kind, status, url, meta) values
+        (${weddingId}, 'website', 'ready', ${url}, ${sql.json({ visibility } as never)}),
+        (${weddingId}, 'qr', 'ready', ${`/api/admin/qr/${weddingId}`}, ${sql.json({ target: url } as never)})`;
+  } catch (e) {
+    console.error("[publish] deliverables update failed:", dbError(e));
+  }
 
   updateTag(siteTag(slug));
   if (current?.slug && current.slug !== slug) updateTag(siteTag(current.slug));
@@ -112,9 +124,13 @@ export async function publishSite(weddingId: string, input: unknown): Promise<Re
 export async function unpublishSite(weddingId: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
-  const db = await createClient();
-  const { data, error } = await db.from("weddings").update({ published_at: null, published_snapshot: null }).eq("id", weddingId).select("slug").single();
-  if (error) return { error: error.message };
+  let data: { slug: string | null } | undefined;
+  try {
+    [data] = await sql<{ slug: string | null }[]>`update weddings set published_at = null, published_snapshot = null where id = ${weddingId} returning slug`;
+  } catch (e) {
+    return { error: dbError(e) };
+  }
+  if (!data) return { error: "Project not found." };
   if (data.slug) updateTag(siteTag(data.slug));
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.unpublish", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}/site`);
@@ -125,14 +141,13 @@ export async function setExpiry(weddingId: string, date: string | null): Promise
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   if (date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: "Invalid date." };
-  const db = await createClient();
-  const { data, error } = await db
-    .from("weddings")
-    .update({ expires_at: date ? `${date}T23:59:59+05:30` : null })
-    .eq("id", weddingId)
-    .select("slug")
-    .single();
-  if (error) return { error: error.message };
+  let data: { slug: string | null } | undefined;
+  try {
+    [data] = await sql<{ slug: string | null }[]>`update weddings set expires_at = ${date ? `${date}T23:59:59+05:30` : null} where id = ${weddingId} returning slug`;
+  } catch (e) {
+    return { error: dbError(e) };
+  }
+  if (!data) return { error: "Project not found." };
   if (data.slug) updateTag(siteTag(data.slug));
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.expiry", entity: "weddings", entityId: weddingId, diff: { date } });
   revalidatePath(`/admin/projects/${weddingId}/site`);

@@ -3,13 +3,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
 import { getProject } from "@/features/projects/queries";
 import { getCustomization, resolveCustomization } from "@/features/templates/server";
 import { themeLookup } from "@/templates/registry.server";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { previewWeddingData } from "@/templates/data.server";
-import { createServiceClient } from "@/lib/db/service";
+import { publicUrl } from "@/lib/storage";
 import { WeddingSite } from "@/templates/engine/render";
 import { siteLocales, type SiteLocale } from "@/templates/engine/types";
 
@@ -33,13 +32,11 @@ async function Preview({ params, searchParams }: PageProps<"/preview/project/[id
   const project = await getProject(id);
   if (!project) notFound();
 
-  const db = await createClient();
-  const [custom, lookup] = await Promise.all([getCustomization(db, id, rev.success ? rev.data : undefined), themeLookup()]);
+  const [custom, lookup] = await Promise.all([getCustomization(id, rev.success ? rev.data : undefined), themeLookup()]);
   const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
   const requested = String(sp.lang);
   const locale = (siteLocales as readonly string[]).includes(requested) ? (requested as SiteLocale) : ((project.primary_language as SiteLocale) ?? "en");
-  const storage = createServiceClient().storage.from("wedding-public");
-  const data = await previewWeddingData(project, (path) => storage.getPublicUrl(path).data.publicUrl);
+  const data = await previewWeddingData(project, (path) => publicUrl("wedding-public", path));
 
   return <WeddingSite config={config} data={data} locale={locale} mode="preview" />;
 }

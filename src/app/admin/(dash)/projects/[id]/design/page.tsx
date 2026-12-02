@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { getCustomization } from "@/features/templates/server";
 import { latestTemplateVersions } from "@/templates/registry.server";
@@ -21,11 +21,10 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   const project = await getProject(id);
   if (!project) notFound();
 
-  const db = await createClient();
-  const [current, versions, { data: revisions }] = await Promise.all([
-    getCustomization(db, id),
+  const [current, versions, revisions] = await Promise.all([
+    getCustomization(id),
     latestTemplateVersions(),
-    db.from("customization_configs").select("revision, note, created_at").eq("wedding_id", id).order("revision", { ascending: false }).limit(30),
+    sql<{ revision: number; note: string | null; created_at: string }[]>`select revision, note, created_at from customization_configs where wedding_id = ${id} order by revision desc limit 30`,
   ]);
 
   // Latest config of every template, for "take X from template Y" in the editor.

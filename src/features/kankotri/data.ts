@@ -1,8 +1,8 @@
 import "server-only";
 import QRCode from "qrcode";
 import { z } from "zod";
-import { createServiceClient } from "@/lib/db/service";
 import { getAdmin } from "@/lib/auth";
+import { publicUrl } from "@/lib/storage";
 import { sign, verify } from "@/lib/tokens";
 import { site } from "@/lib/site";
 import { getProject } from "@/features/projects/queries";
@@ -44,13 +44,12 @@ export async function loadKankotri(
   }
   if (!z.string().uuid().safeParse(id).success || !(await canPrint(id, token))) return null;
 
-  // Token holders have no session, so read with the service client, scoped to this one project.
-  const db = createServiceClient();
-  const project = await getProject(id, db);
+  // Access was checked above; reads are scoped to this one project.
+  const project = await getProject(id);
   if (!project) return null;
-  const [custom, lookup] = await Promise.all([getCustomization(db, id), themeLookup()]);
+  const [custom, lookup] = await Promise.all([getCustomization(id), themeLookup()]);
   const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
-  const data = await previewWeddingData(project, (path) => db.storage.from("wedding-public").getPublicUrl(path).data.publicUrl);
+  const data = await previewWeddingData(project, (path) => publicUrl("wedding-public", path));
   return { config, data, qrSvg: project.slug ? await qr(`${site.url}/w/${project.slug}`) : null };
 }
 

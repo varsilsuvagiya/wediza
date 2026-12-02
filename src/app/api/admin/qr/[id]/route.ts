@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import QRCode from "qrcode";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { site } from "@/lib/site";
 
 /** QR code for a published wedding site. ?format=svg|png, &download=1 to save. */
@@ -12,7 +12,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/admin/qr
   const { id } = await ctx.params;
   if (!z.string().uuid().safeParse(id).success) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
-  const { data } = await (await createClient()).from("weddings").select("slug, code").eq("id", id).maybeSingle();
+  const [data] = await sql<{ slug: string | null; code: string }[]>`select slug, code from weddings where id = ${id}`;
   if (!data?.slug) return NextResponse.json({ error: "not_published" }, { status: 404 });
 
   const url = `${site.url}/w/${data.slug}`;

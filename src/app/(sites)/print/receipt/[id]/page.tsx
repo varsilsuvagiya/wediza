@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
 import { verify } from "@/lib/tokens";
 import { formatPaise } from "@/lib/format";
 
@@ -19,21 +20,29 @@ export default function ReceiptPage(props: PageProps<"/print/receipt/[id]">) {
 
 /** Payment receipt (A5). Access: signed 5-minute token (PDF renderer) or admin session. */
 async function Receipt({ params, searchParams }: PageProps<"/print/receipt/[id]">) {
+  // Request-time only: direct DB reads give Next.js no dynamic signal (unlike fetch).
+  await connection();
   const { id } = await params;
   const t = (await searchParams).t;
   if (!z.string().uuid().safeParse(id).success) notFound();
   const tokenOk = typeof t === "string" && !!process.env.TOKEN_SECRET && verify(t, process.env.TOKEN_SECRET) === `receipt:${id}`;
   if (!tokenOk && !(await getAdmin())) notFound();
 
-  const db = createServiceClient();
-  const { data: p } = await db
-    .from("payments")
-    .select("id, receipt_no, purpose, amount_paise, refunded_paise, status, method, paid_at, note, order:orders(id, total_paise, wedding:weddings(code, groom_name, bride_name, wedding_date, customer:customers(full_name, phone, email)))")
-    .eq("id", id)
-    .maybeSingle();
+  type Order = { id: string; total_paise: number; wedding: { code: string; groom_name: string | null; bride_name: string | null; wedding_date: string | null; customer: { full_name: string; phone: string | null; email: string | null } } };
+  const [p] = await sql<{ id: string; receipt_no: string | null; purpose: string; amount_paise: number; refunded_paise: number; status: string; method: string | null; paid_at: string | null; note: string | null; order: Order }[]>`
+    select p.id, p.receipt_no, p.purpose::text as purpose, p.amount_paise, p.refunded_paise, p.status::text as status, p.method, p.paid_at, p.note,
+      json_build_object('id', o.id, 'total_paise', o.total_paise,
+        'wedding', json_build_object('code', w.code, 'groom_name', w.groom_name, 'bride_name', w.bride_name, 'wedding_date', w.wedding_date,
+          'customer', json_build_object('full_name', c.full_name, 'phone', c.phone, 'email', c.email))) as "order"
+    from payments p
+    join orders o on o.id = p.order_id
+    join weddings w on w.id = o.wedding_id
+    join customers c on c.id = w.customer_id
+    where p.id = ${id}`;
   if (!p || !["captured", "partially_refunded", "refunded"].includes(p.status)) notFound();
-  const order = p.order as unknown as { id: string; total_paise: number; wedding: { code: string; groom_name: string | null; bride_name: string | null; wedding_date: string | null; customer: { full_name: string; phone: string | null; email: string | null } } };
-  const { data: all } = await db.from("payments").select("amount_paise, refunded_paise, status, paid_at").eq("order_id", order.id);
+  const order = p.order;
+  const all = await sql<{ amount_paise: number; refunded_paise: number; status: string; paid_at: string | null }[]>`
+    select amount_paise, refunded_paise, status::text as status, paid_at from payments where order_id = ${order.id}`;
   const paidToDate = (all ?? []).filter((x) => ["captured", "partially_refunded", "refunded"].includes(x.status) && (x.paid_at ?? "") <= (p.paid_at ?? "")).reduce((s, x) => s + x.amount_paise - x.refunded_paise, 0);
 
   const business = { name: process.env.BUSINESS_NAME || "Wediza", address: process.env.BUSINESS_ADDRESS || "", gstin: process.env.BUSINESS_GSTIN || "" };
