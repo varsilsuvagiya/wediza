@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { renderPdf } from "@/lib/pdf";
 import { sign } from "@/lib/tokens";
 
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/admin/pa
   if (!z.string().uuid().safeParse(id).success) return NextResponse.json({ error: "bad_request" }, { status: 400 });
   if (!process.env.TOKEN_SECRET) return NextResponse.json({ error: "TOKEN_SECRET not configured" }, { status: 500 });
 
-  const { data: p } = await (await createClient()).from("payments").select("receipt_no, status").eq("id", id).maybeSingle();
+  const [p] = await sql<{ receipt_no: string | null; status: string }[]>`select receipt_no, status::text as status from payments where id = ${id}`;
   if (!p || !["captured", "partially_refunded", "refunded"].includes(p.status)) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
   const origin = process.env.PDF_RENDER_ORIGIN || request.nextUrl.origin;

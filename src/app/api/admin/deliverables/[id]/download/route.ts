@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
+import { signedUrl } from "@/lib/storage";
 
 /** Redirect to a short-lived signed download URL for a stored deliverable file. */
 export async function GET(_request: NextRequest, ctx: RouteContext<"/api/admin/deliverables/[id]/download">) {
@@ -11,11 +11,15 @@ export async function GET(_request: NextRequest, ctx: RouteContext<"/api/admin/d
   const { id } = await ctx.params;
   if (!z.string().uuid().safeParse(id).success) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
-  const { data } = await (await createClient()).from("deliverables").select("upload:uploads(bucket, path)").eq("id", id).maybeSingle();
-  const upload = data?.upload as unknown as { bucket: string; path: string } | null;
+  const [upload] = await sql<{ bucket: string; path: string }[]>`
+    select u.bucket, u.path from deliverables d join uploads u on u.id = d.upload_id where d.id = ${id}`;
   if (!upload) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-  const { data: signed } = await createServiceClient().storage.from(upload.bucket).createSignedUrl(upload.path, 300, { download: upload.path.split("/").pop() });
-  if (!signed?.signedUrl) return NextResponse.json({ error: "server" }, { status: 500 });
-  return NextResponse.redirect(signed.signedUrl);
+  let url: string;
+  try {
+    url = await signedUrl(upload.bucket, upload.path, 300, { download: upload.path.split("/").pop() });
+  } catch {
+    return NextResponse.json({ error: "server" }, { status: 500 });
+  }
+  return NextResponse.redirect(url);
 }

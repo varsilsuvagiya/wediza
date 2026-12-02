@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { formatPaise } from "@/lib/format";
 import { AdminPage, Card, EmptyState, PageTitle } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
@@ -15,20 +15,28 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
   await requireAdmin();
   const f = String((await searchParams).filter ?? "all");
   const filter: Filter = f in filters ? (f as Filter) : "all";
-  const db = await createClient();
+  const where =
+    filter === "received" ? sql`where p.status in ('captured', 'partially_refunded')`
+    : filter === "pending" ? sql`where p.status = 'created'`
+    : filter === "refunds" ? sql`where p.refunded_paise > 0`
+    : sql``;
+  const [data, orders] = await Promise.all([
+    sql`
+      select p.id, p.purpose::text as purpose, p.amount_paise, p.refunded_paise, p.status::text as status, p.method, p.receipt_no, p.paid_at, p.created_at,
+        json_build_object('wedding', json_build_object('id', w.id, 'code', w.code, 'groom_name', w.groom_name, 'bride_name', w.bride_name,
+          'customer', json_build_object('full_name', c.full_name))) as "order"
+      from payments p
+      join orders o on o.id = p.order_id
+      join weddings w on w.id = o.wedding_id
+      join customers c on c.id = w.customer_id
+      ${where}
+      order by p.created_at desc
+      limit 300`,
+    sql<{ total_paise: number; status: string }[]>`select total_paise, status::text as status from orders where status <> 'cancelled'`,
+  ]);
 
-  let q = db
-    .from("payments")
-    .select("id, purpose, amount_paise, refunded_paise, status, method, receipt_no, paid_at, created_at, order:orders(wedding:weddings(id, code, groom_name, bride_name, customer:customers(full_name)))")
-    .order("created_at", { ascending: false })
-    .limit(300);
-  if (filter === "received") q = q.in("status", ["captured", "partially_refunded"]);
-  if (filter === "pending") q = q.eq("status", "created");
-  if (filter === "refunds") q = q.gt("refunded_paise", 0);
-  const [{ data }, { data: orders }] = await Promise.all([q, db.from("orders").select("total_paise, status").neq("status", "cancelled")]);
-
-  const rows = (data ?? []) as unknown as { id: string; purpose: string; amount_paise: number; refunded_paise: number; status: string; method: string | null; receipt_no: string | null; paid_at: string | null; created_at: string; order: { wedding: { id: string; code: string; groom_name: string | null; bride_name: string | null; customer: { full_name: string } } } }[];
-  const { data: allPays } = await db.from("payments").select("amount_paise, refunded_paise, status, paid_at");
+  const rows = data as unknown as { id: string; purpose: string; amount_paise: number; refunded_paise: number; status: string; method: string | null; receipt_no: string | null; paid_at: string | null; created_at: string; order: { wedding: { id: string; code: string; groom_name: string | null; bride_name: string | null; customer: { full_name: string } } } }[];
+  const allPays = await sql<{ amount_paise: number; refunded_paise: number; status: string; paid_at: string | null }[]>`select amount_paise, refunded_paise, status::text as status, paid_at from payments`;
   const received = (allPays ?? []).filter((p) => ["captured", "partially_refunded", "refunded"].includes(p.status)).reduce((s, p) => s + p.amount_paise - p.refunded_paise, 0);
   const month = new Date().toISOString().slice(0, 7);
   const thisMonth = (allPays ?? []).filter((p) => ["captured", "partially_refunded", "refunded"].includes(p.status) && (p.paid_at ?? "").startsWith(month)).reduce((s, p) => s + p.amount_paise - p.refunded_paise, 0);

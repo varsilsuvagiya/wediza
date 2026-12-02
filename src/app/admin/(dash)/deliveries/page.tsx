@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { formatDate } from "@/lib/format";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { AdminPage, Card, EmptyState, PageTitle } from "@/components/admin/ui";
@@ -13,16 +13,19 @@ export const metadata: Metadata = { title: "Deliveries" };
 /** What each active project owes the customer, and what has been delivered. */
 export default async function DeliveriesPage() {
   await requireAdmin();
-  const db = await createClient();
-  const { data } = await db
-    .from("weddings")
-    .select("id, code, status, groom_name, bride_name, wedding_date, published_at, slug, package:packages(name, deliverables), deliverables(id, kind, status, url, meta, delivered_at, created_at), revisions:design_revisions(status, approved_at, approved_by_name)")
-    .is("deleted_at", null)
-    .not("status", "in", "(cancelled)")
-    .order("wedding_date", { ascending: true, nullsFirst: false })
-    .limit(200);
+  const data = await sql`
+    select w.id, w.code, w.status::text as status, w.groom_name, w.bride_name, w.wedding_date, w.published_at, w.slug,
+      (select json_build_object('name', pk.name, 'deliverables', pk.deliverables::text[]) from packages pk where pk.id = w.package_id) as package,
+      coalesce((select json_agg(json_build_object('id', d.id, 'kind', d.kind, 'status', d.status, 'url', d.url, 'meta', d.meta, 'delivered_at', d.delivered_at, 'created_at', d.created_at))
+        from deliverables d where d.wedding_id = w.id), '[]'::json) as deliverables,
+      coalesce((select json_agg(json_build_object('status', r.status, 'approved_at', r.approved_at, 'approved_by_name', r.approved_by_name))
+        from design_revisions r where r.wedding_id = w.id), '[]'::json) as revisions
+    from weddings w
+    where w.deleted_at is null and w.status <> 'cancelled'
+    order by w.wedding_date asc nulls last
+    limit 200`;
 
-  const rows = (data ?? []) as unknown as {
+  const rows = data as unknown as {
     id: string; code: string; status: WeddingStatus; groom_name: string | null; bride_name: string | null; wedding_date: string | null; published_at: string | null; slug: string | null;
     package: { name: string; deliverables: string[] } | null;
     deliverables: { id: string; kind: string; status: string; url: string | null; meta: Record<string, unknown>; delivered_at: string | null; created_at: string }[];

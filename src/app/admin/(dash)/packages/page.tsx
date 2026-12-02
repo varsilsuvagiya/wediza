@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
 import { PackageEditor, AddonEditor } from "./editors";
 
@@ -8,10 +8,12 @@ export const metadata: Metadata = { title: "Packages" };
 
 export default async function PackagesPage() {
   await requireAdmin();
-  const db = await createClient();
-  const [{ data: packages }, { data: addons }] = await Promise.all([
-    db.from("packages").select("id, name, slug, description, price_paise, advance_percent, deliverables, revisions_included, hosting_days, features, active, sort_order").is("deleted_at", null).order("sort_order"),
-    db.from("addons").select("id, name, slug, description, price_paise, active, sort_order").order("sort_order"),
+  const [packages, addons] = await Promise.all([
+    sql<{ id: string; name: string; slug: string; description: string | null; price_paise: number; advance_percent: number; deliverables: string[]; revisions_included: number; hosting_days: number | null; features: string[]; active: boolean; sort_order: number }[]>`
+      select id, name, slug, description, price_paise, advance_percent, deliverables::text[] as deliverables, revisions_included, hosting_days, features, active, sort_order
+      from packages where deleted_at is null order by sort_order`,
+    sql<{ id: string; name: string; slug: string; description: string | null; price_paise: number; active: boolean; sort_order: number }[]>`
+      select id, name, slug, description, price_paise, active, sort_order from addons order by sort_order`,
   ]);
 
   return (

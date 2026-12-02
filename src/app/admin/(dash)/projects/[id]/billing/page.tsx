@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { razorpayConfigured } from "@/lib/razorpay";
 import { formatPaise } from "@/lib/format";
@@ -19,15 +19,24 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
   const project = await getProject(id);
   if (!project) notFound();
 
-  const db = await createClient();
-  const [{ data: order }, { data: packages }, { data: addons }] = await Promise.all([
-    db.from("orders").select("id, package_id, subtotal_paise, discount_paise, total_paise, advance_paise, status, quote_note, quote_sent_at, order_items(addon_id, description, quantity, unit_price_paise)").eq("wedding_id", id).maybeSingle(),
-    db.from("packages").select("id, name, price_paise, advance_percent").is("deleted_at", null).eq("active", true).order("sort_order"),
-    db.from("addons").select("id, name, price_paise").eq("active", true).order("sort_order"),
+  type OrderItem = { addon_id: string | null; description: string; quantity: number; unit_price_paise: number };
+  type Order = { id: string; package_id: string | null; subtotal_paise: number; discount_paise: number; total_paise: number; advance_paise: number; status: string; quote_note: string | null; quote_sent_at: string | null; order_items: OrderItem[] };
+  type Payment = { id: string; purpose: string; amount_paise: number; refunded_paise: number; status: string; method: string | null; receipt_no: string | null; paid_at: string | null; short_url: string | null; link_expires_at: string | null; note: string | null; created_at: string };
+  const [[order], packages, addons] = await Promise.all([
+    sql<Order[]>`
+      select o.id, o.package_id, o.subtotal_paise, o.discount_paise, o.total_paise, o.advance_paise, o.status::text as status, o.quote_note, o.quote_sent_at,
+        coalesce((select json_agg(json_build_object('addon_id', i.addon_id, 'description', i.description, 'quantity', i.quantity, 'unit_price_paise', i.unit_price_paise))
+          from order_items i where i.order_id = o.id), '[]'::json) as order_items
+      from orders o where o.wedding_id = ${id}`,
+    sql<{ id: string; name: string; price_paise: number; advance_percent: number }[]>`
+      select id, name, price_paise, advance_percent from packages where deleted_at is null and active order by sort_order`,
+    sql<{ id: string; name: string; price_paise: number }[]>`select id, name, price_paise from addons where active order by sort_order`,
   ]);
-  const { data: payments } = order
-    ? await db.from("payments").select("id, purpose, amount_paise, refunded_paise, status, method, receipt_no, paid_at, short_url, link_expires_at, note, created_at").eq("order_id", order.id).order("created_at", { ascending: false })
-    : { data: [] };
+  const payments: Payment[] = order
+    ? await sql<Payment[]>`
+        select id, purpose::text as purpose, amount_paise, refunded_paise, status::text as status, method, receipt_no, paid_at, short_url, link_expires_at, note, created_at
+        from payments where order_id = ${order.id} order by created_at desc`
+    : [];
 
   const paid = (payments ?? []).filter((p) => ["captured", "partially_refunded", "refunded"].includes(p.status)).reduce((s, p) => s + p.amount_paise - p.refunded_paise, 0);
   const total = order?.total_paise ?? 0;

@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
 import { verifyWebhookSignature } from "@/lib/razorpay";
 import { applyWebhook, type WebhookFacts } from "@/features/payments/logic";
 import { syncOrder } from "@/features/payments/server";
 import { audit } from "@/lib/audit";
 import { sendEmail } from "@/lib/email";
 import { formatPaise } from "@/lib/format";
+
+type PaymentRow = Parameters<typeof applyWebhook>[0];
 
 type Payload = {
   event: string;
@@ -35,34 +37,38 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "bad json" }, { status: 400 });
   }
 
-  const db = createServiceClient();
   if (!valid) {
     // Logged for investigation, never processed.
-    await db.from("payment_webhook_events").insert({ event_id: `invalid:${eventId ?? crypto.randomUUID()}:${Date.now()}`, event_type: String(body.event ?? "unknown").slice(0, 100), payload: body, signature_valid: false });
+    await sql`
+      insert into payment_webhook_events (event_id, event_type, payload, signature_valid)
+      values (${`invalid:${eventId ?? crypto.randomUUID()}:${Date.now()}`}, ${String(body.event ?? "unknown").slice(0, 100)}, ${sql.json(body as never)}, false)`.catch(() => {});
     return NextResponse.json({ error: "invalid signature" }, { status: 401 });
   }
   if (!eventId) return NextResponse.json({ error: "missing event id" }, { status: 400 });
 
   // Idempotency: the unique event_id means a retried delivery is acknowledged without reprocessing.
-  const { error: dup } = await db.from("payment_webhook_events").insert({ event_id: eventId, event_type: body.event, payload: body, signature_valid: true });
-  if (dup) {
-    const { data: prev } = await db.from("payment_webhook_events").select("processed_at").eq("event_id", eventId).maybeSingle();
+  try {
+    await sql`
+      insert into payment_webhook_events (event_id, event_type, payload, signature_valid)
+      values (${eventId}, ${body.event}, ${sql.json(body as never)}, true)`;
+  } catch {
+    const [prev] = await sql<{ processed_at: string | null }[]>`select processed_at from payment_webhook_events where event_id = ${eventId}`;
     if (prev?.processed_at) return NextResponse.json({ ok: true, duplicate: true });
   }
 
   try {
-    const result = await process_(db, body);
-    await db.from("payment_webhook_events").update({ processed_at: new Date().toISOString(), error: result === "ok" ? null : result }).eq("event_id", eventId);
+    const result = await process_(body);
+    await sql`update payment_webhook_events set processed_at = now(), error = ${result === "ok" ? null : result} where event_id = ${eventId}`;
     return NextResponse.json({ ok: true, result });
   } catch (e) {
     const msg = e instanceof Error ? e.message : "error";
-    await db.from("payment_webhook_events").update({ error: msg }).eq("event_id", eventId);
+    await sql`update payment_webhook_events set error = ${msg} where event_id = ${eventId}`.catch(() => {});
     // 500 makes Razorpay retry later.
     return NextResponse.json({ error: "processing failed" }, { status: 500 });
   }
 }
 
-async function process_(db: ReturnType<typeof createServiceClient>, body: Payload): Promise<string> {
+async function process_(body: Payload): Promise<string> {
   let facts: WebhookFacts;
   let lookup: { column: "razorpay_link_id" | "razorpay_payment_id"; value: string };
 
@@ -79,7 +85,9 @@ async function process_(db: ReturnType<typeof createServiceClient>, body: Payloa
     return "ignored";
   }
 
-  const { data: pay } = await db.from("payments").select("id, order_id, status, amount_paise, purpose, refunded_paise").eq(lookup.column, lookup.value).maybeSingle();
+  const [pay] = await sql<(PaymentRow & { order_id: string })[]>`
+    select id, order_id, status::text as status, amount_paise, purpose::text as purpose, refunded_paise from payments
+    where ${sql(lookup.column)} = ${lookup.value}`;
   if (!pay) return "unknown_payment";
 
   const update = applyWebhook(pay, facts);
@@ -88,9 +96,9 @@ async function process_(db: ReturnType<typeof createServiceClient>, body: Payloa
     await audit({ actorType: "webhook", action: "payment.amount_mismatch", entity: "payments", entityId: pay.id, diff: { event: body.event } });
     return update.error;
   }
-  await db.from("payments").update(update).eq("id", pay.id);
+  await sql`update payments set ${sql(update as Record<string, unknown>)} where id = ${pay.id}`;
   await audit({ actorType: "webhook", action: `payment.${update.status}`, entity: "payments", entityId: pay.id });
-  await syncOrder(db, pay.order_id, update.status === "captured" ? `${pay.purpose === "advance" ? "Advance" : "Payment"} received online` : `Payment ${update.status}`);
+  await syncOrder(pay.order_id, update.status === "captured" ? `${pay.purpose === "advance" ? "Advance" : "Payment"} received online` : `Payment ${update.status}`);
 
   const to = process.env.ADMIN_NOTIFY_EMAIL;
   if (to && update.status === "captured") {
