@@ -1,14 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
-import { createServerClient } from "@supabase/ssr";
 import { routing } from "@/i18n/routing";
 import { rateLimit } from "@/lib/ratelimit-core";
 
 const intl = createIntlMiddleware(routing);
 
 /**
- * /admin: refresh the Supabase session cookie and optimistically redirect signed-out users.
- *   This is NOT the authorization boundary: every admin page/action calls requireAdmin(), and RLS enforces access.
+ * /admin: optimistically redirect requests without a session cookie to the login page.
+ *   This is NOT the authorization boundary: every admin page/action calls requireAdmin(), which checks the session in the database.
  * Everything else in the matcher: locale routing for the marketing site.
  */
 export async function proxy(request: NextRequest) {
@@ -72,28 +71,15 @@ async function scrapeGuard(request: NextRequest): Promise<NextResponse | null> {
   return null;
 }
 
-async function adminProxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) return new NextResponse("Supabase is not configured", { status: 503 });
+/** Session cookie name; must match ADMIN_COOKIE in src/lib/admin-session.ts (not imported: server-only). */
+const ADMIN_COOKIE = "wz_admin";
 
-  let response = NextResponse.next({ request });
-  const supabase = createServerClient(url, anon, {
-    cookies: {
-      getAll: () => request.cookies.getAll(),
-      setAll: (toSet) => {
-        toSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
-        toSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-      },
-    },
-  });
-
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user && request.nextUrl.pathname !== "/admin/login") {
+function adminProxy(request: NextRequest) {
+  const signedIn = request.cookies.has(ADMIN_COOKIE);
+  if (!signedIn && request.nextUrl.pathname !== "/admin/login") {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {

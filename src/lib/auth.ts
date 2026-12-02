@@ -1,24 +1,20 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { createClient } from "@/lib/db/server";
+import { readAdminSession } from "@/lib/admin-session";
 
 export type Admin = { userId: string; email: string | undefined; displayName: string };
 
-/** Returns the active admin or null. Verifies the session with Supabase (getUser), not just the cookie. */
-export async function getAdmin(): Promise<Admin | null> {
+/**
+ * Returns the active admin or null. Looks the session token up in admin_sessions on every request
+ * (not just the cookie's presence). Cached per request.
+ */
+export const getAdmin = cache(async (): Promise<Admin | null> => {
   await connection(); // auth is always request-time; never prerendered
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data } = await supabase
-    .from("admin_users")
-    .select("display_name, active")
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (!data?.active) return null;
-  return { userId: user.id, email: user.email, displayName: data.display_name };
-}
+  const s = await readAdminSession();
+  return s ? { userId: s.userId, email: s.email, displayName: s.displayName } : null;
+});
 
 /** Use at the top of every admin page and server action. */
 export async function requireAdmin(): Promise<Admin> {

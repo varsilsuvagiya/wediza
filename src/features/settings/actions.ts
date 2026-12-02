@@ -3,10 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql, dbError } from "@/lib/db/sql";
 import { audit } from "@/lib/audit";
 import { rateLimit } from "@/lib/ratelimit";
 import { toE164 } from "@/lib/phone";
+import { revokeOtherSessions } from "@/lib/admin-session";
+import { adminCredentials, setAdminPassword, verifyAdminPassword } from "@/features/auth/password";
 
 type Result = { ok?: boolean; error?: string };
 
@@ -22,9 +24,14 @@ export async function saveStudioSettings(input: unknown): Promise<Result> {
   if (!s.success) return { error: s.error.issues[0]?.message ?? "Invalid settings." };
   const phone = s.data.whatsapp_number ? toE164(s.data.whatsapp_number) : null;
   if (s.data.whatsapp_number && !phone) return { error: "Enter a valid WhatsApp number." };
-  const db = await createClient();
-  const { error } = await db.from("studio_settings").upsert({ id: true, monthly_slots: s.data.monthly_slots, whatsapp_number: phone, contact_email: s.data.contact_email || null });
-  if (error) return { error: error.message };
+  try {
+    await sql`
+      insert into studio_settings (id, monthly_slots, whatsapp_number, contact_email)
+      values (true, ${s.data.monthly_slots}, ${phone}, ${s.data.contact_email || null})
+      on conflict (id) do update set monthly_slots = excluded.monthly_slots, whatsapp_number = excluded.whatsapp_number, contact_email = excluded.contact_email`;
+  } catch (e) {
+    return { error: dbError(e) };
+  }
   await audit({ actorId: admin.userId, actorType: "admin", action: "settings.update", entity: "studio_settings" });
   revalidatePath("/admin/settings");
   return { ok: true };
@@ -42,16 +49,19 @@ export async function changePassword(input: unknown): Promise<Result> {
   if (!(await rateLimit("password-change", admin.userId, 5, "15 m")).success) return { error: "Too many attempts. Try again later." };
   const p = passwordSchema.safeParse(input);
   if (!p.success) return { error: p.error.issues[0]?.message ?? "Invalid." };
-  if (!admin.email) return { error: "No email on this account." };
 
-  const db = await createClient();
-  const { error: authErr } = await db.auth.signInWithPassword({ email: admin.email, password: p.data.current });
-  if (authErr) {
+  const creds = await adminCredentials({ userId: admin.userId });
+  if (!(await verifyAdminPassword(creds, p.data.current))) {
     await audit({ actorId: admin.userId, actorType: "admin", action: "admin.password_change_failed", entity: "auth" });
     return { error: "Current password is incorrect." };
   }
-  const { error } = await db.auth.updateUser({ password: p.data.next });
-  if (error) return { error: error.message };
+  try {
+    await setAdminPassword(admin.userId, p.data.next);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Could not save password." };
+  }
+  // Sign out every other device that used the old password.
+  await revokeOtherSessions(admin.userId);
   await audit({ actorId: admin.userId, actorType: "admin", action: "admin.password_changed", entity: "auth" });
   return { ok: true };
 }

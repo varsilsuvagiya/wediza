@@ -1,10 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/db/server";
 import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { audit } from "@/lib/audit";
+import { createAdminSession, destroyAdminSession, readAdminSession } from "@/lib/admin-session";
+import { adminCredentials, verifyAdminPassword } from "./password";
 import { loginSchema, type LoginState } from "./schema";
 
 const GENERIC = "Email or password is incorrect.";
@@ -24,33 +25,27 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     return { error: "Too many attempts. Please wait 15 minutes and try again.", email };
   }
 
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error || !data.user) {
+  const admin = await adminCredentials({ email: parsed.data.email });
+
+  // verifyAdminPassword always does the hashing work, so unknown emails take as long as wrong passwords.
+  const ok = await verifyAdminPassword(admin, parsed.data.password);
+  if (!admin || !ok) {
     await audit({ actorType: "system", action: "admin.login_failed", entity: "auth", diff: { email: parsed.data.email } });
     return { error: GENERIC, email };
   }
-
-  // A valid Supabase user is not enough: must be an active admin.
-  const { data: admin } = await supabase
-    .from("admin_users")
-    .select("active")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
-  if (!admin?.active) {
-    await supabase.auth.signOut();
-    await audit({ actorId: data.user.id, actorType: "system", action: "admin.login_denied", entity: "auth" });
+  if (!admin.active) {
+    await audit({ actorId: admin.user_id, actorType: "system", action: "admin.login_denied", entity: "auth" });
     return { error: GENERIC, email };
   }
 
-  await audit({ actorId: data.user.id, actorType: "admin", action: "admin.login", entity: "auth" });
+  await createAdminSession(admin.user_id);
+  await audit({ actorId: admin.user_id, actorType: "admin", action: "admin.login", entity: "auth" });
   redirect("/admin");
 }
 
 export async function logout(): Promise<void> {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  await supabase.auth.signOut();
-  if (data.user) await audit({ actorId: data.user.id, actorType: "admin", action: "admin.logout", entity: "auth" });
+  const s = await readAdminSession();
+  await destroyAdminSession();
+  if (s) await audit({ actorId: s.userId, actorType: "admin", action: "admin.logout", entity: "auth" });
   redirect("/admin/login");
 }

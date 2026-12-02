@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl/middleware", () => ({ default: () => () => null }));
-vi.mock("@supabase/ssr", () => ({ createServerClient: () => ({}) }));
 const { weddingSubdomain } = await import("@/proxy");
 
 describe("weddingSubdomain", () => {
