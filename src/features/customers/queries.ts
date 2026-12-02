@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "@/lib/db/server";
+import { sql, dbError } from "@/lib/db/sql";
 import type { WeddingStatus } from "@/lib/workflow";
 
 export type CustomerRow = {
@@ -16,36 +16,47 @@ export type CustomerRow = {
 
 const PAGE_SIZE = 25;
 
-/** Escape characters with special meaning in PostgREST `or` filters and LIKE patterns. */
+/** Strip LIKE wildcards and punctuation from a search term (the term itself is always a bound parameter). */
 function searchTerm(q: string): string {
   return q.replace(/[%_\\,()*]/g, " ").trim().slice(0, 100);
 }
 
 export async function listCustomers({ q, page }: { q?: string; page: number }) {
-  const supabase = await createClient();
-  let query = supabase
-    .from("customers")
-    .select("id, full_name, phone, whatsapp, email, city, source, notes, created_at, weddings(count)", { count: "exact" })
-    .is("deleted_at", null)
-    .order("created_at", { ascending: false })
-    .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
-
   const term = q ? searchTerm(q) : "";
+  let search = sql``;
   if (term) {
+    const like = `%${term}%`;
     const digits = term.replace(/\D/g, "");
-    const parts = [`full_name.ilike.%${term}%`, `email.ilike.%${term}%`, `city.ilike.%${term}%`];
-    if (digits.length >= 4) parts.push(`phone.ilike.%${digits}%`, `whatsapp.ilike.%${digits}%`);
-    query = query.or(parts.join(","));
+    const dlike = `%${digits}%`;
+    search =
+      digits.length >= 4
+        ? sql`and (full_name ilike ${like} or email ilike ${like} or city ilike ${like} or phone ilike ${dlike} or whatsapp ilike ${dlike})`
+        : sql`and (full_name ilike ${like} or email ilike ${like} or city ilike ${like})`;
   }
 
-  const { data, error, count } = await query;
-  if (error) return { ok: false as const, error: error.message };
-  return {
-    ok: true as const,
-    rows: (data ?? []).map((r) => ({ ...(r as unknown as CustomerRow), projects: (r.weddings as unknown as { count: number }[])?.[0]?.count ?? 0 })),
-    total: count ?? 0,
-    pageSize: PAGE_SIZE,
-  };
+  try {
+    const data = await sql<(CustomerRow & { projects: number; total: number })[]>`
+      select c.id, c.full_name, c.phone, c.whatsapp, c.email, c.city, c.source, c.notes, c.created_at,
+        (select count(*)::int from weddings w where w.customer_id = c.id) as projects,
+        count(*) over ()::int as total
+      from customers c
+      where c.deleted_at is null ${search}
+      order by c.created_at desc
+      limit ${PAGE_SIZE} offset ${(page - 1) * PAGE_SIZE}`;
+    let total = data[0]?.total ?? 0;
+    if (!data.length && page > 1) {
+      const [r] = await sql<{ n: number }[]>`select count(*)::int as n from customers where deleted_at is null ${search}`;
+      total = r.n;
+    }
+    return {
+      ok: true as const,
+      rows: data.map(({ total: _t, ...r }) => r),
+      total,
+      pageSize: PAGE_SIZE,
+    };
+  } catch (e) {
+    return { ok: false as const, error: dbError(e) };
+  }
 }
 
 export type CustomerDetail = CustomerRow & {
@@ -54,25 +65,23 @@ export type CustomerDetail = CustomerRow & {
 };
 
 export async function getCustomer(id: string): Promise<CustomerDetail | null> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("customers")
-    .select(
-      "id, full_name, phone, whatsapp, email, city, source, notes, created_at, " +
-        "weddings(id, code, status, bride_name, groom_name, wedding_date, deleted_at), " +
-        "inquiry_forms(id, status, label, created_at, submitted_at, expires_at, revoked_at)",
-    )
-    .eq("id", id)
-    .is("deleted_at", null)
-    .maybeSingle();
-  if (error || !data) return null;
-  const { weddings, inquiry_forms, ...customer } = data as unknown as CustomerRow & {
-    weddings: (CustomerDetail["weddings"][number] & { deleted_at: string | null })[];
-    inquiry_forms: CustomerDetail["forms"];
-  };
-  return {
-    ...customer,
-    weddings: weddings.filter((w) => !w.deleted_at).map((w) => ({ id: w.id, code: w.code, status: w.status, bride_name: w.bride_name, groom_name: w.groom_name, wedding_date: w.wedding_date })),
-    forms: [...inquiry_forms].sort((a, b) => b.created_at.localeCompare(a.created_at)),
-  };
+  try {
+    const [row] = await sql<CustomerDetail[]>`
+      select c.id, c.full_name, c.phone, c.whatsapp, c.email, c.city, c.source, c.notes, c.created_at,
+        coalesce((
+          select json_agg(json_build_object('id', w.id, 'code', w.code, 'status', w.status, 'bride_name', w.bride_name,
+            'groom_name', w.groom_name, 'wedding_date', w.wedding_date))
+          from weddings w where w.customer_id = c.id and w.deleted_at is null
+        ), '[]'::json) as weddings,
+        coalesce((
+          select json_agg(json_build_object('id', f.id, 'status', f.status, 'label', f.label, 'created_at', f.created_at,
+            'submitted_at', f.submitted_at, 'expires_at', f.expires_at, 'revoked_at', f.revoked_at) order by f.created_at desc)
+          from inquiry_forms f where f.customer_id = c.id
+        ), '[]'::json) as forms
+      from customers c
+      where c.id = ${id} and c.deleted_at is null`;
+    return row ?? null;
+  } catch {
+    return null;
+  }
 }

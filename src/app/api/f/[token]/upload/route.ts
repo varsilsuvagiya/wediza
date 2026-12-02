@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
-import { createServiceClient } from "@/lib/db/service";
+import { sql, dbError } from "@/lib/db/sql";
+import { removeObjects, signedUrl, uploadObject } from "@/lib/storage";
 import { loadFormByToken } from "@/features/inquiries/public";
 import { enabledFields } from "@/features/inquiries/form-schema";
 import { detectImage, IMAGE_MAX_BYTES } from "@/lib/files";
@@ -56,37 +57,29 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/f/[toke
     return fail(415, "unreadable");
   }
 
-  const db = createServiceClient();
+  // Unique random path, so no existing object is ever overwritten.
   const path = `forms/${form.id}/${crypto.randomUUID()}.jpg`;
-  const { error: upErr } = await db.storage.from(BUCKET).upload(path, image.data, { contentType: "image/jpeg", upsert: false });
-  if (upErr) {
-    console.error("[upload] storage failed:", upErr.message);
+  try {
+    await uploadObject(BUCKET, path, image.data, { contentType: "image/jpeg" });
+  } catch (e) {
+    console.error("[upload] storage failed:", dbError(e));
     return fail(500, "server");
   }
 
-  const { data: row, error: rowErr } = await db
-    .from("uploads")
-    .insert({
-      inquiry_form_id: form.id,
-      kind: field.uploadKind ?? "custom",
-      field_key: field.key,
-      bucket: BUCKET,
-      path,
-      mime: "image/jpeg",
-      bytes: image.data.length,
-      width: image.width,
-      height: image.height,
-    })
-    .select("id")
-    .single();
-  if (rowErr) {
-    await db.storage.from(BUCKET).remove([path]);
-    console.error("[upload] row failed:", rowErr.message);
+  let row: { id: string };
+  try {
+    [row] = await sql<{ id: string }[]>`
+      insert into uploads (inquiry_form_id, kind, field_key, bucket, path, mime, bytes, width, height)
+      values (${form.id}, ${field.uploadKind ?? "custom"}, ${field.key}, ${BUCKET}, ${path}, 'image/jpeg', ${image.data.length}, ${image.width}, ${image.height})
+      returning id`;
+  } catch (e) {
+    await removeObjects(BUCKET, [path]).catch(() => {});
+    console.error("[upload] row failed:", dbError(e));
     return fail(500, "server");
   }
 
-  const { data: signed } = await db.storage.from(BUCKET).createSignedUrl(path, 3600);
-  return NextResponse.json({ id: row.id, url: signed?.signedUrl ?? null }, { headers: { "Cache-Control": "no-store" } });
+  const url = await signedUrl(BUCKET, path, 3600).catch(() => null);
+  return NextResponse.json({ id: row.id, url }, { headers: { "Cache-Control": "no-store" } });
 }
 
 /** Remove one of this form's uploads. */
@@ -100,8 +93,7 @@ export async function DELETE(request: NextRequest, ctx: RouteContext<"/api/f/[to
   const upload = form.uploads.find((u) => u.id === id);
   if (!upload) return fail(404, "not_found");
 
-  const db = createServiceClient();
-  await db.storage.from(BUCKET).remove([upload.path]);
-  await db.from("uploads").delete().eq("id", upload.id).eq("inquiry_form_id", form.id);
+  await removeObjects(BUCKET, [upload.path]).catch(() => {});
+  await sql`delete from uploads where id = ${upload.id} and inquiry_form_id = ${form.id}`.catch(() => {});
   return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
 }

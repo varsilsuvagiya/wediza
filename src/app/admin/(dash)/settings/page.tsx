@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Check, X } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql } from "@/lib/db/sql";
 import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
 import { PasswordForm, StudioForm } from "./forms";
 
@@ -11,7 +11,8 @@ export const metadata: Metadata = { title: "Settings" };
 function integrations() {
   const set = (k: string) => !!process.env[k];
   return [
-    { name: "Supabase", ok: set("NEXT_PUBLIC_SUPABASE_URL") && set("NEXT_PUBLIC_SUPABASE_ANON_KEY") && set("SUPABASE_SERVICE_ROLE_KEY"), note: "Database, login, storage" },
+    { name: "Database", ok: set("DATABASE_URL"), note: "Postgres connection" },
+    { name: "File storage", ok: set("S3_ENDPOINT") && set("S3_ACCESS_KEY_ID") && set("S3_SECRET_ACCESS_KEY"), note: "S3-compatible bucket storage" },
     { name: "Token secret", ok: (process.env.TOKEN_SECRET?.length ?? 0) >= 32, note: "Signs preview, print and unlock tokens" },
     { name: "Razorpay", ok: set("RAZORPAY_KEY_ID") && set("RAZORPAY_KEY_SECRET"), note: "Payment links" },
     { name: "Razorpay webhook", ok: set("RAZORPAY_WEBHOOK_SECRET"), note: "Confirms payments" },
@@ -25,8 +26,8 @@ function integrations() {
 
 export default async function SettingsPage() {
   const admin = await requireAdmin();
-  const db = await createClient();
-  const { data: s } = await db.from("studio_settings").select("monthly_slots, whatsapp_number, contact_email").maybeSingle();
+  const [s] = await sql<{ monthly_slots: number; whatsapp_number: string | null; contact_email: string | null }[]>`
+    select monthly_slots, whatsapp_number, contact_email from studio_settings limit 1`.catch(() => []);
 
   return (
     <AdminPage className="max-w-3xl">

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql, dbError } from "@/lib/db/sql";
 import { audit } from "@/lib/audit";
 import { customerSchema, fieldErrors, formToObject, type ActionState } from "./schema";
 
@@ -16,9 +16,12 @@ export async function createCustomer(_prev: ActionState, formData: FormData): Pr
   const parsed = customerSchema.safeParse(values);
   if (!parsed.success) return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error), values };
 
-  const supabase = await createClient();
-  const { data, error } = await supabase.from("customers").insert(parsed.data).select("id").single();
-  if (error) return { error: `Could not save: ${error.message}`, values };
+  let data: { id: string };
+  try {
+    [data] = await sql<{ id: string }[]>`insert into customers ${sql(parsed.data)} returning id`;
+  } catch (e) {
+    return { error: `Could not save: ${dbError(e)}`, values };
+  }
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "customer.create", entity: "customers", entityId: data.id });
   revalidatePath("/admin/customers");
@@ -32,9 +35,11 @@ export async function updateCustomer(id: string, _prev: ActionState, formData: F
   const parsed = customerSchema.safeParse(values);
   if (!parsed.success) return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error), values };
 
-  const supabase = await createClient();
-  const { error } = await supabase.from("customers").update(parsed.data).eq("id", id).is("deleted_at", null);
-  if (error) return { error: `Could not save: ${error.message}`, values };
+  try {
+    await sql`update customers set ${sql(parsed.data)} where id = ${id} and deleted_at is null`;
+  } catch (e) {
+    return { error: `Could not save: ${dbError(e)}`, values };
+  }
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "customer.update", entity: "customers", entityId: id, diff: parsed.data });
   revalidatePath(`/admin/customers/${id}`);
@@ -46,18 +51,16 @@ export async function updateCustomer(id: string, _prev: ActionState, formData: F
 export async function archiveCustomer(id: string): Promise<ActionState> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(id).success) return { error: "Invalid customer." };
-  const supabase = await createClient();
+  const [{ count }] = await sql<{ count: number }[]>`
+    select count(*)::int as count from weddings
+    where customer_id = ${id} and deleted_at is null and status::text not in ('completed', 'cancelled')`;
+  if (count > 0) return { error: "This customer has active projects. Complete or cancel them first." };
 
-  const { count } = await supabase
-    .from("weddings")
-    .select("id", { count: "exact", head: true })
-    .eq("customer_id", id)
-    .is("deleted_at", null)
-    .not("status", "in", "(completed,cancelled)");
-  if ((count ?? 0) > 0) return { error: "This customer has active projects. Complete or cancel them first." };
-
-  const { error } = await supabase.from("customers").update({ deleted_at: new Date().toISOString() }).eq("id", id);
-  if (error) return { error: error.message };
+  try {
+    await sql`update customers set deleted_at = now() where id = ${id}`;
+  } catch (e) {
+    return { error: dbError(e) };
+  }
   await audit({ actorId: admin.userId, actorType: "admin", action: "customer.archive", entity: "customers", entityId: id });
   revalidatePath("/admin/customers");
   redirect("/admin/customers");

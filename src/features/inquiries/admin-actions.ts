@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { createClient } from "@/lib/db/server";
+import { sql, dbError } from "@/lib/db/sql";
 import { generateToken } from "@/lib/tokens";
 import { audit } from "@/lib/audit";
 import { site } from "@/lib/site";
@@ -49,23 +49,19 @@ export async function sendInquiryForm(_prev: SendFormState, formData: FormData):
   if (enabledFields(schema).length === 0) return { error: "Enable at least one field." };
 
   const { token, hash } = generateToken();
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("inquiry_forms")
-    .insert({
-      customer_id: parsed.data.customerId,
-      schema_snapshot: schema,
-      token_hash: hash,
-      language: parsed.data.language,
-      label: parsed.data.label ?? null,
-      expires_at: new Date(Date.now() + parsed.data.expiresDays * 86_400_000).toISOString(),
-    })
-    .select("id")
-    .single();
-  if (error) return { error: `Could not create form: ${error.message}` };
+  let data: { id: string };
+  try {
+    [data] = await sql<{ id: string }[]>`
+      insert into inquiry_forms (customer_id, schema_snapshot, token_hash, language, label, expires_at)
+      values (${parsed.data.customerId}, ${sql.json(schema as never)}, ${hash}, ${parsed.data.language}, ${parsed.data.label ?? null},
+        ${new Date(Date.now() + parsed.data.expiresDays * 86_400_000).toISOString()})
+      returning id`;
+  } catch (e) {
+    return { error: `Could not create form: ${dbError(e)}` };
+  }
 
   // Move a fresh project forward: new_inquiry → form_sent.
-  await supabase.from("weddings").update({ status: "form_sent" }).eq("customer_id", parsed.data.customerId).eq("status", "new_inquiry");
+  await sql`update weddings set status = 'form_sent' where customer_id = ${parsed.data.customerId} and status = 'new_inquiry'`.catch(() => {});
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "inquiry_form.send", entity: "inquiry_forms", entityId: data.id });
   revalidatePath(`/admin/customers/${parsed.data.customerId}`);
@@ -78,15 +74,11 @@ export async function regenerateFormLink(formId: string): Promise<SendFormState>
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
   const { token, hash } = generateToken();
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("inquiry_forms")
-    .update({ token_hash: hash, revoked_at: null, expires_at: new Date(Date.now() + 14 * 86_400_000).toISOString() })
-    .eq("id", formId)
-    .neq("status", "locked")
-    .select("id, customer_id")
-    .single();
-  if (error || !data) return { error: "Could not regenerate link." };
+  const [data] = await sql<{ id: string; customer_id: string }[]>`
+    update inquiry_forms set token_hash = ${hash}, revoked_at = null, expires_at = ${new Date(Date.now() + 14 * 86_400_000).toISOString()}
+    where id = ${formId} and status <> 'locked'
+    returning id, customer_id`.catch(() => []);
+  if (!data) return { error: "Could not regenerate link." };
   await audit({ actorId: admin.userId, actorType: "admin", action: "inquiry_form.regenerate", entity: "inquiry_forms", entityId: formId });
   revalidatePath(`/admin/customers/${data.customer_id}`);
   revalidatePath(`/admin/inquiries/${formId}`);
@@ -96,14 +88,9 @@ export async function regenerateFormLink(formId: string): Promise<SendFormState>
 export async function revokeForm(formId: string): Promise<{ error?: string }> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("inquiry_forms")
-    .update({ revoked_at: new Date().toISOString() })
-    .eq("id", formId)
-    .select("customer_id")
-    .single();
-  if (error || !data) return { error: "Could not revoke." };
+  const [data] = await sql<{ customer_id: string }[]>`
+    update inquiry_forms set revoked_at = now() where id = ${formId} returning customer_id`.catch(() => []);
+  if (!data) return { error: "Could not revoke." };
   await audit({ actorId: admin.userId, actorType: "admin", action: "inquiry_form.revoke", entity: "inquiry_forms", entityId: formId });
   revalidatePath(`/admin/customers/${data.customer_id}`);
   revalidatePath(`/admin/inquiries/${formId}`);
@@ -114,10 +101,12 @@ export async function revokeForm(formId: string): Promise<{ error?: string }> {
 export async function reopenForm(formId: string): Promise<{ error?: string }> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
-  const supabase = await createClient();
-  const { error } = await supabase.from("inquiry_forms").update({ status: "draft", submitted_at: null }).eq("id", formId).eq("status", "submitted");
-  if (error) return { error: error.message };
-  await supabase.from("inquiry_submissions").update({ is_draft: true }).eq("inquiry_form_id", formId);
+  try {
+    await sql`update inquiry_forms set status = 'draft', submitted_at = null where id = ${formId} and status = 'submitted'`;
+  } catch (e) {
+    return { error: dbError(e) };
+  }
+  await sql`update inquiry_submissions set is_draft = true where inquiry_form_id = ${formId}`.catch(() => {});
   await audit({ actorId: admin.userId, actorType: "admin", action: "inquiry_form.reopen", entity: "inquiry_forms", entityId: formId });
   revalidatePath(`/admin/inquiries/${formId}`);
   return {};
@@ -127,31 +116,32 @@ export async function reopenForm(formId: string): Promise<{ error?: string }> {
 export async function convertToProject(formId: string): Promise<{ error?: string; weddingId?: string }> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
-  const supabase = await createClient();
-
-  const { data: form } = await supabase
-    .from("inquiry_forms")
-    .select("id, customer_id, status, schema_snapshot, inquiry_submissions(data)")
-    .eq("id", formId)
-    .maybeSingle();
+  const [form] = await sql<{ id: string; customer_id: string; status: string; schema_snapshot: unknown; sub_data: unknown }[]>`
+    select f.id, f.customer_id, f.status::text as status, f.schema_snapshot,
+      (select s.data from inquiry_submissions s where s.inquiry_form_id = f.id limit 1) as sub_data
+    from inquiry_forms f where f.id = ${formId}`.catch(() => []);
   if (!form) return { error: "Form not found." };
   if (form.status !== "submitted") return { error: "Only submitted forms can be converted." };
 
   const schema = formSchemaZ.safeParse(form.schema_snapshot);
-  const sub = form.inquiry_submissions as unknown as { data: unknown } | { data: unknown }[] | null;
-  const raw = Array.isArray(sub) ? sub[0]?.data : sub?.data;
+  const raw = form.sub_data;
   if (!schema.success) return { error: "Form definition is invalid." };
   // Re-validate stored data against its own snapshot before it becomes project data.
   const parsed = buildSubmissionSchema(schema.data, "draft").safeParse(raw ?? {});
   if (!parsed.success) return { error: "Stored submission failed validation." };
 
   const { wedding, events } = mapSubmissionToWedding(parsed.data);
-  const { data: weddingId, error } = await supabase.rpc("convert_inquiry_to_wedding", { p_form_id: formId, p_wedding: wedding, p_events: events });
-  if (error) return { error: `Could not convert: ${error.message}` };
+  let weddingId: string;
+  try {
+    [{ id: weddingId }] = await sql<{ id: string }[]>`
+      select convert_inquiry_to_wedding(${formId}, ${sql.json(wedding as never)}, ${sql.json(events as never)}) as id`;
+  } catch (e) {
+    return { error: `Could not convert: ${dbError(e)}` };
+  }
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "inquiry_form.convert", entity: "inquiry_forms", entityId: formId, diff: { weddingId } });
   revalidatePath(`/admin/inquiries/${formId}`);
   revalidatePath(`/admin/customers/${form.customer_id}`);
   revalidatePath("/admin");
-  return { weddingId: weddingId as string };
+  return { weddingId };
 }

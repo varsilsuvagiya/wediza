@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { createServiceClient } from "@/lib/db/service";
+import { sql, dbError } from "@/lib/db/sql";
 import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { audit } from "@/lib/audit";
@@ -45,31 +45,39 @@ async function persist(token: string, raw: unknown, mode: "draft" | "submit"): P
   if (!parsed.success) return { ok: false, error: "validation", fieldErrors: issuesToFieldErrors(parsed.error) };
   if (!filesBelongToForm(form.schema, parsed.data, form.uploads)) return { ok: false, error: "validation", fieldErrors: { _form: "files" } };
 
-  const db = createServiceClient();
   const now = new Date().toISOString();
-  const { error } = await db
-    .from("inquiry_submissions")
-    .upsert(
-      { inquiry_form_id: form.id, data: parsed.data, is_draft: mode === "draft", ...(mode === "submit" ? { submitted_ip: ip === "unknown" ? null : ip } : {}) },
-      { onConflict: "inquiry_form_id" },
-    );
-  if (error) {
-    console.error("[inquiry] save failed:", error.message);
+  const isDraft = mode === "draft";
+  try {
+    if (mode === "submit") {
+      const submittedIp = ip === "unknown" ? null : ip;
+      await sql`
+        insert into inquiry_submissions (inquiry_form_id, data, is_draft, submitted_ip)
+        values (${form.id}, ${sql.json(parsed.data as never)}, ${isDraft}, ${submittedIp})
+        on conflict (inquiry_form_id) do update set data = excluded.data, is_draft = excluded.is_draft, submitted_ip = excluded.submitted_ip`;
+    } else {
+      await sql`
+        insert into inquiry_submissions (inquiry_form_id, data, is_draft)
+        values (${form.id}, ${sql.json(parsed.data as never)}, ${isDraft})
+        on conflict (inquiry_form_id) do update set data = excluded.data, is_draft = excluded.is_draft`;
+    }
+  } catch (e) {
+    console.error("[inquiry] save failed:", dbError(e));
     return { ok: false, error: "server" };
   }
 
   // Only advance status if the form is still open (guards against a double submit race).
-  const { data: updated } = await db
-    .from("inquiry_forms")
-    .update(mode === "submit" ? { status: "submitted", submitted_at: now, last_saved_at: now } : { status: "draft", last_saved_at: now })
-    .eq("id", form.id)
-    .in("status", ["sent", "opened", "draft"])
-    .select("id");
-  if (!updated?.length) return { ok: false, error: "invalid" };
+  const updated = await (mode === "submit"
+    ? sql`update inquiry_forms set status = 'submitted', submitted_at = ${now}, last_saved_at = ${now}
+          where id = ${form.id} and status::text in ('sent', 'opened', 'draft') returning id`
+    : sql`update inquiry_forms set status = 'draft', last_saved_at = ${now}
+          where id = ${form.id} and status::text in ('sent', 'opened', 'draft') returning id`
+  ).catch(() => []);
+  if (!updated.length) return { ok: false, error: "invalid" };
 
   if (mode === "submit") {
     if (form.weddingId) {
-      await db.from("weddings").update({ status: "details_received" }).eq("id", form.weddingId).in("status", ["new_inquiry", "form_sent"]);
+      await sql`update weddings set status = 'details_received'
+        where id = ${form.weddingId} and status::text in ('new_inquiry', 'form_sent')`.catch(() => {});
     }
     await audit({ actorType: "customer_token", action: "inquiry_form.submit", entity: "inquiry_forms", entityId: form.id });
     const to = process.env.ADMIN_NOTIFY_EMAIL;

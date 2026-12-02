@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { loadFormByToken } from "@/features/inquiries/public";
 import { formLocales, type FormLocale } from "@/features/inquiries/form-schema";
 import { uiStrings } from "@/features/inquiries/ui-strings";
@@ -14,6 +15,8 @@ export default function FormPage(props: PageProps<"/f/[token]">) {
 }
 
 async function FormLoader({ params, searchParams }: PageProps<"/f/[token]">) {
+  // Request-time only: direct DB reads give Next.js no dynamic signal (unlike fetch).
+  await connection();
   const { token } = await params;
   const sp = await searchParams;
   const form = await loadFormByToken(token, { markOpened: true });

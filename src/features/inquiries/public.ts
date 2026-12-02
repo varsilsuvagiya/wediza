@@ -1,5 +1,5 @@
 import "server-only";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
 import { hashToken, isWellFormedToken } from "@/lib/tokens";
 import { formSchemaZ, type FormLocale, type FormSchema, type SubmissionData } from "./form-schema";
 
@@ -22,21 +22,34 @@ export type LoadedForm =
     };
 
 /**
- * Resolve a form from its raw token. Uses the service client (customers have no session),
+ * Resolve a form from its raw token. Customers have no session and the connection bypasses RLS,
  * so every query below is scoped to the single form the token's hash identifies.
  */
 export async function loadFormByToken(token: string, { markOpened = false } = {}): Promise<LoadedForm> {
   if (!isWellFormedToken(token)) return { state: "invalid" };
-  const db = createServiceClient();
-  const { data: form } = await db
-    .from("inquiry_forms")
-    .select("id, customer_id, wedding_id, status, language, schema_snapshot, expires_at, revoked_at, opened_at, customers(full_name), inquiry_submissions(data)")
-    .eq("token_hash", hashToken(token))
-    .maybeSingle();
+  const [form] = await sql<{
+    id: string;
+    customer_id: string;
+    wedding_id: string | null;
+    status: string;
+    language: string | null;
+    schema_snapshot: unknown;
+    expires_at: string;
+    revoked_at: string | null;
+    opened_at: string | null;
+    customer_name: string | null;
+    sub_data: SubmissionData | null;
+  }[]>`
+    select f.id, f.customer_id, f.wedding_id, f.status::text as status, f.language, f.schema_snapshot, f.expires_at, f.revoked_at, f.opened_at,
+      (select c.full_name from customers c where c.id = f.customer_id) as customer_name,
+      (select s.data from inquiry_submissions s where s.inquiry_form_id = f.id limit 1) as sub_data
+    from inquiry_forms f
+    where f.token_hash = ${hashToken(token)}
+    limit 2`.catch(() => []);
 
   if (!form || form.revoked_at) return { state: "invalid" };
   const language = (form.language ?? "en") as FormLocale;
-  const customerName = (form.customers as unknown as { full_name: string } | null)?.full_name ?? "";
+  const customerName = form.customer_name ?? "";
   if (form.status === "submitted" || form.status === "locked") return { state: "submitted", language, customerName };
   if (new Date(form.expires_at) < new Date()) return { state: "expired" };
 
@@ -44,12 +57,12 @@ export async function loadFormByToken(token: string, { markOpened = false } = {}
   if (!schema.success) return { state: "invalid" };
 
   if (markOpened && !form.opened_at) {
-    await db.from("inquiry_forms").update({ opened_at: new Date().toISOString(), status: form.status === "sent" ? "opened" : form.status }).eq("id", form.id);
+    await sql`update inquiry_forms set opened_at = now(), status = ${form.status === "sent" ? "opened" : form.status} where id = ${form.id}`.catch(() => {});
   }
 
-  const { data: uploads } = await db.from("uploads").select("id, field_key, path").eq("inquiry_form_id", form.id).order("created_at");
-  const submission = (form.inquiry_submissions as unknown as { data: SubmissionData } | { data: SubmissionData }[] | null);
-  const data = Array.isArray(submission) ? (submission[0]?.data ?? {}) : (submission?.data ?? {});
+  const uploads = await sql<PublicUpload[]>`
+    select id, field_key, path from uploads where inquiry_form_id = ${form.id} order by created_at`.catch(() => null);
+  const data = form.sub_data ?? {};
 
   return {
     state: "open",
