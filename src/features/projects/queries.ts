@@ -1,6 +1,5 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { createClient } from "@/lib/db/server";
+import { sql, dbError } from "@/lib/db/sql";
 import { attentionGroups, weddingStatuses, type WeddingStatus } from "@/lib/workflow";
 
 export type ProjectRow = {
@@ -17,9 +16,11 @@ export type ProjectRow = {
   package: { id: string; name: string } | null;
 };
 
-const LIST_COLS =
-  "id, code, status, status_changed_at, bride_name, groom_name, wedding_date, city, delivery_deadline, " +
-  "customer:customers(id, full_name, phone, whatsapp), package:packages(id, name)";
+/** Columns of ProjectRow, for a query over `weddings w`. */
+const listCols = () => sql`
+  w.id, w.code, w.status, w.status_changed_at, w.bride_name, w.groom_name, w.wedding_date, w.city, w.delivery_deadline,
+  (select json_build_object('id', c.id, 'full_name', c.full_name, 'phone', c.phone, 'whatsapp', c.whatsapp) from customers c where c.id = w.customer_id) as customer,
+  (select json_build_object('id', k.id, 'name', k.name) from packages k where k.id = w.package_id) as package`;
 
 export type ProjectFilter = { q?: string; status?: string; group?: string; includeClosed?: boolean };
 
@@ -28,20 +29,27 @@ function clean(q: string) {
 }
 
 export async function listProjects(filter: ProjectFilter) {
-  const supabase = await createClient();
-  let query = supabase.from("weddings").select(LIST_COLS).is("deleted_at", null).order("wedding_date", { ascending: true, nullsFirst: false }).limit(300);
-
   const group = attentionGroups.find((g) => g.key === filter.group);
-  if (group) query = query.in("status", group.statuses);
-  else if (filter.status && (weddingStatuses as readonly string[]).includes(filter.status)) query = query.eq("status", filter.status);
-  else if (!filter.includeClosed) query = query.not("status", "in", "(completed,cancelled)");
-
+  const statusFilter = group
+    ? sql`and w.status::text = any(${group.statuses as unknown as string[]})`
+    : filter.status && (weddingStatuses as readonly string[]).includes(filter.status)
+      ? sql`and w.status::text = ${filter.status}`
+      : !filter.includeClosed
+        ? sql`and w.status not in ('completed', 'cancelled')`
+        : sql``;
   const term = filter.q ? clean(filter.q) : "";
-  if (term) query = query.or(`bride_name.ilike.%${term}%,groom_name.ilike.%${term}%,code.ilike.%${term}%,city.ilike.%${term}%`);
-
-  const { data, error } = await query;
-  if (error) return { ok: false as const, error: error.message };
-  return { ok: true as const, rows: (data ?? []) as unknown as ProjectRow[] };
+  const like = `%${term}%`;
+  const search = term ? sql`and (w.bride_name ilike ${like} or w.groom_name ilike ${like} or w.code ilike ${like} or w.city ilike ${like})` : sql``;
+  try {
+    const rows = await sql<ProjectRow[]>`
+      select ${listCols()} from weddings w
+       where w.deleted_at is null ${statusFilter} ${search}
+       order by w.wedding_date asc nulls last
+       limit 300`;
+    return { ok: true as const, rows: [...rows] };
+  } catch (e) {
+    return { ok: false as const, error: dbError(e) };
+  }
 }
 
 export type ProjectEvent = {
@@ -77,75 +85,80 @@ export type ProjectDetail = ProjectRow & {
   forms: { id: string; status: string; submitted_at: string | null }[];
 };
 
-/** `db` defaults to the admin session client; pass the service client only after verifying a signed token. */
-export async function getProject(id: string, db?: SupabaseClient): Promise<ProjectDetail | null> {
-  const supabase = db ?? (await createClient());
-  const { data, error } = await supabase
-    .from("weddings")
-    .select(
-      `${LIST_COLS}, customer_id, package_id, primary_language, languages, internal_notes, content, slug, published_at, expires_at, created_at, ` +
-        "events:wedding_events(id, kind, name, starts_at, ends_at, venue_name, address, maps_url, dress_code, description, sort_order, details, image_upload_id), " +
-        "uploads:uploads!uploads_wedding_id_fkey(id, kind, path, bucket), " +
-        "history:wedding_status_history(id, from_status, to_status, note, created_at), " +
-        "forms:inquiry_forms(id, status, submitted_at)",
-    )
-    .eq("id", id)
-    .is("deleted_at", null)
-    .maybeSingle();
-  if (error || !data) return null;
-  const p = data as unknown as ProjectDetail;
+/** Full project. Callers authorise first (requireAdmin() or a verified signed token). */
+export async function getProject(id: string): Promise<ProjectDetail | null> {
+  const [p] = await sql<ProjectDetail[]>`
+    select ${listCols()}, w.customer_id, w.package_id, w.primary_language, w.languages, w.internal_notes, w.content, w.slug,
+           w.published_at, w.expires_at, w.created_at,
+           coalesce((select json_agg(json_build_object('id', e.id, 'kind', e.kind, 'name', e.name, 'starts_at', e.starts_at, 'ends_at', e.ends_at,
+                       'venue_name', e.venue_name, 'address', e.address, 'maps_url', e.maps_url, 'dress_code', e.dress_code,
+                       'description', e.description, 'sort_order', e.sort_order, 'details', e.details, 'image_upload_id', e.image_upload_id))
+                       from wedding_events e where e.wedding_id = w.id), '[]') as events,
+           coalesce((select json_agg(json_build_object('id', u.id, 'kind', u.kind, 'path', u.path, 'bucket', u.bucket))
+                       from uploads u where u.wedding_id = w.id), '[]') as uploads,
+           coalesce((select json_agg(json_build_object('id', h.id, 'from_status', h.from_status, 'to_status', h.to_status, 'note', h.note, 'created_at', h.created_at))
+                       from wedding_status_history h where h.wedding_id = w.id), '[]') as history,
+           coalesce((select json_agg(json_build_object('id', f.id, 'status', f.status, 'submitted_at', f.submitted_at))
+                       from inquiry_forms f where f.wedding_id = w.id), '[]') as forms
+      from weddings w
+     where w.id = ${id} and w.deleted_at is null`;
+  if (!p) return null;
   p.events.sort((a, b) => (a.starts_at ?? "9999").localeCompare(b.starts_at ?? "9999") || a.sort_order - b.sort_order);
   p.history.sort((a, b) => b.created_at.localeCompare(a.created_at));
   return p;
 }
 
 export async function getActivity(weddingId: string) {
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("audit_logs")
-    .select("id, action, created_at, actor_type")
-    .eq("entity_id", weddingId)
-    .order("created_at", { ascending: false })
-    .limit(50);
-  return data ?? [];
+  return sql<{ id: string; action: string; created_at: string; actor_type: string }[]>`
+    select id, action, created_at, actor_type from audit_logs
+     where entity_id = ${weddingId} order by created_at desc limit 50`;
 }
 
 export async function projectFormOptions() {
-  const supabase = await createClient();
   const [customers, packages] = await Promise.all([
-    supabase.from("customers").select("id, full_name").is("deleted_at", null).order("full_name").limit(1000),
-    supabase.from("packages").select("id, name").is("deleted_at", null).eq("active", true).order("sort_order"),
+    sql<{ id: string; full_name: string }[]>`select id, full_name from customers where deleted_at is null order by full_name limit 1000`,
+    sql<{ id: string; name: string }[]>`select id, name from packages where deleted_at is null and active order by sort_order`,
   ]);
-  return { customers: customers.data ?? [], packages: packages.data ?? [] };
+  return { customers: [...customers], packages: [...packages] };
 }
 
 export type CalendarItem = { id: string; date: string; kind: "wedding" | "event" | "deadline"; title: string; projectId: string; time?: string };
 
+type CoupleRef = { id: string; code: string; bride_name: string | null; groom_name: string | null };
+
 /** Weddings, functions and delivery deadlines within [from, to] (YYYY-MM-DD, inclusive). */
 export async function calendarItems(from: string, to: string): Promise<{ ok: true; items: CalendarItem[] } | { ok: false; error: string }> {
-  const supabase = await createClient();
-  const [w, d, e] = await Promise.all([
-    supabase.from("weddings").select("id, code, bride_name, groom_name, wedding_date").is("deleted_at", null).neq("status", "cancelled").gte("wedding_date", from).lte("wedding_date", to),
-    supabase.from("weddings").select("id, code, bride_name, groom_name, delivery_deadline").is("deleted_at", null).not("status", "in", "(completed,cancelled)").gte("delivery_deadline", from).lte("delivery_deadline", to),
-    supabase
-      .from("wedding_events")
-      .select("id, name, starts_at, wedding:weddings!inner(id, code, bride_name, groom_name, deleted_at, status)")
-      .gte("starts_at", `${from}T00:00:00+05:30`)
-      .lte("starts_at", `${to}T23:59:59+05:30`),
-  ]);
-  const error = w.error ?? d.error ?? e.error;
-  if (error) return { ok: false, error: error.message };
+  let w: (CoupleRef & { wedding_date: string })[];
+  let d: (CoupleRef & { delivery_deadline: string })[];
+  let e: { id: string; name: Record<string, string>; starts_at: string | null; wedding: CoupleRef & { deleted_at: string | null; status: string } }[];
+  try {
+    [w, d, e] = await Promise.all([
+      sql<(CoupleRef & { wedding_date: string })[]>`
+        select id, code, bride_name, groom_name, wedding_date from weddings
+         where deleted_at is null and status <> 'cancelled' and wedding_date between ${from} and ${to}`,
+      sql<(CoupleRef & { delivery_deadline: string })[]>`
+        select id, code, bride_name, groom_name, delivery_deadline from weddings
+         where deleted_at is null and status not in ('completed', 'cancelled') and delivery_deadline between ${from} and ${to}`,
+      sql<{ id: string; name: Record<string, string>; starts_at: string | null; wedding: CoupleRef & { deleted_at: string | null; status: string } }[]>`
+        select e.id, e.name, e.starts_at,
+               json_build_object('id', w.id, 'code', w.code, 'bride_name', w.bride_name, 'groom_name', w.groom_name, 'deleted_at', w.deleted_at, 'status', w.status) as wedding
+          from wedding_events e join weddings w on w.id = e.wedding_id
+         where e.starts_at >= ${`${from}T00:00:00+05:30`} and e.starts_at <= ${`${to}T23:59:59+05:30`}`,
+    ]);
+  } catch (err) {
+    return { ok: false, error: dbError(err) };
+  }
 
   const couple = (r: { code: string; bride_name: string | null; groom_name: string | null }) =>
     r.groom_name && r.bride_name ? `${r.groom_name} & ${r.bride_name}` : r.code;
   const items: CalendarItem[] = [];
-  for (const r of w.data ?? []) items.push({ id: `w-${r.id}`, date: r.wedding_date!, kind: "wedding", title: couple(r), projectId: r.id });
-  for (const r of d.data ?? []) items.push({ id: `d-${r.id}`, date: r.delivery_deadline!, kind: "deadline", title: `Deliver: ${couple(r)}`, projectId: r.id });
-  for (const r of e.data ?? []) {
-    const wed = r.wedding as unknown as { id: string; code: string; bride_name: string | null; groom_name: string | null; deleted_at: string | null; status: string };
+  for (const r of w) items.push({ id: `w-${r.id}`, date: r.wedding_date, kind: "wedding", title: couple(r), projectId: r.id });
+  for (const r of d) items.push({ id: `d-${r.id}`, date: r.delivery_deadline, kind: "deadline", title: `Deliver: ${couple(r)}`, projectId: r.id });
+  for (const r of e) {
+    const wed = r.wedding;
     if (wed.deleted_at || wed.status === "cancelled" || !r.starts_at) continue;
     const ist = new Date(new Date(r.starts_at).getTime() + 330 * 60_000).toISOString();
-    items.push({ id: `e-${r.id}`, date: ist.slice(0, 10), time: ist.slice(11, 16), kind: "event", title: `${(r.name as Record<string, string>).en ?? "Function"} · ${couple(wed)}`, projectId: wed.id });
+    items.push({ id: `e-${r.id}`, date: ist.slice(0, 10), time: ist.slice(11, 16), kind: "event", title: `${r.name.en ?? "Function"} · ${couple(wed)}`, projectId: wed.id });
   }
   return { ok: true, items };
 }

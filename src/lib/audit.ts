@@ -1,5 +1,5 @@
 import "server-only";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
 import { clientIp } from "@/lib/request";
 
 type AuditEntry = {
@@ -12,23 +12,15 @@ type AuditEntry = {
 };
 
 /**
- * Append an audit log entry. Written with the service client so it works for every actor type
+ * Append an audit log entry. Written directly so it works for every actor type
  * (customers and webhooks have no session). Never throws: auditing must not break the action.
  */
 export async function audit(entry: AuditEntry): Promise<void> {
   try {
-    const { error } = await createServiceClient()
-      .from("audit_logs")
-      .insert({
-        actor_id: entry.actorId ?? null,
-        actor_type: entry.actorType,
-        action: entry.action,
-        entity: entry.entity,
-        entity_id: entry.entityId ?? null,
-        diff: entry.diff ?? null,
-        ip: await clientIp(),
-      });
-    if (error) console.error("[audit] insert failed:", error.message);
+    await sql`
+      insert into audit_logs (actor_id, actor_type, action, entity, entity_id, diff, ip)
+      values (${entry.actorId ?? null}, ${entry.actorType}, ${entry.action}, ${entry.entity}, ${entry.entityId ?? null},
+              ${entry.diff ? sql.json(entry.diff as never) : null}, ${await clientIp()})`;
   } catch (e) {
     console.error("[audit] failed:", e instanceof Error ? e.message : e);
   }

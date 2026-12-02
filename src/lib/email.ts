@@ -1,6 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
-import { createServiceClient } from "@/lib/db/service";
+import { sql } from "@/lib/db/sql";
 
 type Mail = { to: string; subject: string; text: string; template: string; weddingId?: string | null; payload?: Record<string, unknown> };
 
@@ -25,18 +25,14 @@ export async function sendEmail(mail: Mail): Promise<{ ok: boolean; error?: stri
     }
   }
 
-  const { error: logError } = await createServiceClient().from("notifications").insert({
-    channel: "email",
-    recipient: mail.to,
-    template: mail.template,
-    subject: mail.subject,
-    payload: mail.payload ?? {},
-    wedding_id: mail.weddingId ?? null,
-    status: result.ok ? "sent" : "failed",
-    error: result.error ?? null,
-    sent_at: result.ok ? new Date().toISOString() : null,
-  });
-  if (logError) console.error("[email] could not record notification:", logError.message);
+  try {
+    await sql`
+      insert into notifications (channel, recipient, template, subject, payload, wedding_id, status, error, sent_at)
+      values ('email', ${mail.to}, ${mail.template}, ${mail.subject}, ${sql.json((mail.payload ?? {}) as never)}, ${mail.weddingId ?? null},
+              ${result.ok ? "sent" : "failed"}, ${result.error ?? null}, ${result.ok ? new Date().toISOString() : null})`;
+  } catch (e) {
+    console.error("[email] could not record notification:", e instanceof Error ? e.message : e);
+  }
   if (!result.ok) console.warn(`[email] ${mail.template} not sent: ${result.error}`);
   return result;
 }
