@@ -16,6 +16,7 @@
 @import "../templates/sections/andaaz/source.css";
 @import "../templates/sections/bellissimo/bellissimo.css";
 @import "../templates/sections/cathedral/cathedral.css";
+@import "../templates/sections/dakshin/dakshin.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

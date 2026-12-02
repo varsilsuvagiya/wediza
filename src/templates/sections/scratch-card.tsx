@@ -20,7 +20,7 @@ export function ScratchCard({
   label: string;
   hint: string;
   monogram: string;
-  foil?: "rose" | "gold";
+  foil?: "rose" | "gold" | "maroon";
   /** Tileable foil texture (same-origin image) painted over the gradient once it loads. */
   foilImage?: string;
   /** Colour of the monogram and label drawn on the foil. */
@@ -45,7 +45,9 @@ export function ScratchCard({
     const colors =
       foil === "gold"
         ? ["#ead8a8", "#f8edcf", "#d6b65e", "#a67c24"]
-        : ["#e9b9b3", "#f6d9d2", "#dca39b", "#c98b84"];
+        : foil === "maroon"
+          ? ["#5c0f14", "#b3262d", "#8b1e24", "#4a0b10"]
+          : ["#e9b9b3", "#f6d9d2", "#dca39b", "#c98b84"];
     g.addColorStop(0, colors[0]);
     g.addColorStop(0.45, colors[1]);
     g.addColorStop(0.55, colors[2]);

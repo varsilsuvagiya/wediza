@@ -1,0 +1,1095 @@
+/* Dakshin — cream watercolour florals, maroon and antique gold, temple bells, illustrated event cards.
+   Main colours follow the palette (--w-*); each event card has its own tone from its artwork. */
+.wzd-root {
+  --wzd-maroon: var(--w-accent2);
+  --wzd-deep: color-mix(in oklab, var(--w-accent2) 78%, black);
+  --wzd-rose: var(--w-accent);
+  --wzd-gold-soft: var(--w-line);
+  --wzd-gold: #c47a31;
+  --wzd-soft-text: color-mix(in oklab, var(--w-text) 80%, transparent);
+  --wzd-shadow-elegant: 0 20px 60px -20px rgb(122 21 38 / 0.25);
+  --wzd-shadow-soft: 0 8px 30px -10px rgb(89 31 41 / 0.14);
+  --wzd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--w-text);
+  font-family: var(--w-font-body);
+}
+
+.wzd-section {
+  padding: 5rem 1.5rem;
+}
+
+.wzd-cream {
+  background-color: var(--w-bg);
+}
+
+.wzd-cream-2 {
+  background-color: color-mix(in oklab, var(--w-bg) 96%, #c47a31);
+  border-top: 1px solid color-mix(in oklab, var(--wzd-gold-soft) 30%, transparent);
+}
+
+.wzd-page-art {
+  position: absolute;
+  inset: 0;
+  background: url("/templates/dakshin/page-bg.webp") center / cover;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.wzd-cinzel {
+  font-family: var(--w-font-display);
+}
+
+.wzd-script {
+  font-family: var(--w-font-script);
+  font-weight: 400;
+}
+
+.wzd-h2 {
+  color: var(--wzd-maroon);
+  font-size: calc(clamp(1.75rem, 6vw, 3rem) * var(--w-scale));
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.wzd-h2:lang(en) {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.wzd-h2-sm {
+  color: var(--wzd-maroon);
+  font-size: calc(clamp(1.25rem, 4vw, 1.5rem) * var(--w-scale));
+}
+
+.wzd-h2-sm:lang(en) {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.wzd-h2-script {
+  color: var(--wzd-maroon);
+  font-size: calc(clamp(2.4rem, 8vw, 3.2rem) * var(--w-scale));
+  line-height: 1.15;
+}
+
+.wzd-kicker {
+  color: color-mix(in oklab, var(--wzd-maroon) 75%, transparent);
+  font-size: 0.75rem;
+}
+
+.wzd-kicker:lang(en) {
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.wzd-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.wzd-flourish span {
+  width: 4rem;
+  height: 1px;
+  background: var(--wzd-gold-soft);
+}
+
+.wzd-flourish i {
+  color: #d97706;
+  font-size: 1.125rem;
+  font-style: normal;
+}
+
+/* ───── Monogram (ivory disc, gold script initials) ───── */
+.wzd-mono {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f6ecdc 60%, #e9d6b6 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(196 122 49 / 0.35),
+    0 2px 6px rgb(61 15 23 / 0.22);
+  container-type: inline-size;
+}
+
+.wzd-mono-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 6%;
+  color: #b07a23;
+  font-family: var(--w-font-script);
+  font-size: 46cqw;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.wzd-mono-mark > span:first-child {
+  transform: translate(0.12em, -0.1em);
+}
+
+.wzd-mono-mark > span:last-child {
+  margin-left: -0.08em;
+  transform: translateY(0.12em);
+}
+
+/* ───── Hero ───── */
+.wzd-hero {
+  background-color: var(--w-bg);
+}
+
+.wzd-hero-art {
+  background: url("/templates/dakshin/welcome-bg.webp") center / cover;
+}
+
+.wzd-hero-art::after {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--w-bg) 10%, transparent);
+  content: "";
+}
+
+.wzd-bell {
+  transform-origin: top center;
+  animation: wzd-bell 3.5s ease-in-out infinite;
+}
+
+.wzd-bell-body {
+  color: #b45309;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.18));
+}
+
+.wzd-ganesh {
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.12));
+  animation: wzd-shimmer 3s ease-in-out infinite;
+}
+
+.wzd-pill {
+  display: inline-block;
+  padding: 0.375rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--wzd-gold-soft) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--w-bg) 90%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  color: var(--wzd-deep);
+  font-family: var(--w-font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.wzd-pill:lang(en) {
+  letter-spacing: 0.25em;
+}
+
+.wzd-shloka-card {
+  max-width: 32rem;
+  padding: 1.25rem;
+  border: 2px solid var(--wzd-gold-soft);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--w-bg) 95%, transparent);
+  box-shadow: var(--wzd-shadow-elegant);
+  backdrop-filter: blur(4px);
+}
+
+.wzd-shloka {
+  color: var(--wzd-deep);
+  font-family: var(--w-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.wzd-request {
+  /* Stay inside the arch's clear centre on phones. */
+  max-width: min(28rem, 68vw);
+  padding: 0 1rem;
+  color: var(--wzd-soft-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.wzd-name {
+  color: var(--wzd-rose);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.08));
+  font-family: var(--w-font-script);
+  font-size: calc(clamp(3.6rem, 16vw, 6rem) * var(--w-scale));
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.wzd-parents {
+  margin-top: 0.5rem;
+  color: var(--wzd-soft-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.wzd-weds {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.wzd-weds span {
+  width: 2.5rem;
+  height: 1px;
+  background: color-mix(in oklab, var(--wzd-gold-soft) 60%, transparent);
+}
+
+.wzd-weds em {
+  color: var(--wzd-maroon);
+  font-family: var(--w-font-script);
+  font-size: 1.75rem;
+}
+
+/* ───── Save the date ───── */
+.wzd-scratch .w-surface {
+  border-width: 2px;
+  border-color: var(--wzd-gold-soft);
+  border-radius: 1rem;
+  background: var(--w-bg);
+  box-shadow: var(--wzd-shadow-elegant);
+}
+
+.wzd-reveal-kicker {
+  color: var(--wzd-maroon);
+  font-size: 1rem;
+}
+
+.wzd-reveal-kicker:lang(en) {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.wzd-reveal-date {
+  color: var(--wzd-maroon);
+  font-size: 1.5rem;
+}
+
+.wzd-clock {
+  max-width: 26rem;
+}
+
+.wzd-clock [role="timer"] > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-color: var(--wzd-gold-soft);
+  border-radius: 1rem;
+  background: var(--w-bg);
+  box-shadow: var(--wzd-shadow-soft);
+  aspect-ratio: 1;
+}
+
+.wzd-clock [role="timer"] > div > p:first-child {
+  color: var(--wzd-maroon);
+  font-size: calc(clamp(1.5rem, 6vw, 2.25rem) * var(--w-scale));
+}
+
+.w-site .wzd-clock [role="timer"] .w-label {
+  color: var(--wzd-maroon);
+  font-size: 0.6rem;
+}
+
+.w-site .wzd-clock [role="timer"] .w-label:lang(en) {
+  letter-spacing: 0.12em;
+}
+
+/* ───── Event cards ───── */
+.wzd-event {
+  --tone: #7f1d1d;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 500px;
+  padding: 1.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--wzd-gold-soft);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: var(--wzd-shadow-elegant);
+}
+
+.wzd-event[data-art="haldi"] {
+  --tone: #b45309;
+  --glass-top: 5rem;
+}
+
+.wzd-event[data-art="mehndi"] {
+  --tone: #065f46;
+  --glass-top: 1.5rem;
+}
+
+.wzd-event[data-art="sangeet"] {
+  --tone: #47296b;
+  --glass-top: 4rem;
+}
+
+.wzd-event[data-art="wedding"] {
+  --tone: #7f1d1d;
+  --glass-top: 4rem;
+}
+
+@media (min-width: 640px) {
+  .wzd-event {
+    padding: 3rem;
+  }
+}
+
+.wzd-event-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.wzd-event-glass {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--glass-top, 4rem);
+  padding: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: var(--wzd-shadow-elegant);
+  color: var(--tone);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.wzd-event[data-art="sangeet"] .wzd-event-glass,
+.wzd-event[data-art="wedding"] .wzd-event-glass {
+  background: rgb(255 255 255 / 0.62);
+}
+
+.wzd-join {
+  color: color-mix(in oklab, var(--tone) 85%, transparent);
+  font-size: 0.75rem;
+}
+
+.wzd-join:lang(en) {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.wzd-tagline {
+  color: var(--wzd-soft-text);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.wzd-glass-rule {
+  width: 6rem;
+  height: 1px;
+  margin: 1.25rem 0;
+  background: color-mix(in oklab, var(--wzd-gold-soft) 60%, transparent);
+}
+
+.wzd-event-title {
+  color: var(--tone);
+  font-size: calc(clamp(1.45rem, 5vw, 1.9rem) * var(--w-scale));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wzd-event-title:lang(en) {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.wzd-event-pill {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--tone) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--tone) 10%, transparent);
+  box-shadow: var(--wzd-shadow-soft);
+  color: var(--tone);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.wzd-program {
+  width: 100%;
+  max-width: 18rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--tone) 25%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--tone) 7%, transparent);
+  color: var(--tone);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.wzd-program li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+
+.wzd-event-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--tone);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.wzd-event-copy {
+  max-width: 28rem;
+  color: var(--wzd-soft-text);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.wzd-event-couple {
+  position: relative;
+  z-index: 10;
+  align-self: center;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin-top: 2rem;
+  filter: drop-shadow(0 10px 15px rgb(0 0 0 / 0.15));
+  transition: transform 0.5s;
+}
+
+.wzd-event:hover .wzd-event-couple {
+  transform: scale(1.05);
+}
+
+@media (min-width: 640px) {
+  .wzd-event-couple {
+    max-width: 240px;
+  }
+}
+
+.wzd-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wzd-turmeric {
+  mix-blend-mode: color-burn;
+}
+
+.wzd-turmeric span {
+  position: absolute;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #fbbf24;
+  opacity: 0;
+  animation: wzd-turmeric 3s ease-in-out infinite;
+}
+
+.wzd-lights {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 1rem;
+}
+
+.wzd-lights span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #fef9c3;
+  animation: wzd-twinkle 2s ease-in-out infinite;
+}
+
+.wzd-note {
+  position: absolute;
+  bottom: 25%;
+  color: #fde68a;
+  font-size: 1.25rem;
+  opacity: 0;
+  animation: wzd-note 4s ease-in-out infinite;
+}
+
+.wzd-vine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 5rem;
+  height: 5rem;
+  color: rgb(6 95 70 / 0.22);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.wzd-vine circle {
+  fill: currentColor;
+}
+
+.wzd-vine-r {
+  right: 0;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+@media (min-width: 640px) {
+  .wzd-vine {
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+/* ───── Wardrobe ───── */
+.wzd-dress {
+  --tone: #7f1d1d;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--wzd-gold-soft) 40%, transparent);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.7);
+  box-shadow: var(--wzd-shadow-soft);
+  backdrop-filter: blur(4px);
+}
+
+.wzd-dress[data-art="haldi"] {
+  --tone: #b45309;
+}
+
+.wzd-dress[data-art="mehndi"] {
+  --tone: #065f46;
+}
+
+.wzd-dress[data-art="sangeet"] {
+  --tone: #3730a3;
+}
+
+.wzd-dress-icon {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid color-mix(in oklab, var(--wzd-gold-soft) 40%, transparent);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--wzd-shadow-soft);
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.wzd-dress-icon:hover {
+  transform: rotate(12deg);
+}
+
+@media (min-width: 640px) {
+  .wzd-dress-icon {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+.wzd-dress-title {
+  color: var(--tone);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.wzd-dress-title:lang(en) {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wzd-dress-script {
+  color: color-mix(in oklab, var(--tone) 85%, white);
+  font-family: var(--w-font-script);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.wzd-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.2rem;
+  border: 1px solid color-mix(in oklab, var(--wzd-gold-soft) 50%, transparent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wzd-soft-text);
+  font-size: 0.85rem;
+}
+
+.wzd-swatch > span {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 50%;
+}
+
+/* ───── Family and venue ───── */
+.wzd-closing {
+  color: color-mix(in oklab, var(--w-text) 90%, transparent);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.wzd-mini-rule {
+  width: 4rem;
+  height: 1px;
+  margin: 1.5rem auto 0.75rem;
+  background: color-mix(in oklab, var(--wzd-gold-soft) 60%, transparent);
+}
+
+.wzd-family-names {
+  color: var(--wzd-rose);
+  font-size: calc(clamp(1.6rem, 5.5vw, 2.1rem) * var(--w-scale));
+  line-height: 1.3;
+}
+
+/* The site sets a script-specific font on every element for Gujarati / Hindi pages; keep the list in the script face. */
+.wzd-family-names li {
+  font-family: inherit;
+}
+
+.wzd-venue-copy {
+  color: var(--wzd-soft-text);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.wzd-venue-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--wzd-maroon);
+  font-weight: 600;
+}
+
+.wzd-venue-sub {
+  display: block;
+  margin-top: 0.25rem;
+  color: color-mix(in oklab, var(--w-text) 60%, transparent);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.wzd-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d38b45, #9d6125);
+  box-shadow: 0 10px 40px -10px rgb(178 115 52 / 0.45);
+  color: #fff;
+  font-family: var(--w-font-display);
+  font-size: 0.75rem;
+  transition: opacity 0.3s;
+}
+
+.wzd-gold-btn:lang(en) {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wzd-gold-btn:hover {
+  opacity: 0.9;
+}
+
+/* ───── Footer ───── */
+.wzd-footer {
+  border-top: 2px solid color-mix(in oklab, var(--wzd-gold-soft) 40%, transparent);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--wzd-deep) 60%, black), var(--wzd-deep));
+  color: #fef3c7;
+}
+
+.wzd-footer-kicker {
+  color: #fde68a;
+  font-size: 0.75rem;
+}
+
+.wzd-footer-kicker:lang(en) {
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.wzd-footer-names {
+  color: #fde68a;
+  font-size: calc(clamp(2.6rem, 10vw, 3.75rem) * var(--w-scale));
+  line-height: 1.1;
+}
+
+.wzd-footer-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.wzd-footer-heart span {
+  width: 3rem;
+  height: 1px;
+  background: color-mix(in oklab, var(--wzd-gold-soft) 30%, transparent);
+}
+
+.wzd-footer-date {
+  color: #fef3c7;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.wzd-footer-tag {
+  color: #fef3c7;
+  font-size: 0.75rem;
+}
+
+.wzd-footer-tag:lang(en) {
+  letter-spacing: 0.25em;
+}
+
+.wzd-footer-made {
+  color: rgb(254 243 199 / 0.8);
+  font-size: 0.75rem;
+}
+
+.wzd-root a:focus-visible,
+.wzd-root button:focus-visible {
+  outline: 2px solid var(--wzd-maroon);
+  outline-offset: 4px;
+}
+
+.wzd-footer a:focus-visible {
+  outline-color: #fde68a;
+}
+
+/* ───── Falling petals and the butterfly ───── */
+.wzd-petal {
+  position: absolute;
+  top: -10vh;
+  filter: drop-shadow(0 2px 4px rgb(61 15 23 / 0.18));
+  animation: wzd-fall linear infinite;
+}
+
+.wzd-butterfly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+  animation: wzd-butterfly 18s linear infinite;
+}
+
+.wzd-wings {
+  display: inline-block;
+  transform-origin: center;
+  animation: wzd-flap 0.25s ease-in-out infinite;
+}
+
+/* ───── Opening ───── */
+.wzd-gate {
+  background-color: #fcf8f2;
+}
+
+.wzd-gate-art {
+  background: url("/templates/dakshin/gate-bg.webp") center / cover;
+}
+
+.wzd-gate-art::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(252 248 242 / 0.2), transparent, rgb(252 248 242 / 0.4));
+  content: "";
+}
+
+.wzd-drift {
+  pointer-events: none;
+  animation: wzd-drift 6s ease-in-out infinite;
+}
+
+.wzd-gate-ganesh,
+.wzd-gate-text {
+  animation: wzd-fade-up 1s var(--wzd-ease) both;
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+}
+
+.wzd-gate-text {
+  animation-delay: 0.2s;
+}
+
+.wzd-envelope {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 1000px;
+  transition: transform 0.5s;
+  animation: wzd-fade-up 1s var(--wzd-ease) 0.1s both;
+}
+
+.wzd-envelope:hover {
+  transform: scale(1.05);
+}
+
+.wzd-envelope:active {
+  transform: scale(0.95);
+}
+
+.wzd-envelope:hover .wzd-seal-mono {
+  transform: rotate(12deg);
+}
+
+.wzd-seal-mono {
+  transition: transform 0.5s;
+}
+
+.wzd-gate-opening .wzd-envelope {
+  animation: wzd-envelope-open 1s var(--wzd-ease) forwards;
+}
+
+.wzd-gate-opening .wzd-gate-ganesh {
+  opacity: 0;
+  transform: scale(0.95);
+  animation: none;
+}
+
+.wzd-gate-opening .wzd-gate-text {
+  opacity: 0;
+  transform: translateY(1rem);
+  animation: none;
+}
+
+.wzd-gate-title {
+  color: var(--wzd-maroon);
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 600;
+}
+
+.wzd-gate-title:lang(en) {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.wzd-gate-hint {
+  color: var(--wzd-soft-text);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+@keyframes wzd-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10vh) rotate(0deg);
+  }
+
+  10%,
+  90% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(40px, 110vh) rotate(360deg);
+  }
+}
+
+@keyframes wzd-butterfly {
+  0% {
+    transform: translate(-10vw, 60vh) rotate(-8deg);
+  }
+
+  20% {
+    transform: translate(20vw, 35vh) rotate(6deg) scale(1.05);
+  }
+
+  40% {
+    transform: translate(45vw, 55vh) rotate(-4deg) scale(0.95);
+  }
+
+  60% {
+    transform: translate(65vw, 25vh) rotate(8deg) scale(1.1);
+  }
+
+  80% {
+    transform: translate(85vw, 45vh) rotate(-6deg);
+  }
+
+  100% {
+    transform: translate(110vw, 30vh) rotate(4deg);
+  }
+}
+
+@keyframes wzd-flap {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes wzd-bell {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes wzd-shimmer {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes wzd-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
+@keyframes wzd-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wzd-envelope-open {
+  0% {
+    transform: scale(1) rotateX(0deg);
+  }
+
+  50% {
+    transform: scale(1.05) rotateX(-15deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.4) rotateX(-90deg);
+  }
+}
+
+@keyframes wzd-turmeric {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: translateY(-15px) scale(1.3);
+  }
+}
+
+@keyframes wzd-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 2px rgb(254 240 138 / 0.4));
+  }
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgb(254 240 138 / 0.9));
+  }
+}
+
+@keyframes wzd-note {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(1.1) rotate(15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzd-petals {
+    display: none;
+  }
+
+  .wzd-bell,
+  .wzd-ganesh,
+  .wzd-drift,
+  .wzd-gate-ganesh,
+  .wzd-gate-text,
+  .wzd-envelope,
+  .wzd-turmeric span,
+  .wzd-lights span,
+  .wzd-note {
+    animation: none;
+  }
+
+  .wzd-gate-opening .wzd-envelope {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+}
+
+/* ───── Marketing miniature ───── */
+.wzd-mock {
+  --w-font-display: var(--font-display, Georgia), Georgia, serif;
+  --w-font-script: var(--font-display, Georgia), cursive;
+  background: #fcf8f2 url("/templates/dakshin/gate-bg.webp") center / cover;
+  color: #7a1526;
+}

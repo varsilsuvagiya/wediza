@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('dakshin', 'Dakshin', 'Dakshin: South Indian heritage, maroon envelope opening sealed in ivory wax, watercolour florals, temple bells, Sanskrit blessing and illustrated event cards.', 549900, 'draft', 9),
   ('cathedral', 'Cathedral', 'Cathedral: black and white editorial, black envelope opening sealed in gold, monochrome photography, script names, polaroid gallery and a hushed countdown.', 549900, 'draft', 8),
   ('bellissimo', 'Bellissimo', 'Bellissimo: navy and gold romance, wax-sealed envelope opening, lilac paper with gold foil, floral linework, love story timeline and a scratch-to-reveal date.', 549900, 'draft', 7),
   ('andaaz', 'Andaaz', 'Andaaz: warm ivory invitation, carved doorway details, antique gold and a family led wedding layout.', 449900, 'draft', 6),
@@ -77,6 +78,7 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('andaaz', 'traditional'), ('andaaz', 'wedding'),
   ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
+  ('dakshin', 'traditional'), ('dakshin', 'floral'), ('dakshin', 'hindu'), ('dakshin', 'wedding'),
   ('cathedral', 'minimal'), ('cathedral', 'luxury'), ('cathedral', 'cinematic'), ('cathedral', 'wedding'),
   ('ivory', 'royal'), ('ivory', 'luxury'), ('ivory', 'wedding'),
   ('sage', 'minimal'), ('sage', 'luxury'), ('sage', 'wedding'),

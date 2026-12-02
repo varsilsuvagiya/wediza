@@ -257,3 +257,26 @@ for (const path of ["/demo/cathedral", "/demo/cathedral?lang=gu"]) {
     expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
   });
 }
+
+test("dakshin: maroon envelope opens; no overflow at 320px; Kankotri renders", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/demo/dakshin?lang=hi");
+  await page.locator(".w-intro").getByRole("button", { name: /निमंत्रण खोलें/ }).click({ timeout: 15000 });
+  await expect(page.locator(".w-intro")).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/print/kankotri/demo?theme=dakshin&lang=hi");
+  await expect(page.locator(".k-page").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+for (const path of ["/demo/dakshin", "/demo/dakshin?lang=gu"]) {
+  test(`a11y ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude(".w-intro").analyze();
+    const serious = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
+  });
+}

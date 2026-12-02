@@ -22,6 +22,7 @@ import { MonoIntro } from "./mono/intro";
 import { SageIntro } from "./sage/intro";
 import { BellissimoIntro } from "./bellissimo/intro";
 import { CATHEDRAL_OPEN_MS, CathedralIntro } from "./cathedral/intro";
+import { DakshinIntro } from "./dakshin/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -39,6 +40,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   silkribbon: SageIntro,
   waxenvelope: BellissimoIntro,
   noirenvelope: CathedralIntro,
+  maroonenvelope: DakshinIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";
