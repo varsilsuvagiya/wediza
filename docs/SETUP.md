@@ -12,7 +12,7 @@ cp .env.example .env.local
 1. Create a project at https://supabase.com (region: **Mumbai / ap-south-1**).
 2. Project Settings → API: copy the URL and the anon key, plus the **service_role** key, into `.env.local`.
    The service_role key bypasses all security. Keep it server-side only: never prefix it with `NEXT_PUBLIC_` and never commit it.
-3. Authentication → Sign In / Providers: **turn off "Allow new users to sign up"** (admin-only app).
+3. Authentication → Sign In / Providers: **turn off "Allow new users to sign up"**. The app does not use Supabase Auth; this just keeps it closed.
 4. Generate `TOKEN_SECRET`:
    ```bash
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -27,12 +27,11 @@ npm run db:types              # regenerates src/lib/db/types.ts
 ```
 
 ## 4. Create the admin account
-1. Supabase → Authentication → Users → **Add user** (email + strong password, auto-confirm).
-2. SQL Editor:
-   ```sql
-   insert into public.admin_users (user_id, display_name)
-   select id, 'Owner' from auth.users where email = 'YOUR-EMAIL';
-   ```
+Admin login is the app's own (`admin_users` + `admin_sessions`), not Supabase Auth.
+```bash
+node scripts/admin/set-admin.mjs --email you@your-domain.com --name "Owner" --password "a-long-password"
+```
+Run the same command again to reset a password (it also signs that admin out everywhere).
 
 ## 5. Run
 ```bash

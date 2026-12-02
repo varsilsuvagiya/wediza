@@ -4,21 +4,29 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const isDev = process.env.NODE_ENV !== "production";
-const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : "https://*.supabase.co";
+/** Origins files are served from: public bucket URLs and signed S3 URLs (any S3-compatible provider). */
+const origin = (u?: string) => {
+  try {
+    return u ? new URL(u).origin : "";
+  } catch {
+    return "";
+  }
+};
+const storage = [...new Set([origin(process.env.STORAGE_PUBLIC_URL), origin(process.env.S3_ENDPOINT)].filter(Boolean))].join(" ");
 
 /**
  * Content-Security-Policy. Next.js injects inline bootstrap scripts, so script-src needs
  * 'unsafe-inline' (nonces would force every page to render dynamically). Everything else is
- * restricted: images/audio only from this site and Supabase storage, no plugins, no framing by others.
+ * restricted: images/audio only from this site and file storage, no plugins, no framing by others.
  */
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${supabase}`,
-  `media-src 'self' ${supabase}`,
+  `img-src 'self' data: blob: ${storage}`,
+  `media-src 'self' ${storage}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${supabase}${isDev ? " ws: http://localhost:*" : ""}`,
+  `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}`,
   "frame-src 'self'",
   "frame-ancestors 'self'",
   "form-action 'self'",

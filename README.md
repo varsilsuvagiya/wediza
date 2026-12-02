@@ -30,7 +30,7 @@ Customer → details form link → inquiry converted to project → quote and ad
 
 ```bash
 npm install
-cp .env.example .env.local      # fill in Supabase keys + TOKEN_SECRET (see docs/SETUP.md)
+cp .env.example .env.local      # fill in DATABASE_URL, S3_* + TOKEN_SECRET (see docs/SETUP.md)
 npm run db:push                 # or: npx supabase db push --db-url "$DIRECT_URL" --include-seed
 npm run dev
 ```

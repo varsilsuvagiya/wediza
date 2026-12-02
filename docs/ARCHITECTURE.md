@@ -6,6 +6,8 @@ Premium done-for-you Indian wedding invitation studio. Admin builds everything; 
 
 ## 1. Requirements analysis — what actually matters
 
+> **Data access:** the app connects to Postgres directly with `postgres.js` (`src/lib/db/sql.ts`) and to files over the S3 API (`src/lib/storage.ts`). Supabase is only the host; RLS policies remain as defence in depth but the app authorises in code (`requireAdmin()`, hashed tokens).
+
 | Area | Core value | Complexity |
 |---|---|---|
 | Template engine + renderer | The product. Everything else feeds it. | High |
@@ -42,7 +44,7 @@ Premium done-for-you Indian wedding invitation studio. Admin builds everything; 
  Guests  ────────▶  │ (wedding)    /w/[slug]  /w/[slug]/rsvp      ISR, tag revalidation          │
  Customers ──────▶  │ (customer)   /f/[token] inquiry form        dynamic, no auth, token-gated  │
                     │              /p/[token] preview + feedback                                 │
- Admin ──────────▶  │ (admin)      /admin/**                      Supabase Auth + middleware     │
+ Admin ──────────▶  │ (admin)      /admin/**                      own sessions + proxy     │
                     │ api/         /api/webhooks/razorpay  /api/pdf/[id]  /api/og/[slug]         │
                     └───────┬───────────────┬──────────────┬───────────────┬─────────────────────┘
                             │               │              │               │
@@ -108,10 +110,11 @@ wediza/
 
 Postgres via Supabase. All tables: `id uuid pk default gen_random_uuid()`, `created_at`, `updated_at` (trigger). Soft delete (`deleted_at`) on customers, weddings, templates, packages.
 
-Simplification vs. the requested list: `users` = Supabase `auth.users`; `inquiry_responses` merged into `inquiry_submissions.data jsonb` (form is configurable, so answers are JSON validated against the form schema); `approvals` merged into `design_revisions` (approval = state on a revision); `deployments` merged into `weddings` publish fields + `audit_logs`. Fewer tables, same capability.
+Simplification vs. the requested list: `users` = `admin_users` (own credentials); `inquiry_responses` merged into `inquiry_submissions.data jsonb` (form is configurable, so answers are JSON validated against the form schema); `approvals` merged into `design_revisions` (approval = state on a revision); `deployments` merged into `weddings` publish fields + `audit_logs`. Fewer tables, same capability.
 
 ### Identity
-- **admin_users** — `user_id fk auth.users unique`, `role enum(owner, staff)`, `display_name`, `active`.
+- **admin_users** — `user_id uuid unique`, `email unique`, `password_hash` (scrypt), `role enum(owner, staff)`, `display_name`, `active`.
+- **admin_sessions** — `user_id fk admin_users`, `token_hash` (SHA-256 of the httpOnly cookie token), `expires_at` (7 days), ip, user agent.
 
 ### CRM & intake
 - **customers** — `full_name`, `phone` (E.164), `email`, `whatsapp`, `city`, `source`, `notes`, `deleted_at`. Index `phone`, `email`.
@@ -231,7 +234,7 @@ render(ResolvedConfig, WeddingData, locale) → <WeddingSite/>
 
 ## 11. Security summary
 
-Supabase Auth (email+password, admin-only, signups disabled) · middleware + server-side `requireAdmin()` on every admin action · RLS on all tables · zod on every action/route · hashed random tokens w/ expiry for form/preview links · in-memory rate limits on public endpoints (form save, upload, RSVP, feedback, unlock, login) · file validation by magic bytes + size (images ≤10MB, jpg/png/webp/heic) and re-encoding via `sharp` · Razorpay HMAC webhook verification + idempotency · `server-only` guard for service key, zod-validated env · React escaping, no `dangerouslySetInnerHTML` for user content, sanitized rich text · strict CSP headers · append-only audit log · Server Actions have built-in origin check (CSRF).
+Own admin auth (email + scrypt password in `admin_users`, random session token in an httpOnly cookie, SHA-256 hash in `admin_sessions`; legacy Supabase bcrypt hashes verified once via pgcrypto and upgraded) · middleware + server-side `requireAdmin()` on every admin action · RLS on all tables · zod on every action/route · hashed random tokens w/ expiry for form/preview links · in-memory rate limits on public endpoints (form save, upload, RSVP, feedback, unlock, login) · file validation by magic bytes + size (images ≤10MB, jpg/png/webp/heic) and re-encoding via `sharp` · Razorpay HMAC webhook verification + idempotency · `server-only` guard for service key, zod-validated env · React escaping, no `dangerouslySetInnerHTML` for user content, sanitized rich text · strict CSP headers · append-only audit log · Server Actions have built-in origin check (CSRF).
 
 ## 12. Phases (delivery plan)
 

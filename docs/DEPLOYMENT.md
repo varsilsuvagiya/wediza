@@ -1,6 +1,6 @@
 # Wediza — Production deployment
 
-One Next.js app on **Vercel** + one **Supabase** project. Every wedding site is served by the same app at `/w/<slug>` (optionally `<slug>.<your-domain>`); there is no per-customer deployment.
+One Next.js app on **Vercel** + one **Supabase** project, used only as a plain PostgreSQL database (`DATABASE_URL`) and S3-compatible file storage (`S3_*`). No Supabase SDK, Auth or REST API is used, so either part can move to another Postgres or S3 provider by changing env. Every wedding site is served by the same app at `/w/<slug>` (optionally `<slug>.<your-domain>`); there is no per-customer deployment.
 
 ## 1. Accounts and plans
 
@@ -20,11 +20,10 @@ One Next.js app on **Vercel** + one **Supabase** project. Every wedding site is 
    npx supabase db push --db-url "$DIRECT_URL"                  # later migrations
    ```
 3. **Authentication → Sign In / Providers:** turn **off** "Allow new users to sign up".
-4. **Authentication → URL configuration:** set Site URL to your production URL.
-5. Create the admin user (Authentication → Users → Add user, auto-confirm), then in the SQL editor:
-   ```sql
-   insert into public.admin_users (user_id, display_name)
-   select id, 'Owner' from auth.users where email = 'you@your-domain.com';
+4. (Supabase Auth is not used: admin login lives in `admin_users` / `admin_sessions`.)
+5. Create the admin from your machine with the production env loaded:
+   ```bash
+   node scripts/admin/set-admin.mjs --email you@your-domain.com --name "Owner" --password "a-long-password"
    ```
 6. Storage buckets (`customer-private`, `wedding-public`, `deliverables`, `studio-assets`) are created by migration 3. Do not make `customer-private` or `deliverables` public.
 7. Use a strong database password; store `DIRECT_URL` only in your password manager and local `.env`.
@@ -38,9 +37,10 @@ One Next.js app on **Vercel** + one **Supabase** project. Every wedding site is 
 | Variable | Required | Notes |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | ✅ | `https://your-domain.com` (no trailing slash) |
-| `NEXT_PUBLIC_SUPABASE_URL` | ✅ | |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✅ | anon / publishable key |
-| `SUPABASE_SERVICE_ROLE_KEY` | ✅ | **secret**: server only, never `NEXT_PUBLIC_` |
+| `DATABASE_URL` | ✅ | **secret**. Pooled Postgres URL (Supabase: Transaction pooler, port 6543) |
+| `S3_ENDPOINT`, `S3_REGION` | ✅ | S3-compatible storage (Supabase: Storage → Settings → S3 connection) |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | ✅ | **secret** |
+| `STORAGE_PUBLIC_URL` | ✅ | base URL of public buckets (Supabase: `https://<ref>.supabase.co/storage/v1/object/public`) |
 | `TOKEN_SECRET` | ✅ | 64 hex chars: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `CRON_SECRET` | ✅ | random string; Vercel sends it to the cron route |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | ✅ for payments | use **test** keys first |
