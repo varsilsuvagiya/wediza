@@ -1,0 +1,443 @@
+/* Vrindavan — Pichwai paintings on cream paper, maroon ink, marigolds. Text sits on painted cards whose
+   original lettering was erased; slots are placed by fractions of the card and sized in cqw. */
+.wzv-root {
+  --wzv-ink: var(--w-accent);
+  --wzv-gold: var(--w-accent2);
+  --wzv-line: var(--w-line);
+  color: var(--w-text);
+  font-family: var(--w-font-body);
+}
+
+.wzv-section {
+  padding: 2.5rem 0.75rem;
+  background-color: var(--w-bg);
+}
+
+.wzv-hero {
+  padding-top: 1.5rem;
+}
+
+.wzv-cinzel {
+  font-family: var(--wf-cinzel), var(--w-font-display);
+}
+
+.wzv-script {
+  font-family: var(--w-font-script);
+  font-weight: 400;
+}
+
+/* ───── Cards ───── */
+.wzv-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--wzv-line);
+  border-radius: 1rem;
+  background: var(--w-surface);
+  box-shadow: 0 20px 60px -20px rgb(122 31 31 / 0.25);
+  container-type: inline-size;
+}
+
+.wzv-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wzv-slot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--wzv-ink);
+}
+
+.wzv-center {
+  align-items: center;
+  text-align: center;
+}
+
+.wzv-left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.wzv-body {
+  font-size: 3.1cqw;
+  line-height: 1.45;
+}
+
+.wzv-small {
+  font-size: 2.8cqw;
+  opacity: 0.9;
+}
+
+.wzv-italic {
+  font-style: italic;
+}
+
+.wzv-shloka {
+  font-size: 2.7cqw;
+  line-height: 1.6;
+}
+
+.wzv-cover-names {
+  font-size: 5.2cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.wzv-cover-names span {
+  font-family: var(--w-font-script);
+}
+
+.wzv-name {
+  font-size: 7.5cqw;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.wzv-title-sm {
+  font-size: 7cqw;
+  line-height: 1.1;
+}
+
+.wzv-poem {
+  font-size: 3.3cqw;
+  line-height: 1.7;
+}
+
+.wzv-card-heading {
+  font-size: 4.4cqw;
+}
+
+.wzv-card-heading:lang(en) {
+  text-transform: uppercase;
+}
+
+.wzv-group {
+  font-size: 2.8cqw;
+  opacity: 0.8;
+}
+
+.wzv-group:lang(en) {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wzv-event-title {
+  font-size: 11cqw;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.wzv-weekday {
+  font-size: 3.4cqw;
+  font-weight: 600;
+}
+
+.wzv-day {
+  font-family: var(--w-font-display);
+  font-size: 9cqw;
+  font-style: italic;
+  line-height: 1;
+}
+
+.wzv-day sup {
+  font-size: 0.45em;
+}
+
+.wzv-program li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.wzv-center .wzv-program li {
+  justify-content: center;
+}
+
+/* ───── Plain sections ───── */
+.wzv-h2 {
+  color: var(--wzv-ink);
+  font-size: calc(clamp(2.6rem, 9vw, 3.75rem) * var(--w-scale));
+  line-height: 1.15;
+}
+
+.wzv-kicker {
+  color: color-mix(in oklab, var(--wzv-ink) 80%, transparent);
+  font-size: 0.8rem;
+}
+
+.wzv-kicker:lang(en) {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.wzv-reveal {
+  color: var(--wzv-ink);
+  font-size: 2rem;
+}
+
+.wzv-lead {
+  color: color-mix(in oklab, var(--w-text) 80%, transparent);
+  font-size: 1.25rem;
+}
+
+.wzv-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.wzv-divider span {
+  width: 4rem;
+  height: 1px;
+  background: var(--wzv-line);
+}
+
+.wzv-divider i {
+  color: var(--wzv-gold);
+  font-style: normal;
+}
+
+.wzv-clock {
+  max-width: 24rem;
+}
+
+.wzv-clock [role="timer"] > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+  border-color: var(--wzv-line);
+  border-radius: 1rem;
+  background: var(--w-surface);
+  aspect-ratio: 1;
+}
+
+.wzv-clock [role="timer"] > div > p:first-child {
+  color: var(--wzv-ink);
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+}
+
+.w-site .wzv-clock [role="timer"] .w-label {
+  color: var(--wzv-ink);
+  font-size: 0.6rem;
+}
+
+.w-site .wzv-clock [role="timer"] .w-label:lang(en) {
+  letter-spacing: 0.12em;
+}
+
+.wzv-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c99a4a, #8e6420);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.wzv-root a:focus-visible,
+.wzv-root button:focus-visible {
+  outline: 2px solid var(--wzv-ink);
+  outline-offset: 4px;
+}
+
+.wzv-footer {
+  background: var(--wzv-ink);
+  color: #fdf6e9;
+}
+
+.wzv-footer-kicker,
+.wzv-footer-tag {
+  color: var(--wzv-line);
+  font-size: 0.75rem;
+}
+
+.wzv-footer-kicker:lang(en) {
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.wzv-footer-names {
+  font-size: calc(clamp(2.6rem, 10vw, 3.75rem) * var(--w-scale));
+  line-height: 1.1;
+}
+
+.wzv-footer-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.wzv-footer-rule span {
+  width: 3rem;
+  height: 1px;
+  background: color-mix(in oklab, var(--wzv-line) 40%, transparent);
+}
+
+.wzv-footer-rule i {
+  font-style: normal;
+}
+
+.wzv-footer-date {
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.wzv-footer-made {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* ───── Monogram, falling marigolds, opening ───── */
+.wzv-mono {
+  position: relative;
+  display: inline-flex;
+  border-radius: 50%;
+  container-type: inline-size;
+}
+
+.wzv-mono-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 6%;
+  color: #9a6a1c;
+  font-family: var(--w-font-script);
+  font-size: 46cqw;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.wzv-mono-mark > span:first-child {
+  transform: translate(0.12em, -0.1em);
+}
+
+.wzv-mono-mark > span:last-child {
+  margin-left: -0.08em;
+  transform: translateY(0.12em);
+}
+
+.wzv-fall span {
+  position: absolute;
+  top: -10vh;
+  animation: wzv-fall linear infinite;
+}
+
+.wzv-gate {
+  background: var(--w-bg);
+}
+
+.wzv-envelope {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.5s;
+  animation: wzv-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wzv-envelope:hover {
+  transform: scale(1.04);
+}
+
+.wzv-seal {
+  top: 43%;
+  left: 50%;
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.wzv-gate-text {
+  color: var(--wzv-ink);
+  animation: wzv-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  transition: opacity 0.4s;
+}
+
+.wzv-gate-line {
+  font-size: clamp(1.8rem, 7vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.wzv-gate-hint {
+  font-style: italic;
+}
+
+.wzv-gate-opening .wzv-envelope {
+  animation: wzv-open 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wzv-gate-opening .wzv-gate-text {
+  opacity: 0;
+}
+
+@keyframes wzv-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10vh) rotate(0deg);
+  }
+
+  10%,
+  90% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(40px, 110vh) rotate(360deg);
+  }
+}
+
+@keyframes wzv-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wzv-open {
+  to {
+    opacity: 0;
+    transform: translateY(-30vh) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzv-fall {
+    display: none;
+  }
+
+  .wzv-envelope,
+  .wzv-gate-text {
+    animation: none;
+  }
+
+  .wzv-gate-opening .wzv-envelope {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.wzv-mock {
+  --w-font-script: var(--font-display, Georgia), cursive;
+  background: #fbf3e4;
+  color: #7a1f1f;
+}

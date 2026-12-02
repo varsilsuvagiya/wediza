@@ -14,6 +14,7 @@ import { andaazMeta, andaazTheme } from "../sections/andaaz/theme";
 import { bellissimoMeta, bellissimoTheme } from "../sections/bellissimo/theme";
 import { cathedralMeta, cathedralTheme } from "../sections/cathedral/theme";
 import { dakshinMeta, dakshinTheme } from "../sections/dakshin/theme";
+import { vrindavanMeta, vrindavanTheme } from "../sections/vrindavan/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -23,6 +24,7 @@ const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig 
  * The database can hold newer versions edited in the admin; these are the defaults.
  */
 export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
+  vrindavan: vrindavanTheme,
   dakshin: dakshinTheme,
   cathedral: cathedralTheme,
   bellissimo: bellissimoTheme,
@@ -190,6 +192,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 };
 
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
+  vrindavan: vrindavanMeta,
   dakshin: dakshinMeta,
   cathedral: cathedralMeta,
   bellissimo: bellissimoMeta,
