@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { namespaceMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/marketing/page-header";
 import { designKeys, InvitationMock } from "@/components/marketing/invitation-mock";
 import { Container, PhoneFrame, Section } from "@/components/marketing/ui";
@@ -26,8 +27,9 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
         <Container className="space-y-20 sm:space-y-28">
           {designKeys.map((key, i) => (
             <Reveal key={key}>
-              <article id={key} className="grid scroll-mt-24 items-center gap-10 md:grid-cols-[minmax(0,300px)_1fr] md:gap-16">
-                <PhoneFrame className={i % 2 ? "mx-auto w-[240px] md:order-2 md:w-full" : "mx-auto w-[240px] md:w-full"}>
+              <article id={key} className={cn("grid scroll-mt-24 items-center gap-10 md:gap-16", i % 2 ? "md:grid-cols-[1fr_280px]" : "md:grid-cols-[280px_1fr]")}>
+                {/* Same phone size for every design; odd rows only swap sides. */}
+                <PhoneFrame className={cn("mx-auto w-[240px] md:w-[280px]", i % 2 && "md:order-2")}>
                   <InvitationMock design={key} />
                 </PhoneFrame>
                 <div className={i % 2 ? "md:order-1" : undefined}>

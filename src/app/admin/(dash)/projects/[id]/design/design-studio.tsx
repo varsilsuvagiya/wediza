@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, useTransition } from "react";
+import { PhoneFrame } from "@/components/marketing/ui";
 import { useRouter } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { saveCustomization } from "@/features/templates/actions";
@@ -126,9 +127,9 @@ export function DesignStudio({
             </a>
           </span>
         </div>
-        <div className="mx-auto w-full max-w-[400px] overflow-hidden rounded-[2rem] border-[6px] border-[#1b1714] bg-white shadow-xl">
-          <iframe key={`${frameKey}-${lang}`} ref={frame} src={`/preview/project/${weddingId}?lang=${lang}`} title="Design preview" className="h-[760px] w-full" />
-        </div>
+        <PhoneFrame className="mx-auto w-full max-w-[400px]" screenClassName="bg-white">
+          <iframe key={`${frameKey}-${lang}`} ref={frame} src={`/preview/project/${weddingId}?lang=${lang}`} title="Design preview" className="h-full w-full" />
+        </PhoneFrame>
       </div>
     </div>
   );

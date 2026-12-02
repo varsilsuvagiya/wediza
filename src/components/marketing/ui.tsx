@@ -101,16 +101,31 @@ export function CheckList({ items, className }: { items: string[]; className?: s
 }
 
 /** Phone-shaped frame for invitation previews. */
-export function PhoneFrame({ children, className }: { children: ReactNode; className?: string }) {
+/**
+ * iPhone 18 Pro Max style device: 6.9" 1320×2868 screen (≈9:19.5), thin even bezels, titanium rim,
+ * Dynamic Island, action/volume buttons on the left, power and Camera Control on the right.
+ * All sizes are relative, so it scales with whatever width the caller gives it.
+ * The child fills the screen (any aspect ratio it sets is overridden).
+ */
+export function PhoneFrame({ children, className, screenClassName }: { children: ReactNode; className?: string; screenClassName?: string }) {
+  const button = "absolute w-[1.1%] rounded-[2px] bg-gradient-to-b from-[#4a4540] via-[#2a2623] to-[#4a4540]";
   return (
-    <div
-      className={cn(
-        "relative rounded-[2.2rem] bg-[#1b1714] p-[7px] shadow-[0_30px_60px_-25px_rgba(60,30,20,0.45),0_0_0_1px_rgba(0,0,0,0.04)]",
-        className,
-      )}
-    >
-      <div className="relative overflow-hidden rounded-[1.75rem]">{children}</div>
-      <div className="absolute top-[13px] left-1/2 h-[14px] w-[30%] -translate-x-1/2 rounded-full bg-[#1b1714]" aria-hidden />
+    <div className={cn("relative", className)}>
+      {/* Side buttons sit just outside the rim. */}
+      <span className={cn(button, "top-[15%] -left-[0.9%] h-[3.6%]")} aria-hidden />
+      <span className={cn(button, "top-[22%] -left-[0.9%] h-[6.5%]")} aria-hidden />
+      <span className={cn(button, "top-[30%] -left-[0.9%] h-[6.5%]")} aria-hidden />
+      <span className={cn(button, "top-[23%] -right-[0.9%] h-[10%]")} aria-hidden />
+      <span className={cn(button, "top-[58%] -right-[0.9%] h-[6%]")} aria-hidden />
+      {/* Titanium rim → black bezel → screen. */}
+      <div className="relative rounded-[15%/7%] bg-gradient-to-br from-[#5b5650] via-[#2b2724] to-[#5b5650] p-[1%] shadow-[0_30px_60px_-25px_rgba(60,30,20,0.45),0_0_0_1px_rgba(0,0,0,0.06)]">
+        <div className="rounded-[14.2%/6.6%] bg-black p-[3%]">
+          <div className={cn("relative aspect-[1320/2868] overflow-hidden rounded-[11.5%/5.3%] bg-black [&>*]:!aspect-auto [&>*]:h-full [&>*]:w-full", screenClassName)}>
+            {children}
+          </div>
+        </div>
+        <div className="absolute top-[2.6%] left-1/2 aspect-[126/37] w-[29%] -translate-x-1/2 rounded-full bg-black" aria-hidden />
+      </div>
     </div>
   );
 }

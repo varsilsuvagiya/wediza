@@ -49,7 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <p className="mt-5 text-sm text-muted-foreground">{t("hero.note")}</p>
             </div>
           </div>
-          <div className="relative mx-auto h-[480px] w-full max-w-[460px] sm:h-[560px]">
+          <div className="relative mx-auto h-[540px] w-full max-w-[460px] sm:h-[600px]">
             <PhoneFrame className="absolute top-12 left-0 w-[44%] -rotate-[7deg]">
               <InvitationMock design="kesariya" />
             </PhoneFrame>
@@ -168,7 +168,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </Link>
           </div>
           <Reveal>
-            <PhoneFrame className="mx-auto w-[260px] bg-black ring-1 ring-white/10">
+            <PhoneFrame className="mx-auto w-[260px]">
               <InvitationMock design="noor" />
             </PhoneFrame>
           </Reveal>
