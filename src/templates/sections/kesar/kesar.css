@@ -1,0 +1,585 @@
+/* Kesar — painted courtyard hero, cream and sage sections, rose script, illustrated couples on event scenes. */
+.wzks-root {
+  --wzks-cream: #f9f4ec;
+  --wzks-sage-soft: #dfead7;
+  --wzks-sage-deep: #4d6a3a;
+  --wzks-rose: #cc3352;
+  --wzks-rose-deep: #931f36;
+  --wzks-gold: #cb994d;
+  --wzks-gold-soft: #e6c799;
+  --wzks-ink: #3c2c20;
+  color: var(--wzks-ink);
+  font-family: var(--wf-cormorant), var(--w-font-body);
+}
+
+.wzks-serif {
+  font-family: var(--wf-cormorant), var(--w-font-body);
+}
+
+.wzks-cinzel {
+  font-family: var(--wf-cinzel), var(--w-font-display);
+}
+
+.wzks-script {
+  font-family: var(--wf-great-vibes), var(--w-font-script);
+  font-weight: 400;
+}
+
+.wzks-rose-deep {
+  color: var(--wzks-rose-deep);
+}
+
+.wzks-section {
+  padding: 5rem 1.5rem;
+}
+
+.wzks-cream {
+  background: var(--wzks-cream);
+}
+
+.wzks-sage {
+  background: var(--wzks-sage-soft);
+}
+
+.wzks-awaiting {
+  padding-block: 6rem;
+}
+
+.wzks-corner {
+  position: absolute;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* ───── Hero ───── */
+.wzks-hero-fade {
+  background: linear-gradient(to bottom, rgb(249 244 236 / 0.3), transparent 60%);
+}
+
+.wzks-hero-name {
+  color: var(--wzks-rose);
+  font-size: calc(4.5rem * var(--w-scale));
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .wzks-hero-name {
+    font-size: calc(6rem * var(--w-scale));
+  }
+}
+
+@media (min-width: 768px) {
+  .wzks-hero-name {
+    font-size: calc(8rem * var(--w-scale));
+  }
+}
+
+.wzks-parents {
+  color: rgb(60 44 32 / 0.8);
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .wzks-parents {
+    font-size: 1.125rem;
+  }
+}
+
+.wzks-with {
+  font-size: 1.875rem;
+  font-style: italic;
+}
+
+@media (min-width: 640px) {
+  .wzks-with {
+    font-size: 2.25rem;
+  }
+}
+
+/* ───── Headings, dividers ───── */
+.wzks-h2 {
+  color: var(--wzks-rose-deep);
+  font-size: calc(3rem * var(--w-scale));
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .wzks-h2 {
+    font-size: calc(3.75rem * var(--w-scale));
+  }
+}
+
+.wzks-kicker {
+  color: var(--wzks-sage-deep);
+  font-size: 0.75rem;
+}
+
+.wzks-kicker:lang(en) {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wzks-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.wzks-divider span {
+  width: 4rem;
+  height: 1px;
+  background: var(--wzks-gold-soft);
+}
+
+.wzks-divider i {
+  color: var(--wzks-gold);
+  font-size: 1.125rem;
+  font-style: normal;
+}
+
+.wzks-divider-sm {
+  gap: 0.5rem;
+}
+
+.wzks-divider-sm span {
+  width: 2rem;
+}
+
+.wzks-divider-sm i {
+  font-size: 1rem;
+}
+
+.wzks-lead {
+  color: rgb(60 44 32 / 0.8);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.625;
+}
+
+/* ───── Scratch card and countdown ───── */
+.wzks-scratch {
+  margin-bottom: 2.5rem;
+}
+
+.wzks-scratch > div {
+  max-width: 28rem;
+}
+
+.wzks-scratch .w-radius {
+  height: 8rem;
+  border: 2px solid var(--wzks-gold-soft);
+  border-radius: 1rem;
+  background: var(--wzks-cream);
+  box-shadow: 0 20px 60px -20px rgb(68 89 48 / 0.25);
+  aspect-ratio: auto !important;
+}
+
+.wzks-save {
+  color: var(--wzks-sage-deep);
+  font-size: 1rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.wzks-reveal {
+  color: var(--wzks-rose-deep);
+  font-size: 2.25rem;
+}
+
+.wzks-clock {
+  max-width: 26rem;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.7s,
+    transform 0.7s,
+    max-height 0.7s;
+  visibility: hidden;
+}
+
+.wzks-clock-on {
+  max-height: 12rem;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.wzks-clock [role="timer"] > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+  border-color: var(--wzks-gold-soft);
+  border-radius: 1rem;
+  background: var(--wzks-cream);
+  box-shadow: 0 8px 30px -10px rgb(60 44 32 / 0.15);
+  aspect-ratio: 1;
+}
+
+.wzks-clock [role="timer"] > div > p:first-child {
+  color: var(--wzks-rose-deep);
+  font-family: var(--wf-cinzel), var(--w-font-display);
+  font-size: 1.5rem;
+}
+
+.w-site .wzks-clock [role="timer"] .w-label {
+  color: var(--wzks-sage-deep);
+}
+
+/* ───── Event scenes ───── */
+.wzks-event {
+  border: 1px solid var(--wzks-gold-soft);
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px -10px rgb(60 44 32 / 0.15);
+  transition:
+    transform 0.5s,
+    box-shadow 0.5s;
+}
+
+.wzks-event:hover {
+  box-shadow: 0 20px 60px -20px rgb(68 89 48 / 0.25);
+  transform: translateY(-0.25rem);
+}
+
+.wzks-event-title {
+  color: #f8fafc;
+  font-size: 3rem;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.wzks-event-tag {
+  color: #f1f5f9;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.wzks-event .wzks-divider span {
+  background: rgb(230 199 153 / 0.6);
+}
+
+.wzks-event-label {
+  color: var(--wzks-gold-soft);
+  font-size: 0.875rem;
+}
+
+.wzks-event-value {
+  margin-top: 0.25rem;
+  color: var(--wzks-cream);
+  font-size: 1.25rem;
+}
+
+.wzks-event-venue {
+  font-size: 1.125rem;
+}
+
+/* ───── Families, venue ───── */
+.wzks-family-card {
+  padding: 2rem;
+  border: 1px solid var(--wzks-gold-soft);
+  border-radius: 1rem;
+  background: rgb(249 244 236 / 0.8);
+  box-shadow: 0 8px 30px -10px rgb(60 44 32 / 0.15);
+}
+
+.wzks-member {
+  margin: 0.25rem 0;
+  color: var(--wzks-ink);
+  font-size: 1.25rem;
+}
+
+.wzks-address {
+  color: rgb(60 44 32 / 0.8);
+  font-size: 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .wzks-address {
+    font-size: 1.25rem;
+  }
+}
+
+.wzks-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d0a466, #a57a3b);
+  box-shadow: 0 10px 40px -10px rgb(178 125 52 / 0.4);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.wzks-gold-btn:hover {
+  opacity: 0.9;
+}
+
+.wzks-root a:focus-visible,
+.wzks-root button:focus-visible {
+  outline: 2px solid var(--wzks-rose-deep);
+  outline-offset: 4px;
+}
+
+/* ───── Footer ───── */
+.wzks-footer {
+  background: var(--wzks-ink);
+  color: var(--wzks-cream);
+}
+
+.wzks-footer-kicker {
+  color: var(--wzks-gold-soft);
+  font-size: 0.75rem;
+}
+
+.wzks-footer-kicker:lang(en) {
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.wzks-footer-names {
+  font-size: calc(3rem * var(--w-scale));
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  .wzks-footer-names {
+    font-size: calc(3.75rem * var(--w-scale));
+  }
+}
+
+.wzks-footer-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.wzks-footer-rule span {
+  width: 3rem;
+  height: 1px;
+  background: rgb(230 199 153 / 0.4);
+}
+
+.wzks-footer-rule i {
+  font-size: 1.5rem;
+  font-style: normal;
+}
+
+.wzks-footer-date {
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
+.wzks-footer-tag {
+  color: rgb(249 244 236 / 0.7);
+  font-size: 0.75rem;
+}
+
+.wzks-footer-tag:lang(en) {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wzks-footer-made {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* ───── Opening, seal, falling petals ───── */
+.wzks-gate {
+  background: linear-gradient(135deg, #c9dbbd, #aabf9b);
+}
+
+.wzks-envelope {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.5s;
+  perspective: 1000px;
+  animation: wzks-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.w-site .wzks-envelope:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.7);
+  outline-offset: -1rem;
+}
+
+.wzks-envelope:hover {
+  transform: scale(1.05);
+}
+
+.wzks-seal {
+  top: 49.5%;
+  left: 49.8%;
+  width: 10.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.wzks-mono {
+  position: relative;
+  display: inline-flex;
+  border-radius: 50%;
+  container-type: inline-size;
+}
+
+.wzks-mono-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5f5c40;
+  font-family: var(--wf-great-vibes), var(--w-font-script);
+  font-size: 60cqw;
+  line-height: 1;
+}
+
+.wzks-mono-mark > span:first-child {
+  transform: translate(0.1em, -0.08em);
+}
+
+.wzks-mono-mark > span:last-child {
+  margin-left: -0.06em;
+  transform: translateY(0.12em);
+}
+
+.wzks-gate-text {
+  animation: wzks-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  transition: opacity 0.4s;
+}
+
+.wzks-gate-title {
+  color: #5d7a45;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.wzks-gate-hint {
+  color: #4a5e3a;
+  font-family: var(--wf-cormorant), var(--w-font-body);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+.wzks-gate-opening .wzks-envelope {
+  animation: wzks-open 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wzks-gate-opening .wzks-gate-text {
+  opacity: 0;
+}
+
+.wzks-drift {
+  position: absolute;
+  animation: wzks-drift 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.wzks-fall span {
+  position: absolute;
+  top: -10vh;
+  filter: drop-shadow(0 2px 4px rgb(60 44 32 / 0.1));
+  animation: wzks-fall linear infinite;
+}
+
+.wzks-up {
+  animation: wzks-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wzks-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10vh) rotate(0deg);
+  }
+
+  10%,
+  90% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(40px, 110vh) rotate(360deg);
+  }
+}
+
+@keyframes wzks-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(6px, -10px) rotate(8deg);
+  }
+}
+
+@keyframes wzks-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wzks-open {
+  to {
+    opacity: 0;
+    transform: translateY(-30vh) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wzks-fall,
+  .wzks-drift {
+    display: none;
+  }
+
+  .wzks-envelope,
+  .wzks-gate-text,
+  .wzks-up {
+    animation: none;
+  }
+
+  .wzks-gate-opening .wzks-envelope {
+    animation: none;
+    opacity: 0;
+  }
+
+  .wzks-clock,
+  .wzks-event {
+    transition: none;
+  }
+}
+
+.wzks-mock {
+  background: #f9f4ec;
+}
+
+.wzks-mock-name {
+  color: #cc3352;
+  font-family: var(--wf-great-vibes), cursive;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.wzks-mock-with {
+  color: #931f36;
+  font-family: var(--wf-great-vibes), cursive;
+  font-size: 0.8rem;
+}

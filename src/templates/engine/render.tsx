@@ -32,6 +32,7 @@ import { bellissimoSections } from "../sections/bellissimo/registry";
 import { cathedralSections } from "../sections/cathedral/registry";
 import { dakshinSections } from "../sections/dakshin/registry";
 import { vrindavanSections } from "../sections/vrindavan/registry";
+import { kesarSections } from "../sections/kesar/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -96,6 +97,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   cathedral: { sections: cathedralSections, fallback: "shwet" },
   dakshin: { sections: dakshinSections, fallback: "gulbahar" },
   vrindavan: { sections: vrindavanSections, fallback: "gulbahar" },
+  kesar: { sections: kesarSections, fallback: "gulbahar" },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
   emerald: { sections: emeraldRegistry, fallback: "shwet" },

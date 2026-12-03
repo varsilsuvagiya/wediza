@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('kesar', 'Kesar', 'Kesar: painted courtyard with a Ganesh blessing, sage envelope sealed in ivory wax, rose script names and an illustrated couple for every celebration.', 549900, 'draft', 11),
   ('vrindavan', 'Vrindavan', 'Vrindavan: Pichwai paintings on cream paper, red peacock envelope sealed in ivory wax, marigolds and painted event cards.', 549900, 'draft', 10),
   ('dakshin', 'Dakshin', 'Dakshin: South Indian heritage, maroon envelope opening sealed in ivory wax, watercolour florals, temple bells, Sanskrit blessing and illustrated event cards.', 549900, 'draft', 9),
   ('cathedral', 'Cathedral', 'Cathedral: black and white editorial, black envelope opening sealed in gold, monochrome photography, script names, polaroid gallery and a hushed countdown.', 549900, 'draft', 8),
@@ -79,6 +80,7 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('andaaz', 'traditional'), ('andaaz', 'wedding'),
   ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
+  ('kesar', 'traditional'), ('kesar', 'floral'), ('kesar', 'hindu'), ('kesar', 'wedding'),
   ('vrindavan', 'traditional'), ('vrindavan', 'gujarati'), ('vrindavan', 'hindu'), ('vrindavan', 'wedding'),
   ('dakshin', 'traditional'), ('dakshin', 'floral'), ('dakshin', 'hindu'), ('dakshin', 'wedding'),
   ('cathedral', 'minimal'), ('cathedral', 'luxury'), ('cathedral', 'cinematic'), ('cathedral', 'wedding'),

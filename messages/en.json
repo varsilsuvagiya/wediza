@@ -66,7 +66,7 @@
     },
     "featured": {
       "eyebrow": "Designs",
-      "title": "26 starting points. Then we make it yours.",
+      "title": "27 starting points. Then we make it yours.",
       "lede": "Each design has its own layouts, type and motion. We can combine them — the hero of one, the colours of another — to suit your wedding."
     },
     "website": {
@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "kesar": {
+        "name": "Kesar",
+        "style": "Illustrated celebrations",
+        "tagline": "A painted courtyard under a Ganesh blessing, rose script names, and an illustrated couple for every celebration, from sangeet to varmala, opened from a sage envelope sealed in ivory wax.",
+        "suits": "Marathi, Gujarati and modern traditional weddings"
+      },
       "vrindavan": {
         "name": "Vrindavan",
         "style": "Pichwai heritage",

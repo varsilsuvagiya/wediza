@@ -18,6 +18,7 @@
 @import "../templates/sections/cathedral/cathedral.css";
 @import "../templates/sections/dakshin/dakshin.css";
 @import "../templates/sections/vrindavan/vrindavan.css";
+@import "../templates/sections/kesar/kesar.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

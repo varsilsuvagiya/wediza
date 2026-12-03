@@ -15,6 +15,7 @@ export function ScratchCard({
   foilImage,
   ink = "rgba(120,50,50,0.55)",
   showMonogram = true,
+  onReveal,
 }: {
   children: React.ReactNode;
   label: string;
@@ -26,6 +27,8 @@ export function ScratchCard({
   /** Colour of the monogram and label drawn on the foil. */
   ink?: string;
   showMonogram?: boolean;
+  /** Called once when the foil is cleared (scratched or the reveal button). */
+  onReveal?: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [revealed, setRevealed] = useState(false);
@@ -112,7 +115,10 @@ export function ScratchCard({
     const data = ctx.getImageData(0, 0, c.width, c.height).data;
     let clear = 0;
     for (let i = 3; i < data.length; i += 4 * 32) if (data[i] === 0) clear++;
-    if (clear / (data.length / (4 * 32)) > 0.45) setRevealed(true);
+    if (clear / (data.length / (4 * 32)) > 0.45) {
+      setRevealed(true);
+      onReveal?.();
+    }
   };
 
   return (
@@ -154,7 +160,10 @@ export function ScratchCard({
         {!revealed && (
           <button
             type="button"
-            onClick={() => setRevealed(true)}
+            onClick={() => {
+              setRevealed(true);
+              onReveal?.();
+            }}
             className="w-accent-text underline underline-offset-2"
           >
             ✦<span className="sr-only">{label}</span>
