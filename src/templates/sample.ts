@@ -592,3 +592,58 @@ export const sampleSheeshmahal: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2027-01-10" },
 };
+
+export const sampleSafedrann: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Krupa", gu: "કૃપા", hi: "कृपा" },
+    parents: { en: "Mr. Hasmukh & Mrs. Nayna Thakkar" },
+    photo: "/templates/safedrann/couple/bride.webp",
+    bio: { en: "A textile designer from Bhuj who grew up between her grandmother's mirror-work and the white salt." },
+  },
+  groom: {
+    name: { en: "Devang", gu: "દેવાંગ", hi: "देवांग" },
+    parents: { en: "Mr. Mahesh & Mrs. Bhavna Joshi" },
+    photo: "/templates/safedrann/couple/groom.webp",
+    bio: { en: "An architect from Ahmedabad who came to photograph bhungas and never wanted to leave." },
+  },
+  brideFirst: true,
+  date: "2027-01-22",
+  city: { en: "Dhordo, Kutch, Gujarat", gu: "ધોરડો, કચ્છ, ગુજરાત", hi: "धोरडो, कच्छ, गुजरात" },
+  heroImage: null,
+  story: {
+    en: "He came to Kutch to photograph its round mud houses; she was the one who showed him which bhunga had the most beautiful mirror-work — her grandmother's. He stayed for one more full moon, then another. Three Rann Utsavs later, he asked her on the white salt, at midnight, with her grandmother watching from the doorway.",
+  },
+  storyPhoto: null,
+  storyMilestones: [
+    { label: { en: "2023" }, title: { en: "The bhunga" }, text: { en: "A camera, a wrong turn and a grandmother's mirror-work house." }, photos: [] },
+    { label: { en: "2024" }, title: { en: "Every full moon" }, text: { en: "He came back each month to see the salt glow — and her." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The question" }, text: { en: "At midnight on the White Rann, with a ring and a camel for a witness." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "custom", name: { en: "Mandap Muhurat", gu: "મંડપ મુહૂર્ત", hi: "मंडप मुहूर्त" }, short: { en: "Mandap Muhurat", gu: "મંડપ મુહૂર્ત", hi: "मंडप मुहूर्त" }, startsAt: "2027-01-20T09:00:00+05:30", endsAt: "2027-01-20T11:00:00+05:30", venue: "The Bhunga Courtyard", address: "Dhordo, Kutch", mapsUrl: null, dressCode: "Traditional", description: { en: "Ganesh sthapana and the first pole of the mandap." } },
+    { id: "e2", kind: "haldi", name: { en: "Pithi", gu: "પીઠી", hi: "पीठी" }, short: { en: "Pithi", gu: "પીઠી", hi: "पीठी" }, startsAt: "2027-01-20T11:30:00+05:30", endsAt: "2027-01-20T14:00:00+05:30", venue: "The Bhunga Courtyard", address: "Dhordo, Kutch", mapsUrl: null, dressCode: "Yellow & white", description: { en: "Turmeric, laughter and old wedding songs." } },
+    { id: "e3", kind: "mehndi", name: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, short: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-01-20T16:00:00+05:30", endsAt: "2027-01-20T20:00:00+05:30", venue: "The Mirror Tent", address: "Dhordo, Kutch", mapsUrl: null, dressCode: "Bandhani & mirror-work", description: { en: "Henna, chai and Kutchi folk music." } },
+    { id: "e4", kind: "garba", name: { en: "Garba Raas", gu: "ગરબા રાસ", hi: "गरबा रास" }, short: { en: "Garba Raas", gu: "ગરબા રાસ", hi: "गरबा रास" }, startsAt: "2027-01-21T20:00:00+05:30", endsAt: "2027-01-21T23:59:00+05:30", venue: "On the White Rann", address: "Dhordo, Kutch", mapsUrl: null, dressCode: "Chaniya choli & kediyu", description: { en: "Garba and dandiya on the salt, under a nearly full moon." } },
+    { id: "e5", kind: "ceremony", name: { en: "Hast Melap", gu: "હસ્તમેળાપ", hi: "हस्त मेलाप" }, short: { en: "Hast Melap", gu: "હસ્તમેળાપ", hi: "हस्त मेलाप" }, startsAt: "2027-01-22T19:00:00+05:30", endsAt: "2027-01-22T23:59:00+05:30", venue: "The Full Moon Mandap, White Rann", address: "Dhordo, Kutch", mapsUrl: null, dressCode: "Traditional", description: { en: "Jaan at 7, hast melap at 8, dinner under the full moon." } },
+    { id: "e6", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, short: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-01-23T20:00:00+05:30", endsAt: "2027-01-23T23:59:00+05:30", venue: "The Lantern Village", address: "Dhordo, Kutch", mapsUrl: null, dressCode: "Formal", description: { en: "Dinner, folk music and a sky full of lanterns." } },
+  ],
+  venue: { name: "The White Rann", address: "Dhordo, Kutch", mapsUrl: null },
+  families: [
+    { title: { en: "The Thakkars" }, members: ["Mr. Hasmukh & Mrs. Nayna Thakkar", "Bhuj, Kutch"] },
+    { title: { en: "The Joshis" }, members: ["Mr. Mahesh & Mrs. Bhavna Joshi", "Ahmedabad"] },
+  ],
+  blessedBy: { en: "“Two families, one full moon — may it shine on them forever.”" },
+  gallery: [
+    { url: "/templates/safedrann/couple/1.webp", alt: "Just us" },
+    { url: "/templates/safedrann/couple/2.webp", alt: "The garden" },
+    { url: "/templates/safedrann/couple/3.webp", alt: "Closer" },
+    { url: "/templates/safedrann/couple/4.webp", alt: "Hand in hand" },
+    { url: "/templates/safedrann/couple/5.webp", alt: "Forever" },
+  ],
+  travel: [],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-01-05" },
+};

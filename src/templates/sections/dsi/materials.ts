@@ -145,6 +145,49 @@ export const materials: Record<string, Material> = {
       c.globalAlpha = 1;
     },
   },
+  /** The white salt crust of the Rann brushed away with a hand; the bits that fly off are little salt crystals. */
+  salt: {
+    dust: ["#FFFFFF", "#F4F7FB", "#E3EBF4", "#D3DFEC", "#FFF8EE"],
+    brush: 54,
+    bit(c, b) {
+      c.save();
+      c.translate(b.x, b.y);
+      b.rot = (b.rot ?? Math.random() * 6.283) + 0.06;
+      c.rotate(b.rot);
+      c.beginPath();
+      c.moveTo(0, -b.r * 1.6);
+      c.lineTo(b.r * 1.1, 0);
+      c.lineTo(0, b.r * 1.6);
+      c.lineTo(-b.r * 1.1, 0);
+      c.closePath();
+      c.fill();
+      c.restore();
+    },
+    paint(c, w, h, img) {
+      if (paintCover(c, w, h, img)) return;
+      c.fillStyle = "#EEF2F7";
+      c.fillRect(0, 0, w, h); // white salt crust with hexagon ridges
+      c.strokeStyle = "rgba(255,255,255,.95)";
+      c.lineWidth = 5;
+      const s = 42;
+      for (let y = -s; y < h + s; y += s * 1.5) {
+        for (let x = -s; x < w + s; x += s * 1.73) {
+          const ox = Math.round(y / (s * 1.5)) % 2 ? s * 0.86 : 0;
+          c.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = k * 1.047 + 0.52;
+            c.lineTo(x + ox + Math.cos(a) * s, y + Math.sin(a) * s);
+          }
+          c.closePath();
+          c.stroke();
+        }
+      }
+      c.globalAlpha = 0.5;
+      c.fillStyle = "#fff";
+      for (let j = 0; j < 600; j++) c.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+      c.globalAlpha = 1;
+    },
+  },
   /** Rose petals heaped on a marble slab, brushed away with a hand; the bits that fly off are little petals. */
   petals: {
     dust: ["#B5122E", "#D7263D", "#F4A6B8", "#F8C9D4", "#2F6B3F"],

@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "safedrann": {
+        "name": "Safed Rann · White Desert of Kutch",
+        "style": "A full-moon wedding on the white salt",
+        "tagline": "A full-moon Gujarati wedding on the White Rann of Kutch: drag the moon into the sky and tap the bhunga's door to step inside, the date hides under white salt, a decorated camel walks in and kneels, events glow in lamp-lit niches and every reply is signed, slipped into a potli and carried across the Rann by camel.",
+        "suits": "Gujarati, Kutchi and destination weddings under the moon"
+      },
       "sheeshmahal": {
         "name": "Sheesh Mahal · Palace of Mirrors",
         "style": "A palace of mirrors, lit by one candle",

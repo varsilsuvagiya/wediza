@@ -29,6 +29,7 @@
 @import "../templates/sections/ayodhya/ayodhya.css";
 @import "../templates/sections/velvetbox/velvetbox.css";
 @import "../templates/sections/sheeshmahal/sheeshmahal.css";
+@import "../templates/sections/safedrann/safedrann.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

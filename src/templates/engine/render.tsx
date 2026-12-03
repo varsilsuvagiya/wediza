@@ -42,6 +42,7 @@ import { jannatbagSections } from "../sections/jannatbagh/registry";
 import { ayodhyaSections } from "../sections/ayodhya/registry";
 import { velvetboxSections } from "../sections/velvetbox/registry";
 import { sheeshmahalSections } from "../sections/sheeshmahal/registry";
+import { safedrannSections } from "../sections/safedrann/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -114,6 +115,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   ayodhya: { sections: ayodhyaSections, fallback: "shwet", family: "culture", ownChrome: true },
   velvetbox: { sections: velvetboxSections, fallback: "shwet", family: "culture", ownChrome: true },
   sheeshmahal: { sections: sheeshmahalSections, fallback: "shwet", family: "culture", ownChrome: true },
+  safedrann: { sections: safedrannSections, fallback: "shwet", family: "culture", ownChrome: true },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },

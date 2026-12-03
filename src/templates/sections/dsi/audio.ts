@@ -98,6 +98,22 @@ function flute(freq: number, when: number, dur: number, vol = 0.05) {
   [o, o2, lfo].forEach((x) => { x.start(when); x.stop(when + dur + 0.05); });
 }
 
+/** A morchang (jaw harp): a buzzing twang whose overtones sweep up and down. */
+function morchang(freq: number, when: number, dur: number, vol: number) {
+  if (!ctx || !master) return;
+  const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.type = "sawtooth"; o.frequency.value = freq;
+  f.type = "bandpass"; f.Q.value = 9;
+  f.frequency.setValueAtTime(freq * 3, when);
+  f.frequency.linearRampToValueAtTime(freq * 9, when + dur * 0.45);
+  f.frequency.linearRampToValueAtTime(freq * 4, when + dur);
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(vol, when + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+  o.connect(f); f.connect(g); g.connect(master);
+  o.start(when); o.stop(when + dur + 0.05);
+}
+
 /** A temple bell: one strike and a long ring of inharmonic partials. `v` scales the loudness. */
 function bell(when: number, v: number) {
   if (!ctx || !master) return;
@@ -201,6 +217,19 @@ export const presets: Record<string, Preset> = {
       [[587.33, 0], [659.25, 0.4], [739.99, 0.8], [880, 1.2], [987.77, 1.8], [880, 2.2], [739.99, 2.6], [830.61, 3.2], [739.99, 3.6], [659.25, 4.1], [587.33, 4.6], [493.88, 5.2]].forEach(([f, at]) => santoor(f, t + at, 0.034));
       note(146.83, t, 6.4, "sine", 0.018);
       note(220, t + 3.2, 3.2, "sine", 0.01);
+    },
+  },
+  /** Safed Rann: Kutch's jodiya pava, one flute holds the drone while the other sings, with a morchang twang, a soft dhol and camel bells. */
+  kutch: {
+    every: 6400,
+    play: (t) => {
+      flute(293.66, t, 6.4, 0.016);
+      [[587.33, 0, 0.5], [659.25, 0.5, 0.5], [739.99, 1, 0.9], [659.25, 1.9, 0.4], [587.33, 2.3, 0.5], [659.25, 2.8, 0.4], [739.99, 3.2, 0.4], [880, 3.6, 0.9], [739.99, 4.5, 0.4], [659.25, 4.9, 0.5], [587.33, 5.4, 0.9]].forEach(([f, at, len]) => flute(f, t + at, len + 0.2, 0.04));
+      [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.6].forEach((b, i) => {
+        morchang(146.83, t + b, 0.36, i % 2 ? 0.018 : 0.026);
+        hit(t + b, i % 4 === 0 ? 70 : 150, 0.22, i % 4 === 0 ? 0.3 : 0.12);
+      });
+      [1.2, 4.4].forEach((b) => [1568, 2093, 2349].forEach((f, k) => note(f, t + b + k * 0.07, 0.9, "sine", 0.008)));
     },
   },
   /** Sheesh Mahal: a slow sitar phrase over a low drone, in a palace of mirrors. */
