@@ -79,6 +79,58 @@ export const materials: Record<string, Material> = {
       }
     },
   },
+  /** Rose petals heaped on a marble slab, brushed away with a hand; the bits that fly off are little petals. */
+  petals: {
+    dust: ["#B5122E", "#D7263D", "#F4A6B8", "#F8C9D4", "#2F6B3F"],
+    brush: 54,
+    bit(c, b) {
+      c.save();
+      c.translate(b.x, b.y);
+      b.rot = b.rot ?? Math.random() * 6.283;
+      c.rotate(b.rot);
+      b.rot += 0.08;
+      c.beginPath();
+      c.ellipse(0, 0, b.r * 2.4, b.r * 1.3, 0, 0, 6.283);
+      c.fill();
+      c.restore();
+    },
+    paint(c, w, h, img) {
+      if (img && img.naturalWidth) {
+        const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+        c.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+        return;
+      }
+      c.fillStyle = "#F3ECE4"; // the marble slab underneath
+      c.fillRect(0, 0, w, h);
+      const cols = ["#B5122E", "#C81E3A", "#D7263D", "#E35D78", "#F4A6B8", "#F8C9D4"];
+      for (let i = 0; i < 420; i++) { // a thick heap of rose petals
+        const x = Math.random() * w, y = Math.random() * h, r = 9 + Math.random() * 13;
+        c.save();
+        c.translate(x, y);
+        c.rotate(Math.random() * 6.283);
+        const g = c.createRadialGradient(-r * 0.3, -r * 0.2, 1, 0, 0, r * 1.4);
+        g.addColorStop(0, cols[(Math.random() * cols.length) | 0]);
+        g.addColorStop(1, i % 5 ? "#8E0E24" : "#E9A0B2");
+        c.fillStyle = g;
+        c.beginPath();
+        c.ellipse(0, 0, r * 1.2, r * 0.8, 0, 0, 6.283);
+        c.fill();
+        c.restore();
+      }
+      c.globalAlpha = 0.9; // a few leaves
+      c.fillStyle = "#2F6B3F";
+      for (let j = 0; j < 14; j++) {
+        c.save();
+        c.translate(Math.random() * w, Math.random() * h);
+        c.rotate(Math.random() * 6.283);
+        c.beginPath();
+        c.ellipse(0, 0, 12, 5, 0, 0, 6.283);
+        c.fill();
+        c.restore();
+      }
+      c.globalAlpha = 1;
+    },
+  },
   /** Rangoli powder swept aside with a hand: concentric rings of coloured dots round a glowing diya. */
   rangoli: {
     dust: ["#F4C03A", "#E2453B", "#F2A33C", "#6FBF73", "#F7E7A6"],

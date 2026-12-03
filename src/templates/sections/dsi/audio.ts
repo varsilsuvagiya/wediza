@@ -56,6 +56,28 @@ function hit(when: number, freq: number, decay: number, vol: number) {
   o.stop(when + decay + 0.05);
 }
 
+/** A santoor: each note struck twice by light hammers, a bright ring that fades fast. */
+function santoor(freq: number, when: number, vol = 0.04) {
+  if (!ctx || !master) return;
+  [0, 0.07].forEach((d, k) => {
+    ([[1, 1], [2.01, 0.32], [3.02, 0.12]] as const).forEach(([mult, level]) => {
+      const o = ctx!.createOscillator();
+      const g = ctx!.createGain();
+      o.type = mult === 1 ? "triangle" : "sine";
+      o.frequency.value = freq * mult * (k ? 1.003 : 1);
+      const v = vol * level * (k ? 0.55 : 1);
+      const t = when + d;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3 / mult + 0.2);
+      o.connect(g);
+      g.connect(master!);
+      o.start(t);
+      o.stop(t + 1.6);
+    });
+  });
+}
+
 let crackleBuf: AudioBuffer | null = null;
 
 /** The hiss and pops of an old shellac record. */
@@ -128,6 +150,15 @@ export const presets: Record<string, Preset> = {
       });
     },
   },
+  /** Jannat Bagh: a santoor melody over a soft drone, like water running through a garden. */
+  santoor: {
+    every: 6400,
+    play: (t) => {
+      [[587.33, 0], [659.25, 0.4], [739.99, 0.8], [880, 1.2], [987.77, 1.8], [880, 2.2], [739.99, 2.6], [830.61, 3.2], [739.99, 3.6], [659.25, 4.1], [587.33, 4.6], [493.88, 5.2]].forEach(([f, at]) => santoor(f, t + at, 0.034));
+      note(146.83, t, 6.4, "sine", 0.018);
+      note(220, t + 3.2, 3.2, "sine", 0.01);
+    },
+  },
   /** The Shaadi Times: a music box playing "Mary had a little lamb". */
   musicbox: {
     every: 4800,
@@ -162,8 +193,8 @@ export function stopTune() {
 }
 
 /** Short sound effects used by the openings and toasts. */
-/** `a` / `b` are only used by "morse": the pitch and the length of the tap. */
-export function sfx(kind: "click" | "chime" | "stamp" | "whoosh" | "needle" | "morse", a?: number, b?: number) {
+/** `a` / `b`: "morse" takes the pitch and the length of the tap, "drop" (a water drop) and "santoor" (one struck note) take the pitch. */
+export function sfx(kind: "click" | "chime" | "stamp" | "whoosh" | "needle" | "morse" | "drop" | "santoor", a?: number, b?: number) {
   if (!context() || !ctx) return;
   const t = ctx.currentTime + 0.01;
   if (kind === "click") note(1800, t, 0.05, "square", 0.02, 4000);
@@ -174,6 +205,22 @@ export function sfx(kind: "click" | "chime" | "stamp" | "whoosh" | "needle" | "m
     hit(t, 140, 0.18, 0.25);
   }
   if (kind === "morse") note(a || 760, t, b || 0.09, "sine", 0.05, 3000);
+  if (kind === "santoor") santoor(a || 587.33, t, 0.06);
+  if (kind === "drop" && master) {
+    const f = a || 1100;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f, t);
+    o.frequency.exponentialRampToValueAtTime(f * 0.4, t + 0.14);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.05, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(g);
+    g.connect(master);
+    o.start(t);
+    o.stop(t + 0.25);
+  }
   if (kind === "whoosh" && master) {
     const o = ctx.createOscillator();
     const g = ctx.createGain();

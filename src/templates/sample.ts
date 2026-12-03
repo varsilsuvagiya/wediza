@@ -379,3 +379,57 @@ export const sampleHaveli: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2027-02-15" },
 };
+
+export const sampleJannatBagh: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Inaaya", gu: "ઇનાયા", hi: "इनाया" },
+    parents: { en: "Mr. Javed & Mrs. Nazia Qureshi" },
+    photo: "/templates/jannatbagh/couple/bride.webp",
+    bio: { en: "A landscape architect who has never walked past a rose garden without stopping." },
+  },
+  groom: {
+    name: { en: "Rehan", gu: "રેહાન", hi: "रेहान" },
+    parents: { en: "Mr. Imtiaz & Mrs. Shabana Siddiqui" },
+    photo: "/templates/jannatbagh/couple/groom.webp",
+    bio: { en: "A poet at heart and an engineer by day, who writes her a couplet every morning." },
+  },
+  brideFirst: true,
+  date: "2027-02-20",
+  city: { en: "Agra, Uttar Pradesh", gu: "આગ્રા, ઉત્તર પ્રદેશ", hi: "आगरा, उत्तर प्रदेश" },
+  heroImage: null,
+  story: {
+    en: "She was sketching the fountains of an old Mughal garden for a project; he was reading poetry on the bench beside them. When the wind took her drawing, he caught it — and wrote a couplet on the back before handing it over. She still has that page.",
+  },
+  storyPhoto: "/templates/jannatbagh/couple/2.webp",
+  storyMilestones: [
+    { label: { en: "2022" }, title: { en: "The garden" }, text: { en: "A flying sketch, a caught page and a couplet she never expected." }, photos: [] },
+    { label: { en: "2024" }, title: { en: "A thousand lamps" }, text: { en: "A winter evening, the fountains lit, and a long walk that never ended." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The question" }, text: { en: "By the same fountain, with a rose in one hand and a ring in the other." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "mehndi", name: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, short: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-02-17T16:00:00+05:30", endsAt: "2027-02-17T20:00:00+05:30", venue: "The Rose Courtyard", address: "Agra", mapsUrl: null, dressCode: "Green & gold", description: { en: "Henna, dholak songs and rose sherbet." } },
+    { id: "e2", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, short: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, startsAt: "2027-02-18T19:30:00+05:30", endsAt: "2027-02-18T23:59:00+05:30", venue: "The Lantern Terrace", address: "Agra", mapsUrl: null, dressCode: "Jewel tones", description: { en: "Qawwali, dance and a night under the lanterns." } },
+    { id: "e3", kind: "ceremony", name: { en: "Nikah", gu: "નિકાહ", hi: "निकाह" }, short: { en: "Nikah", gu: "નિકાહ", hi: "निकाह" }, startsAt: "2027-02-20T19:00:00+05:30", endsAt: "2027-02-20T23:59:00+05:30", venue: "The Fountain Pavilion, Jannat Bagh", address: "Agra", mapsUrl: null, dressCode: "Traditional", description: { en: "Baraat at 7, nikah at 8, dinner by the fountains." } },
+    { id: "e4", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, short: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-02-21T20:00:00+05:30", endsAt: "2027-02-21T23:59:00+05:30", venue: "The Moonlit Lawn", address: "Agra", mapsUrl: null, dressCode: "Formal", description: { en: "Dinner, music and the garden lit with a thousand lamps." } },
+  ],
+  venue: { name: "Jannat Bagh", address: "Yamuna bank, Agra", mapsUrl: null },
+  families: [
+    { title: { en: "The Qureshis" }, members: ["Mr. Javed & Mrs. Nazia Qureshi", "Lucknow"] },
+    { title: { en: "The Siddiquis" }, members: ["Mr. Imtiaz & Mrs. Shabana Siddiqui", "Agra"] },
+  ],
+  blessedBy: { en: "“Two families, one garden — may it bloom forever.”" },
+  gallery: [
+    { url: "/templates/jannatbagh/couple/1.webp", alt: "Just us" },
+    { url: "/templates/jannatbagh/couple/3.webp", alt: "A little dance" },
+    { url: "/templates/jannatbagh/couple/6.webp", alt: "Side by side" },
+    { url: "/templates/jannatbagh/couple/5.webp", alt: "The twirl" },
+    { url: "/templates/jannatbagh/couple/2.webp", alt: "Forever" },
+    { url: "/templates/jannatbagh/couple/4.webp", alt: "Sunshine" },
+  ],
+  travel: [],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-01-31" },
+};

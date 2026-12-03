@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "jannatbagh": {
+        "name": "Jannat Bagh",
+        "style": "Mughal garden of fountains",
+        "tagline": "A white-marble Mughal garden of roses, cypress and running water: turn the brass fountain wheel and the channel fills and every rose opens, the date hides under rose petals, each celebration stands under its own marble arch and the closing lights the garden lantern by lantern.",
+        "suits": "Nikah, Hindu, Sikh and every garden-loving wedding"
+      },
       "haveli": {
         "name": "Haveli Gramophone",
         "style": "1940s royal haveli in sepia",
