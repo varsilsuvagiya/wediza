@@ -21,6 +21,8 @@
 @import "../templates/sections/kesar/kesar.css";
 @import "../templates/sections/dsi/dsi.css";
 @import "../templates/sections/palace/palace.css";
+@import "../templates/sections/dsi/culture/culture.css";
+@import "../templates/sections/garba/garba.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

@@ -1,6 +1,6 @@
 /**
- * Browser-generated music for the Dil Se Invite template ports (no audio files, starts only on a tap).
- * Ported from the original kit; presets are added here as templates need them.
+ * Browser-generated music and sound effects for the Dil Se Invite template ports (no audio files, starts only on a tap).
+ * Ported from the original kit; presets and effects are added here as templates need them.
  */
 
 type Preset = { every: number; play: (t: number) => void };
@@ -40,6 +40,22 @@ function note(freq: number, when: number, dur: number, type: OscillatorType = "s
   o.stop(when + dur + 0.05);
 }
 
+/** A drum hit: a sine that drops from 2.2x to 1x of `freq`. */
+function hit(when: number, freq: number, decay: number, vol: number) {
+  if (!ctx || !master) return;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(freq * 2.2, when);
+  o.frequency.exponentialRampToValueAtTime(freq, when + 0.08);
+  g.gain.setValueAtTime(vol, when);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + decay);
+  o.connect(g);
+  g.connect(master);
+  o.start(when);
+  o.stop(when + decay + 0.05);
+}
+
 export const presets: Record<string, Preset> = {
   drone: {
     every: 3600,
@@ -47,6 +63,18 @@ export const presets: Record<string, Preset> = {
       [110, 146.83, 146.83, 73.42].forEach((f, i) => {
         note(f, t + i * 0.9, 3.2, "sawtooth", 0.035, 900);
         note(f * 2, t + i * 0.9, 2.4, "sine", 0.02);
+      });
+    },
+  },
+  /** Garba: a dhol pattern with a square-wave tune. */
+  beat: {
+    every: 2400,
+    play: (t) => {
+      const s = 0.3;
+      [0, 3, 4, 6].forEach((b) => hit(t + b * s, 70, 0.35, 0.5));
+      [2, 5, 7].forEach((b) => hit(t + b * s, 320, 0.12, 0.18));
+      [392, 440, 523.25, 440, 392, 349.23, 392, 0].forEach((f, i) => {
+        if (f) note(f, t + i * s, s * 0.9, "square", 0.02, 1800);
       });
     },
   },
@@ -70,4 +98,13 @@ export function toggleTune(name: string): boolean | null {
 export function stopTune() {
   if (timer) clearInterval(timer);
   timer = null;
+}
+
+/** Short sound effects used by the openings and toasts. */
+export function sfx(kind: "click" | "chime" | "stamp") {
+  if (!context() || !ctx) return;
+  const t = ctx.currentTime + 0.01;
+  if (kind === "click") note(1800, t, 0.05, "square", 0.02, 4000);
+  if (kind === "chime") [1318.51, 1567.98, 2093].forEach((f, i) => note(f, t + i * 0.09, 1.2, "sine", 0.03));
+  if (kind === "stamp") hit(t, 90, 0.25, 0.6);
 }

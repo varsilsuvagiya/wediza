@@ -17,6 +17,7 @@ import { dakshinMeta, dakshinTheme } from "../sections/dakshin/theme";
 import { vrindavanMeta, vrindavanTheme } from "../sections/vrindavan/theme";
 import { kesarMeta, kesarTheme } from "../sections/kesar/theme";
 import { palaceMeta, palaceTheme } from "../sections/palace/theme";
+import { garbaMeta, garbaTheme } from "../sections/garba/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -26,6 +27,7 @@ const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig 
  * The database can hold newer versions edited in the admin; these are the defaults.
  */
 export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
+  garba: garbaTheme,
   palace: palaceTheme,
   vrindavan: vrindavanTheme,
   kesar: kesarTheme,
@@ -196,6 +198,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 };
 
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
+  garba: garbaMeta,
   palace: palaceMeta,
   vrindavan: vrindavanMeta,
   kesar: kesarMeta,

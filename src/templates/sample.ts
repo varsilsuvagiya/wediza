@@ -186,3 +186,54 @@ export const samplePalace: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2026-11-15" },
 };
+
+/**
+ * Content of the Garba Nights demo (Dhruv & Khushi, Ahmedabad), kept as its own sample so the public demo reads like the original design.
+ * Clearly fictional. The first family is the groom's side.
+ */
+export const sampleGarba: WeddingData = {
+  ...sampleWedding,
+  bride: { name: { en: "Khushi", gu: "ખુશી", hi: "ख़ुशी" } },
+  groom: { name: { en: "Dhruv", gu: "ધ્રુવ", hi: "ध्रुव" } },
+  date: "2027-11-28",
+  city: { en: "Ahmedabad, Gujarat", gu: "અમદાવાદ, ગુજરાત", hi: "अहमदाबाद, गुजरात" },
+  heroImage: null,
+  story: {
+    en: "Navratri 2023, Ahmedabad, the third night. She was two steps ahead in the circle; he spent the rest of the nine nights trying to catch up — and has been happily doing that ever since.",
+  },
+  storyMilestones: [
+    { label: { en: "2023" }, title: { en: "Night three" }, text: { en: "Same circle, opposite directions. Eventually, the same direction." }, photos: [] },
+    { label: { en: "2025" }, title: { en: "Sunday dhokla" }, text: { en: "Her mother's kitchen. He passed the test." }, photos: [] },
+    { label: { en: "2027" }, title: { en: "The yes" }, text: { en: "On the Riverfront, mid-garba season, with dandiya still in hand." }, photos: [] },
+  ],
+  circle: ["Meera masi", "Jignesh mama", "Ritu", "Parth", "Hetal ben", "Kunal", "Nisha", "Ba", "Dada", "Aarti", "Rohit", "Sneha"],
+  events: [
+    { id: "e1", kind: "ganesh", name: { en: "Ganesh Sthapana", gu: "ગણેશ સ્થાપના", hi: "गणेश स्थापना" }, short: { en: "Ganesh", gu: "ગણેશ", hi: "गणेश" }, startsAt: "2027-11-24T09:00:00+05:30", endsAt: "2027-11-24T12:00:00+05:30", venue: "Khushi's home", address: "Satellite, Ahmedabad", mapsUrl: null, dressCode: "Traditional", description: { en: "We begin, as always, with Bappa's blessings." } },
+    { id: "e2", kind: "mehndi", name: { en: "Mehndi & Pithi", gu: "મહેંદી અને પીઠી", hi: "मेहंदी और पीठी" }, short: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-11-25T11:00:00+05:30", endsAt: "2027-11-25T16:00:00+05:30", venue: "The Terrace", address: "Satellite, Ahmedabad", mapsUrl: null, dressCode: "Yellows & greens", description: { en: "Turmeric first, henna after, and undhiyu for everyone." } },
+    { id: "e3", kind: "garba", name: { en: "Garba Night", gu: "ગરબા નાઇટ", hi: "गरबा नाइट" }, short: { en: "Garba", gu: "ગરબા", hi: "गरबा" }, startsAt: "2027-11-26T20:00:00+05:30", endsAt: "2027-11-27T00:30:00+05:30", venue: "Riverfront Grounds", address: "Sabarmati, Ahmedabad", mapsUrl: null, dressCode: "Chaniya choli & kediyu", description: { en: "Three hours of raas, one live dhol, zero excuses." } },
+    { id: "e4", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્નવિધિ", hi: "लग्न विधि" }, short: { en: "Wedding", gu: "લગ્ન", hi: "विवाह" }, startsAt: "2027-11-28T19:30:00+05:30", endsAt: "2027-11-29T00:00:00+05:30", venue: "Shree Lawns", address: "S.G. Highway, Ahmedabad", mapsUrl: null, dressCode: "Traditional", description: { en: "Jaan at 7, mangal pheras under the mandap, dinner after." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, short: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-11-29T20:00:00+05:30", endsAt: "2027-11-30T00:00:00+05:30", venue: "The Grand Ballroom", address: "S.G. Highway, Ahmedabad", mapsUrl: null, dressCode: "Evening formal", description: { en: "Dinner, speeches and the last dance of the season." } },
+  ],
+  venue: { name: "Shree Lawns", address: "S.G. Highway, Ahmedabad", mapsUrl: null },
+  families: [
+    { title: { en: "The Shahs" }, members: ["Shri Bharat Shah & Smt. Falguni Shah", "with Ba, Smt. Kamla Shah"] },
+    { title: { en: "The Patels" }, members: ["Shri Nitin Patel & Smt. Bhavna Patel", "with Ba, Smt. Savita Patel"] },
+  ],
+  blessedBy: { en: "“Be parivaar, ek taal — two families, one rhythm.”" },
+  gallery: [
+    { url: "/templates/garba/arch-lights.webp", alt: "Garba night" },
+    { url: "/templates/garba/peacock-arch.webp", alt: "Pithi morning" },
+    { url: "/templates/garba/fountain-court.webp", alt: "The riverfront" },
+    { url: "/templates/garba/palace-garden.webp", alt: "Mehndi" },
+  ],
+  travel: [
+    { icon: "plane", title: { en: "By air" }, text: { en: "Sardar Vallabhbhai Patel International (AMD) — about 35 minutes to S.G. Highway." } },
+    { icon: "train", title: { en: "By train" }, text: { en: "Ahmedabad Junction (Kalupur) — about 30 minutes from the venue." } },
+    { icon: "hotel", title: { en: "Where to stay" }, text: { en: "Rooms held on S.G. Highway for outstation guests. Mention it in your RSVP." } },
+    { icon: "info", emoji: "👡", title: { en: "Good to know" }, text: { en: "Garba runs late and the ground is uneven — flat shoes will serve you better than heels." } },
+  ],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-11-05" },
+};

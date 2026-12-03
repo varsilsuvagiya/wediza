@@ -34,6 +34,7 @@ import { dakshinSections } from "../sections/dakshin/registry";
 import { vrindavanSections } from "../sections/vrindavan/registry";
 import { kesarSections } from "../sections/kesar/registry";
 import { palaceSections } from "../sections/palace/registry";
+import { garbaSections } from "../sections/garba/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -92,14 +93,15 @@ const emeraldRegistry: Partial<Record<SectionKey, ComponentType<SectionProps>>> 
 };
 
 /** Variants with their own components, and the base design their other sections fall back to. */
-const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<SectionKey, ComponentType<SectionProps>>>; fallback: BaseVariant }>> = {
+const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<SectionKey, ComponentType<SectionProps>>>; fallback: BaseVariant; /** Templates sharing a base stylesheet (data-family on the root). */ family?: string; /** The template draws its own dock, so the shared music/share buttons are not shown. */ ownChrome?: boolean }>> = {
   andaaz: { sections: andaazSections, fallback: "gulbahar" },
   bellissimo: { sections: bellissimoSections, fallback: "noor" },
   cathedral: { sections: cathedralSections, fallback: "shwet" },
   dakshin: { sections: dakshinSections, fallback: "gulbahar" },
   vrindavan: { sections: vrindavanSections, fallback: "gulbahar" },
   kesar: { sections: kesarSections, fallback: "gulbahar" },
-  palace: { sections: palaceSections, fallback: "shwet" },
+  palace: { sections: palaceSections, fallback: "shwet", ownChrome: true },
+  garba: { sections: garbaSections, fallback: "shwet", family: "culture", ownChrome: true },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
   emerald: { sections: emeraldRegistry, fallback: "shwet" },
@@ -153,7 +155,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark, demo 
     : safeUrl(data.music?.url);
 
   return (
-    <div lang={locale} className={cn("w-site relative min-h-dvh overflow-x-hidden", pattern)} style={siteStyle(config)} data-template={config.base} data-look={config.look} data-label-case={config.typography.labelCase} data-motion={config.motion.preset}>
+    <div lang={locale} className={cn("w-site relative min-h-dvh overflow-x-hidden", pattern)} style={siteStyle(config)} data-template={config.base} data-family={extraVariants[config.base as VariantKey]?.family} data-look={config.look} data-label-case={config.typography.labelCase} data-motion={config.motion.preset}>
       {config.background.frame === "border" && <div className="pointer-events-none fixed inset-3 z-10 border border-[var(--w-line)]" aria-hidden />}
       {config.background.frame === "double" && (
         <div className="pointer-events-none fixed inset-2.5 z-10 border-2 border-[var(--w-accent2)] outline outline-1 -outline-offset-[7px] outline-[var(--w-accent)] opacity-60" aria-hidden />
@@ -206,7 +208,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark, demo 
       )}
       {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
       {watermark && <Watermark text={watermark} />}
-      {config.base !== "palace" && <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />}
+      {!extraVariants[config.base as VariantKey]?.ownChrome && <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />}
     </div>
   );
 }

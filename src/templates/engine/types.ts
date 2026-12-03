@@ -12,11 +12,11 @@ import { z } from "zod";
 export const baseVariantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type BaseVariant = (typeof baseVariantKeys)[number];
 /** All variants. Newer ones (e.g. "toran") implement some sections and fall back to a base variant for the rest. */
-export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace"] as const;
+export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba"] as const;
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace"] as const;
+export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
 
 /** Looks of a template that has several (Royal Palace: four colour/photo/type treatments of the same layout). */
@@ -76,7 +76,7 @@ export type Background = z.infer<typeof backgroundSchema>;
 
 export const motionSchema = z.object({
   preset: z.enum(["none", "gentle", "royal", "cinematic", "petals", "weave"]),
-  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope", "palacedoors"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope", "palacedoors", "dandiya"]),
 });
 export type Motion = z.infer<typeof motionSchema>;
 
@@ -150,6 +150,8 @@ export type WeddingEventData = {
   tagline?: L10n;
   program?: { time: string; title: L10n }[];
   colors?: { name: string; hex: string }[];
+  /** Short name for reply forms and chips ("Garba" for "Garba Night"). Falls back to the name. */
+  short?: L10n;
 };
 
 export type WeddingData = {
@@ -174,8 +176,10 @@ export type WeddingData = {
   hashtag?: string | null;
   storyMilestones?: { label: L10n; title: L10n; text: L10n; photos: string[] }[];
   rituals?: { title: L10n; native: string | null; text: L10n }[];
-  travel?: { icon: TravelIcon; title: L10n; text: L10n }[];
+  travel?: { icon: TravelIcon; /** An emoji that replaces the icon, when a design wants one the icons do not cover. */ emoji?: string; title: L10n; text: L10n }[];
   closing?: L10n;
+  /** Names of guests shown dancing in a circle (Garba Nights). Falls back to the family members. */
+  circle?: string[];
   /** "With the blessings of …" line (deity, kuldevi). */
   blessedBy?: L10n;
   /** Grandparents who invite, e.g. "Late Chimanlal & Kokilaben Trivedi". */

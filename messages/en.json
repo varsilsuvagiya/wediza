@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "garba": {
+        "name": "Garba Nights",
+        "style": "Gujarati navratri colour",
+        "tagline": "A Gujarati wedding in nine nights of colour: strike the dandiya six times to open the invitation, a circle of guests dancing round the couple, magenta, plum and marigold, bandhani dots and chaniya-choli event cards.",
+        "suits": "Gujarati, Navratri-season and garba-loving weddings"
+      },
       "palace": {
         "name": "Royal Palace",
         "style": "Lake palace, four looks",
