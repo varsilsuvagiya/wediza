@@ -39,6 +39,7 @@ import { timesSections } from "../sections/times/registry";
 import { TimesCredit } from "../sections/times/credit";
 import { haveliSections } from "../sections/haveli/registry";
 import { jannatbagSections } from "../sections/jannatbagh/registry";
+import { ayodhyaSections } from "../sections/ayodhya/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -108,6 +109,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   garba: { sections: garbaSections, fallback: "shwet", family: "culture", ownChrome: true },
   haveli: { sections: haveliSections, fallback: "shwet", family: "culture", ownChrome: true },
   jannatbagh: { sections: jannatbagSections, fallback: "shwet", family: "culture", ownChrome: true },
+  ayodhya: { sections: ayodhyaSections, fallback: "shwet", family: "culture", ownChrome: true },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },

@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('ayodhya', 'Ayodhya · Siya Ram', 'Ayodhya · Siya Ram: a painted Ram Mandir in pink sandstone and saffron, an aarti-thali opening that swings the temple doors open on a golden sanctum, the date under kumkum, events under carved temple arches and a Deepotsav finale where Ayodhya lights up with diyas.', 549900, 'draft', 17),
   ('jannatbagh', 'Jannat Bagh', 'Jannat Bagh: a white-marble Mughal garden of roses, cypress and running water, a brass fountain-wheel opening that fills the channel and wakes the garden, the date under rose petals, events under marble arches and a night garden that lights up lantern by lantern.', 549900, 'draft', 16),
   ('haveli', 'Haveli Gramophone', 'Haveli Gramophone: a 1940s royal haveli in sepia, a drop-the-needle gramophone opening, the date under postage stamps, railway-ticket events, a film-reel gallery and replies sent as telegrams.', 549900, 'draft', 15),
   ('times', 'The Shaadi Times', 'The Shaadi Times: the invitation as the front page of a newspaper, a spinning EXTRA! EXTRA! opening, a live news ticker, events as classified ads, a word jumble and letters to the editor that stop the press.', 549900, 'draft', 14),
@@ -85,6 +86,7 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('andaaz', 'traditional'), ('andaaz', 'wedding'),
   ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
+  ('ayodhya', 'royal'), ('ayodhya', 'traditional'), ('ayodhya', 'hindu'), ('ayodhya', 'wedding'),
   ('jannatbagh', 'royal'), ('jannatbagh', 'floral'), ('jannatbagh', 'luxury'), ('jannatbagh', 'wedding'),
   ('haveli', 'royal'), ('haveli', 'luxury'), ('haveli', 'marwari'), ('haveli', 'wedding'),
   ('times', 'cinematic'), ('times', 'wedding'),

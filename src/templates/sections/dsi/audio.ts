@@ -78,6 +78,39 @@ function santoor(freq: number, when: number, vol = 0.04) {
   });
 }
 
+/** A bamboo flute note: a soft sine with a little vibrato that settles in, and a quiet octave above. */
+function flute(freq: number, when: number, dur: number, vol = 0.05) {
+  if (!ctx || !master) return;
+  const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator();
+  const depth = ctx.createGain(), g = ctx.createGain(), g2 = ctx.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  o2.type = "triangle"; o2.frequency.value = freq * 2;
+  g2.gain.value = 0.12;
+  lfo.frequency.value = 5.2;
+  depth.gain.setValueAtTime(0, when);
+  depth.gain.linearRampToValueAtTime(freq * 0.006, when + Math.min(0.5, dur / 2));
+  lfo.connect(depth); depth.connect(o.frequency); depth.connect(o2.frequency);
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(vol, when + Math.min(0.12, dur / 3));
+  g.gain.setValueAtTime(vol, when + dur * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+  [o, o2, lfo].forEach((x) => { x.start(when); x.stop(when + dur + 0.05); });
+}
+
+/** A temple bell: one strike and a long ring of inharmonic partials. `v` scales the loudness. */
+function bell(when: number, v: number) {
+  if (!ctx || !master) return;
+  ([[622, 1, 4.2], [1244, 0.5, 3.2], [1717, 0.43, 2.4], [3360, 0.17, 1.4], [311, 0.43, 4.6]] as const).forEach(([f, k, d]) => {
+    const o = ctx!.createOscillator(), g = ctx!.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(v * k, when + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + d);
+    o.connect(g); g.connect(master!); o.start(when); o.stop(when + d + 0.05);
+  });
+}
+
 let crackleBuf: AudioBuffer | null = null;
 
 /** The hiss and pops of an old shellac record. */
@@ -150,6 +183,17 @@ export const presets: Record<string, Preset> = {
       });
     },
   },
+  /** Ayodhya: a temple aarti, bells over a soft drone and a slow bamboo-flute melody. */
+  aarti: {
+    every: 8000,
+    play: (t) => {
+      bell(t, 0.05);
+      bell(t + 4, 0.035);
+      note(146.83, t, 8, "sine", 0.02);
+      note(220, t + 2, 6, "sine", 0.012);
+      [[523.25, 0.4, 1], [587.33, 1.3, 0.7], [659.25, 1.9, 1.1], [783.99, 3, 1.3], [659.25, 4.4, 0.7], [587.33, 5.1, 0.7], [523.25, 5.8, 1.8]].forEach(([f, at, len]) => flute(f, t + at, len + 0.2, 0.04));
+    },
+  },
   /** Jannat Bagh: a santoor melody over a soft drone, like water running through a garden. */
   santoor: {
     every: 6400,
@@ -193,8 +237,8 @@ export function stopTune() {
 }
 
 /** Short sound effects used by the openings and toasts. */
-/** `a` / `b`: "morse" takes the pitch and the length of the tap, "drop" (a water drop) and "santoor" (one struck note) take the pitch. */
-export function sfx(kind: "click" | "chime" | "stamp" | "whoosh" | "needle" | "morse" | "drop" | "santoor", a?: number, b?: number) {
+/** `a` / `b`: "morse" takes the pitch and the length of the tap, "drop" (a water drop) and "santoor" (one struck note) take the pitch; "bell" is one temple bell. */
+export function sfx(kind: "click" | "chime" | "stamp" | "whoosh" | "needle" | "morse" | "drop" | "santoor" | "bell", a?: number, b?: number) {
   if (!context() || !ctx) return;
   const t = ctx.currentTime + 0.01;
   if (kind === "click") note(1800, t, 0.05, "square", 0.02, 4000);
@@ -206,6 +250,7 @@ export function sfx(kind: "click" | "chime" | "stamp" | "whoosh" | "needle" | "m
   }
   if (kind === "morse") note(a || 760, t, b || 0.09, "sine", 0.05, 3000);
   if (kind === "santoor") santoor(a || 587.33, t, 0.06);
+  if (kind === "bell") bell(t, 0.07);
   if (kind === "drop" && master) {
     const f = a || 1100;
     const o = ctx.createOscillator();

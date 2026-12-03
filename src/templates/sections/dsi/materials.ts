@@ -10,6 +10,14 @@ export type Material = {
   bit?: (c: CanvasRenderingContext2D, b: { x: number; y: number; r: number; rot?: number }) => void;
 };
 
+/** Paints the template's own cover picture over the whole foil (like background-size: cover); false when it has not loaded. */
+function paintCover(c: CanvasRenderingContext2D, w: number, h: number, img?: HTMLImageElement | null): boolean {
+  if (!img || !img.naturalWidth) return false;
+  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+  c.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+  return true;
+}
+
 export const materials: Record<string, Material> = {
   /** Gold leaf scratched with a coin. */
   gold: {
@@ -54,11 +62,7 @@ export const materials: Record<string, Material> = {
       c.restore();
     },
     paint(c, w, h, img) {
-      if (img && img.naturalWidth) {
-        const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-        c.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
-        return;
-      }
+      if (paintCover(c, w, h, img)) return;
       const cols = ["#7A1F24", "#1F4A36", "#8C5A1E", "#2E3F6E", "#A8432F"], s = 46;
       c.fillStyle = "#EFE2C6";
       c.fillRect(0, 0, w, h); // a sheet of old stamps
@@ -79,6 +83,24 @@ export const materials: Record<string, Material> = {
       }
     },
   },
+  /** Red kumkum powder wiped away with a hand, swirled with a little chandan. */
+  kumkum: {
+    dust: ["#D7263D", "#B5172C", "#F2C14E", "#F7DC8F"],
+    brush: 50,
+    paint(c, w, h, img) {
+      if (paintCover(c, w, h, img)) return;
+      c.fillStyle = "#C81E33";
+      c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 80; i++) { // powdery red, with swirls of chandan
+        c.globalAlpha = 0.12 + Math.random() * 0.2;
+        c.fillStyle = Math.random() < 0.7 ? (Math.random() < 0.5 ? "#E23A4E" : "#9E1224") : "#F2C96B";
+        c.beginPath();
+        c.arc(Math.random() * w, Math.random() * h, 10 + Math.random() * 40, 0, 6.283);
+        c.fill();
+      }
+      c.globalAlpha = 1;
+    },
+  },
   /** Rose petals heaped on a marble slab, brushed away with a hand; the bits that fly off are little petals. */
   petals: {
     dust: ["#B5122E", "#D7263D", "#F4A6B8", "#F8C9D4", "#2F6B3F"],
@@ -95,11 +117,7 @@ export const materials: Record<string, Material> = {
       c.restore();
     },
     paint(c, w, h, img) {
-      if (img && img.naturalWidth) {
-        const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-        c.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
-        return;
-      }
+      if (paintCover(c, w, h, img)) return;
       c.fillStyle = "#F3ECE4"; // the marble slab underneath
       c.fillRect(0, 0, w, h);
       const cols = ["#B5122E", "#C81E3A", "#D7263D", "#E35D78", "#F4A6B8", "#F8C9D4"];

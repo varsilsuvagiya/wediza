@@ -433,3 +433,57 @@ export const sampleJannatBagh: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2027-01-31" },
 };
+
+export const sampleAyodhya: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Janvi", gu: "જાન્હવી", hi: "जान्हवी" },
+    parents: { en: "Mr. Alok & Mrs. Rekha Mishra" },
+    photo: "/templates/ayodhya/couple/bride.webp",
+    bio: { en: "A Kathak dancer from Janakpur who still keeps her grandmother's Madhubani paints." },
+  },
+  groom: {
+    name: { en: "Raghav", gu: "રાઘવ", hi: "राघव" },
+    parents: { en: "Mr. Sanjay & Mrs. Anju Tripathi" },
+    photo: "/templates/ayodhya/couple/groom.webp",
+    bio: { en: "An engineer from Ayodhya who never misses the evening aarti on the Saryu." },
+  },
+  brideFirst: true,
+  date: "2027-02-07",
+  city: { en: "Ayodhya, Uttar Pradesh", gu: "અયોધ્યા, ઉત્તર પ્રદેશ", hi: "अयोध्या, उत्तर प्रदेश" },
+  heroImage: null,
+  story: {
+    en: "She came to Ayodhya for a dance festival; he was the volunteer who lost her music cue — twice. He made up for it with a boat ride on the Saryu during the evening aarti, and by the time the diyas floated past, they both knew.",
+  },
+  storyMilestones: [
+    { label: { en: "2022" }, title: { en: "The festival" }, text: { en: "One missed music cue and a very long apology." }, photos: [] },
+    { label: { en: "2024" }, title: { en: "Deepotsav" }, text: { en: "Lakhs of diyas on the ghats, and two people who only saw each other." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The question" }, text: { en: "On the steps of the Saryu at sunrise, with her parents' blessing already in his pocket." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "mehndi", name: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, short: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-02-04T16:00:00+05:30", endsAt: "2027-02-04T20:00:00+05:30", venue: "The Marigold Courtyard", address: "Ayodhya", mapsUrl: null, dressCode: "Red & green", description: { en: "Henna, folk songs and lots of chai." } },
+    { id: "e2", kind: "haldi", name: { en: "Haldi", gu: "હલ્દી", hi: "हल्दी" }, short: { en: "Haldi", gu: "હલ્દી", hi: "हल्दी" }, startsAt: "2027-02-05T10:00:00+05:30", endsAt: "2027-02-05T13:00:00+05:30", venue: "The Tulsi Angan", address: "Ayodhya", mapsUrl: null, dressCode: "Yellow & white", description: { en: "Turmeric, marigolds and a shower of rose water." } },
+    { id: "e3", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, short: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, startsAt: "2027-02-06T19:00:00+05:30", endsAt: "2027-02-06T23:30:00+05:30", venue: "The Saryu Lawns", address: "Ayodhya", mapsUrl: null, dressCode: "Festive colours", description: { en: "Bhajans, folk dances and both families on stage." } },
+    { id: "e4", kind: "ceremony", name: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, short: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, startsAt: "2027-02-07T19:00:00+05:30", endsAt: "2027-02-07T23:59:00+05:30", venue: "Saryu Vatika, Ram Ghat", address: "Ayodhya", mapsUrl: null, dressCode: "Traditional", description: { en: "Baraat at 7, pheras by the holy fire at 10." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, short: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-02-08T20:00:00+05:30", endsAt: "2027-02-08T23:59:00+05:30", venue: "The Deepotsav Terrace", address: "Ayodhya", mapsUrl: null, dressCode: "Indo-western", description: { en: "Dinner under a thousand diyas." } },
+  ],
+  venue: { name: "Saryu Vatika", address: "Ram Ghat, Ayodhya", mapsUrl: null },
+  families: [
+    { title: { en: "The Mishras" }, members: ["Mr. Alok & Mrs. Rekha Mishra", "Janakpur"] },
+    { title: { en: "The Tripathis" }, members: ["Mr. Sanjay & Mrs. Anju Tripathi", "Ayodhya"] },
+  ],
+  blessedBy: { en: "“Two families joined like Mithila and Ayodhya — in one sacred bond.”" },
+  gallery: [
+    { url: "/templates/ayodhya/couple/1.webp", alt: "Golden hour" },
+    { url: "/templates/ayodhya/couple/6.webp", alt: "Smiles" },
+    { url: "/templates/ayodhya/couple/2.webp", alt: "Just us" },
+    { url: "/templates/ayodhya/couple/8.webp", alt: "Together" },
+    { url: "/templates/ayodhya/couple/3.webp", alt: "Sunset" },
+    { url: "/templates/ayodhya/couple/7.webp", alt: "Forever" },
+  ],
+  travel: [],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-01-15" },
+};

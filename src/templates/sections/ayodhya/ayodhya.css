@@ -1,0 +1,719 @@
+@font-face {
+  font-family: "PL Cinzel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/56d3066b13fa1457.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cinzel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/46932d16807ab0f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cinzel";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/56d3066b13fa1457.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cinzel";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/46932d16807ab0f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cinzel";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/56d3066b13fa1457.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cinzel";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/46932d16807ab0f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/1f799a916cf1040f.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/c8e477690f3e4bfa.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/6a3809d7b30dfad9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/f3bda5d4e19ae0bc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/4db21dbf6b1eb8a6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/1f799a916cf1040f.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/c8e477690f3e4bfa.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/6a3809d7b30dfad9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/f3bda5d4e19ae0bc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/4db21dbf6b1eb8a6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/e266b787cb0f2cdc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/dc67de7e1c1c0f20.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/63e97a55b224d309.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/26a769c817c65965.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/abcaa8b47991b9f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/e266b787cb0f2cdc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/dc67de7e1c1c0f20.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/63e97a55b224d309.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/26a769c817c65965.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/abcaa8b47991b9f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/e266b787cb0f2cdc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/dc67de7e1c1c0f20.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/63e97a55b224d309.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/26a769c817c65965.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/abcaa8b47991b9f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/e266b787cb0f2cdc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/dc67de7e1c1c0f20.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/63e97a55b224d309.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/26a769c817c65965.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Cormorant Garamond";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/abcaa8b47991b9f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Tangerine";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/6210b5ef8f7ecba0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Tangerine";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/263a824cda12b972.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL Tiro Devanagari Hindi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/d93c89f6d93b7316.woff2) format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+@font-face {
+  font-family: "PL Tiro Devanagari Hindi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/ec7510ed40d8ed63.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL Tiro Devanagari Hindi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/ayodhya/fonts/364b56264845a4b1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Generated from the original Dil Se Invite demo CSS. Scoped to [data-template="ayodhya"]; reviewed by hand. */
+[data-template="ayodhya"]{
+  --ink:#3A1E12; --ink-2:rgba(58,30,18,.78); --ink-3:rgba(58,30,18,.5);
+  --bg:#FFF6EC; --bg-2:#FBE9DA; --line:rgba(58,30,18,.14);
+  --accent:#B3261E; --accent-2:#B07A22; --gold:#D9A441; --saffron:#E8731A; --vermilion:#B3261E; --dusk:#1B2350; --cream:#FFF1DC;
+  --maroon:#7A1F1A; --on-accent:#fff;
+  --f-d:"PL Cormorant Garamond",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),Georgia,serif; --f-b:"PL Cormorant Garamond",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),Georgia,serif; --f-s:"PL Tangerine",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),cursive; --f-k:"PL Cinzel",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),Georgia,serif; --f-h:"PL Tiro Devanagari Hindi",var(--wf-noto-serif-devanagari),serif;
+  --kit-accent:#B3261E;
+}
+[data-template="ayodhya"]{font-size:18px;background:var(--bg);color:var(--ink)}
+[data-template="ayodhya"] .title{font-weight:600;color:var(--maroon)}
+[data-template="ayodhya"] .title em{color:var(--saffron);font-style:italic}
+[data-template="ayodhya"] .kick{font-family:var(--f-k);font-weight:500;letter-spacing:.28em;color:var(--accent-2);font-size:12px}
+[data-template="ayodhya"] .btn{background:linear-gradient(180deg,#F08A2C,#C24E12);color:#fff;font-family:var(--f-k);letter-spacing:.14em;text-transform:uppercase;font-size:12px;border-radius:999px;
+  box-shadow:0 10px 24px -12px rgba(194,78,18,.8),inset 0 0 0 1px rgba(255,230,180,.45)}
+[data-template="ayodhya"] .fill{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(24px) brightness(.6) saturate(1.15);transform:scale(1.15)}
+[data-template="ayodhya"] .rm-div{display:block;width:min(72vw,320px);margin:14px auto 0}
+[data-template="ayodhya"] section{overflow:hidden}
+[data-template="ayodhya"] .invite-sec,
+[data-template="ayodhya"] #people,
+[data-template="ayodhya"] .rsvp-sec{background:linear-gradient(rgba(255,240,226,.8),rgba(255,240,226,.8)),url("/templates/ayodhya/pattern-sandstone.webp") center/300px repeat var(--bg-2)}
+[data-template="ayodhya"] .couple-sec,
+[data-template="ayodhya"] #story,
+[data-template="ayodhya"] .jgal-sec,
+[data-template="ayodhya"] #venue{background:linear-gradient(rgba(255,248,238,.9),rgba(255,248,238,.9)),url("/templates/ayodhya/pattern-sandstone.webp") center/300px repeat var(--bg)}
+[data-template="ayodhya"] #story .wrap,
+[data-template="ayodhya"] #people .wrap,
+[data-template="ayodhya"] #venue .wrap,
+[data-template="ayodhya"] #rsvp .wrap,
+[data-template="ayodhya"] .events-sec .wrap,
+[data-template="ayodhya"] .jgal-sec .wrap,
+[data-template="ayodhya"] .couple-sec .wrap,
+[data-template="ayodhya"] .count-sec .wrap{position:relative;z-index:2}
+[data-template="ayodhya"] .rm-petals,
+[data-template="ayodhya"] .op-petals{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+[data-template="ayodhya"] .pt{position:absolute;left:var(--x);top:-60px;width:calc(30px * var(--s));animation:ayodhya-rmFall var(--t) linear var(--d) infinite}
+[data-template="ayodhya"] .pt img{display:block;width:100%;animation:ayodhya-rmSpin calc(var(--t) / 3) ease-in-out infinite alternate}
+@keyframes ayodhya-rmFall{0%{transform:translate(0,0)}25%{transform:translate(var(--dx),25vh)}50%{transform:translate(0,50vh)}75%{transform:translate(calc(var(--dx) * -1),75vh)}100%{transform:translate(0,calc(100vh + 120px))}}
+@keyframes ayodhya-rmSpin{from{transform:rotate(-30deg) scaleX(1)}to{transform:rotate(40deg) scaleX(.55)}}
+[data-template="ayodhya"] section .rm-petals .pt{animation-name:ayodhya-rmFallS}
+@keyframes ayodhya-rmFallS{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(var(--dx),55%)}92%{opacity:1}100%{transform:translate(0,1100px);opacity:0}}
+[data-template="ayodhya"] .hero{min-height:100svh;padding:0;display:flex;flex-direction:column;align-items:center;position:relative;
+  background:linear-gradient(180deg,#10163C 0%,#1B2458 32%,#33306A 60%,#5E3A58 100%)}
+[data-template="ayodhya"] .hero .fill{display:none}
+[data-template="ayodhya"] .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none;z-index:0;opacity:.8;animation:ayodhya-rmStars 5s ease-in-out infinite alternate;
+  background-image:radial-gradient(1.6px 1.6px at 8% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 58%,#ffe9c2,transparent),radial-gradient(1.8px 1.8px at 36% 28%,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 64% 40%,#fff,transparent),radial-gradient(1.6px 1.6px at 78% 26%,#ffe9c2,transparent),radial-gradient(1.3px 1.3px at 91% 52%,#fff,transparent),
+  radial-gradient(1.1px 1.1px at 50% 18%,#fff,transparent),radial-gradient(1.4px 1.4px at 14% 72%,#fff,transparent),radial-gradient(1.2px 1.2px at 86% 74%,#ffe9c2,transparent)}
+@keyframes ayodhya-rmStars{to{opacity:.35}}
+[data-template="ayodhya"] .hero .in{order:1;position:relative;z-index:4;width:100%;max-width:none;display:flex;justify-content:center;padding:clamp(104px,16vw,150px) 16px 0}
+[data-template="ayodhya"] .hname{position:relative;width:min(94vw,980px);text-align:center;color:var(--cream)}
+[data-template="ayodhya"] .hname .bless{display:block;font-family:var(--f-h);font-size:clamp(17px,2vw,22px);color:#FFC861;margin:0 0 4px;text-shadow:0 0 14px rgba(255,180,80,.7)}
+[data-template="ayodhya"] .hname .kick{display:block;margin:0;font-size:clamp(11px,1.1vw,13px);color:#F2C46B}
+[data-template="ayodhya"] .hero .names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.18em;font-family:var(--f-s);font-weight:700;font-size:clamp(56px,9vw,124px);line-height:1;color:#FFE7B8;
+  text-shadow:0 0 26px rgba(255,190,90,.5),0 2px 8px rgba(0,0,0,.45);margin-top:4px}
+[data-template="ayodhya"] .hero .names i{font-family:var(--f-d);font-style:italic;font-weight:500;font-size:.28em;color:#F2C46B;margin:0 .14em}
+[data-template="ayodhya"] .hdiv{display:block;width:min(70vw,340px);margin:6px auto 0}
+[data-template="ayodhya"] .hero .when,
+[data-template="ayodhya"] .hero .where{text-shadow:0 1px 10px rgba(16,22,60,.9),0 0 2px rgba(16,22,60,.8)}
+[data-template="ayodhya"] .hero .when{display:inline-block;margin-top:10px;font-family:var(--f-k);color:var(--cream);font-size:clamp(13px,1.4vw,16px);letter-spacing:.26em}
+[data-template="ayodhya"] .hero .where{margin-top:4px;font-style:italic;color:rgba(255,241,220,.88);font-size:clamp(16px,1.6vw,20px);opacity:1}
+[data-template="ayodhya"] .hstage{order:2;position:relative;z-index:1;width:100%;aspect-ratio:941/1672;margin-top:-46vw;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 26%);mask-image:linear-gradient(transparent 0,#000 26%)}
+[data-template="ayodhya"] .hstage picture,
+[data-template="ayodhya"] .hstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-template="ayodhya"] .hstage::after{content:"";position:absolute;inset:auto 0 0;height:16%;z-index:1;background:linear-gradient(rgba(255,240,226,0),var(--bg-2))}
+@media (min-aspect-ratio:6/5){
+[data-template="ayodhya"] .hero .in{padding-top:clamp(96px,10vw,140px)}
+[data-template="ayodhya"] .hstage{aspect-ratio:1672/941;margin-top:-7vw;-webkit-mask-image:linear-gradient(transparent 0,#000 22%);mask-image:linear-gradient(transparent 0,#000 24%)}
+}
+[data-template="ayodhya"] .rm-toran{position:absolute;top:-4px;left:-2%;right:-2%;height:clamp(92px,15vw,140px);z-index:3;pointer-events:none;background:url("/templates/ayodhya/toran.webp") repeat-x 50% 0/auto 100%;
+  transform-origin:50% 0;animation:ayodhya-rmToran 7s ease-in-out infinite;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
+@keyframes ayodhya-rmToran{50%{transform:translateY(3px) scaleY(1.02)}}
+[data-template="ayodhya"] .hero .cue{top:calc(100svh - 44px);bottom:auto;color:#FFE7B8;z-index:4;font-family:var(--f-k);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+[data-template="ayodhya"] .invite-sec{padding:clamp(70px,10vw,110px) 16px;display:flex;flex-direction:column;align-items:center;position:relative}
+[data-template="ayodhya"] .rm-bells{position:absolute;top:0;left:0;right:0;height:130px;z-index:1;pointer-events:none}
+[data-template="ayodhya"] .rm-bells img{position:absolute;left:var(--x);top:-6px;height:var(--h);width:auto;transform-origin:50% 0;animation:ayodhya-rmBell 3.6s ease-in-out var(--d) infinite;filter:drop-shadow(0 6px 6px rgba(58,30,18,.25))}
+@keyframes ayodhya-rmBell{0%,100%{rotate:6deg}50%{rotate:-6deg}}
+[data-template="ayodhya"] .rm-kalash{display:none}
+@media (min-width:1000px){
+[data-template="ayodhya"] .rm-kalash{display:block;position:absolute;bottom:8%;width:130px;z-index:1;animation:ayodhya-rmBob 7s ease-in-out infinite}
+[data-template="ayodhya"] .rm-kalash.l{left:max(4vw,calc(50% - 470px))}
+[data-template="ayodhya"] .rm-kalash.r{right:max(4vw,calc(50% - 470px));animation-delay:-3.5s}
+}
+@keyframes ayodhya-rmBob{50%{transform:translateY(-8px)}}
+[data-template="ayodhya"] .siyaram{position:relative;z-index:2;width:clamp(120px,30vw,170px);margin:20px auto -6px;filter:drop-shadow(0 0 24px rgba(255,190,90,.65)) drop-shadow(0 10px 14px rgba(58,30,18,.25));animation:ayodhya-rmBob 8s ease-in-out infinite}
+[data-template="ayodhya"] .card{--cw:min(calc(100vw - 32px),460px);position:relative;z-index:2;width:var(--cw);min-height:calc(var(--cw) * 1202 / 900);
+  background:url("/templates/ayodhya/invite-card.webp") center/100% 100% no-repeat;filter:drop-shadow(0 26px 34px rgba(58,30,18,.3));
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:var(--ink);
+  padding:calc(var(--cw) * .53) calc(var(--cw) * .17) calc(var(--cw) * .07)}
+[data-template="ayodhya"] .card .medal{position:absolute;left:50%;top:calc(var(--cw) * .2);width:calc(var(--cw) * .1);transform:translate(-50%,-50%);animation:ayodhya-rmMedal 6s ease-in-out infinite}
+@keyframes ayodhya-rmMedal{50%{transform:translate(-50%,-50%) scale(1.1)}}
+[data-template="ayodhya"] .card .pre{font-style:italic;font-size:calc(var(--cw) * .034);color:var(--ink-2);line-height:1.45;margin:0}
+[data-template="ayodhya"] .card .parents{margin:calc(var(--cw) * .02) 0 0;font-size:calc(var(--cw) * .03);color:var(--ink-2);line-height:1.5}
+[data-template="ayodhya"] .cnames{margin:calc(var(--cw) * .015) 0 0;font-family:var(--f-s);font-weight:700;font-size:calc(var(--cw) * .13);line-height:1.05;color:var(--maroon)}
+[data-template="ayodhya"] .cnames i{font-family:var(--f-d);font-weight:400;font-size:.4em;color:var(--accent-2)}
+[data-template="ayodhya"] .card .line{margin:0;font-style:italic;font-size:calc(var(--cw) * .037);color:var(--ink-2)}
+[data-template="ayodhya"] .cdate{margin-top:calc(var(--cw) * .02);font-family:var(--f-k);font-size:calc(var(--cw) * .036);letter-spacing:.14em;color:var(--maroon)}
+[data-template="ayodhya"] .card .venue{margin:calc(var(--cw) * .008) 0 0;font-style:italic;color:var(--ink-2);font-size:calc(var(--cw) * .034)}
+[data-template="ayodhya"] .card .btn{margin-top:calc(var(--cw) * .035);min-height:calc(var(--cw) * .092);padding:0 calc(var(--cw) * .06);font-size:calc(var(--cw) * .026)}
+[data-template="ayodhya"] .count-sec{position:relative;overflow:hidden;color:var(--cream);background:var(--dusk);padding-bottom:clamp(120px,22vw,170px)}
+[data-template="ayodhya"] .rm-ghat,
+[data-template="ayodhya"] .rm-ghat picture,
+[data-template="ayodhya"] .rm-ghat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-template="ayodhya"] .rm-ghat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,62,.35),rgba(20,24,62,.05) 40%,rgba(20,24,62,.45))}
+[data-template="ayodhya"] .rm-diyas{position:absolute;inset:0;pointer-events:none;z-index:1}
+[data-template="ayodhya"] .rm-diyas .fd{position:absolute;left:-14%;bottom:calc(var(--y) * .5);width:calc(60px * var(--s));animation:ayodhya-rmFloat var(--t) linear var(--d) infinite;filter:drop-shadow(0 0 12px rgba(255,170,60,.7))}
+@keyframes ayodhya-rmFloat{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(32vw) translateY(-4px)}50%{transform:translateX(62vw) translateY(2px)}75%{transform:translateX(92vw) translateY(-3px)}100%{transform:translateX(130vw) translateY(0)}}
+[data-template="ayodhya"] .count-sec .title{color:#FFF1DC;text-shadow:0 2px 16px rgba(20,24,62,.8)}
+[data-template="ayodhya"] .count-sec .kick{color:#FFD08A;text-shadow:0 1px 8px rgba(20,24,62,.8)}
+[data-template="ayodhya"] .count-sec .sd{--sd-card:radial-gradient(130% 120% at 20% 0%,#FFFBF2,#FBEBD6 60%,#F3D9BA);--sd-ink:#5A1D12;--sd-accent:#C24E12;--sd-font:var(--f-d);max-width:none}
+[data-template="ayodhya"] .rm-sdf{position:relative;width:min(92vw,520px);margin:26px auto 0;aspect-ratio:1100/711;-webkit-user-select:none;user-select:none}
+[data-template="ayodhya"] .rm-sdf .sf{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+[data-template="ayodhya"] .rm-sdf .sd-card{position:absolute;left:11.4%;right:11.4%;top:28.4%;bottom:22.6%;width:auto;aspect-ratio:auto;min-height:0;border-radius:4px;z-index:1}
+[data-template="ayodhya"] .rm-sdf .sd-under{padding:6px;gap:2px}
+[data-template="ayodhya"] .rm-sdf .sd-date{font-size:clamp(22px,6vw,34px);font-weight:600}
+[data-template="ayodhya"] .rm-sdf .sd-day{font-size:9.5px}
+[data-template="ayodhya"] .rm-sdf .sd-time{font-size:10.5px}
+[data-template="ayodhya"] .rm-sdf .sd-hint{bottom:8px;font-size:9.5px;letter-spacing:.16em}
+[data-template="ayodhya"] .count-sec .sd-reveal{color:#FFF1DC;margin-top:12px}
+[data-template="ayodhya"] .count-sec .count b{font-family:var(--f-d);font-weight:600;color:#FFE7B8;text-shadow:0 2px 12px rgba(20,24,62,.7)}
+[data-template="ayodhya"] .count-sec .count small{color:#FFD08A;opacity:.95}
+[data-template="ayodhya"] .couple-sec{position:relative}
+[data-template="ayodhya"] .pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px clamp(20px,4vw,48px);margin-top:34px}
+[data-template="ayodhya"] .person{margin:0;width:min(84vw,330px);text-align:center}
+[data-template="ayodhya"] .pframe{position:relative;width:100%;aspect-ratio:800/1141;animation:ayodhya-rmBob 7s ease-in-out infinite}
+[data-template="ayodhya"] .groom .pframe{aspect-ratio:800/1057;animation-delay:-3.5s}
+[data-template="ayodhya"] .pframe .ph{position:absolute;overflow:hidden;left:13%;right:13%;top:13%;bottom:7%;border-radius:50% 50% 3px 3px/22% 22% 3px 3px;background:linear-gradient(160deg,#FCE1CF,#F6D1B5)}
+[data-template="ayodhya"] .groom .pframe .ph{left:19%;right:19%;top:19%;bottom:13%;border-radius:50% 50% 3px 3px/18% 18% 3px 3px;background:linear-gradient(160deg,#FBE3C2,#F3CF9D)}
+[data-template="ayodhya"] .pframe .ph img{width:100%;height:100%;object-fit:cover;animation:ayodhya-rmKen 14s ease-in-out infinite alternate}
+@keyframes ayodhya-rmKen{from{transform:scale(1)}to{transform:scale(1.08)}}
+[data-template="ayodhya"] .pframe .ph.empty{display:flex;align-items:center;justify-content:center}
+[data-template="ayodhya"] .pframe .ph .fallback{width:64%;height:auto;object-fit:contain;animation:ayodhya-rmBob 6s ease-in-out infinite}
+[data-template="ayodhya"] .groom .pframe .ph .fallback{width:auto;height:72%}
+[data-template="ayodhya"] .pframe .fr{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 22px rgba(58,30,18,.25))}
+[data-template="ayodhya"] .person h3{font-family:var(--f-s);font-weight:700;font-size:clamp(56px,14vw,70px);line-height:1;color:var(--maroon);margin:10px 0 4px}
+[data-template="ayodhya"] .person .pline{margin:0;font-family:var(--f-k);font-size:12px;letter-spacing:.1em;color:var(--accent-2)}
+[data-template="ayodhya"] .person .pabout{margin:8px auto 0;max-width:30ch;font-style:italic;color:var(--ink-2);font-size:17px;line-height:1.5}
+[data-template="ayodhya"] .amp{flex:1 1 100%;align-self:center;display:flex;flex-direction:column;align-items:center;margin:4px 0}
+@media (min-width:860px){
+[data-template="ayodhya"] .amp{flex:0 0 auto}
+}
+[data-template="ayodhya"] .amp img{width:min(64vw,220px);transform-origin:50% 0;animation:ayodhya-rmMala 5s ease-in-out infinite}
+@keyframes ayodhya-rmMala{50%{transform:rotate(3deg)}}
+[data-template="ayodhya"] .amp i{font-family:var(--f-s);font-weight:700;font-style:normal;font-size:46px;color:var(--saffron);line-height:1;margin-top:-4px}
+[data-template="ayodhya"] .person.bride.rv{transform:translateX(-40px)}
+[data-template="ayodhya"] .person.groom.rv{transform:translateX(40px)}
+[data-template="ayodhya"] .person.rv.in{transform:none}
+[data-template="ayodhya"] #people{position:relative}
+[data-template="ayodhya"] .rm-eleph{display:block;width:min(86vw,520px);margin:22px auto 0;animation:ayodhya-rmBob 8s ease-in-out infinite}
+[data-template="ayodhya"] #people .wfam{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px clamp(20px,4vw,56px);margin-top:14px}
+[data-template="ayodhya"] #people .wfam .blessing{flex:1 1 100%}
+[data-template="ayodhya"] .fcol{flex:0 1 min(100%,400px);display:flex;flex-direction:column;align-items:center;gap:14px}
+[data-template="ayodhya"] .fphoto{position:relative;width:min(100%,400px);aspect-ratio:1000/714}
+[data-template="ayodhya"] .fphoto .ph{position:absolute;left:12%;top:18%;width:76%;height:63%;object-fit:cover;border-radius:2px}
+[data-template="ayodhya"] .fphoto.g .ph{left:17%;top:25%;width:66%;height:66%;border-radius:40% 40% 2px 2px/16% 16% 2px 2px}
+[data-template="ayodhya"] .fphoto .fr{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 20px rgba(58,30,18,.25))}
+[data-template="ayodhya"] #people .wfam .fam{position:relative;width:min(100%,350px);aspect-ratio:700/938;margin:0 auto;border:0;border-radius:0;padding:62% 18% 6%;
+  background:url("/templates/ayodhya/family-plaque.webp") center/100% 100% no-repeat;filter:drop-shadow(0 18px 22px rgba(58,30,18,.22));
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+[data-template="ayodhya"] #people .wfam .fam small{font-family:var(--f-k);color:var(--accent-2);font-size:10px;letter-spacing:.1em}
+[data-template="ayodhya"] #people .wfam .fam h3{font-family:var(--f-s);font-weight:700;font-size:clamp(44px,12vw,52px);line-height:1;color:var(--maroon);margin:6px 0 6px}
+[data-template="ayodhya"] #people .wfam .fam p{color:var(--ink-2);font-size:16.5px;line-height:1.45}
+[data-template="ayodhya"] #people .fam .fdiv{width:88%;margin:12px auto 0}
+[data-template="ayodhya"] #people .fam .flotus{width:20%;margin:8px auto 0;animation:ayodhya-rmBob 6s ease-in-out infinite}
+[data-template="ayodhya"] .blessing{font-family:var(--f-d);color:var(--maroon)}
+[data-template="ayodhya"] .rm-side{display:none}
+@media (min-width:1100px){
+[data-template="ayodhya"] .rm-side{display:block;position:absolute;bottom:6%;width:130px;z-index:1;pointer-events:none;animation:ayodhya-rmBob 9s ease-in-out infinite}
+[data-template="ayodhya"] .rm-side.l{left:max(3vw,calc(50% - 620px))}
+[data-template="ayodhya"] .rm-side.r{right:max(3vw,calc(50% - 620px));animation-delay:-4s}
+}
+[data-template="ayodhya"] .events-sec{position:relative;color:var(--cream);padding-top:clamp(120px,17vw,190px);
+  background:radial-gradient(ellipse 70% 40% at 50% 30%,rgba(232,115,26,.22),transparent 70%),linear-gradient(rgba(27,35,80,.84),rgba(27,35,80,.9)),url("/templates/ayodhya/pattern-dusk.webp") center/300px repeat var(--dusk)}
+[data-template="ayodhya"] .events-sec .title{color:#FFF1DC}
+[data-template="ayodhya"] .events-sec .title em{color:#FFB347}
+[data-template="ayodhya"] .events-sec .kick{color:#FFD08A}
+[data-template="ayodhya"] .hintline{font-style:italic;color:rgba(255,241,220,.7);margin-top:10px}
+[data-template="ayodhya"] .arches{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px clamp(16px,3vw,34px);margin-top:34px}
+[data-template="ayodhya"] .arch{position:relative;width:min(90vw,350px);aspect-ratio:700/1043;opacity:0;transform:translateY(60px);transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+[data-template="ayodhya"] .arch.in{opacity:1;transform:none}
+[data-template="ayodhya"] .arch .pa{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+[data-template="ayodhya"] .arch .atx{position:absolute;left:21.6%;right:21.6%;top:32%;bottom:2.2%;z-index:1;border-radius:50% 50% 0 0/23% 23% 0 0;
+  background:linear-gradient(180deg,#FFF8EC,#FBE8D2);box-shadow:inset 0 0 0 1px rgba(217,164,65,.6),inset 0 0 26px rgba(232,115,26,.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16% 5% 6%;gap:1px;color:var(--ink);overflow:hidden}
+[data-template="ayodhya"] .arch::after{content:"";position:absolute;left:19%;right:19%;top:24%;height:20%;z-index:0;background:radial-gradient(ellipse at 50% 70%,rgba(255,190,90,.55),transparent 70%);opacity:0;transition:opacity 1.2s .4s}
+[data-template="ayodhya"] .arch.in::after{opacity:1}
+[data-template="ayodhya"] .arch .ico{width:52px;margin-bottom:2px;transform:scale(.6) rotate(-20deg);opacity:0;transition:transform 1s cubic-bezier(.3,1.5,.5,1) .6s,opacity .8s .6s}
+[data-template="ayodhya"] .arch.in .ico{transform:none;opacity:1}
+[data-template="ayodhya"] .arch small{font-family:var(--f-k);font-size:9px;letter-spacing:.1em;color:var(--accent-2)}
+[data-template="ayodhya"] .arch h3{font-family:var(--f-s);font-weight:700;font-size:clamp(34px,9vw,40px);line-height:1;color:var(--maroon);margin:2px 0}
+[data-template="ayodhya"] .arch p{margin:0;font-size:13.5px;line-height:1.26}
+[data-template="ayodhya"] .arch .v{font-weight:600}
+[data-template="ayodhya"] .arch .d{font-style:italic;color:var(--ink-2)}
+[data-template="ayodhya"] .arch .n{margin-top:2px;font-size:12.5px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+[data-template="ayodhya"] .arch .acts{display:flex;gap:10px;margin-top:6px;font-family:var(--f-k);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase}
+[data-template="ayodhya"] .arch .acts a,
+[data-template="ayodhya"] .arch .acts button{color:var(--vermilion);text-decoration:none}
+[data-template="ayodhya"] .arch.main{width:min(94vw,380px)}
+@media (min-width:900px){
+[data-template="ayodhya"] .arch{width:360px}
+[data-template="ayodhya"] .arch.main{width:390px}
+}
+@media (min-width:900px){
+[data-template="ayodhya"] .arch:nth-child(even){margin-top:60px}
+}
+[data-template="ayodhya"] #story .lead.rm-panel{position:relative;padding:18px 14px;border:clamp(26px,6.4vw,42px) solid transparent;
+  border-image:url("/templates/ayodhya/story-panel.webp") 70 72 stretch;background:rgba(255,250,240,.85);background-clip:padding-box;color:var(--ink)}
+[data-template="ayodhya"] .vivah{margin:34px auto 6px;width:min(100%,560px)}
+[data-template="ayodhya"] .vivah .vw{position:relative;overflow:hidden;aspect-ratio:1100/825;border-radius:4px;box-shadow:0 0 0 3px #D9A441,0 0 0 9px #7A1F1A,0 0 0 11px #D9A441,0 26px 40px -18px rgba(58,30,18,.5)}
+[data-template="ayodhya"] .vivah img{width:100%;height:100%;object-fit:cover;animation:ayodhya-rmKen 18s ease-in-out infinite alternate}
+[data-template="ayodhya"] .wtl{margin-top:26px}
+[data-template="ayodhya"] .wtl li{grid-template-columns:96px 1fr;border-bottom:1px dashed rgba(179,38,30,.25)}
+[data-template="ayodhya"] .wtl b{font-family:var(--f-s);font-weight:700;font-size:40px;line-height:1;color:var(--saffron)}
+[data-template="ayodhya"] .wtl strong{font-family:var(--f-d);font-size:21px;font-weight:700;color:var(--maroon)}
+[data-template="ayodhya"] .wtl span{font-size:17px}
+@media (max-width:560px){
+[data-template="ayodhya"] .wtl li{grid-template-columns:76px 1fr}
+[data-template="ayodhya"] .wtl b{font-size:34px}
+}
+[data-template="ayodhya"] .rm-ghatv{position:relative;width:min(100%,380px);aspect-ratio:3/4;margin:30px auto 0;border-radius:999px 999px 14px 14px/62% 62% 14px 14px;overflow:hidden;
+  box-shadow:0 0 0 3px #D9A441,0 0 0 9px #FFF6EC,0 0 0 11px rgba(179,38,30,.4),0 26px 40px -18px rgba(58,30,18,.45)}
+[data-template="ayodhya"] .rm-ghatv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ayodhya-rmKen 18s ease-in-out infinite alternate}
+[data-template="ayodhya"] .rm-ghatv i{position:absolute;bottom:10%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#FFF2C2,rgba(255,170,60,.65) 45%,transparent 70%);animation:ayodhya-rmSpark 7s ease-in infinite;opacity:0}
+[data-template="ayodhya"] .rm-ghatv i:nth-child(2){left:20%}
+[data-template="ayodhya"] .rm-ghatv i:nth-child(3){left:42%;animation-delay:-2s}
+[data-template="ayodhya"] .rm-ghatv i:nth-child(4){left:64%;animation-delay:-4s}
+[data-template="ayodhya"] .rm-ghatv i:nth-child(5){left:80%;animation-delay:-1s}
+[data-template="ayodhya"] .rm-ghatv i:nth-child(6){left:32%;animation-delay:-5.5s}
+@keyframes ayodhya-rmSpark{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-260px) scale(1.4);opacity:0}}
+[data-template="ayodhya"] .jgal{margin-top:26px}
+[data-template="ayodhya"] .grow{position:relative;padding-top:clamp(34px,7vw,56px);margin-bottom:26px}
+[data-template="ayodhya"] .grow .gt{position:absolute;top:0;left:50%;width:min(112%,900px);max-width:none;translate:-50% 0;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(58,30,18,.2))}
+[data-template="ayodhya"] .gitems{display:flex;justify-content:center;gap:clamp(10px,3vw,36px)}
+[data-template="ayodhya"] .jhang{margin:0;width:min(43vw,270px);display:flex;flex-direction:column;align-items:center;cursor:zoom-in;opacity:0;transition:opacity 1s}
+[data-template="ayodhya"] .jhang.in{opacity:1}
+[data-template="ayodhya"] .jhang .swing{position:relative;width:100%;aspect-ratio:800/1104;transform-origin:50% 0;animation:ayodhya-rmGal 5.5s ease-in-out infinite;animation-delay:var(--d)}
+[data-template="ayodhya"] .jhang .photo{position:absolute;left:17%;top:36%;width:66%;height:44.5%;object-fit:cover}
+[data-template="ayodhya"] .jhang .frame{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 16px rgba(58,30,18,.28))}
+[data-template="ayodhya"] .jhang figcaption{margin-top:2px;font-style:italic;color:var(--ink-2);font-size:16px}
+@keyframes ayodhya-rmGal{0%,100%{transform:rotate(calc(var(--r) * 1.4deg))}50%{transform:rotate(calc(var(--r) * -1.4deg))}}
+[data-template="ayodhya"] #venue{position:relative}
+[data-template="ayodhya"] #venue .wmap.rm-scroll{position:relative;width:min(100%,460px);margin-inline:auto;aspect-ratio:900/1202;border:0;border-radius:0;overflow:visible;
+  background:url("/templates/ayodhya/map-scroll.webp") center/100% 100% no-repeat;padding:13% 14% 13%;display:grid;place-items:center;filter:drop-shadow(0 22px 26px rgba(58,30,18,.25))}
+[data-template="ayodhya"] #venue .wmap.rm-scroll.rv{opacity:.2;transform:scaleY(.12);transform-origin:50% 0;transition:transform 1.5s cubic-bezier(.3,.6,.2,1),opacity .6s}
+[data-template="ayodhya"] #venue .wmap.rm-scroll.rv.in{opacity:1;transform:none}
+[data-template="ayodhya"] #venue .wmap iframe{width:100%;height:100%;border-radius:4px}
+[data-template="ayodhya"] #venue .wmap button{font-family:var(--f-k);letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--vermilion);line-height:1.6}
+[data-template="ayodhya"] .rm-float{position:absolute;width:clamp(64px,13vw,110px);z-index:1;pointer-events:none;animation:ayodhya-rmBob 6s ease-in-out infinite}
+[data-template="ayodhya"] .rm-float.a{left:2vw;top:52%}
+[data-template="ayodhya"] .rm-float.b{right:2vw;bottom:8%;animation-delay:-3s;filter:drop-shadow(0 0 14px rgba(255,170,60,.6))}
+@media (max-width:700px){
+[data-template="ayodhya"] .rm-float{width:56px}
+[data-template="ayodhya"] .rm-float.a{top:auto;bottom:4%}
+}
+[data-template="ayodhya"] .rsvp-sec{position:relative}
+[data-template="ayodhya"] .offer{position:relative;width:min(80vw,340px);aspect-ratio:800/475;margin:56px auto 6px}
+[data-template="ayodhya"] .offer .plate{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 16px rgba(58,30,18,.25))}
+[data-template="ayodhya"] .offer .flower{position:absolute;left:31%;width:34%;top:-44%;animation:ayodhya-rmHover 3.4s ease-in-out infinite;filter:drop-shadow(0 12px 10px rgba(58,30,18,.25));z-index:2}
+@keyframes ayodhya-rmHover{50%{transform:translateY(-10px) rotate(4deg)}}
+[data-template="ayodhya"] .offer .halo{position:absolute;left:48%;top:42%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.6),rgba(255,170,60,.18) 45%,transparent 70%);opacity:0;pointer-events:none}
+[data-template="ayodhya"] .offer.offered .flower{animation:ayodhya-rmOffer 1.4s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes ayodhya-rmOffer{to{top:2%;transform:rotate(0) scale(.9)}}
+[data-template="ayodhya"] .offer.offered .halo{animation:ayodhya-rmHalo 1.8s ease-out .9s forwards}
+@keyframes ayodhya-rmHalo{to{opacity:1;transform:translate(-50%,-50%) scale(1.3)}}
+[data-template="ayodhya"] .rsvp-sec .title em{color:var(--saffron)}
+[data-template="ayodhya"] .wform label{font-family:var(--f-k);font-weight:500;letter-spacing:.08em}
+[data-template="ayodhya"] .wform input,
+[data-template="ayodhya"] .wform select,
+[data-template="ayodhya"] .wform .choice label,
+[data-template="ayodhya"] .fns label{border-radius:14px;font-family:var(--f-b);border-color:rgba(179,38,30,.25);background:rgba(255,253,248,.94)}
+[data-template="ayodhya"] .wthx h3{font-family:var(--f-s);font-weight:700;font-size:56px;color:var(--maroon)}
+[data-template="ayodhya"] .finale{position:relative;background:var(--dusk);overflow:hidden;min-height:100svh;padding:0;display:grid;place-items:center}
+[data-template="ayodhya"] .stage{position:absolute;left:50%;top:50%;overflow:hidden;transform:translate(-50%,-50%);width:max(100vw,calc(100svh * 941 / 1672));height:max(100svh,calc(100vw * 1672 / 941))}
+@media (min-aspect-ratio:4/5){
+[data-template="ayodhya"] .stage{width:max(100vw,calc(100svh * 1672 / 941));height:max(100svh,calc(100vw * 941 / 1672))}
+}
+[data-template="ayodhya"] .stage picture,
+[data-template="ayodhya"] .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-template="ayodhya"] .finale .stage img{transition:opacity 3.2s ease}
+[data-template="ayodhya"] .finale .stage .lit{opacity:0}
+[data-template="ayodhya"] .finale.lit .stage .lit{opacity:1}
+[data-template="ayodhya"] .finale .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 45%,rgba(20,24,62,.1),rgba(14,18,46,.45))}
+[data-template="ayodhya"] .finale .rm-glow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+[data-template="ayodhya"] .finale .in{position:relative;z-index:3;padding:24px 16px;display:grid;place-items:center}
+[data-template="ayodhya"] .farch{--fw:min(86vw,440px,calc(82svh * 900 / 1182));position:relative;width:var(--fw);aspect-ratio:900/1182;filter:drop-shadow(0 24px 34px rgba(0,0,0,.5))}
+[data-template="ayodhya"] .farch::before{content:"";position:absolute;left:18%;right:18%;top:31%;bottom:1%;border-radius:50% 50% 0 0/14% 14% 0 0;background:radial-gradient(ellipse at 50% 40%,rgba(30,30,80,.62),rgba(16,18,50,.85));
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+[data-template="ayodhya"] .farch .fa{position:absolute;inset:0;width:100%;height:100%}
+[data-template="ayodhya"] .fin{position:absolute;left:21%;right:21%;top:38%;bottom:6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cream)}
+[data-template="ayodhya"] .fin .kick{color:#FFD08A;font-size:calc(var(--fw) * .025)}
+[data-template="ayodhya"] .finale .names{display:flex;flex-direction:column;align-items:center;font-family:var(--f-s);font-weight:700;font-size:calc(var(--fw) * .15);line-height:1;color:#FFE7B8;text-shadow:0 0 22px rgba(255,190,90,.6)}
+[data-template="ayodhya"] .finale .names i{font-family:var(--f-d);font-weight:400;font-size:.3em;color:#FFD08A}
+[data-template="ayodhya"] .fin .fline{margin:8px 0 0;font-style:italic;font-size:calc(var(--fw) * .044);color:rgba(255,241,220,.88)}
+[data-template="ayodhya"] .fin .fbless{margin:10px 0 0;font-family:var(--f-s);font-weight:700;font-size:calc(var(--fw) * .1);color:#FFB347;text-shadow:0 0 18px rgba(255,160,60,.8);animation:ayodhya-rmBless 3s ease-in-out infinite}
+@keyframes ayodhya-rmBless{50%{text-shadow:0 0 32px rgba(255,170,60,1);opacity:.85}}
+[data-template="ayodhya"] .kit-dock{--kit-dock-bg:rgba(90,29,18,.9)}
+[data-template="ayodhya"] .kit-credit{background:#141B44}
+@media (prefers-reduced-motion:reduce){
+[data-template="ayodhya"] .rm-petals,
+[data-template="ayodhya"] .op-petals,
+[data-template="ayodhya"] .rm-toran,
+[data-template="ayodhya"] .rm-bells img,
+[data-template="ayodhya"] .rm-kalash,
+[data-template="ayodhya"] .siyaram,
+[data-template="ayodhya"] .card .medal,
+[data-template="ayodhya"] .rm-diyas .fd,
+[data-template="ayodhya"] .pframe,
+[data-template="ayodhya"] .pframe .ph img,
+[data-template="ayodhya"] .amp img,
+[data-template="ayodhya"] .rm-eleph,
+[data-template="ayodhya"] .vivah img,
+[data-template="ayodhya"] .rm-ghatv img,
+[data-template="ayodhya"] .rm-ghatv i,
+[data-template="ayodhya"] .jhang .swing,
+[data-template="ayodhya"] .rm-float,
+[data-template="ayodhya"] .offer .flower,
+[data-template="ayodhya"] .fin .fbless,
+[data-template="ayodhya"] .rm-side,
+[data-template="ayodhya"] .mandir .orbit .gring{animation:none!important}
+}
+[data-template="ayodhya"] .gate.op{background:#0E1230;--op-ink:#FFF1DC;--op-glow:rgba(255,200,110,.95);--op-line:#D9A441}
+[data-template="ayodhya"] .gate.op .op-ritual{display:block}
+[data-template="ayodhya"] .op-bg,
+[data-template="ayodhya"] .op-bg picture,
+[data-template="ayodhya"] .op-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-template="ayodhya"] .op-bg img{filter:brightness(.42) saturate(1.1) blur(1.5px);transform:scale(1.04);transition:filter 2.6s}
+[data-template="ayodhya"] .gate[data-stage=open] .op-bg img,
+[data-template="ayodhya"] .gate.done .op-bg img{filter:brightness(.62) saturate(1.15) blur(1.5px)}
+[data-template="ayodhya"] .mandir{--mw:min(90vw,520px,calc((100svh - 290px) * .66));position:absolute;left:50%;top:auto;bottom:max(86px,10svh);width:var(--mw);aspect-ratio:900/1167;transform:translateX(-50%);touch-action:none;-webkit-user-select:none;user-select:none}
+[data-template="ayodhya"] .mandir .frame{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+[data-template="ayodhya"] .mandir .sanct{position:absolute;left:27%;right:27%;top:29%;bottom:14%;overflow:hidden;z-index:1;background:#2A1406}
+[data-template="ayodhya"] .mandir .sanct img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.35);transition:filter 2.4s .4s}
+[data-template="ayodhya"] .mandir .rays{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,220,140,.0) 0deg 8deg,rgba(255,220,140,.35) 10deg 13deg);opacity:0;transition:opacity 2s .6s;animation:ayodhya-rmRays 30s linear infinite;mix-blend-mode:screen}
+@keyframes ayodhya-rmRays{to{transform:rotate(360deg)}}
+[data-template="ayodhya"] .gate[data-stage=open] .mandir .sanct img,
+[data-template="ayodhya"] .gate.done .mandir .sanct img{filter:brightness(1.1)}
+[data-template="ayodhya"] .gate[data-stage=open] .mandir .rays,
+[data-template="ayodhya"] .gate.done .mandir .rays{opacity:1}
+[data-template="ayodhya"] .mandir .doors{position:absolute;left:27%;right:27%;top:29%;bottom:14%;z-index:2;perspective:900px}
+[data-template="ayodhya"] .mandir .doors i{position:absolute;top:0;width:50%;height:100%;transition:transform 2.4s cubic-bezier(.6,.05,.25,1)}
+[data-template="ayodhya"] .mandir .doors img{display:block;width:100%;height:100%;object-fit:fill;filter:brightness(.92)}
+[data-template="ayodhya"] .mandir .dl{left:0;transform-origin:0 50%}
+[data-template="ayodhya"] .mandir .dr{right:0;transform-origin:100% 50%}
+[data-template="ayodhya"] .mandir .dr img{transform:scaleX(-1)}
+[data-template="ayodhya"] .gate[data-stage=open] .mandir .dl,
+[data-template="ayodhya"] .gate.done .mandir .dl{transform:rotateY(-108deg)}
+[data-template="ayodhya"] .gate[data-stage=open] .mandir .dr,
+[data-template="ayodhya"] .gate.done .mandir .dr{transform:rotateY(108deg)}
+[data-template="ayodhya"] .mandir .doors::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 60% at 50% 55%,rgba(255,200,110,calc(var(--p,0) * .55)),transparent 70%);pointer-events:none}
+[data-template="ayodhya"] .mandir .flag{position:absolute;left:49.1%;top:-15.6%;width:30%;z-index:2;transform-origin:3% 100%;animation:ayodhya-rmFlag 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes ayodhya-rmFlag{0%,100%{transform:skewY(-2deg) scaleX(1)}50%{transform:skewY(3deg) scaleX(.92)}}
+[data-template="ayodhya"] .mandir .orbit{position:absolute;left:50%;top:58.5%;width:58.7%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(90deg);z-index:4;pointer-events:none;overflow:visible}
+[data-template="ayodhya"] .mandir .orbit circle{fill:none;stroke-width:1.2}
+[data-template="ayodhya"] .mandir .orbit .guide{stroke:rgba(255,232,180,.85);stroke-width:1.5;stroke-dasharray:1.6 2.6;animation:ayodhya-rmGuide 14s linear infinite}
+@keyframes ayodhya-rmGuide{to{stroke-dashoffset:-100}}
+[data-template="ayodhya"] .mandir .orbit .gring{stroke:rgba(255,206,120,.55);stroke-width:6;filter:blur(2.2px);animation:ayodhya-rmGring 2.6s ease-in-out infinite}
+@keyframes ayodhya-rmGring{0%,100%{opacity:.35}50%{opacity:.95}}
+[data-template="ayodhya"] .mandir .orbit .guide{filter:drop-shadow(0 0 1.6px rgba(255,214,140,.95))}
+[data-template="ayodhya"] .mandir:has(.thali.holding) .orbit .gring{animation:none;opacity:.55}
+[data-template="ayodhya"] .mandir .orbit .done{stroke:#FFD27A;stroke-width:2.2;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 3px rgba(255,190,90,.9))}
+[data-template="ayodhya"] .gate[data-stage=open] .mandir .orbit{opacity:0;transition:opacity .8s}
+[data-template="ayodhya"] .thali{position:absolute;left:50%;top:58.5%;width:30%;aspect-ratio:620/455;z-index:5;transform:translate(-50%,-50%) translate(var(--tx,0),var(--ty,0));border-radius:50%;outline:none;-webkit-tap-highlight-color:transparent;touch-action:none;cursor:grab}
+[data-template="ayodhya"] .thali img{position:relative;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5));pointer-events:none}
+[data-template="ayodhya"] .thali .glow{position:absolute;left:50%;top:22%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.5 + var(--p,0) * .9));border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,214,140,.8),rgba(255,170,60,.25) 40%,transparent 68%);opacity:calc(.35 + var(--p,0) * .65)}
+[data-template="ayodhya"] .gate[data-stage=closed] .thali:not(.holding)::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:1.5px solid rgba(255,220,150,.85);animation:ayodhya-rmRing 1.8s ease-out infinite;pointer-events:none}
+@keyframes ayodhya-rmRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.3);opacity:0}}
+[data-template="ayodhya"] .thali:focus-visible{box-shadow:0 0 0 2px #FFD27A}
+[data-template="ayodhya"] .gate[data-stage=open] .thali{transition:transform 1.4s ease,opacity 1.4s;transform:translate(-50%,-50%) translate(0,60%) scale(.8);opacity:0}
+[data-template="ayodhya"] .gate.op .op-top{top:max(54px,6svh);bottom:auto;left:0;right:0;margin-inline:auto;width:min(92vw,460px);padding:12px 16px 14px;border-radius:22px;
+  background:rgba(14,18,48,.45);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+[data-template="ayodhya"] .gate.op .op-top small{font-family:var(--f-h);font-weight:400;color:#FFC861;letter-spacing:.02em;font-size:22px;text-transform:none;text-shadow:0 0 14px rgba(255,180,80,.6)}
+[data-template="ayodhya"] .gate.op .op-top p{font-family:var(--f-d);font-style:italic;font-size:clamp(19px,5vw,26px);color:#FFF1DC}
+[data-template="ayodhya"] .gate[data-stage=open] .op-top{opacity:0;transition:opacity 1s}
+[data-template="ayodhya"] .gate.op .op-hint{font-family:var(--f-d);font-style:italic;font-size:17px;background:rgba(14,18,48,.6)}
+[data-template="ayodhya"] .gate.done .op-done{background:radial-gradient(ellipse at 50% 50%,rgba(14,18,48,.05),rgba(14,18,48,.45))}
+[data-template="ayodhya"] .gate.op .op-card{--oc:min(86vw,400px,calc(78svh * 900 / 1202));position:relative;width:var(--oc);min-height:calc(var(--oc) * 1202 / 900);margin:auto;
+  background:url("/templates/ayodhya/invite-card.webp") center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--oc) * .4) calc(var(--oc) * .15) calc(var(--oc) * .12);color:var(--ink);filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+[data-template="ayodhya"] .gate.op .op-card .op-mono{display:none}
+[data-template="ayodhya"] .gate.op .op-card::before{content:"";position:absolute;left:50%;top:calc(var(--oc) * .2);width:calc(var(--oc) * .1);aspect-ratio:500/441;transform:translate(-50%,-50%);background:url("/templates/ayodhya/lotus.webp") center/contain no-repeat}
+[data-template="ayodhya"] .gate.op .op-card .op-mono svg circle{stroke:#C24E12}
+[data-template="ayodhya"] .gate.op .op-card .op-ini{font-family:var(--f-s);font-weight:700;font-size:34px;color:var(--maroon)}
+[data-template="ayodhya"] .gate.op .op-card small{font-family:var(--f-h);color:var(--vermilion);opacity:1;font-size:18px;letter-spacing:0;text-transform:none}
+[data-template="ayodhya"] .gate.op .op-card h1{font-family:var(--f-s);font-weight:700;font-size:calc(var(--oc) * .14);line-height:1;color:var(--maroon);margin:6px 0 6px}
+[data-template="ayodhya"] .gate.op .op-card .date{font-family:var(--f-k);color:var(--maroon);opacity:1;letter-spacing:.2em}
+[data-template="ayodhya"] .gate.op .op-card .enter{margin-top:16px;min-height:46px;padding:0 24px;background:linear-gradient(180deg,#F08A2C,#C24E12);color:#fff;border-radius:999px;font-family:var(--f-k);font-size:11px}
+[data-template="ayodhya"] .gate.op .op-card .op-sub{color:var(--ink-2);opacity:1;font-style:italic;font-size:15px}
+[data-template="ayodhya"] </style>{}

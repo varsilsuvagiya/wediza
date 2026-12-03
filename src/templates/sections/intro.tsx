@@ -30,6 +30,7 @@ import { GARBA_OPEN_MS, GarbaIntro } from "./garba/intro";
 import { TIMES_OPEN_MS, TimesIntro } from "./times/intro";
 import { HAVELI_OPEN_MS, HaveliIntro } from "./haveli/intro";
 import { JANNAT_OPEN_MS, JannatIntro } from "./jannatbagh/intro";
+import { AYODHYA_OPEN_MS, AyodhyaIntro } from "./ayodhya/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -55,6 +56,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   newsflash: TimesIntro,
   needledrop: HaveliIntro,
   wheelturn: JannatIntro,
+  aartithali: AyodhyaIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";
@@ -106,7 +108,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, isoDate, brideF
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind === "needledrop" ? HAVELI_OPEN_MS : kind === "wheelturn" ? JANNAT_OPEN_MS : kind in templateIntros ? 900 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind === "needledrop" ? HAVELI_OPEN_MS : kind === "wheelturn" ? JANNAT_OPEN_MS : kind === "aartithali" ? AYODHYA_OPEN_MS : kind in templateIntros ? 900 : 1900);
   };
 
   const opening = state === "opening";

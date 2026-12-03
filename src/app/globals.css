@@ -26,6 +26,7 @@
 @import "../templates/sections/times/times.css";
 @import "../templates/sections/haveli/haveli.css";
 @import "../templates/sections/jannatbagh/jannatbagh.css";
+@import "../templates/sections/ayodhya/ayodhya.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

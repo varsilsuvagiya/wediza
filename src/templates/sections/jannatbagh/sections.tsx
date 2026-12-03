@@ -8,7 +8,8 @@ import { CalendarButton, MapEmbed, RsvpForm } from "../dsi/culture/parts";
 import { cultureUi } from "../dsi/culture/ui";
 import { dateText, eventWhen, eventsCount, onwardsTime, weddingMoment } from "../dsi/format";
 import { JANNAT_ART } from "./art";
-import { Basin, Fireflies, JannatEffects, Jharokhas, PetalSlab } from "./parts";
+import { GlowCanvas } from "../dsi/glow";
+import { Basin, JannatEffects, Jharokhas, PetalSlab } from "./parts";
 import { Birds, Petals } from "./petals";
 import { jannatCopy } from "./strings";
 
@@ -533,7 +534,7 @@ export function JannatFinale(p: SectionProps) {
           {night("dark")}
           {night("lit")}
         </div>
-        <Fireflies />
+        <GlowCanvas className="jb-glow" count={40} top={0.35} vy={[0.12, 0.47]} r={[1, 3]} sway={0.3} base={0.45} core="255,222,150" edge="255,200,110" />
         <div className="in">
           <div className="kick center">{c.finaleKicker}</div>
           <div className="farch">

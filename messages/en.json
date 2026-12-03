@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "ayodhya": {
+        "name": "Ayodhya · Siya Ram",
+        "style": "Painted Ram Mandir at dusk",
+        "tagline": "A painted Ram Mandir in pink sandstone and saffron: circle the aarti thali twice and the temple doors swing open on a golden sanctum, the date hides under kumkum, each celebration stands under its own carved temple arch and the finale lights Ayodhya with diyas.",
+        "suits": "Hindu, Ram-bhakt and temple-town weddings"
+      },
       "jannatbagh": {
         "name": "Jannat Bagh",
         "style": "Mughal garden of fountains",
