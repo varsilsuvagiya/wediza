@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('filmy', 'Filmy Forever', 'Filmy Forever: the wedding as a Bollywood blockbuster in velvet red and gold, a film-leader countdown that parts the curtains, a poster, a certificate of love with a slamming stamp, rolling credits, clapperboard scenes, an original soundtrack of the events and a box office where guests book their seats.', 549900, 'draft', 21),
   ('safedrann', 'Safed Rann · White Desert of Kutch', 'Safed Rann · White Desert of Kutch: a full-moon Gujarati wedding on the white salt of Kutch, an opening where the guest drags the moon into the sky and taps the bhunga''s door to step inside, the date under white salt, a camel that walks in and kneels, events in lamp-lit niches and a reply that is signed, slipped into a potli and carried across the Rann by camel.', 549900, 'draft', 20),
   ('sheeshmahal', 'Sheesh Mahal · Palace of Mirrors', 'Sheesh Mahal · Palace of Mirrors: a painted palace of a thousand mirrors on night blue, an opening where the guest presses and holds one candle to light the whole hall, live mirror glints that follow the pointer or the tilt of the phone, events in mirror niches, photos in mosaic jharokhas and a diya lit by every reply.', 549900, 'draft', 19),
   ('velvetbox', 'The Velvet Box', 'The Velvet Box: a photoreal luxury unboxing in emerald velvet and champagne gold, an opening where the guest pulls the satin bow and lifts the lid, the date under gift wrap with a cracking wax seal, events as gilded cards and replies signed with a fountain pen.', 549900, 'draft', 18),
@@ -89,6 +90,7 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('andaaz', 'traditional'), ('andaaz', 'wedding'),
   ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
+  ('filmy', 'cinematic'), ('filmy', 'wedding'),
   ('safedrann', 'traditional'), ('safedrann', 'gujarati'), ('safedrann', 'hindu'), ('safedrann', 'wedding'),
   ('sheeshmahal', 'royal'), ('sheeshmahal', 'cinematic'), ('sheeshmahal', 'wedding'),
   ('velvetbox', 'luxury'), ('velvetbox', 'cinematic'), ('velvetbox', 'wedding'),

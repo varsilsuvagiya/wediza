@@ -34,6 +34,7 @@ import { AYODHYA_OPEN_MS, AyodhyaIntro } from "./ayodhya/intro";
 import { VELVET_OPEN_MS, VelvetboxIntro } from "./velvetbox/intro";
 import { CandleIntro, SHEESH_OPEN_MS } from "./sheeshmahal/intro";
 import { MoonriseIntro, SAFED_OPEN_MS } from "./safedrann/intro";
+import { FILMY_OPEN_MS, FilmyIntro } from "./filmy/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -63,6 +64,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   unboxing: VelvetboxIntro,
   candlehold: CandleIntro,
   moonrise: MoonriseIntro,
+  filmleader: FilmyIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";
@@ -75,6 +77,8 @@ type Props = {
   date: string;
   isoDate?: string;
   brideFirst?: boolean;
+  /** Extra texts for a template's own opening. */
+  extra?: Record<string, string>;
   label: { open: string; and: string; tapSeal?: string; tapInvite?: string; youAreInvited?: string; tapUnfold?: string; enter?: string; skip?: string };
   /** Unique per site; the intro plays once per browser session. */
   storageKey: string;
@@ -90,7 +94,7 @@ const ease = [0.65, 0, 0.35, 1] as const;
  * - Reduced-motion users get a simple fade instead of the full animation.
  * - The tap dispatches OPEN_EVENT so the music player can start (a genuine user gesture).
  */
-export function Intro({ kind, locale = "en", groom, bride, date, isoDate, brideFirst, label, storageKey, alwaysShow }: Props) {
+export function Intro({ kind, locale = "en", groom, bride, date, isoDate, brideFirst, extra, label, storageKey, alwaysShow }: Props) {
   const reduce = useReducedMotion();
   const [state, setState] = useState<"closed" | "opening" | "done">("closed");
 
@@ -114,7 +118,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, isoDate, brideF
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind === "needledrop" ? HAVELI_OPEN_MS : kind === "wheelturn" ? JANNAT_OPEN_MS : kind === "aartithali" ? AYODHYA_OPEN_MS : kind === "unboxing" ? VELVET_OPEN_MS : kind === "candlehold" ? SHEESH_OPEN_MS : kind === "moonrise" ? SAFED_OPEN_MS : kind in templateIntros ? 900 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind === "needledrop" ? HAVELI_OPEN_MS : kind === "wheelturn" ? JANNAT_OPEN_MS : kind === "aartithali" ? AYODHYA_OPEN_MS : kind === "unboxing" ? VELVET_OPEN_MS : kind === "candlehold" ? SHEESH_OPEN_MS : kind === "moonrise" ? SAFED_OPEN_MS : kind === "filmleader" ? FILMY_OPEN_MS : kind in templateIntros ? 900 : 1900);
   };
 
   const opening = state === "opening";
@@ -149,7 +153,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, isoDate, brideF
             {kind === "invite" && <InviteThenSeal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {(() => {
               const T = templateIntros[kind];
-              return T ? <T opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} isoDate={isoDate} brideFirst={brideFirst} locale={locale} onOpen={open} /> : null;
+              return T ? <T opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} isoDate={isoDate} brideFirst={brideFirst} locale={locale} extra={extra} onOpen={open} /> : null;
             })()}
             {kind === "arch" && <ArchIntro opening={opening} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {kind === "loom" && <Loom opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} topLine={label.youAreInvited} hint={label.tapUnfold ?? label.open} onOpen={open} />}

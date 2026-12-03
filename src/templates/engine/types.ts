@@ -12,11 +12,11 @@ import { z } from "zod";
 export const baseVariantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type BaseVariant = (typeof baseVariantKeys)[number];
 /** All variants. Newer ones (e.g. "toran") implement some sections and fall back to a base variant for the rest. */
-export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann"] as const;
+export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy"] as const;
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann"] as const;
+export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
 
 /** Looks of a template that has several (Royal Palace: four colour/photo/type treatments of the same layout). */
@@ -76,7 +76,7 @@ export type Background = z.infer<typeof backgroundSchema>;
 
 export const motionSchema = z.object({
   preset: z.enum(["none", "gentle", "royal", "cinematic", "petals", "weave"]),
-  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope", "palacedoors", "dandiya", "newsflash", "needledrop", "wheelturn", "aartithali", "unboxing", "candlehold", "moonrise"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope", "palacedoors", "dandiya", "newsflash", "needledrop", "wheelturn", "aartithali", "unboxing", "candlehold", "moonrise", "filmleader"]),
 });
 export type Motion = z.infer<typeof motionSchema>;
 
@@ -186,6 +186,8 @@ export type WeddingData = {
   storyPhoto?: string | null;
   /** Newspaper content (The Shaadi Times). Anything left out is written from the couple's details. */
   press?: PressData;
+  /** Film content (Filmy Forever). Anything left out is written from the couple's details. */
+  film?: FilmData;
   /** "With the blessings of …" line (deity, kuldevi). */
   blessedBy?: L10n;
   /** Grandparents who invite, e.g. "Late Chimanlal & Kokilaben Trivedi". */
@@ -210,6 +212,28 @@ export type PressData = {
   horoscope?: { sign: L10n; text: L10n }[];
   /** Letters to the editor already "published". */
   letters?: { text: L10n; by: string }[];
+};
+
+/** Content of Filmy Forever, the wedding as a Bollywood blockbuster: poster lines, certificate, credits, trailer scenes, box office and reviews. */
+export type FilmData = {
+  /** The film's title, two lines separated by a newline ("FILMY
+FOREVER"). */
+  title?: string;
+  /** "MALHOTRA & SHARMA FAMILIES PRESENT". */
+  presenter?: L10n;
+  tagline?: L10n;
+  /** "IN MANDAPS 06 · 02 · 2027". */
+  release?: L10n;
+  /** "“Blockbuster of the year” — Sharma Aunty". */
+  review?: L10n;
+  billing?: L10n;
+  certificate?: { rows?: { label: L10n; value: L10n }[] };
+  credits?: { role: L10n; who: L10n; as?: L10n; big?: boolean }[];
+  scenes?: { take: string; roll: string; title: L10n; text: L10n }[];
+  interval?: { emoji?: string; line?: L10n };
+  boxoffice?: { reservedSeats?: string; maxSeats?: number; showName?: L10n; showTime?: L10n; screenName?: L10n };
+  reviews?: { stars: string; quote: L10n; by: L10n }[];
+  ending?: { line?: L10n };
 };
 
 /** Display treatment for photos, applied when rendering (CSS), never to the stored file. */

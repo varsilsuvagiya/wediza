@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "filmy": {
+        "name": "Filmy Forever",
+        "style": "A Bollywood blockbuster",
+        "tagline": "Your wedding as a Bollywood blockbuster in velvet red and gold: a film-leader countdown parts the curtains, a poster with the couple starring, a certificate of love with a slamming stamp, rolling credits, clapperboard scenes, the events as an original soundtrack and a box office where guests book their seats.",
+        "suits": "Fun, modern and film-loving weddings of every tradition"
+      },
       "safedrann": {
         "name": "Safed Rann · White Desert of Kutch",
         "style": "A full-moon wedding on the white salt",

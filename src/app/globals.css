@@ -30,6 +30,7 @@
 @import "../templates/sections/velvetbox/velvetbox.css";
 @import "../templates/sections/sheeshmahal/sheeshmahal.css";
 @import "../templates/sections/safedrann/safedrann.css";
+@import "../templates/sections/filmy/filmy.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

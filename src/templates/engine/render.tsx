@@ -43,6 +43,8 @@ import { ayodhyaSections } from "../sections/ayodhya/registry";
 import { velvetboxSections } from "../sections/velvetbox/registry";
 import { sheeshmahalSections } from "../sections/sheeshmahal/registry";
 import { safedrannSections } from "../sections/safedrann/registry";
+import { filmySections } from "../sections/filmy/registry";
+import { filmyIntroExtra } from "../sections/filmy/content";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -116,6 +118,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   velvetbox: { sections: velvetboxSections, fallback: "shwet", family: "culture", ownChrome: true },
   sheeshmahal: { sections: sheeshmahalSections, fallback: "shwet", family: "culture", ownChrome: true },
   safedrann: { sections: safedrannSections, fallback: "shwet", family: "culture", ownChrome: true },
+  filmy: { sections: filmySections, fallback: "shwet", ownChrome: true },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
@@ -184,6 +187,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark, demo 
           date={longDate(data.date, locale)}
           isoDate={data.date ?? undefined}
           brideFirst={data.brideFirst}
+          extra={config.base === "filmy" ? filmyIntroExtra(data, locale) : undefined}
           label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal, tapInvite: t.tapInvite, youAreInvited: t.youAreInvited, tapUnfold: t.tapUnfold, enter: t.enterMahal, skip: t.skipIntro }}
           storageKey={`wz-intro-${live?.slug ?? "preview"}`}
           alwaysShow={mode === "preview"}

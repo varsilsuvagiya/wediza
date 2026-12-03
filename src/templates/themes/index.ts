@@ -25,6 +25,7 @@ import { ayodhyaMeta, ayodhyaTheme } from "../sections/ayodhya/theme";
 import { velvetboxMeta, velvetboxTheme } from "../sections/velvetbox/theme";
 import { sheeshmahalMeta, sheeshmahalTheme } from "../sections/sheeshmahal/theme";
 import { safedrannMeta, safedrannTheme } from "../sections/safedrann/theme";
+import { filmyMeta, filmyTheme } from "../sections/filmy/theme";
 import type { SectionConfig, SectionKey, TemplateConfig, ThemeKey, VariantKey } from "../engine/types";
 
 const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig => ({ key, variant, enabled });
@@ -34,6 +35,7 @@ const s = (key: SectionKey, variant: VariantKey, enabled = true): SectionConfig 
  * The database can hold newer versions edited in the admin; these are the defaults.
  */
 export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
+  filmy: filmyTheme,
   safedrann: safedrannTheme,
   sheeshmahal: sheeshmahalTheme,
   velvetbox: velvetboxTheme,
@@ -212,6 +214,7 @@ export const builtInThemes: Record<ThemeKey, TemplateConfig> = {
 };
 
 export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
+  filmy: filmyMeta,
   safedrann: safedrannMeta,
   sheeshmahal: sheeshmahalMeta,
   velvetbox: velvetboxMeta,

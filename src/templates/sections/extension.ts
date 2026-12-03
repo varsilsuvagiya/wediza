@@ -23,6 +23,8 @@ export type TemplateIntroProps = {
   /** The bride's name comes first. */
   brideFirst?: boolean;
   locale: SiteLocale;
+  /** Texts a template's opening needs from the site's data (Filmy Forever: the presenter line, the title and the date line). */
+  extra?: Record<string, string>;
   /** Call when the guest chooses to enter. */
   onOpen: () => void;
 };
