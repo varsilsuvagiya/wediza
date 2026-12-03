@@ -304,7 +304,7 @@ for (const path of ["/demo/vrindavan", "/demo/vrindavan?lang=gu"]) {
   });
 }
 
-test("kesar: sage envelope opens; scratch reveals the countdown; no overflow at 320px", async ({ page }) => {
+test("kesar: sage envelope opens; scratch reveals the countdown with confetti; no overflow at 320px", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewportSize({ width: 320, height: 700 });
@@ -315,6 +315,7 @@ test("kesar: sage envelope opens; scratch reveals the countdown; no overflow at 
   await expect(page.locator(".wzks-clock-on")).toHaveCount(0);
   await page.locator("#countdown").getByRole("button").click();
   await expect(page.locator(".wzks-clock-on")).toHaveCount(1);
+  await expect(page.locator("#countdown canvas.fixed")).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });

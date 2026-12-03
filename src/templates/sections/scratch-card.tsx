@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ConfettiBurst, paletteColors } from "./confetti";
 
 /**
  * Scratch-to-reveal card. A foil canvas covers the date; scratching (pointer or touch)
@@ -16,6 +17,7 @@ export function ScratchCard({
   ink = "rgba(120,50,50,0.55)",
   showMonogram = true,
   onReveal,
+  confetti,
 }: {
   children: React.ReactNode;
   label: string;
@@ -29,10 +31,24 @@ export function ScratchCard({
   showMonogram?: boolean;
   /** Called once when the foil is cleared (scratched or the reveal button). */
   onReveal?: () => void;
+  /** Confetti colours on reveal; defaults to the template palette (accent, accent 2, line, surface). */
+  confetti?: string[];
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [revealed, setRevealed] = useState(false);
   const drawing = useRef(false);
+  const card = useRef<HTMLDivElement>(null);
+  const [burst, setBurst] = useState<{ x: number; y: number; colors: string[] } | null>(null);
+
+  /** Clear the foil, tell the template, and celebrate with confetti in the template's own colours. */
+  const reveal = () => {
+    setRevealed(true);
+    onReveal?.();
+    const el = card.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setBurst({ x: r.left + r.width / 2, y: r.top + r.height / 2, colors: confetti ?? paletteColors(el) });
+  };
 
   useEffect(() => {
     const c = canvas.current;
@@ -115,15 +131,13 @@ export function ScratchCard({
     const data = ctx.getImageData(0, 0, c.width, c.height).data;
     let clear = 0;
     for (let i = 3; i < data.length; i += 4 * 32) if (data[i] === 0) clear++;
-    if (clear / (data.length / (4 * 32)) > 0.45) {
-      setRevealed(true);
-      onReveal?.();
-    }
+    if (clear / (data.length / (4 * 32)) > 0.45) reveal();
   };
 
   return (
     <div className="mx-auto w-full max-w-sm">
       <div
+        ref={card}
         className="w-surface w-radius relative overflow-hidden border border-[var(--w-line)] shadow-lg"
         style={{ aspectRatio: "1.6" }}
       >
@@ -160,16 +174,14 @@ export function ScratchCard({
         {!revealed && (
           <button
             type="button"
-            onClick={() => {
-              setRevealed(true);
-              onReveal?.();
-            }}
+            onClick={reveal}
             className="w-accent-text underline underline-offset-2"
           >
             ✦<span className="sr-only">{label}</span>
           </button>
         )}
       </p>
+      {burst && <ConfettiBurst {...burst} onDone={() => setBurst(null)} />}
     </div>
   );
 }
