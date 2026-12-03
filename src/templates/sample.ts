@@ -542,3 +542,53 @@ export const sampleVelvetbox: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2027-01-05" },
 };
+
+export const sampleSheeshmahal: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Meher", gu: "મેહર", hi: "मेहर" },
+    parents: { en: "Mr. Arvind & Mrs. Kavita Shekhawat" },
+  },
+  groom: {
+    name: { en: "Rudra", gu: "રુદ્ર", hi: "रुद्र" },
+    parents: { en: "Mr. Harsh & Mrs. Nandita Rathore" },
+  },
+  brideFirst: true,
+  date: "2027-02-20",
+  city: { en: "Jaipur, Rajasthan", gu: "જયપુર, રાજસ્થાન", hi: "जयपुर, राजस्थान" },
+  heroImage: null,
+  story: {
+    en: "She designs jewellery in Jaipur; he restores old palaces. They met on a scaffold under a mirrored ceiling, arguing about which tiny mirror to fix first. They still haven't agreed — but they did say yes.",
+  },
+  storyPhoto: null,
+  storyMilestones: [
+    { label: { en: "2022" }, title: { en: "The ceiling" }, text: { en: "Ten thousand tiny mirrors and one very long argument." }, photos: [] },
+    { label: { en: "2024" }, title: { en: "A thousand candles" }, text: { en: "He lit every lamp in the mirror hall for her birthday." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The question" }, text: { en: "One candle, one ring, and a palace full of reflections saying yes." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "mehndi", name: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, short: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-02-17T16:00:00+05:30", endsAt: "2027-02-17T20:00:00+05:30", venue: "The Garden Court", address: "Jaipur", mapsUrl: null, dressCode: "Emerald & florals", description: { en: "Henna, folk songs and a lot of chai." } },
+    { id: "e2", kind: "haldi", name: { en: "Haldi", gu: "હલ્દી", hi: "हल्दी" }, short: { en: "Haldi", gu: "હલ્દી", hi: "हल्दी" }, startsAt: "2027-02-18T10:00:00+05:30", endsAt: "2027-02-18T13:00:00+05:30", venue: "The Sun Terrace", address: "Jaipur", mapsUrl: null, dressCode: "Yellow & ivory", description: { en: "Turmeric, marigolds and no white shoes." } },
+    { id: "e3", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, short: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, startsAt: "2027-02-18T19:30:00+05:30", endsAt: "2027-02-18T23:30:00+05:30", venue: "The Mirror Hall", address: "Jaipur", mapsUrl: null, dressCode: "Jewel tones", description: { en: "Both families on stage. Rehearsals have been intense." } },
+    { id: "e4", kind: "ceremony", name: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, short: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, startsAt: "2027-02-20T19:30:00+05:30", endsAt: "2027-02-20T23:59:00+05:30", venue: "Aaina Bagh Palace Courtyard", address: "Jaipur", mapsUrl: null, dressCode: "Traditional", description: { en: "Baraat at 7, pheras under the stars at 9." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, short: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-02-21T20:00:00+05:30", endsAt: "2027-02-21T23:59:00+05:30", venue: "The Durbar Lawns", address: "Jaipur", mapsUrl: null, dressCode: "Black tie · Indo-western", description: { en: "Dinner, speeches and one last dance." } },
+  ],
+  venue: { name: "Aaina Bagh Palace", address: "Jaipur, Rajasthan", mapsUrl: null },
+  families: [
+    { title: { en: "The Shekhawats" }, members: ["Mr. Arvind & Mrs. Kavita Shekhawat", "Jaipur"] },
+    { title: { en: "The Rathores" }, members: ["Mr. Harsh & Mrs. Nandita Rathore", "Jodhpur"] },
+  ],
+  blessedBy: { en: "“Two families, reflected in one light.”" },
+  gallery: [
+    { url: "/templates/sheeshmahal/couple/2.webp", alt: "Just us" },
+    { url: "/templates/sheeshmahal/couple/5.webp", alt: "In the mirror" },
+    { url: "/templates/sheeshmahal/couple/1.webp", alt: "Golden hour" },
+    { url: "/templates/sheeshmahal/couple/4.webp", alt: "Forever" },
+    { url: "/templates/sheeshmahal/couple/3.webp", alt: "The first look" },
+  ],
+  travel: [],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-01-10" },
+};

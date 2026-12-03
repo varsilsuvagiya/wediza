@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('sheeshmahal', 'Sheesh Mahal · Palace of Mirrors', 'Sheesh Mahal · Palace of Mirrors: a painted palace of a thousand mirrors on night blue, an opening where the guest presses and holds one candle to light the whole hall, live mirror glints that follow the pointer or the tilt of the phone, events in mirror niches, photos in mosaic jharokhas and a diya lit by every reply.', 549900, 'draft', 19),
   ('velvetbox', 'The Velvet Box', 'The Velvet Box: a photoreal luxury unboxing in emerald velvet and champagne gold, an opening where the guest pulls the satin bow and lifts the lid, the date under gift wrap with a cracking wax seal, events as gilded cards and replies signed with a fountain pen.', 549900, 'draft', 18),
   ('ayodhya', 'Ayodhya · Siya Ram', 'Ayodhya · Siya Ram: a painted Ram Mandir in pink sandstone and saffron, an aarti-thali opening that swings the temple doors open on a golden sanctum, the date under kumkum, events under carved temple arches and a Deepotsav finale where Ayodhya lights up with diyas.', 549900, 'draft', 17),
   ('jannatbagh', 'Jannat Bagh', 'Jannat Bagh: a white-marble Mughal garden of roses, cypress and running water, a brass fountain-wheel opening that fills the channel and wakes the garden, the date under rose petals, events under marble arches and a night garden that lights up lantern by lantern.', 549900, 'draft', 16),
@@ -87,6 +88,7 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('andaaz', 'traditional'), ('andaaz', 'wedding'),
   ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
+  ('sheeshmahal', 'royal'), ('sheeshmahal', 'cinematic'), ('sheeshmahal', 'wedding'),
   ('velvetbox', 'luxury'), ('velvetbox', 'cinematic'), ('velvetbox', 'wedding'),
   ('ayodhya', 'royal'), ('ayodhya', 'traditional'), ('ayodhya', 'hindu'), ('ayodhya', 'wedding'),
   ('jannatbagh', 'royal'), ('jannatbagh', 'floral'), ('jannatbagh', 'luxury'), ('jannatbagh', 'wedding'),

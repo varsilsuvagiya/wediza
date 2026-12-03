@@ -1,0 +1,498 @@
+@font-face {
+  font-family: "PL SM Cinzel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/56d3066b13fa1457.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Cinzel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/46932d16807ab0f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL SM Cinzel";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/56d3066b13fa1457.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Cinzel";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/46932d16807ab0f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/1f799a916cf1040f.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/c8e477690f3e4bfa.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/6a3809d7b30dfad9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/f3bda5d4e19ae0bc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/4db21dbf6b1eb8a6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/1f799a916cf1040f.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/c8e477690f3e4bfa.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/6a3809d7b30dfad9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/f3bda5d4e19ae0bc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/4db21dbf6b1eb8a6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/e266b787cb0f2cdc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/dc67de7e1c1c0f20.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/63e97a55b224d309.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/26a769c817c65965.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/abcaa8b47991b9f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/e266b787cb0f2cdc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/dc67de7e1c1c0f20.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/63e97a55b224d309.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/26a769c817c65965.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/abcaa8b47991b9f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/e266b787cb0f2cdc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/dc67de7e1c1c0f20.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/63e97a55b224d309.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/26a769c817c65965.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/abcaa8b47991b9f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PL SM Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/1b321a4d02181eac.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "PL SM Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/c85a529c9dfe1da6.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PL SM Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/d55452d31a32e818.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+@font-face {
+  font-family: "PL SM Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/ea29cbc0d089f3a7.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "PL SM Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/f6b2b1ab39d79195.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "PL SM Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/sheeshmahal/fonts/8b85738c0d804f82.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Generated from the original Dil Se Invite demo CSS. Scoped to [data-template="sheeshmahal"]; reviewed by hand. */
+[data-template="sheeshmahal"]{
+  --ink:#2B1B12; --ink-2:rgba(43,27,18,.72); --ink-3:rgba(43,27,18,.45);
+  --bg:#FBF6EC; --bg-2:#F3EAD8; --night:#0B1026; --night-2:#121A3A; --line:rgba(43,27,18,.14);
+  --accent:#9E1B32; --accent-2:#B8892F; --gold:#D4A84B; --emerald:#1E6B57; --cream:#F4E9D2; --on-accent:#fff;
+  --f-d:"PL SM Cormorant Garamond",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),Georgia,serif; --f-b:"PL SM Cormorant Garamond",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),Georgia,serif; --f-s:"PL SM Great Vibes",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),cursive; --f-k:"PL SM Cinzel",var(--wf-noto-serif-gujarati),var(--wf-noto-serif-devanagari),Georgia,serif;
+  --kit-accent:#B8892F;
+}
+[data-template="sheeshmahal"]{font-size:18px;background:var(--night)}
+[data-template="sheeshmahal"] .title{font-weight:500;color:var(--ink)}
+[data-template="sheeshmahal"] .title em{color:var(--accent);font-style:italic}
+[data-template="sheeshmahal"] .kick{font-family:var(--f-k);font-weight:400;letter-spacing:.3em;color:var(--accent-2);font-size:12px}
+[data-template="sheeshmahal"] .btn{background:linear-gradient(180deg,#C99A3D,#9A7224);color:#1A1208;font-family:var(--f-k);letter-spacing:.16em;text-transform:uppercase;font-size:12px;border-radius:2px;box-shadow:0 8px 22px -10px rgba(184,137,47,.8)}
+[data-template="sheeshmahal"] .fill{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(28px) brightness(.5) saturate(1.1);transform:scale(1.15)}
+[data-template="sheeshmahal"] canvas.glint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+[data-template="sheeshmahal"] .invite-sec,
+[data-template="sheeshmahal"] .events-sec,
+[data-template="sheeshmahal"] .count-sec,
+[data-template="sheeshmahal"] .mgal-sec{position:relative;overflow:hidden;color:var(--cream);
+  background:linear-gradient(rgba(11,16,38,.78),rgba(11,16,38,.86)),url("/templates/sheeshmahal/pattern-night.webp") center/300px repeat var(--night)}
+[data-template="sheeshmahal"] .invite-sec .title,
+[data-template="sheeshmahal"] .events-sec .title,
+[data-template="sheeshmahal"] .count-sec .title,
+[data-template="sheeshmahal"] .mgal-sec .title{color:var(--cream)}
+[data-template="sheeshmahal"] .invite-sec .title em,
+[data-template="sheeshmahal"] .events-sec .title em,
+[data-template="sheeshmahal"] .count-sec .title em,
+[data-template="sheeshmahal"] .mgal-sec .title em{color:var(--gold)}
+[data-template="sheeshmahal"] .events-sec .kick,
+[data-template="sheeshmahal"] .count-sec .kick,
+[data-template="sheeshmahal"] .mgal-sec .kick{color:var(--gold)}
+[data-template="sheeshmahal"] #story,
+[data-template="sheeshmahal"] #people,
+[data-template="sheeshmahal"] #venue,
+[data-template="sheeshmahal"] .rsvp-sec{position:relative;overflow:hidden;background:linear-gradient(rgba(251,246,236,.9),rgba(251,246,236,.9)),url("/templates/sheeshmahal/pattern-ivory.webp") center/300px repeat var(--bg)}
+[data-template="sheeshmahal"] #venue{background:linear-gradient(rgba(243,234,216,.9),rgba(243,234,216,.9)),url("/templates/sheeshmahal/pattern-ivory.webp") center/300px repeat var(--bg-2)}
+[data-template="sheeshmahal"] #story .wrap,
+[data-template="sheeshmahal"] #people .wrap,
+[data-template="sheeshmahal"] #venue .wrap,
+[data-template="sheeshmahal"] #rsvp .wrap,
+[data-template="sheeshmahal"] .events-sec .wrap,
+[data-template="sheeshmahal"] .mgal-sec .wrap,
+[data-template="sheeshmahal"] .count-sec .wrap{position:relative;z-index:2}
+[data-template="sheeshmahal"] .stage{position:absolute;left:50%;top:50%;overflow:hidden;transform:translate(-50%,-50%);
+  width:max(100vw,calc(100svh * 936 / 1664));height:max(100svh,calc(100vw * 1664 / 936));--fy:66.4%;--cw:20%;--ct:60%;--ch:29%}
+@media (min-aspect-ratio:4/5){
+[data-template="sheeshmahal"] .stage{width:max(100vw,calc(100svh * 1664 / 936));height:max(100svh,calc(100vw * 936 / 1664));--fy:66.9%;--cw:8.5%;--ct:60.5%;--ch:29%}
+}
+[data-template="sheeshmahal"] .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-template="sheeshmahal"] .hero{min-height:100svh;padding:0;background:var(--night);overflow:hidden;display:block;position:relative}
+[data-template="sheeshmahal"] .hero .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 45%,transparent,rgba(11,16,38,.35)),linear-gradient(180deg,rgba(11,16,38,.35),transparent 25%,transparent 70%,var(--night) 100%)}
+[data-template="sheeshmahal"] .hero .in{position:absolute;inset:0;max-width:none;display:grid;place-items:center;z-index:3;padding:16px}
+[data-template="sheeshmahal"] .nframe{--nw:min(86vw,440px,calc(76svh * 900 / 1177));position:relative;width:var(--nw);aspect-ratio:900/1177;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+[data-template="sheeshmahal"] .nframe::before{content:"";position:absolute;left:16%;right:16%;top:15%;bottom:3%;border-radius:50% 50% 0 0/22% 22% 0 0;
+  background:radial-gradient(ellipse at 50% 40%,rgba(20,28,64,.78),rgba(8,10,28,.9));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+[data-template="sheeshmahal"] .nframe .nf{position:absolute;inset:0;width:100%;height:100%}
+[data-template="sheeshmahal"] .nin{position:absolute;left:19%;right:19%;top:27%;bottom:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cream)}
+[data-template="sheeshmahal"] .nin .kick{font-size:calc(var(--nw) * .026);color:var(--gold)}
+[data-template="sheeshmahal"] .hero .names{display:flex;flex-direction:column;align-items:center;font-family:var(--f-s);font-size:calc(var(--nw) * .15);line-height:1.02;color:#FBE7B8;
+  text-shadow:0 0 18px rgba(255,214,140,.45),0 2px 8px rgba(0,0,0,.6);margin-top:calc(var(--nw) * .02)}
+[data-template="sheeshmahal"] .hero .names i{font-family:var(--f-d);font-style:italic;font-size:.32em;color:var(--gold);margin:4px 0}
+[data-template="sheeshmahal"] .hero .when{margin-top:calc(var(--nw) * .04);font-family:var(--f-k);color:var(--cream);font-size:calc(var(--nw) * .03);letter-spacing:.24em}
+[data-template="sheeshmahal"] .hero .where{font-style:italic;color:rgba(244,233,210,.75);font-size:calc(var(--nw) * .036)}
+[data-template="sheeshmahal"] .hero .cue{color:var(--gold);z-index:3}
+[data-template="sheeshmahal"] .invite-sec{padding:clamp(56px,8vw,90px) 16px;display:flex;flex-direction:column;align-items:center}
+[data-template="sheeshmahal"] .card{--cw:min(calc(100vw - 32px),460px);position:relative;z-index:2;width:var(--cw);min-height:calc(var(--cw) * 1249 / 900);
+  background:url("/templates/sheeshmahal/invite-card.webp") center/100% 100% no-repeat;filter:drop-shadow(0 30px 44px rgba(0,0,0,.55));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);
+  padding:calc(var(--cw) * .33) calc(var(--cw) * .17) calc(var(--cw) * .17)}
+[data-template="sheeshmahal"] .card .pre{font-style:italic;font-size:calc(var(--cw) * .037);color:var(--ink-2);line-height:1.45;margin:0}
+[data-template="sheeshmahal"] .card .parents{margin:calc(var(--cw) * .025) 0 0;font-size:calc(var(--cw) * .031);color:var(--ink-2);line-height:1.5}
+[data-template="sheeshmahal"] .cnames{margin:calc(var(--cw) * .025) 0 0;font-family:var(--f-s);font-size:calc(var(--cw) * .11);line-height:1.15;color:#6E1325}
+[data-template="sheeshmahal"] .cnames i{font-family:var(--f-d);font-size:.5em;color:var(--accent-2)}
+[data-template="sheeshmahal"] .card .line{margin:0;font-style:italic;font-size:calc(var(--cw) * .036);color:var(--ink-2)}
+[data-template="sheeshmahal"] .cdate{margin-top:calc(var(--cw) * .025);font-family:var(--f-k);font-size:calc(var(--cw) * .036);letter-spacing:.14em;color:#6E1325}
+[data-template="sheeshmahal"] .card .venue{margin:calc(var(--cw) * .008) 0 0;font-style:italic;color:var(--ink-2);font-size:calc(var(--cw) * .033)}
+[data-template="sheeshmahal"] .card .btn{margin-top:calc(var(--cw) * .045);min-height:calc(var(--cw) * .09);padding:0 calc(var(--cw) * .05);font-size:calc(var(--cw) * .025)}
+[data-template="sheeshmahal"] .sm-lantern{position:absolute;top:-14px;width:clamp(48px,10vw,104px);z-index:1;pointer-events:none;transform-origin:50% 0;animation:sm-smSway 6s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(255,170,90,.45))}
+[data-template="sheeshmahal"] .sm-lantern.l{left:max(3vw,calc(50% - 470px))}
+[data-template="sheeshmahal"] .sm-lantern.r{right:max(3vw,calc(50% - 470px));animation-delay:-3s}
+@media (max-width:620px){
+[data-template="sheeshmahal"] .sm-lantern{top:-46px}
+}
+@keyframes sm-smSway{0%,100%{rotate:1.6deg}50%{rotate:-1.6deg}}
+[data-template="sheeshmahal"] .hintline{font-style:italic;color:rgba(244,233,210,.6);margin-top:10px}
+[data-template="sheeshmahal"] .niches{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,3vw,30px);margin-top:44px}
+[data-template="sheeshmahal"] .niche{position:relative;flex:0 0 min(100%,330px);aspect-ratio:640/1034;--nw:min(100vw - 32px,330px)}
+[data-template="sheeshmahal"] .niche .nb{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 22px 28px rgba(0,0,0,.55))}
+[data-template="sheeshmahal"] .niche .sweep{position:absolute;left:23%;right:23%;top:33%;bottom:11.4%;overflow:hidden;border-radius:50% 50% 0 0/14% 14% 0 0;pointer-events:none}
+[data-template="sheeshmahal"] .niche .sweep::after{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-60%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,240,205,.32),transparent)}
+[data-template="sheeshmahal"] .niche.in .sweep::after{animation:sm-smSweep 1.6s cubic-bezier(.4,.1,.2,1) calc(var(--d) + .3s) both}
+@keyframes sm-smSweep{to{left:120%}}
+[data-template="sheeshmahal"] .niche .ntx{position:absolute;left:24%;right:24%;top:35%;bottom:12.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;color:var(--cream);overflow:hidden}
+[data-template="sheeshmahal"] .niche .ico{width:58%;max-width:96px;margin-bottom:4px;filter:drop-shadow(0 0 14px rgba(255,214,140,.35));transform:scale(.7);opacity:0;transition:transform 1s cubic-bezier(.3,1.5,.5,1) calc(var(--d) + .5s),opacity .8s calc(var(--d) + .5s)}
+[data-template="sheeshmahal"] .niche.in .ico{transform:none;opacity:1}
+[data-template="sheeshmahal"] .niche small{font-family:var(--f-k);font-size:9.5px;letter-spacing:.14em;color:var(--gold)}
+[data-template="sheeshmahal"] .niche h3{font-family:var(--f-s);font-weight:400;font-size:clamp(32px,8.6vw,40px);line-height:1;color:#FBE7B8;margin:2px 0;text-shadow:0 0 14px rgba(255,214,140,.3)}
+[data-template="sheeshmahal"] .niche p{margin:0;font-size:14px;line-height:1.3}
+[data-template="sheeshmahal"] .niche .v{font-weight:600}
+[data-template="sheeshmahal"] .niche .d{font-style:italic;color:rgba(244,233,210,.75)}
+[data-template="sheeshmahal"] .niche .n{margin-top:4px;font-size:13px;color:rgba(244,233,210,.7);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+[data-template="sheeshmahal"] .niche .acts{display:flex;gap:12px;margin-top:8px;font-family:var(--f-k);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+[data-template="sheeshmahal"] .niche .acts a,
+[data-template="sheeshmahal"] .niche .acts button{color:var(--gold);text-decoration:none}
+[data-template="sheeshmahal"] .count-sec{border-top:1px solid rgba(212,168,75,.22)}
+[data-template="sheeshmahal"] .sm-dome{position:absolute;left:50%;top:50%;width:min(130vw,980px);aspect-ratio:1;margin:calc(min(130vw,980px) / -2) 0 0 calc(min(130vw,980px) / -2);opacity:.3;z-index:0;pointer-events:none;animation:sm-smTurn 160s linear infinite}
+@keyframes sm-smTurn{to{rotate:360deg}}
+[data-template="sheeshmahal"] .count-sec .sd{--sd-card:radial-gradient(130% 120% at 20% 0%,#FFFBF1,#F3E6CC 70%,#E8D5AE);--sd-ink:#3A2410;--sd-accent:#B8892F}
+[data-template="sheeshmahal"] .count-sec .sd .sd-card{box-shadow:0 26px 60px -24px rgba(0,0,0,.7),0 0 0 2px rgba(212,168,75,.75),0 0 0 7px rgba(11,16,38,.6),0 0 0 8px rgba(212,168,75,.45)}
+[data-template="sheeshmahal"] .count b{font-family:var(--f-d);color:var(--gold)}
+[data-template="sheeshmahal"] .sm-vig{position:relative;width:min(100%,400px);aspect-ratio:820/1093;margin:30px auto 6px;border-radius:999px 999px 12px 12px/60% 60% 12px 12px;overflow:hidden;
+  box-shadow:0 0 0 3px #C99A3D,0 0 0 9px #0B1026,0 0 0 11px #C99A3D,0 26px 40px -18px rgba(43,27,18,.5)}
+[data-template="sheeshmahal"] .sm-vig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-template="sheeshmahal"] .wtl b{font-family:var(--f-s);font-weight:400;font-size:30px;color:var(--accent)}
+[data-template="sheeshmahal"] .wtl strong{font-family:var(--f-d);font-size:20px;font-weight:600}
+[data-template="sheeshmahal"] .sm-peacock{display:block;width:clamp(150px,36vw,240px);margin:30px auto 0;filter:drop-shadow(0 16px 18px rgba(43,27,18,.25))}
+@media (min-width:1100px){
+[data-template="sheeshmahal"] .sm-peacock{position:absolute;right:-12%;bottom:4%;margin:0;width:230px}
+}
+[data-template="sheeshmahal"] .mgal{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px clamp(10px,3vw,30px);margin-top:30px}
+[data-template="sheeshmahal"] .mhang{margin:0;width:calc(min(44vw,290px) * var(--s));display:flex;flex-direction:column;align-items:center;cursor:zoom-in}
+[data-template="sheeshmahal"] .mhang .swing{position:relative;width:100%;aspect-ratio:760/1167;transform-origin:50% 0;animation:sm-smGal 5.5s ease-in-out infinite;animation-delay:calc(var(--r) * -1.4s)}
+[data-template="sheeshmahal"] .mhang .photo{position:absolute;left:25.5%;top:37.4%;width:48.7%;height:46.2%;object-fit:cover}
+[data-template="sheeshmahal"] .mhang .frame{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+[data-template="sheeshmahal"] .mhang figcaption{margin-top:-2px;font-style:italic;color:rgba(244,233,210,.75);font-size:15px}
+@keyframes sm-smGal{0%,100%{transform:rotate(calc(var(--r) * 1.3deg))}50%{transform:rotate(calc(var(--r) * -1.3deg))}}
+[data-template="sheeshmahal"] #people .wfam .fam{position:relative;padding:86px 24px 26px;margin-top:70px;border:0;border-radius:6px;background:#FFFCF5;
+  box-shadow:0 0 0 1px rgba(184,137,47,.5),0 0 0 6px #FFFCF5,0 0 0 7px rgba(184,137,47,.35),0 22px 36px -22px rgba(43,27,18,.35);overflow:visible}
+[data-template="sheeshmahal"] #people .fam .cmirror{position:absolute;left:50%;top:-70px;width:140px;margin-left:-70px;filter:drop-shadow(0 12px 14px rgba(43,27,18,.3))}
+[data-template="sheeshmahal"] #people .wfam .fam h3{font-family:var(--f-s);font-weight:400;font-size:36px;color:#6E1325;margin:6px 0 8px}
+[data-template="sheeshmahal"] #people .wfam .fam small{font-family:var(--f-k)}
+[data-template="sheeshmahal"] .blessing{font-family:var(--f-d)}
+[data-template="sheeshmahal"] #venue .wmap{border:0;border-radius:4px;padding:10px;background:url("/templates/sheeshmahal/pattern-night.webp") center/200px repeat var(--night);
+  box-shadow:0 0 0 2px #C99A3D,0 0 0 4px rgba(11,16,38,.85),0 0 0 5px #C99A3D,0 24px 40px -20px rgba(43,27,18,.5)}
+[data-template="sheeshmahal"] #venue .wmap iframe{border-radius:2px}
+[data-template="sheeshmahal"] #venue .wmap button{font-family:var(--f-k);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+[data-template="sheeshmahal"] .sm-jaali{display:none}
+@media (min-width:1100px){
+[data-template="sheeshmahal"] .sm-jaali{display:block;position:absolute;top:50%;height:min(86%,760px);width:auto;transform:translateY(-50%);z-index:0;pointer-events:none;mix-blend-mode:multiply;opacity:.75}
+[data-template="sheeshmahal"] .sm-jaali.l{left:3vw}
+[data-template="sheeshmahal"] .sm-jaali.r{right:3vw}
+}
+[data-template="sheeshmahal"] .rsvp-sec .title em{color:var(--accent)}
+[data-template="sheeshmahal"] .sm-diya{position:relative;width:clamp(90px,20vw,130px);margin:0 auto 6px}
+[data-template="sheeshmahal"] .sm-diya img{display:block;width:100%;filter:drop-shadow(0 12px 14px rgba(43,27,18,.25))}
+[data-template="sheeshmahal"] .sm-diya i{position:absolute;left:50%;top:58%;width:140%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,200,110,.45),rgba(255,180,90,.12) 45%,transparent 70%);animation:sm-smGlow 2.4s ease-in-out infinite}
+[data-template="sheeshmahal"] .sm-diya.lit i{animation:sm-smLit 1.6s ease-out forwards,sm-smGlow 2.4s ease-in-out 1.6s infinite}
+@keyframes sm-smGlow{50%{opacity:.6;transform:translate(-50%,-50%) scale(.92)}}
+@keyframes sm-smLit{0%{transform:translate(-50%,-50%) scale(.6)}50%{transform:translate(-50%,-50%) scale(2.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1.3)}}
+[data-template="sheeshmahal"] .wform label{font-family:var(--f-k);font-weight:400;letter-spacing:.1em}
+[data-template="sheeshmahal"] .wform input,
+[data-template="sheeshmahal"] .wform select,
+[data-template="sheeshmahal"] .wform .choice label,
+[data-template="sheeshmahal"] .fns label{border-radius:2px;font-family:var(--f-b)}
+[data-template="sheeshmahal"] .wthx h3{font-family:var(--f-s);font-weight:400;font-size:46px}
+[data-template="sheeshmahal"] .finale{position:relative;background:var(--night);overflow:hidden;min-height:90svh;display:grid;place-items:center}
+[data-template="sheeshmahal"] .finale .fill{filter:blur(5px) brightness(.4);transform:scale(1.05)}
+[data-template="sheeshmahal"] .finale .in{position:relative;z-index:2;text-align:center}
+[data-template="sheeshmahal"] .finale .fdiya{width:110px;margin:0 auto 8px;filter:drop-shadow(0 0 30px rgba(255,190,110,.5))}
+[data-template="sheeshmahal"] .finale .kick{color:var(--gold)}
+[data-template="sheeshmahal"] .finale .names{font-family:var(--f-s);font-size:clamp(56px,15vw,104px);line-height:1.1;color:#FBE7B8;text-shadow:0 0 22px rgba(255,214,140,.4)}
+[data-template="sheeshmahal"] .finale .names i{font-family:var(--f-d);font-size:.45em;color:var(--gold)}
+[data-template="sheeshmahal"] .finale .fline{margin:10px auto 0;max-width:30ch;font-style:italic;font-size:clamp(18px,4vw,24px);color:rgba(244,233,210,.82)}
+[data-template="sheeshmahal"] .kit-dock{--kit-dock-bg:rgba(11,16,38,.9)}
+[data-template="sheeshmahal"] .kit-credit{background:#080B1C}
+@media (prefers-reduced-motion:reduce){
+[data-template="sheeshmahal"] .sm-lantern,
+[data-template="sheeshmahal"] .mhang .swing,
+[data-template="sheeshmahal"] .sm-dome,
+[data-template="sheeshmahal"] .sm-diya i{animation:none}
+}
+[data-template="sheeshmahal"] .gate.op{background:#05070F;--op-ink:#F4E9D2;--op-glow:rgba(255,214,140,.95);--op-line:#B8892F}
+[data-template="sheeshmahal"] .gate.op .op-ritual{display:block}
+[data-template="sheeshmahal"] .gate.op .stage .bg{transition:opacity 2.8s ease}
+[data-template="sheeshmahal"] .gate.op .stage .lit{opacity:0}
+[data-template="sheeshmahal"] .gate[data-stage=lit] .stage .lit,
+[data-template="sheeshmahal"] .gate.done .stage .lit{opacity:1}
+[data-template="sheeshmahal"] .gate.op .warm{position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 50% var(--fy),rgba(255,190,110,calc(var(--p,0) * .4)),transparent 70%);pointer-events:none;z-index:2;transition:opacity 2.8s}
+[data-template="sheeshmahal"] .gate[data-stage=lit] .warm{opacity:0}
+[data-template="sheeshmahal"] .candle{position:absolute;left:50%;top:var(--ct);width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);z-index:4;border-radius:40%;outline:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[data-template="sheeshmahal"] .candle:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+[data-template="sheeshmahal"] .candle .ring{position:absolute;left:50%;top:22%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,214,140,.55);opacity:0;pointer-events:none}
+[data-template="sheeshmahal"] .gate[data-stage=dark] .candle:not(.holding) .ring{animation:sm-smRing 2.4s ease-out infinite}
+@keyframes sm-smRing{0%{opacity:.8;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+[data-template="sheeshmahal"] .candle .flame{position:absolute;left:50%;top:22%;width:16%;max-width:26px;aspect-ratio:.55;pointer-events:none;
+  border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 70%,#FFFFFF 0,#FFF2C4 22%,#FFC35A 55%,rgba(255,140,40,0) 72%);
+  transform:translate(-50%,-62%) scale(var(--p,0));transform-origin:50% 90%;filter:blur(.4px) drop-shadow(0 0 10px rgba(255,190,90,.9));animation:sm-smFlick .18s ease-in-out infinite alternate}
+@keyframes sm-smFlick{to{transform:translate(-50%,-62%) scale(calc(var(--p,0) * 1.06)) skewX(2deg)}}
+[data-template="sheeshmahal"] .candle .halo{position:absolute;left:50%;top:22%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,180,90,.15) 40%,transparent 68%);opacity:calc(var(--p,0) * .9)}
+[data-template="sheeshmahal"] .gate[data-stage=lit] .candle .flame,
+[data-template="sheeshmahal"] .gate.done .candle .flame{transform:translate(-50%,-62%) scale(1);transition:opacity 2s 1.4s;opacity:0}
+[data-template="sheeshmahal"] .gate[data-stage=lit] .candle .halo{opacity:.9;transition:opacity 2.6s;}
+[data-template="sheeshmahal"] .gate.op .op-top{top:max(64px,9svh);bottom:auto}
+[data-template="sheeshmahal"] .gate.op .op-top small{font-family:var(--f-k);font-weight:400;color:var(--gold);letter-spacing:.32em}
+[data-template="sheeshmahal"] .gate.op .op-top p{font-family:var(--f-d);font-style:italic;font-size:clamp(22px,5.6vw,30px);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+[data-template="sheeshmahal"] .gate[data-stage=lit] .op-top{opacity:0}
+[data-template="sheeshmahal"] .gate.op .op-hint{font-family:var(--f-d);font-style:italic;font-size:17px;background:rgba(5,7,15,.6)}
+[data-template="sheeshmahal"] .gate.done .op-done{background:radial-gradient(ellipse at 50% 50%,rgba(5,7,15,.2),rgba(5,7,15,.6))}
+[data-template="sheeshmahal"] .gate.op .op-card{--oc:min(86vw,400px,calc(78svh * 900 / 1249));position:relative;width:var(--oc);min-height:calc(var(--oc) * 1249 / 900);margin:auto;
+  background:url("/templates/sheeshmahal/invite-card.webp") center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--oc) * .3) calc(var(--oc) * .16) calc(var(--oc) * .14);color:var(--ink);filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+[data-template="sheeshmahal"] .gate.op .op-card .op-mono{width:74px;height:74px;margin-bottom:8px}
+[data-template="sheeshmahal"] .gate.op .op-card .op-mono svg circle{stroke:#B8892F}
+[data-template="sheeshmahal"] .gate.op .op-card .op-ini{font-family:var(--f-s);font-size:28px;color:#6E1325}
+[data-template="sheeshmahal"] .gate.op .op-card small{font-family:var(--f-k);color:#9A7224;opacity:1;font-size:10px}
+[data-template="sheeshmahal"] .gate.op .op-card h1{font-family:var(--f-s);font-weight:400;font-size:calc(var(--oc) * .12);line-height:1.05;color:#6E1325;margin:8px 0 6px}
+[data-template="sheeshmahal"] .gate.op .op-card .date{font-family:var(--f-k);color:#6E1325;opacity:1;letter-spacing:.2em}
+[data-template="sheeshmahal"] .gate.op .op-card .enter{margin-top:16px;min-height:46px;padding:0 22px;background:linear-gradient(180deg,#C99A3D,#9A7224);color:#1A1208;border-radius:2px;font-family:var(--f-k);font-size:11px}
+[data-template="sheeshmahal"] .gate.op .op-card .op-sub{color:#6E4A30;opacity:1;font-style:italic;font-size:14px}
+[data-template="sheeshmahal"] .sm-fphoto{position:relative;width:min(72%,210px);aspect-ratio:760/1167;margin:0 auto 8px}
+[data-template="sheeshmahal"] .sm-fphoto .photo{position:absolute;left:25.5%;top:37.4%;width:48.7%;height:46.2%;object-fit:cover}
+[data-template="sheeshmahal"] .sm-fphoto .frame{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 14px rgba(43,27,18,.3))}
+
+/* The original's reset leaves buttons at letter-spacing:normal; the engine's reset makes them inherit it. */
+[data-template="sheeshmahal"] .niche .acts button{letter-spacing:normal}

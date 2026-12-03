@@ -203,6 +203,14 @@ export const presets: Record<string, Preset> = {
       note(220, t + 3.2, 3.2, "sine", 0.01);
     },
   },
+  /** Sheesh Mahal: a slow sitar phrase over a low drone, in a palace of mirrors. */
+  sitar: {
+    every: 4200,
+    play: (t) => {
+      [293.66, 329.63, 369.99, 440, 493.88, 440, 369.99, 329.63].forEach((f, i) => note(f, t + i * 0.45, 1.3, "sawtooth", 0.025, 1500));
+      note(146.83, t, 4, "sawtooth", 0.02, 600);
+    },
+  },
   /** The Shaadi Times: a music box playing "Mary had a little lamb". */
   musicbox: {
     every: 4800,

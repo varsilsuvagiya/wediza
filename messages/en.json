@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "sheeshmahal": {
+        "name": "Sheesh Mahal · Palace of Mirrors",
+        "style": "A palace of mirrors, lit by one candle",
+        "tagline": "A painted palace of a thousand mirrors on night blue: press and hold one candle and the whole hall lights up, mirror glints follow the guest's finger or the tilt of the phone, events sit in mirror niches, photos hang in mosaic jharokhas and every reply lights a diya.",
+        "suits": "Royal, Rajasthani and palace weddings of every tradition"
+      },
       "velvetbox": {
         "name": "The Velvet Box",
         "style": "Luxury unboxing in emerald velvet",
