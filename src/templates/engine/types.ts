@@ -12,11 +12,11 @@ import { z } from "zod";
 export const baseVariantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type BaseVariant = (typeof baseVariantKeys)[number];
 /** All variants. Newer ones (e.g. "toran") implement some sections and fall back to a base variant for the rest. */
-export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba"] as const;
+export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times"] as const;
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba"] as const;
+export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
 
 /** Looks of a template that has several (Royal Palace: four colour/photo/type treatments of the same layout). */
@@ -76,7 +76,7 @@ export type Background = z.infer<typeof backgroundSchema>;
 
 export const motionSchema = z.object({
   preset: z.enum(["none", "gentle", "royal", "cinematic", "petals", "weave"]),
-  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope", "palacedoors", "dandiya"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope", "palacedoors", "dandiya", "newsflash"]),
 });
 export type Motion = z.infer<typeof motionSchema>;
 
@@ -180,12 +180,32 @@ export type WeddingData = {
   closing?: L10n;
   /** Names of guests shown dancing in a circle (Garba Nights). Falls back to the family members. */
   circle?: string[];
+  /** Newspaper content (The Shaadi Times). Anything left out is written from the couple's details. */
+  press?: PressData;
   /** "With the blessings of …" line (deity, kuldevi). */
   blessedBy?: L10n;
   /** Grandparents who invite, e.g. "Late Chimanlal & Kokilaben Trivedi". */
   grandparents?: L10n;
   /** How photos are presented (originals are never changed). Absent: templates use their own default. */
   photoTreatment?: { default: PhotoTreatment; byUrl: Record<string, PhotoTreatment> };
+};
+
+/** Newspaper content of The Shaadi Times (ticker, front-page article, market watch, interview, puzzle, horoscope, published letters). */
+export type PressData = {
+  /** When the "days to press" countdown ends and what the scratch card says (ISO with offset). Default: the ceremony. */
+  moment?: string;
+  /** Headlines of the news ticker. */
+  ticker?: L10n[];
+  lead?: { headline?: L10n; deck?: L10n; byline?: L10n; caption?: L10n; pullQuote?: L10n; paragraphs?: L10n[] };
+  market?: { label: L10n; value: string; direction: "up" | "down" }[];
+  weather?: { headline?: L10n; text?: L10n };
+  interview?: { q: L10n; a: L10n }[];
+  /** Funny classified ads placed among the events. */
+  funAds?: { title: L10n; text: L10n }[];
+  puzzle?: { solved?: L10n; words: { answer: string; clue: L10n; scrambled?: string }[] };
+  horoscope?: { sign: L10n; text: L10n }[];
+  /** Letters to the editor already "published". */
+  letters?: { text: L10n; by: string }[];
 };
 
 /** Display treatment for photos, applied when rendering (CSS), never to the stored file. */

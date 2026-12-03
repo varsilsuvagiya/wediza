@@ -237,3 +237,86 @@ export const sampleGarba: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2027-11-05" },
 };
+
+/**
+ * Content of The Shaadi Times demo (Rohan & Ishita, Lucknow), kept as its own sample so the public demo reads like the original design.
+ * Clearly fictional. The newspaper's side columns (market watch, interview, horoscope) are the template's own default copy.
+ */
+export const sampleTimes: WeddingData = {
+  ...sampleWedding,
+  bride: { name: { en: "Ishita", gu: "ઇશિતા", hi: "इशिता" } },
+  groom: { name: { en: "Rohan", gu: "રોહન", hi: "रोहन" } },
+  date: "2026-11-29",
+  city: { en: "Lucknow", gu: "લખનઉ", hi: "लखनऊ" },
+  heroImage: null,
+  story: {
+    en: "From an office canteen argument over the last samosa to a proposal on a Goa beach — our correspondent traces the romance of the year.",
+  },
+  storyMilestones: [
+    { label: { en: "2018" }, title: { en: "Canteen clash" }, text: { en: "Two colleagues, one last samosa. Neither backed down; both went for chai instead." }, photos: [] },
+    { label: { en: "2020" }, title: { en: "Lockdown letters" }, text: { en: "Video calls every night at 10. Neighbours on both sides confirm the laughing." }, photos: [] },
+    { label: { en: "2023" }, title: { en: "Families meet" }, text: { en: "Two mothers, one table, zero awkward silences. Talks described as ‘very positive’." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The big day" }, text: { en: "The couple ties the knot this winter. Full coverage in this edition." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "haldi", name: { en: "Haldi", gu: "હલ્દી", hi: "हल्दी" }, tagline: { en: "Wanted: Haldi volunteers" }, startsAt: "2026-11-27T11:00:00+05:30", endsAt: "2026-11-27T14:00:00+05:30", venue: "The Verma Residence, Gomti Nagar", address: "Gomti Nagar, Lucknow", mapsUrl: null, dressCode: null, description: { en: "Yellow-clad persons required to apply turmeric generously. No experience needed. Old clothes strongly advised." } },
+    { id: "e2", kind: "mehndi", name: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, tagline: { en: "Notice: Mehendi" }, startsAt: "2026-11-27T17:00:00+05:30", endsAt: "2026-11-27T21:00:00+05:30", venue: "The Verma Residence", address: "Gomti Nagar, Lucknow", mapsUrl: null, dressCode: null, description: { en: "Artists booked. Hands required. Drying time approx. 2 hours; snacks will be hand-fed." } },
+    { id: "e3", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, tagline: { en: "Auditions: Sangeet Night" }, startsAt: "2026-11-28T20:00:00+05:30", endsAt: "2026-11-29T00:30:00+05:30", venue: "The Awadh Lawns", address: "Lucknow", mapsUrl: null, dressCode: null, description: { en: "All dance styles accepted, especially the bad ones. Family rivalry performances welcome." } },
+    { id: "e4", kind: "ceremony", name: { en: "Wedding", gu: "લગ્ન", hi: "शादी" }, tagline: { en: "Public announcement: The Wedding" }, startsAt: "2026-11-29T19:00:00+05:30", endsAt: "2026-11-30T00:00:00+05:30", venue: "The Awadh Lawns", address: "Lucknow", mapsUrl: null, dressCode: null, description: { en: "The baraat assembles at 7 PM. Pheras at 9:30 PM. Dress: your absolute finest. Tears: permitted." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, tagline: { en: "For hire: Dance floor" }, startsAt: "2026-11-30T20:00:00+05:30", endsAt: "2026-11-30T23:30:00+05:30", venue: "The Kothi Banquets, Hazratganj", address: "Hazratganj, Lucknow", mapsUrl: null, dressCode: null, description: { en: "Lightly used. Available for one night only at the Reception. Dinner included." } },
+  ],
+  venue: null,
+  families: [],
+  gallery: [
+    { url: "/templates/times/press-1.webp", alt: "Spotted: garden stroll" },
+    { url: "/templates/times/press-2.webp", alt: "Exclusive: the ring" },
+    { url: "/templates/times/press-3.webp", alt: "All smiles" },
+    { url: "/templates/times/press-4.webp", alt: "Sources say: in love" },
+    { url: "/templates/times/press-5.webp", alt: "Front row seats" },
+    { url: "/templates/times/press-6.webp", alt: "The happy couple" },
+  ],
+  travel: [],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2026-11-15" },
+  press: {
+    moment: "2026-11-29T21:30:00+05:30",
+    ticker: [
+      { en: "BREAKING: ROHAN & ISHITA TO WED" },
+      { en: "SENSEX OF LOVE HITS ALL-TIME HIGH" },
+      { en: "MAMA JI CONFIRMS ARRIVAL FROM DUBAI" },
+      { en: "CHAI PRICES STABLE" },
+      { en: "DJ BOOKED, PLAYLIST UNDER NEGOTIATION" },
+      { en: "BARAAT ROUTE ANNOUNCED — TRAFFIC POLICE ALERTED" },
+      { en: "NANI APPROVES MENU (FINALLY)" },
+    ],
+    lead: {
+      headline: { en: "It's official: Rohan & Ishita to tie the knot" },
+      deck: { en: "Couple who met over the last plate of galouti kebabs announce wedding; both families “not surprised at all”" },
+      byline: { en: "By our Special Correspondent (Ishita's younger brother) · Lucknow" },
+      caption: { en: "The venue, photographed moments before the aunties arrived. (File photo)" },
+      pullQuote: { en: "“We split it. Then we split the bill. Then we kept meeting to split things.”" },
+      paragraphs: [
+        { en: "LUCKNOW — In a development that shocked absolutely no one, Rohan Verma and Ishita Khanna have confirmed they will marry this winter, ending a four-year saga that began with a polite argument over who deserved the last plate of galouti kebabs in Aminabad." },
+        { en: "“He said he was there first. I said I had been craving it since morning,” Ms Khanna told this newspaper. “We split it. Then we split the bill. Then we kept meeting to split things.” Mr Verma, reached for comment, said only: “She was right. She is usually right.”" },
+        { en: "Sources close to the families confirm that the Verma and Khanna mothers had been “quietly coordinating” since the second date. A leaked WhatsApp group, titled “Operation Shaadi 🙏”, reportedly contains 14,000 messages and one very detailed spreadsheet." },
+        { en: "Celebrations will run for four days across Lucknow. Readers are advised to consult the Classifieds on this page for timings, venues and dress codes, and to clear their calendars accordingly." },
+      ],
+    },
+    weather: { headline: { en: "29 Nov · 18°C · Clear" }, text: { en: "Heavy showers of confetti expected after 9 PM. Light drizzle of happy tears throughout." } },
+    funAds: [{ title: { en: "Lost: One heart" }, text: { en: "Last seen in Aminabad, 2022, near a plate of galouti kebabs. Found by: Ishita. Reward: a lifetime of chai." } }],
+    puzzle: {
+      solved: { en: "Puzzle champion! Show this at the Sangeet for an extra rasmalai." },
+      words: [
+        { answer: "LUCKNOW", scrambled: "WONKCUL", clue: { en: "Where the story began" } },
+        { answer: "GALOUTI", scrambled: "TULOIGA", clue: { en: "Their first (shared) order" } },
+        { answer: "SANGEET", scrambled: "GEASNET", clue: { en: "Where Chachu will embarrass everyone" } },
+      ],
+    },
+    letters: [
+      { text: { en: "Dear Editor, I have been ready for this wedding since 2023. My lehenga has been ready since 2024." }, by: "Pinky Khanna, Kanpur" },
+      { text: { en: "Please ensure the DJ plays at least one song from the 90s. My knees and I are ready." }, by: "Verma Chacha, Gomti Nagar" },
+    ],
+  },
+};

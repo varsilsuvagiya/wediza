@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('times', 'The Shaadi Times', 'The Shaadi Times: the invitation as the front page of a newspaper, a spinning EXTRA! EXTRA! opening, a live news ticker, events as classified ads, a word jumble and letters to the editor that stop the press.', 549900, 'draft', 14),
   ('garba', 'Garba Nights', 'Garba Nights: a Gujarati wedding in nine nights of colour, a dandiya game opening, a circle of dancing guests, bandhani dots and chaniya-choli event cards.', 549900, 'draft', 13),
   ('palace', 'Royal Palace', 'Royal Palace: a lake-palace invitation opened through arched palace doors, the date under gold leaf, gilded photo frames and four looks from one layout.', 549900, 'draft', 12),
   ('kesar', 'Kesar', 'Kesar: painted courtyard with a Ganesh blessing, sage envelope sealed in ivory wax, rose script names and an illustrated couple for every celebration.', 549900, 'draft', 11),
@@ -82,6 +83,7 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('andaaz', 'traditional'), ('andaaz', 'wedding'),
   ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
+  ('times', 'cinematic'), ('times', 'wedding'),
   ('garba', 'traditional'), ('garba', 'gujarati'), ('garba', 'hindu'), ('garba', 'wedding'),
   ('palace', 'royal'), ('palace', 'luxury'), ('palace', 'wedding'),
   ('kesar', 'traditional'), ('kesar', 'floral'), ('kesar', 'hindu'), ('kesar', 'wedding'),

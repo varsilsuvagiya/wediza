@@ -78,6 +78,17 @@ export const presets: Record<string, Preset> = {
       });
     },
   },
+  /** The Shaadi Times: a music box playing "Mary had a little lamb". */
+  musicbox: {
+    every: 4800,
+    play: (t) => {
+      [659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25, 0, 587.33, 587.33, 587.33, 0, 659.25, 783.99, 783.99, 0].forEach((f, i) => {
+        if (!f) return;
+        note(f, t + i * 0.3, 0.9, "triangle", 0.035);
+        note(f * 2, t + i * 0.3, 0.4, "sine", 0.01);
+      });
+    },
+  },
 };
 
 /** Starts or stops the preset tune. Returns the new playing state, or null when the browser has no Web Audio. */
@@ -101,10 +112,24 @@ export function stopTune() {
 }
 
 /** Short sound effects used by the openings and toasts. */
-export function sfx(kind: "click" | "chime" | "stamp") {
+export function sfx(kind: "click" | "chime" | "stamp" | "whoosh") {
   if (!context() || !ctx) return;
   const t = ctx.currentTime + 0.01;
   if (kind === "click") note(1800, t, 0.05, "square", 0.02, 4000);
   if (kind === "chime") [1318.51, 1567.98, 2093].forEach((f, i) => note(f, t + i * 0.09, 1.2, "sine", 0.03));
   if (kind === "stamp") hit(t, 90, 0.25, 0.6);
+  if (kind === "whoosh" && master) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(200, t);
+    o.frequency.exponentialRampToValueAtTime(1800, t + 0.5);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.02, t + 0.1);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    o.connect(g);
+    g.connect(master);
+    o.start(t);
+    o.stop(t + 0.7);
+  }
 }

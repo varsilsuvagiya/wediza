@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { BaseVariant, ResolvedConfig, SectionKey, SiteLocale, VariantKey, WeddingData } from "./types";
-import { siteStrings } from "./strings";
+import { siteStrings, type SiteStrings } from "./strings";
 import type { SectionProps } from "../sections/shared";
 import { Hero } from "../sections/hero";
 import { Couple, Family, Invitation, Story, Welcome } from "../sections/content";
@@ -35,6 +35,8 @@ import { vrindavanSections } from "../sections/vrindavan/registry";
 import { kesarSections } from "../sections/kesar/registry";
 import { palaceSections } from "../sections/palace/registry";
 import { garbaSections } from "../sections/garba/registry";
+import { timesSections } from "../sections/times/registry";
+import { TimesCredit } from "../sections/times/credit";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -93,7 +95,7 @@ const emeraldRegistry: Partial<Record<SectionKey, ComponentType<SectionProps>>> 
 };
 
 /** Variants with their own components, and the base design their other sections fall back to. */
-const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<SectionKey, ComponentType<SectionProps>>>; fallback: BaseVariant; /** Templates sharing a base stylesheet (data-family on the root). */ family?: string; /** The template draws its own dock, so the shared music/share buttons are not shown. */ ownChrome?: boolean }>> = {
+const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<SectionKey, ComponentType<SectionProps>>>; fallback: BaseVariant; /** Templates sharing a base stylesheet (data-family on the root). */ family?: string; /** The template draws its own dock, so the shared music/share buttons are not shown. */ ownChrome?: boolean; /** Drawn after the page (a footer band that sits outside the template's own page sheet). */ after?: ComponentType<{ t: SiteStrings }> }>> = {
   andaaz: { sections: andaazSections, fallback: "gulbahar" },
   bellissimo: { sections: bellissimoSections, fallback: "noor" },
   cathedral: { sections: cathedralSections, fallback: "shwet" },
@@ -102,6 +104,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   kesar: { sections: kesarSections, fallback: "gulbahar" },
   palace: { sections: palaceSections, fallback: "shwet", ownChrome: true },
   garba: { sections: garbaSections, fallback: "shwet", family: "culture", ownChrome: true },
+  times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
   emerald: { sections: emeraldRegistry, fallback: "shwet" },
@@ -206,6 +209,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark, demo 
           })}
       </main>
       )}
+      {(() => { const After = extraVariants[config.base as VariantKey]?.after; return After ? <After t={t} /> : null; })()}
       {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
       {watermark && <Watermark text={watermark} />}
       {!extraVariants[config.base as VariantKey]?.ownChrome && <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />}

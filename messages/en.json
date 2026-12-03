@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "times": {
+        "name": "The Shaadi Times",
+        "style": "Newspaper front page",
+        "tagline": "A wedding announced like breaking news: a newspaper spins in, a live ticker of headlines, the events as classified ads, a word jumble and a letters-to-the-editor RSVP that stops the press.",
+        "suits": "Fun-loving, modern and mixed-culture weddings"
+      },
       "garba": {
         "name": "Garba Nights",
         "style": "Gujarati navratri colour",
