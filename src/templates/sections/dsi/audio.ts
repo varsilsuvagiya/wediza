@@ -56,6 +56,36 @@ function hit(when: number, freq: number, decay: number, vol: number) {
   o.stop(when + decay + 0.05);
 }
 
+let crackleBuf: AudioBuffer | null = null;
+
+/** The hiss and pops of an old shellac record. */
+function crackle(when: number, dur: number, vol: number) {
+  if (!ctx || !master) return;
+  if (!crackleBuf) {
+    const n = ctx.sampleRate * 2;
+    crackleBuf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = crackleBuf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * 0.16 + (Math.random() < 0.0007 ? Math.random() * 2 - 1 : 0);
+  }
+  const s = ctx.createBufferSource();
+  const f = ctx.createBiquadFilter();
+  const g = ctx.createGain();
+  s.buffer = crackleBuf;
+  s.loop = true;
+  f.type = "bandpass";
+  f.frequency.value = 2400;
+  f.Q.value = 0.5;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(vol, when + 0.05);
+  g.gain.setValueAtTime(vol, when + dur - 0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+  s.connect(f);
+  f.connect(g);
+  g.connect(master);
+  s.start(when);
+  s.stop(when + dur + 0.02);
+}
+
 export const presets: Record<string, Preset> = {
   drone: {
     every: 3600,
@@ -75,6 +105,26 @@ export const presets: Record<string, Preset> = {
       [2, 5, 7].forEach((b) => hit(t + b * s, 320, 0.12, 0.18));
       [392, 440, 523.25, 440, 392, 349.23, 392, 0].forEach((f, i) => {
         if (f) note(f, t + i * s, s * 0.9, "square", 0.02, 1800);
+      });
+    },
+  },
+  /** Haveli Gramophone: an old film-song waltz on a gramophone: muffled strings, an oom-pah-pah bass and record crackle. */
+  gramophone: {
+    every: 6000,
+    play: (t) => {
+      const s = 0.375;
+      crackle(t, 6.05, 0.022);
+      [[440, 0, 2], [587.33, 2, 1], [698.46, 3, 2], [659.25, 5, 1], [587.33, 6, 2], [554.37, 8, 1], [587.33, 9, 3], [466.16, 12, 1], [440, 13, 1], [392, 14, 1], [349.23, 15, 1]].forEach(([f, at, len]) => {
+        note(f, t + at * s, len * s + 0.25, "sawtooth", 0.016, 1300);
+        note(f, t + at * s, len * s + 0.3, "triangle", 0.022, 1800);
+      });
+      [[146.83, 349.23, 440], [146.83, 349.23, 440], [110, 277.18, 329.63], [116.54, 293.66, 349.23]].forEach((c, bar) => {
+        const t0 = t + bar * 4 * s;
+        [0, 2].forEach((k) => note(k ? c[0] * 1.5 : c[0], t0 + k * s, s * 1.2, "triangle", 0.04, 700));
+        [1, 3].forEach((k) => {
+          note(c[1], t0 + k * s, s * 0.6, "triangle", 0.011, 1200);
+          note(c[2], t0 + k * s, s * 0.6, "triangle", 0.009, 1200);
+        });
       });
     },
   },
@@ -112,12 +162,18 @@ export function stopTune() {
 }
 
 /** Short sound effects used by the openings and toasts. */
-export function sfx(kind: "click" | "chime" | "stamp" | "whoosh") {
+/** `a` / `b` are only used by "morse": the pitch and the length of the tap. */
+export function sfx(kind: "click" | "chime" | "stamp" | "whoosh" | "needle" | "morse", a?: number, b?: number) {
   if (!context() || !ctx) return;
   const t = ctx.currentTime + 0.01;
   if (kind === "click") note(1800, t, 0.05, "square", 0.02, 4000);
   if (kind === "chime") [1318.51, 1567.98, 2093].forEach((f, i) => note(f, t + i * 0.09, 1.2, "sine", 0.03));
   if (kind === "stamp") hit(t, 90, 0.25, 0.6);
+  if (kind === "needle") {
+    crackle(t, 1.4, 0.05);
+    hit(t, 140, 0.18, 0.25);
+  }
+  if (kind === "morse") note(a || 760, t, b || 0.09, "sine", 0.05, 3000);
   if (kind === "whoosh" && master) {
     const o = ctx.createOscillator();
     const g = ctx.createGain();

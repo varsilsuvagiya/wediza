@@ -46,6 +46,7 @@ on conflict (slug) do update set name = excluded.name, kind = excluded.kind;
 
 -- Template rows. Their versioned configs are created in Phase 6 (template engine).
 insert into public.templates (key, name, description, base_price_paise, status, sort_order) values
+  ('haveli', 'Haveli Gramophone', 'Haveli Gramophone: a 1940s royal haveli in sepia, a drop-the-needle gramophone opening, the date under postage stamps, railway-ticket events, a film-reel gallery and replies sent as telegrams.', 549900, 'draft', 15),
   ('times', 'The Shaadi Times', 'The Shaadi Times: the invitation as the front page of a newspaper, a spinning EXTRA! EXTRA! opening, a live news ticker, events as classified ads, a word jumble and letters to the editor that stop the press.', 549900, 'draft', 14),
   ('garba', 'Garba Nights', 'Garba Nights: a Gujarati wedding in nine nights of colour, a dandiya game opening, a circle of dancing guests, bandhani dots and chaniya-choli event cards.', 549900, 'draft', 13),
   ('palace', 'Royal Palace', 'Royal Palace: a lake-palace invitation opened through arched palace doors, the date under gold leaf, gilded photo frames and four looks from one layout.', 549900, 'draft', 12),
@@ -83,6 +84,7 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('midnight', 'royal'), ('midnight', 'luxury'), ('midnight', 'wedding'),
   ('andaaz', 'traditional'), ('andaaz', 'wedding'),
   ('bellissimo', 'luxury'), ('bellissimo', 'floral'), ('bellissimo', 'wedding'),
+  ('haveli', 'royal'), ('haveli', 'luxury'), ('haveli', 'marwari'), ('haveli', 'wedding'),
   ('times', 'cinematic'), ('times', 'wedding'),
   ('garba', 'traditional'), ('garba', 'gujarati'), ('garba', 'hindu'), ('garba', 'wedding'),
   ('palace', 'royal'), ('palace', 'luxury'), ('palace', 'wedding'),

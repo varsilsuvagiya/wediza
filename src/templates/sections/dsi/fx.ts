@@ -6,20 +6,20 @@
 export type FxKind = "dust" | "sparks" | "petal" | "rice" | "pearl" | "leaf" | "confetti" | "bubbles";
 type Opts = { kind?: FxKind; speed?: number; r?: number; life?: number; explode?: boolean; fountain?: boolean; lift?: number; spin?: number; sway?: number; colors?: string[] };
 export type FxConfig = { kind?: FxKind; colors?: string[]; rain?: number; max?: number; r?: number; life?: number; spin?: number; sway?: number; fall?: number };
-export type Fx = { burst: (n: number, x?: number | null, y?: number | null, o?: Opts) => void; stop: () => void };
+export type Fx = { burst: (n: number, x?: number | null, y?: number | null, o?: Opts) => void; /** Changes how often a particle falls or rises by itself (0 = none). */ rain: (rate: number) => void; stop: () => void };
 
 type Part = { k: FxKind; x: number; y: number; vx: number; vy: number; life: number; a: number; rot: number; vr: number; r: number; c: string; max: number; sway: number; ph: number; drag?: number; g?: number };
 
 const rising = (k: FxKind) => k === "dust" || k === "sparks" || k === "bubbles";
 
 export function createFx(canvas: HTMLCanvasElement, cfg: FxConfig = {}): Fx {
-  const noop: Fx = { burst: () => {}, stop: () => {} };
+  const noop: Fx = { burst: () => {}, rain: () => {}, stop: () => {} };
   const ctx = canvas.getContext("2d");
   if (!ctx) return noop;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   let W = 0, H = 0, raf = 0, running = true;
-  const rate = cfg.rain ?? 0;
+  let rate = cfg.rain ?? 0;
   const maxCount = cfg.max ?? 90;
   const colors = cfg.colors ?? ["#fff"];
   const parts: Part[] = [];
@@ -115,6 +115,9 @@ export function createFx(canvas: HTMLCanvasElement, cfg: FxConfig = {}): Fx {
     burst(n, x, y, o) {
       if (reduce || !running) return;
       for (let i = 0; i < n; i++) parts.push(make(x ?? Math.random() * W, y ?? Math.random() * H, o));
+    },
+    rain(v) {
+      rate = v;
     },
     stop() {
       running = false;

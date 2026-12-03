@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { lightboxLabels, useLightbox } from "./lightbox";
 
 export type ShowcaseItem = { image: string; caption?: string };
 
@@ -18,18 +18,14 @@ const pad = (n: number) => (n < 10 ? "0" + n : "" + n);
  * Big framed photos that arrive one by one (clip-path reveal, slow parallax), opening in a full-screen viewer.
  * Ported from the original kit's showcase gallery and lightbox.
  */
-export function Showcase({ id, items, labels = { photo: "Photo", close: "Close", prev: "Previous photo", next: "Next photo" } }: Props) {
+export function Showcase({ id, items, labels = lightboxLabels }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [portal, setPortal] = useState<Element | null>(null);
-  const [index, setIndex] = useState<number | null>(null);
-  const [on, setOn] = useState(false);
-  const touch = useRef<{ x: number; y: number } | null>(null);
+  const viewer = useLightbox(items, labels, ref);
 
   // reveal each frame as it scrolls into view, and let the photo drift inside its frame
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    setPortal(el.closest(".w-site"));
     const figs = Array.from(el.querySelectorAll<HTMLElement>(".sg-i"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) {
@@ -59,28 +55,7 @@ export function Showcase({ id, items, labels = { photo: "Photo", close: "Close",
     return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
   }, [items]);
 
-  const close = useCallback(() => {
-    setOn(false);
-    window.setTimeout(() => setIndex(null), 200);
-  }, []);
-  const show = useCallback((n: number) => setIndex((n + items.length) % items.length), [items.length]);
-
-  useEffect(() => {
-    if (index === null) return;
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    const raf = requestAnimationFrame(() => { setOn(true); document.querySelector<HTMLElement>(".kg-lb .kg-x")?.focus(); });
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowRight") setIndex((i) => (i === null ? i : (i + 1) % items.length));
-      else if (e.key === "ArrowLeft") setIndex((i) => (i === null ? i : (i - 1 + items.length) % items.length));
-    };
-    document.addEventListener("keydown", key);
-    return () => { cancelAnimationFrame(raf); document.removeEventListener("keydown", key); document.documentElement.style.overflow = prev; };
-  }, [index === null, items.length, close]); // eslint-disable-line react-hooks/exhaustive-deps
-
   if (!items.length) return null;
-  const cur = index === null ? null : items[index];
 
   return (
     <>
@@ -91,7 +66,7 @@ export function Showcase({ id, items, labels = { photo: "Photo", close: "Close",
         data-gal
         onClick={(e) => {
           const b = (e.target as HTMLElement).closest<HTMLElement>("[data-kg]");
-          if (b) show(Number(b.dataset.kg));
+          if (b) viewer.open(Number(b.dataset.kg));
         }}
       >
         {items.map((g, i) => (
@@ -111,43 +86,7 @@ export function Showcase({ id, items, labels = { photo: "Photo", close: "Close",
           </figure>
         ))}
       </div>
-      {portal && cur &&
-        createPortal(
-          <div
-            className={on ? "kg-lb on" : "kg-lb"}
-            role="dialog"
-            aria-modal="true"
-            aria-label={labels.photo}
-            onClick={(e) => {
-              const t = e.target as HTMLElement;
-              if (t.closest(".kg-x") || t === e.currentTarget || t.classList.contains("kg-stage")) close();
-              else if (t.closest(".kg-n")) show((index ?? 0) + 1);
-              else if (t.closest(".kg-p")) show((index ?? 0) - 1);
-            }}
-            onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
-            onTouchEnd={(e) => {
-              const s = touch.current;
-              touch.current = null;
-              if (!s) return;
-              const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
-              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show((index ?? 0) + (dx < 0 ? 1 : -1));
-              else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
-            }}
-          >
-            <button type="button" className="kg-x" aria-label={labels.close}>×</button>
-            <div className="kg-stage">
-              {/* eslint-disable-next-line @next/next/no-img-element -- full-screen viewer */}
-              <img src={cur.image} alt={cur.caption ?? ""} />
-            </div>
-            <button type="button" className="kg-p" aria-label={labels.prev} hidden={items.length < 2}>‹</button>
-            <button type="button" className="kg-n" aria-label={labels.next} hidden={items.length < 2}>›</button>
-            <div className="kg-cap">
-              <span className="kg-t">{cur.caption ?? ""}</span>
-              <small className="kg-c">{items.length > 1 ? `${(index ?? 0) + 1} / ${items.length}` : ""}</small>
-            </div>
-          </div>,
-          portal,
-        )}
+      {viewer.node}
     </>
   );
 }

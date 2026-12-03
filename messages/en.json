@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "haveli": {
+        "name": "Haveli Gramophone",
+        "style": "1940s royal haveli in sepia",
+        "tagline": "A 1940s royal haveli in old sepia: drop the needle on the gramophone and colour spreads through the courtyard, the date hides under postage stamps, events are railway tickets, photos roll by on a film reel and replies go out as telegrams.",
+        "suits": "Rajasthani, royal and vintage-loving weddings"
+      },
       "times": {
         "name": "The Shaadi Times",
         "style": "Newspaper front page",

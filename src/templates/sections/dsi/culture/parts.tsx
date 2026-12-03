@@ -16,10 +16,10 @@ export function CalendarButton({ label, ready, title, start, end, location, desc
 }
 
 /** The map loads only when the guest taps it (no third-party request until then). */
-export function MapEmbed({ query, button, title }: { query: string; button: string; title: string }) {
+export function MapEmbed({ query, button, title, className = "wmap rv" }: { query: string; button: string; title: string; className?: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
-    <div className="wmap rv" id="map">
+    <div className={className} id="map">
       {loaded ? (
         <iframe title={title} loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`} />
       ) : (
@@ -42,12 +42,14 @@ type RsvpProps = {
     thanksYes: string; thanksNo: string; thankYou: string; missYou: string;
   };
   preview: string;
+  /** Name of a window event dispatched once a reply was sent ({ name, yes, guests } as detail), for a template's own animation. */
+  sentEvent?: string;
 };
 
 const first = (s: string) => s.trim().split(/\s+/)[0] ?? "";
 
 /** The RSVP form of the regional templates. Replies are saved only on a published site. */
-export function RsvpForm({ slug, events, maxGuests, t, labels, preview }: RsvpProps) {
+export function RsvpForm({ slug, events, maxGuests, t, labels, preview, sentEvent }: RsvpProps) {
   const [sent, setSent] = useState<{ yes: boolean; name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -66,19 +68,24 @@ export function RsvpForm({ slug, events, maxGuests, t, labels, preview }: RsvpPr
           const name = String(fd.get("n") ?? "").trim();
           if (!name) return;
           const yes = fd.get("a") !== "no";
+          const guests = yes ? Number(fd.get("g") ?? 1) : 1;
+          const done = () => {
+            setSent({ yes, name });
+            if (sentEvent) window.dispatchEvent(new CustomEvent(sentEvent, { detail: { name, yes, guests } }));
+          };
           setError(null);
           start(async () => {
-            if (!slug) { setSent({ yes, name }); return; }
+            if (!slug) { done(); return; }
             const r = await submitRsvp(slug, {
               name,
               phone: String(fd.get("p") ?? "").trim() || undefined,
-              guests: yes ? Number(fd.get("g") ?? 1) : 1,
+              guests,
               status: yes ? "attending" : "declined",
               eventIds: yes ? selected : [],
               message: String(fd.get("m") ?? "").trim() || undefined,
               website: String(fd.get("website") ?? "") || undefined,
             });
-            if (r.ok) setSent({ yes, name });
+            if (r.ok) done();
             else setError(r.error === "closed" ? t.rsvpClosed : r.error === "rate_limited" ? t.tooMany : t.rsvpError);
           });
         }}

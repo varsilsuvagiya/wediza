@@ -24,6 +24,7 @@
 @import "../templates/sections/dsi/culture/culture.css";
 @import "../templates/sections/garba/garba.css";
 @import "../templates/sections/times/times.css";
+@import "../templates/sections/haveli/haveli.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

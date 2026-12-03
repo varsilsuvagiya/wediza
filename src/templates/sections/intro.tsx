@@ -28,6 +28,7 @@ import { KesarIntro } from "./kesar/intro";
 import { PALACE_OPEN_MS, PalaceIntro } from "./palace/intro";
 import { GARBA_OPEN_MS, GarbaIntro } from "./garba/intro";
 import { TIMES_OPEN_MS, TimesIntro } from "./times/intro";
+import { HAVELI_OPEN_MS, HaveliIntro } from "./haveli/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -51,6 +52,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   palacedoors: PalaceIntro,
   dandiya: GarbaIntro,
   newsflash: TimesIntro,
+  needledrop: HaveliIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";
@@ -62,6 +64,7 @@ type Props = {
   bride: string;
   date: string;
   isoDate?: string;
+  brideFirst?: boolean;
   label: { open: string; and: string; tapSeal?: string; tapInvite?: string; youAreInvited?: string; tapUnfold?: string; enter?: string; skip?: string };
   /** Unique per site; the intro plays once per browser session. */
   storageKey: string;
@@ -77,7 +80,7 @@ const ease = [0.65, 0, 0.35, 1] as const;
  * - Reduced-motion users get a simple fade instead of the full animation.
  * - The tap dispatches OPEN_EVENT so the music player can start (a genuine user gesture).
  */
-export function Intro({ kind, locale = "en", groom, bride, date, isoDate, label, storageKey, alwaysShow }: Props) {
+export function Intro({ kind, locale = "en", groom, bride, date, isoDate, brideFirst, label, storageKey, alwaysShow }: Props) {
   const reduce = useReducedMotion();
   const [state, setState] = useState<"closed" | "opening" | "done">("closed");
 
@@ -101,7 +104,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, isoDate, label,
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind in templateIntros ? 900 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind === "needledrop" ? HAVELI_OPEN_MS : kind in templateIntros ? 900 : 1900);
   };
 
   const opening = state === "opening";
@@ -136,7 +139,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, isoDate, label,
             {kind === "invite" && <InviteThenSeal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {(() => {
               const T = templateIntros[kind];
-              return T ? <T opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} isoDate={isoDate} locale={locale} onOpen={open} /> : null;
+              return T ? <T opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} isoDate={isoDate} brideFirst={brideFirst} locale={locale} onOpen={open} /> : null;
             })()}
             {kind === "arch" && <ArchIntro opening={opening} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {kind === "loom" && <Loom opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} topLine={label.youAreInvited} hint={label.tapUnfold ?? label.open} onOpen={open} />}

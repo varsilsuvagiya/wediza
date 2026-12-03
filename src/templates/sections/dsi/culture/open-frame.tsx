@@ -15,6 +15,8 @@ export type OpenCtl = {
   fx: () => Fx | null;
   /** Centre of an element, relative to the opening. */
   center: (el: Element) => [number, number];
+  /** Names the stage of the ritual (data-stage on the opening), for CSS that changes with it. */
+  stage: (name: string) => void;
 };
 
 const OpenContext = createContext<OpenCtl | null>(null);
@@ -32,6 +34,10 @@ type Props = {
   groom: string;
   bride: string;
   isoDate?: string;
+  /** The bride's name is written first (the original's basics.order = "bride_first"). */
+  brideFirst?: boolean;
+  /** Initial data-stage of the opening. */
+  stage?: string;
   copy: { kicker: string; line: string; hint: string; skip: string; button: string; doneHint: string };
   /** Art behind the ritual (inside .op-scene). */
   scene: ReactNode;
@@ -45,7 +51,8 @@ type Props = {
  * a hint with a progress bar, a skip button and, once the ritual is done, a card with the monogram, names, date and the
  * enter button. The shared Intro overlay supplies the dialog and removes the opening after `onOpen`.
  */
-export function OpenFrame({ opening, onOpen, groom, bride, isoDate, copy, scene, fx: fxConfig, children }: Props) {
+export function OpenFrame({ opening, onOpen, groom, bride, isoDate, brideFirst, stage, copy, scene, fx: fxConfig, children }: Props) {
+  const [first, second] = brideFirst ? [bride, groom] : [groom, bride];
   const gate = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const enter = useRef<HTMLButtonElement>(null);
@@ -78,6 +85,7 @@ export function OpenFrame({ opening, onOpen, groom, bride, isoDate, copy, scene,
         window.setTimeout(() => { try { enter.current?.focus({ preventScroll: true }); } catch { /* not focusable yet */ } }, 1100);
       },
       fx: () => fxRef.current,
+      stage: (name) => gate.current?.setAttribute("data-stage", name),
       center(el) {
         const r = el.getBoundingClientRect();
         const g = gate.current?.getBoundingClientRect() ?? { left: 0, top: 0 };
@@ -87,7 +95,7 @@ export function OpenFrame({ opening, onOpen, groom, bride, isoDate, copy, scene,
   }, []);
 
   return (
-    <div ref={gate} className={`gate op${done ? " done" : ""}${opening ? " open" : ""}`}>
+    <div ref={gate} className={`gate op${done ? " done" : ""}${opening ? " open" : ""}`} data-stage={stage}>
       <div className="op-scene" aria-hidden="true">{scene}</div>
       <div className="op-ritual"><OpenContext.Provider value={ctl}>{children}</OpenContext.Provider></div>
       <div className="op-top">
@@ -106,10 +114,10 @@ export function OpenFrame({ opening, onOpen, groom, bride, isoDate, copy, scene,
         <div className="op-card">
           <div className="op-mono" aria-hidden="true">
             <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" /><circle cx="60" cy="60" r="50" /></svg>
-            <span className="op-ini"><b>{initial(groom)}</b><i>&amp;</i><b>{initial(bride)}</b></span>
+            <span className="op-ini"><b>{initial(first)}</b><i>&amp;</i><b>{initial(second)}</b></span>
           </div>
           <small>{copy.kicker}</small>
-          <h1>{groom} &amp; {bride}</h1>
+          <h1>{first} &amp; {second}</h1>
           <div className="date">{isoDate ? dateShort(isoDate) : ""}</div>
           <button className="enter" id="enter" type="button" ref={enter} disabled={opening} onClick={() => { sfx("chime"); onOpen(); }}>{copy.button}</button>
           <div className="op-sub">{copy.doneHint}</div>

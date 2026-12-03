@@ -13,6 +13,12 @@ type Props = {
   day?: string;
   date: string;
   time?: string;
+  /** A painted cover for the foil (a picture URL); the material's drawn version shows until it has loaded. */
+  cover?: string;
+  /** Wraps the card in the template's own artwork (a client component may pass this). */
+  frame?: (card: ReactNode) => ReactNode;
+  /** The date has been revealed; `quiet` is true when it was already open on arrival. */
+  onOpen?: (quiet: boolean) => void;
   /** The countdown; it is revealed once the date is out. */
   children: ReactNode;
 };
@@ -22,7 +28,7 @@ type Props = {
  * Behaviour is ported from the original kit (canvas foil, flying dust, 24% cleared opens it, keyboard and button fallbacks).
  * The effect is imperative on purpose: it never re-renders.
  */
-export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, day, date, time, children }: Props) {
+export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, day, date, time, cover, frame, onOpen, children }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const foilRef = useRef<HTMLCanvasElement>(null);
@@ -30,6 +36,8 @@ export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, d
   const toolRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const mat = materials[material] ?? materials.gold;
+  const opened = useRef(onOpen);
+  useEffect(() => { opened.current = onOpen; });
 
   useEffect(() => {
     const wrap = wrapRef.current, card = cardRef.current, foil = foilRef.current, dustC = dustRef.current, btn = btnRef.current;
@@ -49,6 +57,7 @@ export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, d
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     let w = 0, h = 0, down = false, last: [number, number] | null = null, moves = 0, done = false, touched = false, rubs = 0;
     const timers: number[] = [];
+    const coverImg = cover ? new Image() : null;
 
     function size() {
       const r = card!.getBoundingClientRect();
@@ -59,9 +68,13 @@ export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, d
       dctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx!.globalCompositeOperation = "source-over";
       ctx!.clearRect(0, 0, w, h);
-      mat.paint(ctx!, w, h);
+      mat.paint(ctx!, w, h, coverImg && coverImg.complete && coverImg.naturalWidth ? coverImg : null);
     }
     size();
+    if (coverImg && cover) {
+      coverImg.onload = () => { if (!touched && !done) size(); };
+      coverImg.src = cover;
+    }
     // the card can still be settling (web fonts, images above it) when first painted
     window.addEventListener("resize", () => { if (!touched && !done) size(); }, { passive: true, signal });
     timers.push(window.setTimeout(() => { if (!touched && !done) size(); }, 500));
@@ -76,7 +89,7 @@ export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, d
     }
 
     // dust that flies off the stroke
-    type Bit = { x: number; y: number; vx: number; vy: number; r: number; a: number; c: string };
+    type Bit = { x: number; y: number; vx: number; vy: number; r: number; a: number; c: string; rot?: number };
     const bits: Bit[] = [];
     let running = false;
     function step() {
@@ -86,7 +99,8 @@ export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, d
         b.x += b.vx; b.y += b.vy; b.vy += 0.13; b.a -= 0.022;
         if (b.a <= 0) { bits.splice(i, 1); continue; }
         dctx!.globalAlpha = b.a; dctx!.fillStyle = b.c;
-        dctx!.beginPath(); dctx!.arc(b.x, b.y, b.r, 0, 6.283); dctx!.fill();
+        if (mat.bit) mat.bit(dctx!, b);
+        else { dctx!.beginPath(); dctx!.arc(b.x, b.y, b.r, 0, 6.283); dctx!.fill(); }
       }
       dctx!.globalAlpha = 1;
       if (bits.length) requestAnimationFrame(step); else running = false;
@@ -120,6 +134,7 @@ export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, d
       bits.length = 0; dctx!.clearRect(0, 0, w, h);
       try { sessionStorage.setItem(key, "1"); } catch { /* storage blocked */ }
       if (!quiet) { try { navigator.vibrate?.([10, 40, 18]); } catch { /* unsupported */ } }
+      opened.current?.(!!quiet);
     }
 
     card.addEventListener("pointerdown", (e) => {
@@ -157,22 +172,24 @@ export function ScratchDate({ material = "gold", hint, revealLabel, ariaLabel, d
       ro?.disconnect();
       timers.forEach((t) => window.clearTimeout(t));
     };
-  }, [mat]);
+  }, [mat, cover]);
 
   return (
     <div className="sd" ref={wrapRef}>
-      <div className="sd-card" role="button" tabIndex={0} aria-label={ariaLabel} data-mat={material} ref={cardRef}>
-        <div className="sd-under">
-          {day && <div className="sd-day">{day}</div>}
-          <div className="sd-date">{date}</div>
-          <div className="sd-rule" />
-          {time && <div className="sd-time">{time}</div>}
-        </div>
-        <canvas className="sd-foil" ref={foilRef} />
-        <canvas className="sd-dust" ref={dustRef} />
-        <div className="sd-hint">{hint}</div>
-        {mat.tool && <div className="sd-tool" ref={toolRef}>{mat.tool}</div>}
-      </div>
+      {(frame ?? ((card: ReactNode) => card))(
+        <div className="sd-card" role="button" tabIndex={0} aria-label={ariaLabel} data-mat={material} ref={cardRef}>
+          <div className="sd-under">
+            {day && <div className="sd-day">{day}</div>}
+            <div className="sd-date">{date}</div>
+            <div className="sd-rule" />
+            {time && <div className="sd-time">{time}</div>}
+          </div>
+          <canvas className="sd-foil" ref={foilRef} />
+          <canvas className="sd-dust" ref={dustRef} />
+          <div className="sd-hint">{hint}</div>
+          {mat.tool && <div className="sd-tool" ref={toolRef}>{mat.tool}</div>}
+        </div>,
+      )}
       <button className="sd-reveal" type="button" ref={btnRef}>
         {revealLabel}
       </button>

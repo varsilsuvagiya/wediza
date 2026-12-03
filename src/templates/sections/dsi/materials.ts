@@ -4,7 +4,10 @@ export type Material = {
   /** Glyph on the scratching tool (omit for a fingertip). */
   tool?: string;
   brush: number;
-  paint: (c: CanvasRenderingContext2D, w: number, h: number) => void;
+  /** Paints the foil; `img` is the template's own painted cover once it has loaded (the drawn version is used until then). */
+  paint: (c: CanvasRenderingContext2D, w: number, h: number, img?: HTMLImageElement | null) => void;
+  /** Draws one flying bit of dust (default: a dot). `rot` is kept between frames. */
+  bit?: (c: CanvasRenderingContext2D, b: { x: number; y: number; r: number; rot?: number }) => void;
 };
 
 export const materials: Record<string, Material> = {
@@ -36,6 +39,44 @@ export const materials: Record<string, Material> = {
       c.fillStyle = "#FFF8E2";
       for (let j = 0; j < 260; j++) c.fillRect(Math.random() * w, Math.random() * h, 2, 2);
       c.globalAlpha = 1;
+    },
+  },
+  /** A sheet of old postage stamps rubbed away with a thumb; the bits that fly off are tiny torn stamps. */
+  stamps: {
+    dust: ["#7A1F24", "#1F4A36", "#D9B86A", "#F4E7CC", "#A8432F"],
+    brush: 52,
+    bit(c, b) {
+      c.save();
+      c.translate(b.x, b.y);
+      b.rot = (b.rot ?? Math.random() * 6.283) + 0.09;
+      c.rotate(b.rot);
+      c.fillRect(-b.r * 1.6, -b.r * 2, b.r * 3.2, b.r * 4);
+      c.restore();
+    },
+    paint(c, w, h, img) {
+      if (img && img.naturalWidth) {
+        const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+        c.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+        return;
+      }
+      const cols = ["#7A1F24", "#1F4A36", "#8C5A1E", "#2E3F6E", "#A8432F"], s = 46;
+      c.fillStyle = "#EFE2C6";
+      c.fillRect(0, 0, w, h); // a sheet of old stamps
+      for (let y = 0; y < h; y += s * 1.2) {
+        for (let x = 0; x < w; x += s) {
+          c.fillStyle = cols[Math.floor(x / s + Math.floor(y / (s * 1.2)) * 2) % cols.length];
+          c.fillRect(x + 6, y + 6, s - 12, s * 1.2 - 12);
+          c.strokeStyle = "rgba(244,231,204,.7)";
+          c.lineWidth = 1.5;
+          c.strokeRect(x + 10, y + 10, s - 20, s * 1.2 - 20);
+          c.fillStyle = "#EFE2C6"; // the perforations
+          for (let p = x + 3; p < x + s; p += 6) {
+            c.beginPath();
+            c.arc(p, y + 1, 2, 0, 6.283);
+            c.fill();
+          }
+        }
+      }
     },
   },
   /** Rangoli powder swept aside with a hand: concentric rings of coloured dots round a glowing diya. */

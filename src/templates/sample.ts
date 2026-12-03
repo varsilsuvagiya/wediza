@@ -320,3 +320,62 @@ export const sampleTimes: WeddingData = {
     ],
   },
 };
+
+/**
+ * Content of the Haveli Gramophone demo (Gauri & Abhimanyu, Jodhpur), kept as its own sample so the public demo reads like the original design.
+ * Clearly fictional. The bride's name comes first and the first family is the bride's side.
+ */
+export const sampleHaveli: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Gauri", gu: "ગૌરી", hi: "गौरी" },
+    parents: { en: "Mr. Mahendra & Mrs. Sushila Rathore" },
+    photo: "/templates/haveli/couple/bride.webp",
+    bio: { en: "A classical singer who still keeps her grandfather's records in a wooden trunk." },
+  },
+  groom: {
+    name: { en: "Abhimanyu", gu: "અભિમન્યુ", hi: "अभिमन्यु" },
+    parents: { en: "Mr. Ranveer & Mrs. Kamini Shekhawat" },
+    photo: "/templates/haveli/couple/groom.webp",
+    bio: { en: "An engineer who restores old gramophones on Sundays — and fixed hers first." },
+  },
+  brideFirst: true,
+  date: "2027-03-06",
+  city: { en: "Jodhpur, Rajasthan", gu: "જોધપુર, રાજસ્થાન", hi: "जोधपुर, राजस्थान" },
+  heroImage: null,
+  story: {
+    en: "She found her grandfather's gramophone in the haveli storeroom, silent for forty years. Everyone said only one man in Jodhpur could fix it. He came for an hour, stayed for the first song — and came back every Sunday after, always with another old record.",
+  },
+  storyPhoto: "/templates/haveli/couple/6.webp",
+  storyMilestones: [
+    { label: { en: "2022" }, title: { en: "The gramophone" }, text: { en: "A broken spring, a dusty record, and an engineer who wouldn't give up on either." }, photos: [] },
+    { label: { en: "2024" }, title: { en: "Every Sunday" }, text: { en: "A new record every week — by the end, they had a hundred and four." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The question" }, text: { en: "He played her their song, and the ring was tucked inside the record sleeve." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "mehndi", name: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, short: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-03-03T16:00:00+05:30", endsAt: "2027-03-03T20:00:00+05:30", venue: "The Zenana Courtyard", address: "Rathore Haveli, Jodhpur", mapsUrl: null, dressCode: "Greens & golds", description: { en: "Henna, old songs on the gramophone and a lot of chai." } },
+    { id: "e2", kind: "haldi", name: { en: "Haldi", gu: "હલ્દી", hi: "हल्दी" }, short: { en: "Haldi", gu: "હલ્દી", hi: "हल्दी" }, startsAt: "2027-03-04T10:00:00+05:30", endsAt: "2027-03-04T13:00:00+05:30", venue: "The Marigold Terrace", address: "Rathore Haveli, Jodhpur", mapsUrl: null, dressCode: "Yellow, of course", description: { en: "Wear something you don't mind getting haldi on." } },
+    { id: "e3", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, short: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, startsAt: "2027-03-04T19:30:00+05:30", endsAt: "2027-03-04T23:59:00+05:30", venue: "The Music Room", address: "Rathore Haveli, Jodhpur", mapsUrl: null, dressCode: "Old Bollywood glamour", description: { en: "Songs from the forties, fifties and sixties — come ready to sing." } },
+    { id: "e4", kind: "ceremony", name: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, short: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, startsAt: "2027-03-06T19:00:00+05:30", endsAt: "2027-03-06T23:59:00+05:30", venue: "The Grand Courtyard", address: "Rathore Haveli, Jodhpur", mapsUrl: null, dressCode: "Traditional", description: { en: "Baraat at 7, pheras at 9, dinner under the chandeliers." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, short: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-03-07T20:00:00+05:30", endsAt: "2027-03-07T23:59:00+05:30", venue: "The Lamp-lit Lawns", address: "Rathore Haveli, Jodhpur", mapsUrl: null, dressCode: "Formal", description: { en: "Dinner, dancing and the haveli lit with a thousand lamps." } },
+  ],
+  venue: { name: "Rathore Haveli", address: "Old City, Jodhpur", mapsUrl: null },
+  families: [
+    { title: { en: "The Rathores" }, members: ["Mr. Mahendra & Mrs. Sushila Rathore", "Jodhpur"] },
+    { title: { en: "The Shekhawats" }, members: ["Mr. Ranveer & Mrs. Kamini Shekhawat", "Jaipur"] },
+  ],
+  blessedBy: { en: "“Two families, one old song — playing on for generations.”" },
+  gallery: [
+    { url: "/templates/haveli/couple/1.webp", alt: "Just us" },
+    { url: "/templates/haveli/couple/2.webp", alt: "The walk" },
+    { url: "/templates/haveli/couple/3.webp", alt: "Sunset" },
+    { url: "/templates/haveli/couple/4.webp", alt: "Closer" },
+    { url: "/templates/haveli/couple/6.webp", alt: "Old streets" },
+    { url: "/templates/haveli/couple/7.webp", alt: "Forever" },
+  ],
+  travel: [],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-02-15" },
+};

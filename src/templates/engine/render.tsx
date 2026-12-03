@@ -37,6 +37,7 @@ import { palaceSections } from "../sections/palace/registry";
 import { garbaSections } from "../sections/garba/registry";
 import { timesSections } from "../sections/times/registry";
 import { TimesCredit } from "../sections/times/credit";
+import { haveliSections } from "../sections/haveli/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -104,6 +105,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   kesar: { sections: kesarSections, fallback: "gulbahar" },
   palace: { sections: palaceSections, fallback: "shwet", ownChrome: true },
   garba: { sections: garbaSections, fallback: "shwet", family: "culture", ownChrome: true },
+  haveli: { sections: haveliSections, fallback: "shwet", family: "culture", ownChrome: true },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
@@ -171,6 +173,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark, demo 
           bride={tr(data.bride.name, locale)}
           date={longDate(data.date, locale)}
           isoDate={data.date ?? undefined}
+          brideFirst={data.brideFirst}
           label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal, tapInvite: t.tapInvite, youAreInvited: t.youAreInvited, tapUnfold: t.tapUnfold, enter: t.enterMahal, skip: t.skipIntro }}
           storageKey={`wz-intro-${live?.slug ?? "preview"}`}
           alwaysShow={mode === "preview"}
