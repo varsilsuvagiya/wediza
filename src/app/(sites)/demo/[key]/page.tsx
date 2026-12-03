@@ -3,10 +3,10 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { WeddingSite } from "@/templates/engine/render";
 import { resolveConfig } from "@/templates/engine/resolve";
-import { siteLocales, themeKeys, type SiteLocale, type ThemeKey } from "@/templates/engine/types";
+import { looks, siteLocales, themeKeys, type Look, type SiteLocale, type ThemeKey } from "@/templates/engine/types";
 import { themeLookup } from "@/templates/registry.server";
 import { themeMeta } from "@/templates/themes";
-import { sampleAndaaz, sampleWedding } from "@/templates/sample";
+import { sampleAndaaz, samplePalace, sampleWedding } from "@/templates/sample";
 
 function demoThemeKey(key: string): string {
   return key === "andaaz-" ? "andaaz" : key;
@@ -37,8 +37,10 @@ async function Demo({ params, searchParams }: PageProps<"/demo/[key]">) {
   if (!(themeKeys as readonly string[]).includes(key)) notFound();
   const sp = await searchParams;
   const locale = (siteLocales as readonly string[]).includes(String(sp.lang)) ? (sp.lang as SiteLocale) : "en";
-  const config = resolveConfig(key as ThemeKey, {}, await themeLookup());
-  const data = key === "andaaz" ? sampleAndaaz : sampleWedding;
+  // Royal Palace has four looks; ?style=minimal etc. picks one (the style bar of the demo changes it live).
+  const look = key === "palace" && (looks as readonly string[]).includes(String(sp.style)) ? (sp.style as Look) : undefined;
+  const config = resolveConfig(key as ThemeKey, look ? { look } : {}, await themeLookup());
+  const data = key === "andaaz" ? sampleAndaaz : key === "palace" ? samplePalace : sampleWedding;
   const watermark = key === "andaaz" ? undefined : "WEDIZA · SAMPLE";
-  return <WeddingSite config={config} data={data} locale={locale} mode="preview" watermark={watermark} />;
+  return <WeddingSite config={config} data={data} locale={locale} mode="preview" watermark={watermark} demo />;
 }

@@ -18,6 +18,8 @@ export type TemplateIntroProps = {
   groom: string;
   bride: string;
   date: string;
+  /** The wedding date as YYYY-MM-DD, for openings that print it in their own format. */
+  isoDate?: string;
   locale: SiteLocale;
   /** Call when the guest chooses to enter. */
   onOpen: () => void;

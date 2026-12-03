@@ -26,6 +26,7 @@ export function buildOverrides(
   if (background) o.background = background;
   if (motion) o.motion = motion;
   if (current.radius !== baseline.radius) o.radius = current.radius;
+  if (current.look !== baseline.look && current.look) o.look = current.look;
   if (JSON.stringify(current.sections) !== JSON.stringify(baseSections)) o.sections = current.sections;
   return o;
 }

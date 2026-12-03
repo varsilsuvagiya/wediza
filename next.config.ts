@@ -27,7 +27,8 @@ const csp = [
   `media-src 'self' ${storage}`,
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}`,
-  "frame-src 'self'",
+  // Google Maps embed (Royal Palace loads it only when a guest taps the map)
+  "frame-src 'self' https://maps.google.com https://www.google.com",
   "frame-ancestors 'self'",
   "form-action 'self'",
   "base-uri 'self'",

@@ -12,12 +12,16 @@ import { z } from "zod";
 export const baseVariantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type BaseVariant = (typeof baseVariantKeys)[number];
 /** All variants. Newer ones (e.g. "toran") implement some sections and fall back to a base variant for the rest. */
-export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar"] as const;
+export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace"] as const;
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar"] as const;
+export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
+
+/** Looks of a template that has several (Royal Palace: four colour/photo/type treatments of the same layout). */
+export const looks = ["royal", "minimal", "romantic", "destination"] as const;
+export type Look = (typeof looks)[number];
 
 export const sectionKeys = [
   "hero", "welcome", "couple", "story", "countdown", "timeline", "venue",
@@ -72,7 +76,7 @@ export type Background = z.infer<typeof backgroundSchema>;
 
 export const motionSchema = z.object({
   preset: z.enum(["none", "gentle", "royal", "cinematic", "petals", "weave"]),
-  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope"]),
+  intro: z.enum(["none", "doors", "envelope", "curtain", "title", "seal", "invite", "loom", "arch", "celestial", "card", "velvetbox", "roseenvelope", "orchidenvelope", "bloom", "glassdoors", "nightfall", "typeset", "sunarch", "weddingfilm", "silkribbon", "waxenvelope", "noirenvelope", "maroonenvelope", "pichwaienvelope", "sageenvelope", "palacedoors"]),
 });
 export type Motion = z.infer<typeof motionSchema>;
 
@@ -94,6 +98,8 @@ export const templateConfigSchema = z.object({
   layout: z.enum(["scroll", "storybook"]).optional(),
   /** Sticky header with monogram and a section menu. */
   nav: z.boolean().optional(),
+  /** Which look a template with several uses (only Royal Palace has them). */
+  look: z.enum(looks).optional(),
   sections: z.array(sectionConfigSchema).min(1),
 });
 export type TemplateConfig = z.infer<typeof templateConfigSchema>;
@@ -111,6 +117,8 @@ export const overridesSchema = z.object({
   motion: motionSchema.partial().optional(),
   layout: z.enum(["scroll", "storybook"]).optional(),
   nav: z.boolean().optional(),
+  /** Which look a template with several uses (only Royal Palace has them). */
+  look: z.enum(looks).optional(),
   /** Full section list (order, variant, enabled). Replaces the base list when present. */
   sections: z.array(sectionConfigSchema).optional(),
 });

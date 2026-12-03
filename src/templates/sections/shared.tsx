@@ -13,6 +13,8 @@ export type SectionProps = {
   mode: "preview" | "live";
   /** Present only on published sites. */
   live?: { slug: string; url: string; languages: SiteLocale[] };
+  /** The public sample page of a template (templates may add demo-only extras). */
+  demo?: boolean;
 };
 
 export function Shell({ id, children, className, narrow }: { id: string; children: ReactNode; className?: string; narrow?: boolean }) {

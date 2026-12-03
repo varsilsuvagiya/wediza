@@ -33,6 +33,7 @@ import { cathedralSections } from "../sections/cathedral/registry";
 import { dakshinSections } from "../sections/dakshin/registry";
 import { vrindavanSections } from "../sections/vrindavan/registry";
 import { kesarSections } from "../sections/kesar/registry";
+import { palaceSections } from "../sections/palace/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -98,6 +99,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   dakshin: { sections: dakshinSections, fallback: "gulbahar" },
   vrindavan: { sections: vrindavanSections, fallback: "gulbahar" },
   kesar: { sections: kesarSections, fallback: "gulbahar" },
+  palace: { sections: palaceSections, fallback: "shwet" },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
   emerald: { sections: emeraldRegistry, fallback: "shwet" },
@@ -143,7 +145,7 @@ function Watermark({ text }: { text: string }) {
   );
 }
 
-export function WeddingSite({ config, data, locale, mode, live, watermark }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live"; live?: SectionProps["live"]; watermark?: string }) {
+export function WeddingSite({ config, data, locale, mode, live, watermark, demo }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live"; live?: SectionProps["live"]; watermark?: string; /** The public sample page: templates may show demo-only extras (Royal Palace: the style bar). */ demo?: boolean }) {
   const t = siteStrings(locale);
   const pattern = config.background.pattern !== "none" ? `w-pattern-${config.background.pattern}` : undefined;
   const music = config.base === "andaaz" && data.music?.url === "/templates/andaaz/music.mp3"
@@ -151,7 +153,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark }: { c
     : safeUrl(data.music?.url);
 
   return (
-    <div lang={locale} className={cn("w-site relative min-h-dvh overflow-x-hidden", pattern)} style={siteStyle(config)} data-template={config.base} data-label-case={config.typography.labelCase} data-motion={config.motion.preset}>
+    <div lang={locale} className={cn("w-site relative min-h-dvh overflow-x-hidden", pattern)} style={siteStyle(config)} data-template={config.base} data-look={config.look} data-label-case={config.typography.labelCase} data-motion={config.motion.preset}>
       {config.background.frame === "border" && <div className="pointer-events-none fixed inset-3 z-10 border border-[var(--w-line)]" aria-hidden />}
       {config.background.frame === "double" && (
         <div className="pointer-events-none fixed inset-2.5 z-10 border-2 border-[var(--w-accent2)] outline outline-1 -outline-offset-[7px] outline-[var(--w-accent)] opacity-60" aria-hidden />
@@ -163,6 +165,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark }: { c
           groom={tr(data.groom.name, locale)}
           bride={tr(data.bride.name, locale)}
           date={longDate(data.date, locale)}
+          isoDate={data.date ?? undefined}
           label={{ open: t.openInvitation, and: t.and, tapSeal: t.tapSeal, tapInvite: t.tapInvite, youAreInvited: t.youAreInvited, tapUnfold: t.tapUnfold, enter: t.enterMahal, skip: t.skipIntro }}
           storageKey={`wz-intro-${live?.slug ?? "preview"}`}
           alwaysShow={mode === "preview"}
@@ -197,13 +200,13 @@ export function WeddingSite({ config, data, locale, mode, live, watermark }: { c
           .filter((s) => s.enabled)
           .map((s) => {
             const { Section, base } = sectionFor(s.key, s.variant);
-            return <Section key={s.key} variant={base} data={data} locale={locale} t={t} config={config} mode={mode} live={live} />;
+            return <Section key={s.key} variant={base} data={data} locale={locale} t={t} config={config} mode={mode} live={live} demo={demo} />;
           })}
       </main>
       )}
       {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
       {watermark && <Watermark text={watermark} />}
-      <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />
+      {config.base !== "palace" && <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />}
     </div>
   );
 }

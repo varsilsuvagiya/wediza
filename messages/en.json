@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "palace": {
+        "name": "Royal Palace",
+        "style": "Lake palace, four looks",
+        "tagline": "A lake-palace invitation opened through arched palace doors: a night-lit palace, the date hidden under gold leaf you scratch away, gilded photo frames, and four looks (royal, minimal, romantic, destination) from one layout.",
+        "suits": "Rajasthani, destination and modern royal weddings"
+      },
       "kesar": {
         "name": "Kesar",
         "style": "Illustrated celebrations",

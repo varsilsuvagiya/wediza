@@ -135,3 +135,54 @@ export const sampleAndaaz: WeddingData = {
   rituals: [],
   travel: [],
 };
+
+/**
+ * Content of the Royal Palace demo (Arjun & Meera, Udaipur), kept as its own sample so the public demo reads like the original design.
+ * Clearly fictional. The first family is the groom's side.
+ */
+export const samplePalace: WeddingData = {
+  ...sampleWedding,
+  bride: { name: { en: "Meera", gu: "મીરા", hi: "मीरा" } },
+  groom: { name: { en: "Arjun", gu: "અર્જુન", hi: "अर्जुन" } },
+  date: "2026-12-14",
+  city: { en: "Udaipur, Rajasthan", gu: "ઉદયપુર, રાજસ્થાન", hi: "उदयपुर, राजस्थान" },
+  heroImage: null,
+  story: {
+    en: "A borrowed umbrella at a Jaipur book fair. Six years, two cities and one very nervous proposal by Lake Pichola later — we're finally making it official.",
+  },
+  storyMilestones: [
+    { label: { en: "2020" }, title: { en: "The umbrella" }, text: { en: "Jaipur Literature Festival, in the rain." }, photos: [] },
+    { label: { en: "2023" }, title: { en: "The long distance" }, text: { en: "Bengaluru ↔ Pune, and a lot of train tickets." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The yes" }, text: { en: "Sunset, a boat and a ring that almost fell in." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "haldi", name: { en: "Haldi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2026-12-12T11:00:00+05:30", endsAt: "2026-12-12T14:00:00+05:30", venue: "The Haveli Lawns", address: "Lake Pichola, Udaipur", mapsUrl: null, dressCode: "Wear yellow", description: { en: "Turmeric, marigolds and a lot of laughter." } },
+    { id: "e2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2026-12-13T16:00:00+05:30", endsAt: "2026-12-13T19:00:00+05:30", venue: "The Zenana Courtyard", address: "Lake Pichola, Udaipur", mapsUrl: null, dressCode: "Greens & pastels", description: { en: "Henna, chai and folk songs by the water." } },
+    { id: "e3", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, startsAt: "2026-12-13T20:00:00+05:30", endsAt: "2026-12-14T00:00:00+05:30", venue: "The Lantern Terrace", address: "Lake Pichola, Udaipur", mapsUrl: null, dressCode: "Dance-floor ready", description: { en: "Both families, one stage. Rehearsals optional." } },
+    { id: "e4", kind: "ceremony", name: { en: "Wedding", gu: "લગ્ન", hi: "विवाह" }, startsAt: "2026-12-14T19:00:00+05:30", endsAt: "2026-12-14T23:00:00+05:30", venue: "The Haveli Courtyard", address: "Lake Pichola, Udaipur", mapsUrl: null, dressCode: "Traditional", description: { en: "Baraat at 7, pheras under the stars." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2026-12-15T19:30:00+05:30", endsAt: "2026-12-15T23:00:00+05:30", venue: "The Lakeside Pavilion", address: "Lake Pichola, Udaipur", mapsUrl: null, dressCode: "Evening formal", description: { en: "Dinner, toasts and one last dance." } },
+  ],
+  venue: { name: "The Haveli Courtyard", address: "Lake Pichola, Udaipur, Rajasthan", mapsUrl: null },
+  families: [
+    { title: { en: "The Rathores" }, members: ["Smt. Kavita & Shri Vikram Singh Rathore", "with Dadi Smt. Pushpa Rathore"] },
+    { title: { en: "The Iyers" }, members: ["Smt. Lakshmi & Shri Raghav Iyer", "with Ammamma Smt. Kamala Iyer"] },
+  ],
+  blessedBy: { en: "“Two families, one table, a lifetime of Sunday lunches.”" },
+  gallery: [
+    { url: "/templates/palace/sample/1.webp", alt: "The first yes" },
+    { url: "/templates/palace/sample/2.webp", alt: "Jaipur, our city" },
+    { url: "/templates/palace/sample/3.webp", alt: "Mehendi evening" },
+    { url: "/templates/palace/sample/4.webp", alt: "Forever begins" },
+    { url: "/templates/palace/sample/5.webp", alt: "Just us" },
+  ],
+  travel: [
+    { icon: "plane", title: { en: "By air" }, text: { en: "Maharana Pratap Airport (UDR) — about 40 minutes by car. Pickups arranged on request." } },
+    { icon: "train", title: { en: "By train" }, text: { en: "Udaipur City station — about 15 minutes to the venue." } },
+    { icon: "hotel", title: { en: "Where to stay" }, text: { en: "A block of rooms is held for family and friends. Share your arrival on the RSVP and we'll confirm yours." } },
+    { icon: "weather", title: { en: "Good to know" }, text: { en: "December evenings get cool (around 12°C). A light shawl for the Wedding and Reception." } },
+  ],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2026-11-15" },
+};

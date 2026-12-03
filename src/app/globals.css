@@ -19,6 +19,8 @@
 @import "../templates/sections/dakshin/dakshin.css";
 @import "../templates/sections/vrindavan/vrindavan.css";
 @import "../templates/sections/kesar/kesar.css";
+@import "../templates/sections/dsi/dsi.css";
+@import "../templates/sections/palace/palace.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

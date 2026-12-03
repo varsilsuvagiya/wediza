@@ -25,6 +25,7 @@ import { CATHEDRAL_OPEN_MS, CathedralIntro } from "./cathedral/intro";
 import { DakshinIntro } from "./dakshin/intro";
 import { VrindavanIntro } from "./vrindavan/intro";
 import { KesarIntro } from "./kesar/intro";
+import { PALACE_OPEN_MS, PalaceIntro } from "./palace/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -45,6 +46,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   maroonenvelope: DakshinIntro,
   pichwaienvelope: VrindavanIntro,
   sageenvelope: KesarIntro,
+  palacedoors: PalaceIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";
@@ -55,6 +57,7 @@ type Props = {
   groom: string;
   bride: string;
   date: string;
+  isoDate?: string;
   label: { open: string; and: string; tapSeal?: string; tapInvite?: string; youAreInvited?: string; tapUnfold?: string; enter?: string; skip?: string };
   /** Unique per site; the intro plays once per browser session. */
   storageKey: string;
@@ -70,7 +73,7 @@ const ease = [0.65, 0, 0.35, 1] as const;
  * - Reduced-motion users get a simple fade instead of the full animation.
  * - The tap dispatches OPEN_EVENT so the music player can start (a genuine user gesture).
  */
-export function Intro({ kind, locale = "en", groom, bride, date, label, storageKey, alwaysShow }: Props) {
+export function Intro({ kind, locale = "en", groom, bride, date, isoDate, label, storageKey, alwaysShow }: Props) {
   const reduce = useReducedMotion();
   const [state, setState] = useState<"closed" | "opening" | "done">("closed");
 
@@ -94,7 +97,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, label, storageK
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind in templateIntros ? 900 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind in templateIntros ? 900 : 1900);
   };
 
   const opening = state === "opening";
@@ -129,7 +132,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, label, storageK
             {kind === "invite" && <InviteThenSeal opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {(() => {
               const T = templateIntros[kind];
-              return T ? <T opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} locale={locale} onOpen={open} /> : null;
+              return T ? <T opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} isoDate={isoDate} locale={locale} onOpen={open} /> : null;
             })()}
             {kind === "arch" && <ArchIntro opening={opening} groom={groom} bride={bride} date={date} label={label} onOpen={open} />}
             {kind === "loom" && <Loom opening={opening} reduce={!!reduce} groom={groom} bride={bride} date={date} topLine={label.youAreInvited} hint={label.tapUnfold ?? label.open} onOpen={open} />}
