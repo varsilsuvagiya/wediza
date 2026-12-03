@@ -487,3 +487,58 @@ export const sampleAyodhya: WeddingData = {
   music: null,
   rsvp: { enabled: true, deadline: "2027-01-15" },
 };
+
+export const sampleVelvetbox: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Myra", gu: "માયરા", hi: "मायरा" },
+    parents: { en: "Mr. Rohit & Mrs. Anjali Malhotra" },
+    photo: "/templates/velvetbox/couple/bride.webp",
+    bio: { en: "A jewellery designer who believes every good story deserves a beautiful box." },
+  },
+  groom: {
+    name: { en: "Advait", gu: "અદ્વૈત", hi: "अद्वैत" },
+    parents: { en: "Mr. Sanjay & Mrs. Kavita Khanna" },
+    photo: "/templates/velvetbox/couple/groom.webp",
+    bio: { en: "An architect with a weakness for old fountain pens and handwritten letters." },
+  },
+  brideFirst: true,
+  date: "2027-01-23",
+  city: { en: "Mumbai, Maharashtra", gu: "મુંબઈ, મહારાષ્ટ્ર", hi: "मुंबई, महाराष्ट्र" },
+  heroImage: null,
+  story: {
+    en: "He came into her studio to order a ring for his sister and left with her number written on the back of the box. For two years he wrote her a letter every month — real ink, real stamps. She kept every one of them in a velvet box, and that box is where this invitation began.",
+  },
+  storyPhoto: "/templates/velvetbox/couple/1.webp",
+  storyMilestones: [
+    { label: { en: "2023" }, title: { en: "The studio" }, text: { en: "A ring for his sister, and a phone number on the back of the box." }, photos: [] },
+    { label: { en: "2025" }, title: { en: "Twenty-four letters" }, text: { en: "One every month, in green ink, sealed with gold wax." }, photos: [] },
+    { label: { en: "2026" }, title: { en: "The question" }, text: { en: "The twenty-fifth letter had a ring inside." }, photos: [] },
+  ],
+  events: [
+    { id: "e1", kind: "mehndi", name: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, short: { en: "Mehendi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-01-20T16:00:00+05:30", endsAt: "2027-01-20T20:00:00+05:30", venue: "The Garden Terrace", address: "Colaba, Mumbai", mapsUrl: null, dressCode: "Pastels & florals", description: { en: "Henna, chai and a lot of old songs." } },
+    { id: "e2", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, short: { en: "Sangeet", gu: "સંગીત", hi: "संगीत" }, startsAt: "2027-01-21T19:30:00+05:30", endsAt: "2027-01-21T23:59:00+05:30", venue: "The Grand Ballroom", address: "Colaba, Mumbai", mapsUrl: null, dressCode: "Indo-western glam", description: { en: "Both families on stage — rehearsals are already serious." } },
+    { id: "e3", kind: "cocktail", name: { en: "Cocktail Night", gu: "કૉકટેલ નાઇટ", hi: "कॉकटेल नाइट" }, short: { en: "Cocktail", gu: "કૉકટેલ", hi: "कॉकटेल" }, startsAt: "2027-01-22T20:30:00+05:30", endsAt: "2027-01-22T23:59:00+05:30", venue: "The Sea Lounge", address: "Colaba, Mumbai", mapsUrl: null, dressCode: "Black tie", description: { en: "Jazz, the sea breeze and a toast to the couple." } },
+    { id: "e4", kind: "ceremony", name: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, short: { en: "Shaadi", gu: "શાદી", hi: "शादी" }, startsAt: "2027-01-23T19:00:00+05:30", endsAt: "2027-01-23T23:59:00+05:30", venue: "The Emerald Room", address: "Colaba, Mumbai", mapsUrl: null, dressCode: "Traditional", description: { en: "Baraat at 7, pheras at 9, dinner after." } },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, short: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-01-24T20:00:00+05:30", endsAt: "2027-01-24T23:59:00+05:30", venue: "The Emerald Room", address: "Colaba, Mumbai", mapsUrl: null, dressCode: "Formal", description: { en: "Dinner, dancing and one last toast." } },
+  ],
+  venue: { name: "The Emerald Room", address: "Colaba, Mumbai", mapsUrl: null },
+  families: [
+    { title: { en: "The Malhotras" }, members: ["Mr. Rohit & Mrs. Anjali Malhotra", "Mumbai"] },
+    { title: { en: "The Khannas" }, members: ["Mr. Sanjay & Mrs. Kavita Khanna", "New Delhi"] },
+  ],
+  blessedBy: { en: "“Two families, one beautiful story.”" },
+  gallery: [
+    { url: "/templates/velvetbox/couple/2.webp", alt: "Just us" },
+    { url: "/templates/velvetbox/couple/4.webp", alt: "Laughing" },
+    { url: "/templates/velvetbox/couple/5.webp", alt: "The mirror" },
+    { url: "/templates/velvetbox/couple/3.webp", alt: "Closer" },
+    { url: "/templates/velvetbox/couple/6.webp", alt: "Side by side" },
+    { url: "/templates/velvetbox/couple/1.webp", alt: "Forever" },
+  ],
+  travel: [],
+  contacts: [],
+  rituals: [],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-01-05" },
+};

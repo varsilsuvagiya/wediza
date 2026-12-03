@@ -17,6 +17,8 @@ export type OpenCtl = {
   center: (el: Element) => [number, number];
   /** Names the stage of the ritual (data-stage on the opening), for CSS that changes with it. */
   stage: (name: string) => void;
+  /** Replaces the hint under the ritual ("Swipe up to lift the lid"), for rituals with more than one step. */
+  hint: (text: string) => void;
 };
 
 const OpenContext = createContext<OpenCtl | null>(null);
@@ -56,6 +58,7 @@ export function OpenFrame({ opening, onOpen, groom, bride, isoDate, brideFirst, 
   const gate = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const enter = useRef<HTMLButtonElement>(null);
+  const hintText = useRef<HTMLSpanElement>(null);
   const fxRef = useRef<Fx | null>(null);
   const cfg = useRef(fxConfig);
   const finished = useRef(false);
@@ -86,6 +89,7 @@ export function OpenFrame({ opening, onOpen, groom, bride, isoDate, brideFirst, 
       },
       fx: () => fxRef.current,
       stage: (name) => gate.current?.setAttribute("data-stage", name),
+      hint: (text) => { if (hintText.current) hintText.current.textContent = text; },
       center(el) {
         const r = el.getBoundingClientRect();
         const g = gate.current?.getBoundingClientRect() ?? { left: 0, top: 0 };
@@ -105,7 +109,7 @@ export function OpenFrame({ opening, onOpen, groom, bride, isoDate, brideFirst, 
       <canvas className="op-fx" ref={canvas} aria-hidden="true" />
       <div className="op-hint" aria-live="polite">
         <i aria-hidden="true" />
-        <span>{copy.hint}</span>
+        <span ref={hintText}>{copy.hint}</span>
         <b className="op-prog" aria-hidden="true"><s /></b>
       </div>
       <button className="op-skip" type="button" onClick={() => ctl.complete(true)}>{copy.skip}</button>

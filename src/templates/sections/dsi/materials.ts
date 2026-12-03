@@ -83,6 +83,50 @@ export const materials: Record<string, Material> = {
       }
     },
   },
+  /** Emerald gift wrap with a gold-foil lattice, unwrapped by hand; the bits that fly off are torn shreds of paper. */
+  giftwrap: {
+    dust: ["#0E4A38", "#145C46", "#D9B86A", "#F3DFA2", "#0A3328"],
+    brush: 52,
+    bit(c, b) {
+      c.save();
+      c.translate(b.x, b.y);
+      b.rot = b.rot ?? Math.random() * 6.283;
+      c.rotate(b.rot);
+      b.rot += 0.1;
+      c.fillRect(-b.r * 2.2, -b.r * 0.9, b.r * 4.4, b.r * 1.8);
+      c.restore();
+    },
+    paint(c, w, h, img) {
+      if (paintCover(c, w, h, img)) return;
+      const g = c.createLinearGradient(0, 0, w, h); // emerald paper
+      g.addColorStop(0, "#0B3D2E");
+      g.addColorStop(0.5, "#145C46");
+      g.addColorStop(1, "#0A3328");
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(217,184,106,.55)"; // a gold-foil damask lattice
+      c.lineWidth = 1.2;
+      for (let y = -20; y < h + 40; y += 36) {
+        for (let x = ((y / 36) % 2) * 22 - 22; x < w + 44; x += 44) {
+          c.beginPath();
+          c.moveTo(x, y - 14);
+          c.quadraticCurveTo(x + 11, y, x, y + 14);
+          c.quadraticCurveTo(x - 11, y, x, y - 14);
+          c.stroke();
+          c.beginPath();
+          c.arc(x, y, 2.2, 0, 6.283);
+          c.fillStyle = "rgba(243,223,162,.6)";
+          c.fill();
+        }
+      }
+      const sh = c.createLinearGradient(0, h, w, 0); // a soft sheen across the creases
+      sh.addColorStop(0, "rgba(255,255,255,0)");
+      sh.addColorStop(0.5, "rgba(255,255,255,.14)");
+      sh.addColorStop(0.62, "rgba(255,255,255,0)");
+      c.fillStyle = sh;
+      c.fillRect(0, 0, w, h);
+    },
+  },
   /** Red kumkum powder wiped away with a hand, swirled with a little chandan. */
   kumkum: {
     dust: ["#D7263D", "#B5172C", "#F2C14E", "#F7DC8F"],

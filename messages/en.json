@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "velvetbox": {
+        "name": "The Velvet Box",
+        "style": "Luxury unboxing in emerald velvet",
+        "tagline": "A photoreal luxury box in emerald velvet and champagne gold: pull the satin bow, lift the lid and a gold-foil monogram card rises, the date hides under gift wrap with a wax seal that cracks, events arrive as gilded cards and replies are signed with a fountain pen.",
+        "suits": "Modern, luxury and city weddings of every tradition"
+      },
       "ayodhya": {
         "name": "Ayodhya · Siya Ram",
         "style": "Painted Ram Mandir at dusk",
