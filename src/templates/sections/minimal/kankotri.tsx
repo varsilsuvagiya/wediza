@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { StaticPage, sectionProps } from "../kankotri-static-kit";
+import { MINIMAL_CSS, minimalPages } from "./kankotri-pages";
+import { MinimalHero } from "./kankotri-static";
 
 /**
  * The Minimal Edit Kankotri: warm-white paper, black editorial type, a running head
@@ -59,8 +62,19 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/** Page 1: the website's hero, on the 559 px page a phone shows. */
+function Cover(p: KankotriCoverProps) {
+  return (
+    <StaticPage p={p} tpl="minimal" css={MINIMAL_CSS}>
+      <MinimalHero {...sectionProps(p)} />
+    </StaticPage>
+  );
+}
+
 export const minimalKankotri: KankotriStyle = {
   match: (c) => c.base === "minimal" || c.sections.find((s) => s.key === "hero")?.variant === "minimal",
+  Cover,
+  Pages: (p) => minimalPages(p, <Cover {...p} />),
   Frame,
   Invocation,
   Marker,
