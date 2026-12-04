@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriPagesProps, KankotriStyle } from "../extension";
+import { fullPages } from "../../kankotri/full-pages";
 import { dateText } from "../dsi/format";
 import { HAVELI_ART } from "./art";
 import { haveliCopy } from "./strings";
@@ -153,6 +154,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const haveliKankotri: KankotriStyle = {
   match: (c) => c.base === "haveli" || c.sections.find((s) => s.key === "hero")?.variant === "haveli",
   Cover,
+  Pages: (p: KankotriPagesProps) => fullPages(p, <Cover {...p} />, haveliKankotri),
   Frame,
   Invocation,
   Marker,
