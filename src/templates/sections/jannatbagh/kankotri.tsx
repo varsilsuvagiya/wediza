@@ -2,12 +2,14 @@ import type { CSSProperties } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { dateText } from "../dsi/format";
 import { JANNAT_ART } from "./art";
+import { jannatPages } from "./kankotri-pages";
 import { jannatCopy } from "./strings";
 
 /**
  * Jannat Bagh Kankotri. The cover is the website hero rebuilt for print: the dawn garden painting with the names
  * in the sky above it, in the same fonts, colours and positions (sizes are `--k-u` units, see KankotriCoverProps).
  * Inner pages sit on white marble with the inlaid rose divider top and bottom. The header is the Bismillah, not Ganesh.
+ * The "full invitation" (`Pages`) is the website, section by section: see kankotri-pages.tsx.
  */
 
 const A = JANNAT_ART;
@@ -123,6 +125,7 @@ function Marker({ kind }: { kind: string }) {
 export const jannatKankotri: KankotriStyle = {
   match: (c) => c.base === "jannatbagh" || c.sections.find((s) => s.key === "hero")?.variant === "jannatbagh",
   Cover,
+  Pages: (p) => jannatPages(p, <Cover {...p} />),
   Frame,
   Invocation,
   Marker,
