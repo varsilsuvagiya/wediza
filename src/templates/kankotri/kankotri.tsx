@@ -46,21 +46,25 @@ const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKan
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
 const extraStyle = (c: ResolvedConfig) => extraStyles.find((s) => s.match(c));
 
-type Props = { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; format: KankotriFormat; size: KankotriSize; qrSvg: string | null };
+type Props = { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; format: KankotriFormat; size: KankotriSize; qrSvg: string | null; mapQrSvg?: string | null };
 
 /**
  * Print-ready Kankotri. Real text (never images of text), sized in millimetres.
  * Gujarati/Devanagari shaping is done by Chromium (HarfBuzz) when the PDF is rendered.
  */
-export function Kankotri(p: Props) {
+export function Kankotri(props: Props) {
+  const extra = extraStyle(props.config);
+  // "Full invitation" needs the template's own page list; without one it prints as the booklet.
+  const customPages = props.format === "full" ? extra?.Pages : undefined;
+  const p: Props = props.format === "full" && !customPages ? { ...props, format: "booklet" } : props;
   const { w, h } = kankotriSizes[p.size];
   const s = kankotriStrings[p.locale];
-  const pages = buildPages(p, s);
+  const pages = customPages ? [] : buildPages(p, s);
   const patola = isPatola(p.config);
   const emerald = isEmerald(p.config);
-  const extra = extraStyle(p.config);
-  const Cover = p.format !== "single" ? extra?.Cover : undefined;
+  const Cover = p.format !== "single" && !customPages ? extra?.Cover : undefined;
   const cover: KankotriCoverProps | null = Cover ? coverProps(p, s, p.format as "two" | "booklet") : null;
+  const fullPages = customPages ? customPages({ ...coverProps(p, s, "full"), qrSvg: p.qrSvg, mapQrSvg: p.mapQrSvg ?? null }) : null;
   // ≈ 10.5pt on A5, scaled with the page; single-page cards hold everything, so they run smaller.
   const base = (w / 148) * (p.format === "single" ? 3.15 : 3.7);
 
@@ -89,6 +93,11 @@ export function Kankotri(p: Props) {
           .k-page { box-shadow: 0 4mm 12mm rgba(0,0,0,0.18); }
         }
       `}</style>
+      {fullPages?.map((content, i) => (
+        <section key={i} className="k-page">
+          {content}
+        </section>
+      ))}
       {pages.map((content, i) => (
         <section key={i} className="k-page">
           {i === 0 && Cover && cover ? <Cover {...cover} /> : <>
@@ -103,7 +112,7 @@ export function Kankotri(p: Props) {
 
 type S = (typeof kankotriStrings)[SiteLocale];
 
-function coverProps(p: Props, s: S, format: "two" | "booklet"): KankotriCoverProps {
+function coverProps(p: Props, s: S, format: "two" | "booklet" | "full"): KankotriCoverProps {
   const groom = tr(p.data.groom.name, p.locale);
   const bride = tr(p.data.bride.name, p.locale);
   return {

@@ -30,6 +30,7 @@ export async function renderPdf(url: string, overflowSelector?: string): Promise
         Array.from(document.images).map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))),
       );
     });
+    await shrinkImages(page);
     await page.emulateMedia({ media: "print" });
     // Pages whose content is taller than the page (would be clipped in print).
     const overflowingPages = overflowSelector
@@ -40,4 +41,63 @@ export async function renderPdf(url: string, overflowSelector?: string): Promise
   } finally {
     await browser.close();
   }
+}
+
+/**
+ * Chromium embeds raster images in a PDF without recompressing them (a WebP becomes a huge lossless bitmap).
+ * Before printing, redraw every <img> at about 150 dpi of the size it is shown at: opaque images become JPEG (embedded
+ * as-is, 10x smaller), images with transparency stay PNG but at the smaller size. Cross-origin images that taint the
+ * canvas are left alone. Pure optimisation: a failure never changes the layout.
+ */
+async function shrinkImages(page: import("playwright-core").Page) {
+  await page.evaluate(async () => {
+    const DPI_SCALE = 150 / 96;
+    const ALPHA_DPI = 105;
+    const cache = new Map<string, string>();
+    const imgs = Array.from(document.images).filter((i) => i.naturalWidth > 0 && i.src && !i.src.startsWith("data:") && !i.src.endsWith(".svg"));
+    for (const img of imgs) {
+      try {
+        const r = img.getBoundingClientRect();
+        const shown = Math.max(r.width, r.height, 1);
+        // Pages scaled with a CSS transform report their on-screen size; use the larger of that and the layout size.
+        const w0 = Math.max(img.offsetWidth, r.width), h0 = Math.max(img.offsetHeight, r.height);
+        const target = Math.min(1, (Math.max(w0, h0, shown) * DPI_SCALE) / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * target)), h = Math.max(1, Math.round(img.naturalHeight * target));
+        if (target > 0.95 && img.naturalWidth * img.naturalHeight < 250_000) continue;
+        const key = `${img.currentSrc || img.src}|${w}x${h}`;
+        const hit = cache.get(key);
+        if (hit) {
+          img.removeAttribute("srcset");
+          img.src = hit;
+          continue;
+        }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        if (!ctx) continue;
+        ctx.drawImage(img, 0, 0, w, h);
+        const px = ctx.getImageData(0, 0, w, h).data;
+        let opaque = true;
+        for (let i = 3; i < px.length; i += 4 * 7) if (px[i] < 250) { opaque = false; break; }
+        let url: string;
+        if (opaque) {
+          url = c.toDataURL("image/jpeg", 0.85);
+        } else {
+          // Transparent art can only be a (lossless, large) PNG: draw it smaller, about 105 dpi, which stays smooth at A5.
+          const k = Math.min(1, ALPHA_DPI / 150);
+          const c2 = document.createElement("canvas");
+          c2.width = Math.max(1, Math.round(w * k)); c2.height = Math.max(1, Math.round(h * k));
+          c2.getContext("2d")!.drawImage(c, 0, 0, c2.width, c2.height);
+          url = c2.toDataURL("image/png");
+        }
+        cache.set(key, url);
+        img.removeAttribute("srcset");
+        img.removeAttribute("loading");
+        img.src = url;
+        await (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+      } catch {
+        /* tainted canvas or decode error: keep the original */
+      }
+    }
+  });
 }

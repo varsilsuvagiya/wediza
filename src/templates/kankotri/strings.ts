@@ -59,7 +59,8 @@ export const kankotriStrings: Record<
   },
 };
 
-export const kankotriFormats = ["single", "two", "booklet"] as const;
+/** "full": the same pages as the website, one or more print pages per website section (templates that define `Pages`; others fall back to the booklet). */
+export const kankotriFormats = ["single", "two", "booklet", "full"] as const;
 export type KankotriFormat = (typeof kankotriFormats)[number];
 
 export const kankotriSizes = {

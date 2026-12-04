@@ -6,7 +6,7 @@ import { Download, ExternalLink, FileText } from "lucide-react";
 import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
 import { Button, Card, inputClass, Notice } from "@/components/admin/ui";
 
-const formatLabels: Record<KankotriFormat, string> = { single: "Single page", two: "Two page", booklet: "Booklet (multi-page)" };
+const formatLabels: Record<KankotriFormat, string> = { single: "Single page", two: "Two page", booklet: "Booklet (multi-page)", full: "Full invitation (same pages as the website)" };
 
 export function KankotriStudio({ weddingId, defaultLocale }: { weddingId: string; defaultLocale: "gu" | "hi" | "en" }) {
   const router = useRouter();

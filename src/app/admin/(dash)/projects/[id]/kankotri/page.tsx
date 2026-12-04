@@ -22,7 +22,7 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
     select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`;
   const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
   const langName: Record<string, string> = { gu: "Gujarati", hi: "Hindi", en: "English" };
-  const formatName: Record<string, string> = { single: "Single page", two: "Two page", booklet: "Booklet" };
+  const formatName: Record<string, string> = { single: "Single page", two: "Two page", booklet: "Booklet", full: "Full invitation" };
 
   return (
     <AdminPage className="max-w-[1300px]">

@@ -37,10 +37,10 @@ export async function loadKankotri(
   id: string,
   token: string | undefined,
   theme?: string,
-): Promise<{ config: ResolvedConfig; data: WeddingData; qrSvg: string | null } | null> {
+): Promise<{ config: ResolvedConfig; data: WeddingData; qrSvg: string | null; mapQrSvg: string | null } | null> {
   if (id === "demo") {
     const key = (themeKeys as readonly string[]).includes(theme ?? "") ? (theme as ThemeKey) : "kesariya";
-    return { config: resolveConfig(key, {}, (k) => builtInThemes[k]), data: sampleForTheme(key), qrSvg: await qr(`${site.url}/demo/${key}`) };
+    return { config: resolveConfig(key, {}, (k) => builtInThemes[k]), data: sampleForTheme(key), qrSvg: await qr(`${site.url}/demo/${key}`), mapQrSvg: await mapQr(sampleForTheme(key)) };
   }
   if (!z.string().uuid().safeParse(id).success || !(await canPrint(id, token))) return null;
 
@@ -50,7 +50,13 @@ export async function loadKankotri(
   const [custom, lookup] = await Promise.all([getCustomization(id), themeLookup()]);
   const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
   const data = await previewWeddingData(project, (path) => publicUrl("wedding-public", path));
-  return { config, data, qrSvg: project.slug ? await qr(`${site.url}/w/${project.slug}`) : null };
+  return { config, data, qrSvg: project.slug ? await qr(`${site.url}/w/${project.slug}`) : null, mapQrSvg: await mapQr(data) };
+}
+
+/** QR code of the venue's map link (https only), for the "full" Kankotri's venue page. */
+async function mapQr(data: WeddingData): Promise<string | null> {
+  const url = data.venue?.mapsUrl;
+  return url && /^https:\/\//i.test(url) ? qr(url) : null;
 }
 
 function qr(url: string) {

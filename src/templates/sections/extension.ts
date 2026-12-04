@@ -35,8 +35,8 @@ export type KankotriCoverProps = {
   /** The whole wedding, for covers whose website hero prints template-specific fields (press, film, welcome, hashtag, events). */
   data: WeddingData;
   locale: SiteLocale;
-  /** "two" (the cover also carries the invitation text) or "booklet" (the invitation is on page 2). */
-  format: "two" | "booklet";
+  /** "two" (the cover also carries the invitation text), "booklet" (the invitation is on page 2) or "full" (the website's own page list, see `Pages`). */
+  format: "two" | "booklet" | "full";
   size: "a5" | "a4" | "card";
   groom: string;
   bride: string;
@@ -62,6 +62,14 @@ export type KankotriCoverProps = {
   brideParents: string;
 };
 
+/** What a template's own page list receives: everything the cover gets, plus the QR code for the wedding site. */
+export type KankotriPagesProps = KankotriCoverProps & {
+  /** QR code (SVG markup, square, dark on white) that opens the wedding website; null when the wedding has no site yet. */
+  qrSvg: string | null;
+  /** QR code of the venue's map link (https), or null when the venue has none. */
+  mapQrSvg: string | null;
+};
+
 /** Optional Kankotri style. Every member is optional except `match`. */
 export type KankotriStyle = {
   match: (config: ResolvedConfig) => boolean;
@@ -74,6 +82,15 @@ export type KankotriStyle = {
    * with A5/A4/card and matches the website hero rendered at 559 x 794.
    */
   Cover?: ComponentType<KankotriCoverProps>;
+  /**
+   * The "full invitation" format: the template's own list of print pages, mirroring the sections of its website
+   * (cover, invitation, date, couple, families, events, story, gallery, venue, RSVP, finale), one or more pages per
+   * section. Each returned node is ONE page: it must fill the page itself (see `KFit` in kankotri/fit.tsx, which gives a
+   * 559 px wide virtual page scaled to A5/A4/card, so website CSS values can be used as they are). Interactive parts
+   * become print versions (scratch card -> the revealed date, RSVP form -> QR code, map embed -> address + QR, music and
+   * countdown -> omitted). Templates without `Pages` print "full" as the booklet.
+   */
+  Pages?: (p: KankotriPagesProps) => ReactNode[];
   /** Page frame drawn behind content; `page` is the page index. */
   Frame?: ComponentType<{ page: number }>;
   /** Replaces the Ganesh mark + invocation header. */
