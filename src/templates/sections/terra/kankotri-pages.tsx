@@ -100,7 +100,7 @@ export function terraPages(p: Pp, cover: ReactNode): ReactNode[] {
   if (on("timeline")) {
     p.data.events.forEach((e, i) =>
       pages.push(
-        <Page p={p} s={0.85} key={`ev${e.id}`}>
+        <Page p={p} s={i === 0 ? 0.78 : 0.85} key={`ev${e.id}`}>
           <Section id="timeline" className="h-full !py-12">
             {i === 0 && <Title label={t.programme} title={s.celebrations} align="center" className="mb-10" />}
             <Event e={e} p={sp} i={i} />
