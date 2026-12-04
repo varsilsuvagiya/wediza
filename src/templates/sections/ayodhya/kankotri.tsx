@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { dateText } from "../dsi/format";
 import { AYODHYA_ART } from "./art";
+import { ayodhyaPages } from "./kankotri-pages";
 import { ayodhyaCopy } from "./strings";
 
 /**
@@ -204,6 +205,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const ayodhyaKankotri: KankotriStyle = {
   match: (c) => c.base === "ayodhya" || c.sections.find((s) => s.key === "hero")?.variant === "ayodhya",
   Cover,
+  Pages: (p) => ayodhyaPages(p, <Cover {...p} />),
   Frame,
   Invocation,
   Marker,
