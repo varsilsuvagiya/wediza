@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { filmyPages } from "./kankotri-pages";
 import { filmContent } from "./content";
 import { filmyCopy } from "./strings";
 
@@ -182,6 +183,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const filmyKankotri: KankotriStyle = {
   match: (c) => c.base === "filmy" || c.sections.find((s) => s.key === "hero")?.variant === "filmy",
   Cover,
+  Pages: (p) => filmyPages(p, <Cover {...p} key="cover" />),
   Frame,
   Invocation,
   Marker,
