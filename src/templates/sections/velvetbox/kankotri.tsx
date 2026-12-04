@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriPagesProps, KankotriStyle } from "../extension";
+import { fullPages } from "../../kankotri/full-pages";
 import { dateText, initial } from "../dsi/format";
 import { VELVET_ART } from "./art";
 import { velvetCopy } from "./strings";
@@ -171,6 +172,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const velvetboxKankotri: KankotriStyle = {
   match: (c) => c.base === "velvetbox" || c.sections.find((s) => s.key === "hero")?.variant === "velvetbox",
   Cover,
+  Pages: (p: KankotriPagesProps) => fullPages(p, <Cover {...p} />, velvetboxKankotri),
   Frame,
   Invocation,
   Marker,
