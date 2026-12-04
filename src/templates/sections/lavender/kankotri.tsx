@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { StaticPage, sectionProps } from "../kankotri-static-kit";
+import { lavenderPages } from "./kankotri-pages";
+import { LavenderHero } from "./kankotri-static";
 import { Crescent, Sprig, SprigCorner } from "./art";
 
 /**
@@ -103,10 +106,21 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/** Page 1: the website's hero, on the 559 px page a phone shows. */
+function Cover(p: KankotriCoverProps) {
+  return (
+    <StaticPage p={p} tpl="lavender">
+      <LavenderHero {...sectionProps(p)} />
+    </StaticPage>
+  );
+}
+
 export const lavenderKankotri: KankotriStyle = {
   match: (c) =>
     c.base === "lavender" ||
     c.sections.find((s) => s.key === "hero")?.variant === "lavender",
+  Cover,
+  Pages: (p) => lavenderPages(p, <Cover {...p} />),
   Frame,
   Marker,
   Qr,
