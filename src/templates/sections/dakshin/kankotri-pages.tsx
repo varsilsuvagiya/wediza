@@ -467,8 +467,7 @@ function VenuePage(p: Pp) {
 function RsvpPage(p: Pp) {
   const rsvp = p.data.rsvp;
   const contacts = p.data.contacts.slice(0, 3);
-  const replyBy = rsvp?.replyBy ? longDate(rsvp.replyBy, p.locale) : null;
-  const t = siteStrings(p.locale);
+  const replyBy = rsvp?.deadline ? longDate(rsvp.deadline, p.locale) : null;
 
   return (
     <GatePaper>
@@ -489,7 +488,7 @@ function RsvpPage(p: Pp) {
         <Flourish />
         {replyBy && (
           <p style={{ margin: 0, fontSize: u(15), color: SOFT }}>
-            {t.replyBy}: <strong style={{ color: DEEP }}>{replyBy}</strong>
+            {tr({ en: "Reply by", gu: "જવાબ આપો", hi: "जवाब दें" }, p.locale)}: <strong style={{ color: DEEP }}>{replyBy}</strong>
           </p>
         )}
         {contacts.length > 0 && (
@@ -507,7 +506,9 @@ function RsvpPage(p: Pp) {
               style={{ width: u(120), background: "#fff", padding: "5%", border: "0.3mm solid var(--w-line)", borderRadius: u(4) }}
               dangerouslySetInnerHTML={{ __html: p.qrSvg }}
             />
-            <p style={{ margin: 0, fontSize: u(12), color: SOFT }}>{t.scanToRsvp ?? "Scan to RSVP"}</p>
+            <p style={{ margin: 0, fontSize: u(12), color: SOFT }}>
+              {tr({ en: "Scan to RSVP", gu: "RSVP માટે સ્કેન કરો", hi: "RSVP के लिए स्कैन करें" }, p.locale)}
+            </p>
           </div>
         )}
       </div>
@@ -614,7 +615,7 @@ export function dakshinPages(p: Pp, cover: ReactNode): ReactNode[] {
   }
 
   const rsvp = p.data.rsvp;
-  if (on("rsvp", p) && (rsvp?.replyBy || p.data.contacts.length > 0 || p.qrSvg)) {
+  if (on("rsvp", p) && (rsvp?.deadline || p.data.contacts.length > 0 || p.qrSvg)) {
     pages.push(<RsvpPage {...p} />);
   }
 

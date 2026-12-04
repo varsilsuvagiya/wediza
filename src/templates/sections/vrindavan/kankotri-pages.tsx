@@ -412,10 +412,9 @@ function VenuePage(p: Pp) {
 }
 
 function RsvpPage(p: Pp) {
-  const t = siteStrings(p.locale);
   const contacts = p.data.contacts.slice(0, 3);
   const rsvp = p.data.rsvp;
-  const replyBy = rsvp?.replyBy ? longDate(rsvp.replyBy, p.locale) : null;
+  const replyBy = rsvp?.deadline ? longDate(rsvp.deadline, p.locale) : null;
 
   return (
     <div
@@ -439,7 +438,7 @@ function RsvpPage(p: Pp) {
       <Divider />
       {replyBy && (
         <p style={body()}>
-          {t.replyBy}: <strong>{replyBy}</strong>
+          {tr({ en: "Reply by", gu: "જવાબ આપો", hi: "जवाब दें" }, p.locale)}: <strong>{replyBy}</strong>
         </p>
       )}
       {contacts.length > 0 && (
@@ -457,7 +456,9 @@ function RsvpPage(p: Pp) {
             style={{ width: u(130), background: "#fff", padding: "5%", border: `0.3mm solid ${GOLD}`, borderRadius: u(4) }}
             dangerouslySetInnerHTML={{ __html: p.qrSvg }}
           />
-          <p style={{ margin: 0, fontSize: u(12), color: "#6a4a3a" }}>{t.scanToRsvp ?? "Scan to RSVP"}</p>
+          <p style={{ margin: 0, fontSize: u(12), color: "#6a4a3a" }}>
+            {tr({ en: "Scan to RSVP", gu: "RSVP માટે સ્કેન કરો", hi: "RSVP के लिए स्कैन करें" }, p.locale)}
+          </p>
         </div>
       )}
     </div>
@@ -561,7 +562,7 @@ export function vrindavanPages(p: Pp, cover: ReactNode): ReactNode[] {
   }
 
   const rsvp = p.data.rsvp;
-  if (on("rsvp", p) && (rsvp?.replyBy || p.data.contacts.length > 0 || p.qrSvg)) {
+  if (on("rsvp", p) && (rsvp?.deadline || p.data.contacts.length > 0 || p.qrSvg)) {
     pages.push(<RsvpPage {...p} />);
   }
 
