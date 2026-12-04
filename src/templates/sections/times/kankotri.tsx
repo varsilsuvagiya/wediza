@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { longDate, safeUrl, tr } from "../../engine/style";
 import type { L10n } from "../../engine/types";
+import { timesPages } from "./kankotri-pages";
 import { dayMonth, fill, timesCopy, weekdayDate } from "./strings";
 
 /**
@@ -170,6 +171,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const timesKankotri: KankotriStyle = {
   match: (c) => c.base === "times" || c.sections.find((s) => s.key === "hero")?.variant === "times",
   Cover,
+  Pages: (p) => timesPages(p, <Cover {...p} key="cover" />),
   Frame,
   Invocation,
   Marker,
