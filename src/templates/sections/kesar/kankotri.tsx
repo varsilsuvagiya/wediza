@@ -2,8 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { kankotriStrings } from "../../kankotri/strings";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { ART } from "./art";
-import { fullPages } from "../../kankotri/full-pages";
 import { eventArt, kesarStrings, type EventArt } from "./strings";
+import { kesarPages } from "./kankotri-pages";
 
 /**
  * Kesar Kankotri. The cover is the website hero rebuilt for print: the painted courtyard with Ganesh above, the
@@ -106,7 +106,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const kesarKankotri: KankotriStyle = {
   match: (c) => c.base === "kesar" || c.sections.find((s) => s.key === "hero")?.variant === "kesar",
   Cover,
-  Pages: (p) => fullPages(p, <Cover {...p} />, kesarKankotri),
+  Pages: (p) => kesarPages(p, <Cover {...p} />),
   Frame,
   Invocation,
   Marker,
