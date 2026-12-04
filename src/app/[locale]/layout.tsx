@@ -36,7 +36,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={locale} className="fonts-site">
-      <body className="flex min-h-dvh flex-col">
+      {/* suppressHydrationWarning: browser extensions inject attributes into <body> before React hydrates. */}
+      <body suppressHydrationWarning className="flex min-h-dvh flex-col">
         {/* React hoists these into <head>: hero fonts start downloading before the CSS is parsed. */}
         {appFontPreloads.map((href) => (
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />

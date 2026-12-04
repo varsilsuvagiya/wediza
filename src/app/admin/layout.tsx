@@ -18,7 +18,8 @@ export const instant = false;
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="en" className="fonts-site">
-      <body className="min-h-dvh bg-[#f6f4f0] text-ink">{children}</body>
+      {/* suppressHydrationWarning: browser extensions inject attributes into <body> before React hydrates. */}
+      <body suppressHydrationWarning className="min-h-dvh bg-[#f6f4f0] text-ink">{children}</body>
     </html>
   );
 }
