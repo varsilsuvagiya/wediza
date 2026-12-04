@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { StaticPage, sectionProps } from "../kankotri-static-kit";
+import { monoPages } from "./kankotri-pages";
+import { MonoHero } from "./kankotri-static";
 
 /**
  * Monochrome Love Kankotri: film-ivory pages, black type, one thin black border, film edge codes
@@ -131,10 +134,21 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/** Page 1: the website's hero, on the 559 px page a phone shows. */
+function Cover(p: KankotriCoverProps) {
+  return (
+    <StaticPage p={p} tpl="mono">
+      <MonoHero {...sectionProps(p)} />
+    </StaticPage>
+  );
+}
+
 export const monoKankotri: KankotriStyle = {
   match: (c) =>
     c.base === "mono" ||
     c.sections.find((s) => s.key === "hero")?.variant === "mono",
+  Cover,
+  Pages: (p) => monoPages(p, <Cover {...p} />),
   Frame,
   Marker,
   Qr,
