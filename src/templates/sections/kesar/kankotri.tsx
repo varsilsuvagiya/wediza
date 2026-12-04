@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { kankotriStrings } from "../../kankotri/strings";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { ART } from "./art";
+import { fullPages } from "../../kankotri/full-pages";
 import { eventArt, kesarStrings, type EventArt } from "./strings";
 
 /**
@@ -105,6 +106,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const kesarKankotri: KankotriStyle = {
   match: (c) => c.base === "kesar" || c.sections.find((s) => s.key === "hero")?.variant === "kesar",
   Cover,
+  Pages: (p) => fullPages(p, <Cover {...p} />, kesarKankotri),
   Frame,
   Invocation,
   Marker,
