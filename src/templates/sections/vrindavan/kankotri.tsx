@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { siteStrings } from "../../engine/strings";
-import { fullPages } from "../../kankotri/full-pages";
+import { vrindavanPages } from "./kankotri-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 
 /**
@@ -207,7 +207,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const vrindavanKankotri: KankotriStyle = {
   match: (c) => c.base === "vrindavan" || c.sections.find((s) => s.key === "hero")?.variant === "vrindavan",
   Cover,
-  Pages: (p) => fullPages(p, <Cover {...p} />, vrindavanKankotri),
+  Pages: (p) => vrindavanPages(p, <Cover {...p} />),
   Frame,
   Invocation,
   Marker,
