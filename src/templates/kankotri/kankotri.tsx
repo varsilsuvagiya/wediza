@@ -30,9 +30,10 @@ import { velvetboxKankotri } from "../sections/velvetbox/kankotri";
 import { vrindavanKankotri } from "../sections/vrindavan/kankotri";
 import { rajwadaKankotri } from "./rajwada";
 import { kesariyaKankotri } from "./kesariya";
+import { mahalKankotri } from "./mahal";
 import { toranKankotri } from "./toran";
 
-const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri, monoKankotri, sageKankotri, jannatKankotri, ayodhyaKankotri, dakshinKankotri, garbaKankotri, haveliKankotri, kesarKankotri, safedrannKankotri, sheeshmahalKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, kesariyaKankotri, toranKankotri];
+const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri, monoKankotri, sageKankotri, jannatKankotri, ayodhyaKankotri, dakshinKankotri, garbaKankotri, haveliKankotri, kesarKankotri, safedrannKankotri, sheeshmahalKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, kesariyaKankotri, mahalKankotri, toranKankotri];
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
 const extraStyle = (c: ResolvedConfig) => extraStyles.find((s) => s.match(c));
 
