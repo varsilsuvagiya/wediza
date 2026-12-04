@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
 import { siteStrings } from "../engine/strings";
+import { fullPages } from "./full-pages";
 import { GaneshMark } from "../sections/shared";
 
 /**
@@ -120,6 +121,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const kesariyaKankotri: KankotriStyle = {
   match: (c) => c.base === "kesariya",
   Cover,
+  Pages: (p) => fullPages(p, <Cover {...p} />, kesariyaKankotri),
   Frame,
   Invocation,
   Marker,
