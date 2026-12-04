@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { tr } from "../../engine/style";
+import { fullPages } from "../../kankotri/full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 
 /**
@@ -47,7 +48,7 @@ function Cover(p: KankotriCoverProps) {
 }
 
 /** The sepia bouquet washed behind the text, as in the website's invitation section, and the paper it lies on. */
-function Frame() {
+function Frame({ bare }: { page?: number; bare?: boolean }) {
   return (
     <div aria-hidden style={{ position: "absolute", inset: 0, backgroundColor: "#f7f1e5", backgroundImage: `linear-gradient(rgb(255 250 240 / 0.78), rgb(255 250 240 / 0.78)), url(${ART}/paper.jpg)`, backgroundSize: "100% 100%", backgroundPosition: "center" }}>
       <style>{`
@@ -59,8 +60,7 @@ function Frame() {
         .k-rule { background: linear-gradient(90deg, transparent, #c5a358, transparent); opacity: 1; width: 40%; }
         .k-events td { border-bottom: 0.2mm solid #ddcfae; }
         /* the hosts are joined by the website's gold "&", not by the engine's "weds" (the programme title is the other accent heading) */
-        .k-accent.k-display:not([lang]):not(:has(+ .k-events)) { font-size: 0 !important; letter-spacing: 0 !important; line-height: 1; }
-        .k-accent.k-display:not([lang]):not(:has(+ .k-events))::after { content: "&"; font-family: var(--w-font-display); font-style: italic; font-size: 1.7rem; color: #c5a358; text-transform: none; }
+        ${bare ? `.k-accent.k-display[style*="0.2em 0"] { font-size: 0 !important; letter-spacing: 0 !important; line-height: 1; } .k-accent.k-display[style*="0.2em 0"]::after { content: "&"; font-family: var(--w-font-display); font-style: italic; font-size: 1.7rem; color: #c5a358; text-transform: none; }` : `.k-accent.k-display:not([lang]):not(:has(+ .k-events)) { font-size: 0 !important; letter-spacing: 0 !important; line-height: 1; } .k-accent.k-display:not([lang]):not(:has(+ .k-events))::after { content: "&"; font-family: var(--w-font-display); font-style: italic; font-size: 1.7rem; color: #c5a358; text-transform: none; }`}
         /* when the wedding data carries its own blessing (this template's is the Bismillah with its translation) it replaces the header */
         .kz-bis:has(~ p[lang]), .kz-bis:has(~ p[lang]) + .kz-bis-rule { display: none; }
         .kz-name { font-family: ${F_BRUSH}; color: #625c50; line-height: 1; font-size: 2.9em !important; }
@@ -107,6 +107,13 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const andaazKankotri: KankotriStyle = {
   match: (c) => c.base === "andaaz" || c.sections.find((s) => s.key === "hero")?.variant === "andaaz",
   Cover,
+  Pages: (p) =>
+    fullPages(
+      // the family lists carry "name|role" for each member
+      { ...p, data: { ...p.data, families: p.data.families.map((f) => ({ ...f, members: f.members.map((m) => { const [n, r] = m.split("|").map((x) => x.trim()); return r ? `${n} (${r})` : n; }) })) } },
+      <Cover {...p} />,
+      { ...andaazKankotri, Frame: () => <Frame bare /> },
+    ),
   Frame,
   Invocation,
   Marker,
