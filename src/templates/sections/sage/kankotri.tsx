@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { StaticPage, sectionProps } from "../kankotri-static-kit";
+import { sagePages } from "./kankotri-pages";
+import { SageHero } from "./kankotri-static";
 import { Leaf, OliveBranch } from "./art";
 
 /**
@@ -58,8 +61,19 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/** Page 1: the website's hero, on the 559 px page a phone shows. */
+function Cover(p: KankotriCoverProps) {
+  return (
+    <StaticPage p={p} tpl="sage">
+      <SageHero {...sectionProps(p)} />
+    </StaticPage>
+  );
+}
+
 export const sageKankotri: KankotriStyle = {
   match: (c) => c.base === "sage" || c.sections.find((s) => s.key === "hero")?.variant === "sage",
+  Cover,
+  Pages: (p) => sagePages(p, <Cover {...p} />),
   Frame,
   Marker,
   Qr,
