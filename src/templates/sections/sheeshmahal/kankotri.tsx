@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriPagesProps, KankotriStyle } from "../extension";
+import { fullPages } from "../../kankotri/full-pages";
 import { dateText } from "../dsi/format";
 import { SHEESH_ART } from "./art";
 import { sheeshCopy } from "./strings";
@@ -151,6 +152,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const sheeshmahalKankotri: KankotriStyle = {
   match: (c) => c.base === "sheeshmahal" || c.sections.find((s) => s.key === "hero")?.variant === "sheeshmahal",
   Cover,
+  Pages: (p: KankotriPagesProps) => fullPages(p, <Cover {...p} />, sheeshmahalKankotri),
   Frame,
   Invocation,
   Marker,
