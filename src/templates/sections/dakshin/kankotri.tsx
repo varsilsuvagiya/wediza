@@ -4,7 +4,7 @@ import { tr } from "../../engine/style";
 import { kankotriStrings } from "../../kankotri/strings";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { ART } from "./art";
-import { fullPages } from "../../kankotri/full-pages";
+import { dakshinPages } from "./kankotri-pages";
 import { dakshinStrings } from "./strings";
 
 /**
@@ -207,7 +207,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const dakshinKankotri: KankotriStyle = {
   match: (c) => c.base === "dakshin" || c.sections.find((s) => s.key === "hero")?.variant === "dakshin",
   Cover,
-  Pages: (p) => fullPages(p, <Cover {...p} />, dakshinKankotri),
+  Pages: (p) => dakshinPages(p, <Cover {...p} />),
   Frame,
   Invocation,
   Marker,
