@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { StaticPage, sectionProps } from "../kankotri-static-kit";
+import { terraPages } from "./kankotri-pages";
+import { TerraHero } from "./kankotri-static";
 
 /**
  * Terra Modern Kankotri: cream plaster paper with a fine grain, an arch-topped double frame drawn
@@ -118,10 +121,21 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/** Page 1: the website's hero, on the 559 px page a phone shows. */
+function Cover(p: KankotriCoverProps) {
+  return (
+    <StaticPage p={p} tpl="terra">
+      <TerraHero {...sectionProps(p)} />
+    </StaticPage>
+  );
+}
+
 export const terraKankotri: KankotriStyle = {
   match: (c) =>
     c.base === "terra" ||
     c.sections.find((s) => s.key === "hero")?.variant === "terra",
+  Cover,
+  Pages: (p) => terraPages(p, <Cover {...p} />),
   Frame,
   Marker,
   Qr,
