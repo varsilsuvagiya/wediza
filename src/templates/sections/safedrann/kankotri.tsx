@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { dateText } from "../dsi/format";
 import { SAFED_ART } from "./art";
+import { safedPages } from "./kankotri-pages";
 import { safedCopy } from "./strings";
 
 /**
@@ -142,6 +143,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const safedrannKankotri: KankotriStyle = {
   match: (c) => c.base === "safedrann" || c.sections.find((s) => s.key === "hero")?.variant === "safedrann",
   Cover,
+  Pages: (p) => safedPages(p, <Cover {...p} />),
   Frame,
   Invocation,
   Marker,
