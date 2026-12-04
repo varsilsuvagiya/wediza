@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { framedFullPages } from "./framed-full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
 import type { SiteLocale } from "../engine/types";
 import { siteStrings } from "../engine/strings";
@@ -140,6 +141,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const gulbaharKankotri: KankotriStyle = {
   match: (c) => c.base === "gulbahar",
   Cover,
+  Pages: (p) => framedFullPages(p, <Cover {...p} />, { Frame, nameFont: "script" }),
   Frame,
   Invocation,
   Marker,
