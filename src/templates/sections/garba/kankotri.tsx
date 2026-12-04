@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { dateText, initial } from "../dsi/format";
+import { fullPages } from "../../kankotri/full-pages";
 import { garbaCopy } from "./strings";
 
 /**
@@ -130,6 +131,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const garbaKankotri: KankotriStyle = {
   match: (c) => c.base === "garba" || c.sections.find((s) => s.key === "hero")?.variant === "garba",
   Cover,
+  Pages: (p) => fullPages(p, <Cover {...p} />, garbaKankotri),
   Frame,
   Invocation,
   Marker,
