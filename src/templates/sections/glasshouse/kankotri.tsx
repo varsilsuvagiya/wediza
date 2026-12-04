@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { KankotriStyle } from "../extension";
+import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { StaticPage, sectionProps } from "../kankotri-static-kit";
+import { glasshousePages } from "./kankotri-pages";
+import { GlasshouseHero } from "./kankotri-static";
 import { ArchLine, Fern, LeafMark } from "./art";
 
 /**
@@ -108,10 +111,21 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/** Page 1: the website's hero, on the 559 px page a phone shows. */
+function Cover(p: KankotriCoverProps) {
+  return (
+    <StaticPage p={p} tpl="glasshouse">
+      <GlasshouseHero {...sectionProps(p)} />
+    </StaticPage>
+  );
+}
+
 export const glasshouseKankotri: KankotriStyle = {
   match: (c) =>
     c.base === "glasshouse" ||
     c.sections.find((s) => s.key === "hero")?.variant === "glasshouse",
+  Cover,
+  Pages: (p) => glasshousePages(p, <Cover {...p} />),
   Frame,
   Marker,
   Qr,
