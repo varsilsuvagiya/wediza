@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
+import type { KankotriCoverProps, KankotriPagesProps, KankotriStyle } from "../sections/extension";
+import { eventDateParts, longDate, safeUrl } from "../engine/style";
+import { Monogram } from "../sections/shared";
+import { KFit, kVirtualH } from "./fit";
 import { siteStrings } from "../engine/strings";
 import { tr } from "../engine/style";
 
@@ -216,8 +219,171 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/* ───────────────────────── the "full invitation": the website's storybook, page by page ───────────────────────── */
+
+/** Words only the printed card needs. gu/hi are drafts for review. */
+const PRINT_COPY = {
+  en: { scanRsvp: "Scan to reply and see the full invitation online", scanMap: "Scan for directions" },
+  gu: { scanRsvp: "જવાબ આપવા અને પૂરું આમંત્રણ જોવા સ્કેન કરો", scanMap: "રસ્તા માટે સ્કેન કરો" },
+  hi: { scanRsvp: "उत्तर देने और पूरा निमंत्રण देखने के लिए स्कैन करें", scanMap: "रास्ते के लिए स्कैन करें" },
+} as const;
+
+const F = { display: "var(--w-font-display)", script: "var(--w-font-script)", body: "var(--w-font-body)" };
+
+/** One storybook page: the scene, then the content on a 559 px wide page (`--k-u` is 1px inside). */
+function SPage({ size, children }: { size: KankotriPagesProps["size"]; children: ReactNode }) {
+  return (
+    <KFit size={size}>
+      <div className="k-root" style={{ "--k-u": "1px", position: "absolute", inset: 0, overflow: "hidden", background: "var(--w-bg)", color: "var(--w-text)", fontFamily: F.body, fontSize: 16, lineHeight: 1.5, textAlign: "center" } as CSSProperties}>
+        <Scene />
+        {children}
+      </div>
+    </KFit>
+  );
+}
+
+/** The website's `ArchCard`: cusped arch over a framed panel. */
+function Arch({ title, script, top = 87, children }: { title?: string; script?: boolean; top?: number; children: ReactNode }) {
+  return (
+    <div style={{ position: "absolute", left: "50%", top, width: 352, transform: "translateX(-50%)" }}>
+      <svg viewBox="0 0 200 46" aria-hidden style={{ display: "block", width: "100%" }}>
+        <path d="M2 46V30C2 26 6 24 12 24c6-8 16-12 26-12 6-6 14-9 22-9 10 0 18-4 26-12h28c8 8 16 12 26 12 8 0 16 3 22 9 10 0 20 4 26 12 6 0 10 2 10 6v16z" style={{ fill: "var(--w-surface)", stroke: "var(--w-accent)", strokeWidth: 1.2 }} />
+        <path d="M96 4l4-4 4 4-4 5z" style={{ fill: "var(--w-accent)" }} />
+      </svg>
+      <div style={{ marginTop: -1, borderWidth: "0 1.2px 1.2px", borderStyle: "solid", borderColor: "var(--w-accent)", background: "var(--w-surface)", padding: "4px 20px 24px", boxShadow: "0 18px 40px -24px rgba(60,20,20,0.45)", position: "relative" }}>
+        <div aria-hidden style={{ position: "absolute", left: 8, right: 8, top: "10%", bottom: 8, border: "1px solid var(--w-line)", borderTop: "none" }} />
+        {title && <h2 style={{ position: "relative", margin: "0 0 12px", fontWeight: 400, fontFamily: script ? F.script : F.display, fontSize: script ? 35.2 : "calc(30.4px * var(--w-scale))", lineHeight: 1, textTransform: script ? undefined : "uppercase" }}>{title}</h2>}
+        <div style={{ position: "relative" }}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+const muted: CSSProperties = { color: "var(--w-muted)" };
+
+function QrTile({ svg, size, caption }: { svg: string; size: number; caption: string }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 14 }}>
+      <div style={{ border: "1.2px solid var(--w-accent)", padding: 4, background: "var(--w-surface)" }}>
+        <div style={{ width: size, height: size, background: "#fff", padding: 8 }} dangerouslySetInnerHTML={{ __html: svg.replace("<svg", '<svg style="display:block;width:100%;height:100%"') }} />
+      </div>
+      <p style={{ ...muted, margin: "8px 0 0", fontSize: 12, maxWidth: 220 }}>{caption}</p>
+    </div>
+  );
+}
+
+function mahalPages(p: KankotriPagesProps, cover: ReactNode): ReactNode[] {
+  const t = siteStrings(p.locale);
+  const pc = PRINT_COPY[p.locale];
+  const d = p.data;
+  const on = (k: string) => p.config.sections.some((s) => s.key === k && s.enabled);
+  const L = p.locale;
+  const out: ReactNode[] = [cover];
+
+  if (on("timeline"))
+    d.events.forEach((e) => {
+      const a = eventDateParts(e.startsAt, L);
+      const end = eventDateParts(e.endsAt, L);
+      const note = tr(e.description, L);
+      out.push(
+        <SPage size={p.size} key={`e${e.id}`}>
+          <Arch title={tr(e.name, L)}>
+            <Diamond style={{ marginTop: -4, marginBottom: 12 }} />
+            {a && <p style={{ margin: 0, fontFamily: F.display, fontSize: 16.8 }}>{a.weekday}, {a.date}</p>}
+            {a && <p style={{ margin: 0, fontSize: 16.8 }}>{a.time}{end ? ` – ${end.time}` : ""}</p>}
+            {e.venue && <p style={{ margin: "8px 0 0", fontFamily: F.display, fontSize: 17.6 }}>{e.venue}</p>}
+            {e.address && <p style={{ ...muted, margin: 0, fontSize: 14.7 }}>{e.address}</p>}
+            {e.dressCode && <p style={{ ...muted, margin: "4px 0 0", fontSize: 13.76 }}>{t.dressCode}: {e.dressCode}</p>}
+          </Arch>
+          {note && (
+            <div style={{ position: "absolute", right: 16, bottom: 72, width: "46%", maxWidth: 192, transform: "rotate(-2deg)", border: "3px double var(--w-accent)", background: "var(--w-surface)", padding: 12, boxShadow: "0 4px 10px rgba(0,0,0,.18)" }}>
+              <p style={{ margin: 0, fontFamily: F.script, fontSize: 21.6, lineHeight: 1.25 }}>{note}</p>
+            </div>
+          )}
+        </SPage>,
+      );
+    });
+
+  const photos = d.gallery.map((g) => safeUrl(g.url)).filter((u): u is string => !!u).slice(0, 6);
+  if (on("gallery") && photos.length)
+    out.push(
+      <SPage size={p.size} key="gallery">
+        <Arch title={t.gallery}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            {photos.map((u, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- printed by Chromium
+              <img key={i} src={u} alt="" style={{ display: "block", width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 6 }} />
+            ))}
+          </div>
+        </Arch>
+      </SPage>,
+    );
+
+  if (on("family") && d.families.length)
+    for (let i = 0; i < d.families.length; i += 4)
+      out.push(
+        <SPage size={p.size} key={`f${i}`}>
+          <Arch title={t.family}>
+            {d.families.slice(i, i + 4).map((f, j) => (
+              <div key={j} style={{ marginTop: j ? 16 : 0 }}>
+                <p style={{ margin: 0, fontFamily: F.display, fontSize: 19.2 }}>{tr(f.title, L)}</p>
+                <p style={{ ...muted, margin: "4px 0 0", fontSize: 15.2, lineHeight: 1.6 }}>{f.members.join(" · ")}</p>
+              </div>
+            ))}
+          </Arch>
+        </SPage>,
+      );
+
+  if (on("rsvp") && d.rsvp.enabled)
+    out.push(
+      <SPage size={p.size} key="rsvp">
+        <Arch title={t.rsvp}>
+          {d.rsvp.deadline && <p style={{ ...muted, margin: "-4px 0 8px", fontSize: 14 }}>{t.rsvpBy} {longDate(d.rsvp.deadline, L)}</p>}
+          {p.qrSvg && <QrTile svg={p.qrSvg} size={150} caption={pc.scanRsvp} />}
+          {p.mapQrSvg && <QrTile svg={p.mapQrSvg} size={110} caption={pc.scanMap} />}
+        </Arch>
+      </SPage>,
+    );
+
+  if (on("contact") && d.contacts.length)
+    for (let i = 0; i < d.contacts.length; i += 5)
+      out.push(
+        <SPage size={p.size} key={`c${i}`}>
+          <Arch title={t.awaiting} script>
+            {i === 0 && d.families[0] && <p style={{ margin: 0, fontFamily: F.display, fontSize: 19.2 }}>{tr(d.families[0].title, L)}</p>}
+            <ul style={{ listStyle: "none", margin: "12px 0 0", padding: 0, display: "grid", gap: 8 }}>
+              {d.contacts.slice(i, i + 5).map((c) => (
+                <li key={c.phone} style={{ border: "1px solid var(--w-line)", background: "var(--w-surface)", padding: "8px 12px" }}>
+                  <p style={{ margin: 0, fontFamily: F.display }}>{c.name}{c.role && tr(c.role, L) ? <span style={{ ...muted, fontSize: 14 }}> · {tr(c.role, L)}</span> : null}</p>
+                  <p style={{ margin: "4px 0 0", fontSize: 15, color: ACCENT_TEXT }}>{c.phone}</p>
+                </li>
+              ))}
+            </ul>
+          </Arch>
+        </SPage>,
+      );
+
+  const groom = tr(d.groom.name, L);
+  const bride = tr(d.bride.name, L);
+  out.push(
+    <SPage size={p.size} key="thanks">
+      <div style={{ position: "absolute", left: "50%", top: 103, width: 352, transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", padding: "28px 20px", background: "color-mix(in oklab, var(--w-surface) 88%, transparent)", boxShadow: "0 18px 40px -24px rgba(60,20,20,0.45)" }}>
+        <Monogram a={groom} b={bride} className="size-16 text-xl" />
+        <p lang="sa" style={{ margin: "16px 0 0", fontSize: 14, color: ACCENT_TEXT }}>॥ शुभं भवतु ॥</p>
+        <h2 style={{ margin: "8px 0 0", fontWeight: 400, fontFamily: F.display, fontSize: "calc(38.4px * var(--w-scale))", lineHeight: 1 }}>{t.thankYou}</h2>
+        <p style={{ margin: "8px 0 0", fontSize: 18, fontStyle: "italic" }}>{t.thankYouLine}</p>
+        <p style={{ ...muted, margin: "12px 0 0", fontSize: 14 }}>{t.withLove} {groom} {t.and} {bride}</p>
+        {d.hashtag && <p style={{ margin: "12px 0 0", fontFamily: F.display, fontSize: 20, color: ACCENT_TEXT }}>{d.hashtag}</p>}
+      </div>
+    </SPage>,
+  );
+  void kVirtualH;
+  return out;
+}
+
 export const mahalKankotri: KankotriStyle = {
   match: (c) => c.base === "mahal",
+  Pages: (p) => mahalPages(p, <Cover {...p} format="two" />),
   Cover,
   Frame,
   Invocation,
