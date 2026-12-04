@@ -1,6 +1,58 @@
-import type { ReactNode } from "react";
-import type { KankotriStyle } from "../extension";
-import { ARCH, Corner } from "./art";
+import type { CSSProperties, ReactNode } from "react";
+import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { fullPages } from "../kankotri-full";
+import { ARCH, ArchLine, Corner, Corners, FoilDivider, Lotus, archClip } from "./art";
+import { dateNumerals, ivoryStrings } from "./strings";
+
+/** `n` CSS px of the 559 px wide reference page, scaled to the real page. */
+const u = (n: number) => `calc(${n} * var(--k-u))`;
+
+/** The website hero for print: paper, corner ornaments, the arch (photo or lotus), tag, names, numeral date. */
+function Cover(p: KankotriCoverProps) {
+  const s = ivoryStrings[p.locale];
+  const n = dateNumerals(p.isoDate);
+  const [first, second] = p.brideFirst ? [p.bride, p.groom] : [p.groom, p.bride];
+  const abs = (o: CSSProperties): CSSProperties => ({ position: "absolute", ...o });
+  const name: CSSProperties = { display: "block", fontSize: u(56), lineHeight: 0.98, wordBreak: "break-word" };
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "var(--w-bg)", color: "var(--w-text)", fontFamily: "var(--w-font-body)" }}>
+      <Corners className="opacity-80" />
+      <div style={abs({ left: "50%", top: u(40), width: u(196), height: u(294), marginLeft: u(-98) })}>
+        <div style={{ ...abs({ inset: "5%" }), background: "var(--w-surface)", ...archClip() }}>
+          {p.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- storage URL
+            <img src={p.photo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          ) : (
+            <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "end center", paddingBottom: "18%" }}>
+              <Lotus className="w-[62%]" />
+            </div>
+          )}
+        </div>
+        <ArchLine className="absolute inset-0 size-full" />
+      </div>
+      <div style={abs({ left: u(40), right: u(40), top: u(354), textAlign: "center" })}>
+        <p className="wzi-k-tag" style={{ fontSize: u(11.5), fontWeight: 600, color: "var(--w-accent-strong)", textTransform: p.locale === "en" ? "uppercase" : undefined, letterSpacing: p.locale === "en" ? "0.24em" : undefined }}>
+          {p.title}
+        </p>
+        <h1 className="w-display" style={{ margin: `${u(12)} 0 0`, fontWeight: 400 }}>
+          <span style={name}>{first}</span>
+          <span className="w-script" style={{ display: "block", fontSize: u(32), lineHeight: 1.1, color: "var(--w-accent-strong)", fontStyle: "italic" }}>&amp;</span>
+          <span style={name}>{second}</span>
+        </h1>
+        {n && (
+          <p className="w-display" style={{ marginTop: u(16), fontSize: u(34), lineHeight: 1, fontWeight: 300 }}>
+            {n.join(" · ")}
+          </p>
+        )}
+        <p className="w-script" style={{ marginTop: u(12), fontSize: u(16), fontStyle: "italic" }}>
+          {s.youAreInvited}
+          {p.city ? ` · ${p.city}` : ""}
+        </p>
+        {p.date && <p style={{ marginTop: u(4), fontSize: u(12), color: "var(--w-muted)" }}>{p.date}</p>}
+      </div>
+    </div>
+  );
+}
 
 /**
  * Ivory Dynasty Kankotri: pearl-ivory page in a fine champagne double border with embossed-style
@@ -56,11 +108,29 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+const style = { Frame, Invocation, Marker, Qr, nameClass: "k-display" } as const;
+
+function Rule() {
+  return <FoilDivider className="mx-auto h-4 w-40" />;
+}
+
+function Crest() {
+  return <Lotus className="absolute inset-0 size-full" />;
+}
+
 export const ivoryKankotri: KankotriStyle = {
   match: (c) => c.base === "ivory" || c.sections.find((s) => s.key === "hero")?.variant === "ivory",
-  Frame,
-  Invocation,
-  Marker,
-  Qr,
-  nameClass: "k-display",
+  Cover,
+  Pages: (p) =>
+    fullPages(p, <Cover {...p} />, {
+      ...style,
+      Rule,
+      Crest,
+      finale: {
+        en: { line: ivoryStrings.en.youAreInvited },
+        gu: { line: ivoryStrings.gu.youAreInvited },
+        hi: { line: ivoryStrings.hi.youAreInvited },
+      },
+    }),
+  ...style,
 };
