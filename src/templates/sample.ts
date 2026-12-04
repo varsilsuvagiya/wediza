@@ -734,3 +734,21 @@ export const sampleFilmy: WeddingData = {
     ending: { line: { en: "Yeh toh bas trailer tha." } },
   },
 };
+
+/** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
+export function sampleForTheme(key: string): WeddingData {
+  switch (key) {
+    case "andaaz": return sampleAndaaz;
+    case "palace": return samplePalace;
+    case "garba": return sampleGarba;
+    case "times": return sampleTimes;
+    case "haveli": return sampleHaveli;
+    case "jannatbagh": return sampleJannatBagh;
+    case "ayodhya": return sampleAyodhya;
+    case "velvetbox": return sampleVelvetbox;
+    case "sheeshmahal": return sampleSheeshmahal;
+    case "safedrann": return sampleSafedrann;
+    case "filmy": return sampleFilmy;
+    default: return sampleWedding;
+  }
+}

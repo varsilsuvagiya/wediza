@@ -11,7 +11,7 @@ import { themeLookup } from "@/templates/registry.server";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { previewWeddingData } from "@/templates/data.server";
 import { builtInThemes } from "@/templates/themes";
-import { sampleWedding } from "@/templates/sample";
+import { sampleForTheme } from "@/templates/sample";
 import { siteLocales, themeKeys, type ResolvedConfig, type SiteLocale, type ThemeKey, type WeddingData } from "@/templates/engine/types";
 import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
 
@@ -40,7 +40,7 @@ export async function loadKankotri(
 ): Promise<{ config: ResolvedConfig; data: WeddingData; qrSvg: string | null } | null> {
   if (id === "demo") {
     const key = (themeKeys as readonly string[]).includes(theme ?? "") ? (theme as ThemeKey) : "kesariya";
-    return { config: resolveConfig(key, {}, (k) => builtInThemes[k]), data: sampleWedding, qrSvg: await qr(`${site.url}/demo/${key}`) };
+    return { config: resolveConfig(key, {}, (k) => builtInThemes[k]), data: sampleForTheme(key), qrSvg: await qr(`${site.url}/demo/${key}`) };
   }
   if (!z.string().uuid().safeParse(id).success || !(await canPrint(id, token))) return null;
 

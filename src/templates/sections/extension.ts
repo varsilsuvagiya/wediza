@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import type { ResolvedConfig, SectionKey, SiteLocale } from "../engine/types";
+import type { ResolvedConfig, SectionKey, SiteLocale, WeddingData } from "../engine/types";
 import type { SectionProps } from "./shared";
 
 /**
@@ -29,9 +29,51 @@ export type TemplateIntroProps = {
   onOpen: () => void;
 };
 
+/** Everything a template's own Kankotri cover needs; text is already translated for the card's language. */
+export type KankotriCoverProps = {
+  config: ResolvedConfig;
+  /** The whole wedding, for covers whose website hero prints template-specific fields (press, film, welcome, hashtag, events). */
+  data: WeddingData;
+  locale: SiteLocale;
+  /** "two" (the cover also carries the invitation text) or "booklet" (the invitation is on page 2). */
+  format: "two" | "booklet";
+  size: "a5" | "a4" | "card";
+  groom: string;
+  bride: string;
+  /** "Shri Ganeshaya Namah" in the card's language. Faith-specific: a template may ignore it. */
+  invocation: string;
+  /** Opening blessing or verse from the wedding data, if any. */
+  blessing?: string;
+  /** "Wedding Invitation" in the card's language. */
+  title: string;
+  /** The invitation paragraph (the couple's own, or the written default). */
+  invitation: string;
+  /** "Sunday, 20 February 2027". */
+  date: string;
+  /** The wedding date as YYYY-MM-DD, for covers that print it in their own format. */
+  isoDate: string | null;
+  city: string;
+  /** Cover photo, if the wedding has one (already checked with safeUrl). */
+  photo: string | null;
+  /** The bride is named first. */
+  brideFirst: boolean;
+  /** Parents' lines, empty when not given. */
+  groomParents: string;
+  brideParents: string;
+};
+
 /** Optional Kankotri style. Every member is optional except `match`. */
 export type KankotriStyle = {
   match: (config: ResolvedConfig) => boolean;
+  /**
+   * Replaces page 1 of the "two" and "booklet" formats entirely (no frame, no inset): the component fills
+   * the page (position:absolute; inset:0) and composes the cover itself, so it can reproduce the website's hero.
+   * The single-page card and pages 2+ keep using Frame/Invocation/Marker/Qr.
+   * Size units: `.k-root` defines `--k-u` (1 CSS px of a 559 px wide A5 page, scaled to the real page width) and
+   * `--k-vw` (1% of the page width); write `calc(18 * var(--k-u))` where the website says 18px, so the cover scales
+   * with A5/A4/card and matches the website hero rendered at 559 x 794.
+   */
+  Cover?: ComponentType<KankotriCoverProps>;
   /** Page frame drawn behind content; `page` is the page index. */
   Frame?: ComponentType<{ page: number }>;
   /** Replaces the Ganesh mark + invocation header. */

@@ -5,7 +5,7 @@ import { GaneshMark } from "../sections/shared";
 import { kankotriSizes, kankotriStrings, type KankotriFormat, type KankotriSize } from "./strings";
 import { DiamondQr, isPatola, MotifMarker, PatolaFrame, PatolaInvocation } from "./patola";
 import { ArchQr, EmeraldFrame, EmeraldInvocation, FlowerMarker, isEmerald } from "./emerald";
-import type { KankotriStyle } from "../sections/extension";
+import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
 import { midnightKankotri } from "../sections/midnight/kankotri";
 import { ivoryKankotri } from "../sections/ivory/kankotri";
 import { velvetKankotri } from "../sections/velvet/kankotri";
@@ -36,11 +36,13 @@ export function Kankotri(p: Props) {
   const patola = isPatola(p.config);
   const emerald = isEmerald(p.config);
   const extra = extraStyle(p.config);
+  const Cover = p.format !== "single" ? extra?.Cover : undefined;
+  const cover: KankotriCoverProps | null = Cover ? coverProps(p, s, p.format as "two" | "booklet") : null;
   // ≈ 10.5pt on A5, scaled with the page; single-page cards hold everything, so they run smaller.
   const base = (w / 148) * (p.format === "single" ? 3.15 : 3.7);
 
   return (
-    <div lang={p.locale} className="k-root" style={{ ...siteStyle(p.config), "--k-w": `${w}mm`, "--k-h": `${h}mm` } as CSSProperties}>
+    <div lang={p.locale} className="k-root" style={{ ...siteStyle(p.config), "--k-w": `${w}mm`, "--k-h": `${h}mm`, "--k-u": "calc(var(--k-w) / 559)", "--k-vw": "calc(var(--k-w) / 100)" } as CSSProperties}>
       <style>{`
         @page { size: ${w}mm ${h}mm; margin: 0; }
         html, body { margin: 0; padding: 0; }
@@ -66,8 +68,10 @@ export function Kankotri(p: Props) {
       `}</style>
       {pages.map((content, i) => (
         <section key={i} className="k-page">
+          {i === 0 && Cover && cover ? <Cover {...cover} /> : <>
           {patola ? <PatolaFrame page={i} /> : emerald ? <EmeraldFrame /> : extra?.Frame ? <extra.Frame page={i} /> : extra ? null : <Frame />}
           <div className="k-inner">{content}</div>
+          </>}
         </section>
       ))}
     </div>
@@ -75,6 +79,31 @@ export function Kankotri(p: Props) {
 }
 
 type S = (typeof kankotriStrings)[SiteLocale];
+
+function coverProps(p: Props, s: S, format: "two" | "booklet"): KankotriCoverProps {
+  const groom = tr(p.data.groom.name, p.locale);
+  const bride = tr(p.data.bride.name, p.locale);
+  return {
+    config: p.config,
+    data: p.data,
+    locale: p.locale,
+    format,
+    size: p.size,
+    groom,
+    bride,
+    invocation: s.invocation,
+    blessing: p.data.blessing || undefined,
+    title: s.title,
+    invitation: tr(p.data.invitation, p.locale) || s.defaultInvitation.replace("{groom}", groom).replace("{bride}", bride),
+    date: longDate(p.data.date, p.locale),
+    isoDate: p.data.date,
+    city: tr(p.data.city, p.locale),
+    photo: safeUrl(p.data.heroImage),
+    brideFirst: !!p.data.brideFirst,
+    groomParents: tr(p.data.groom.parents, p.locale),
+    brideParents: tr(p.data.bride.parents, p.locale),
+  };
+}
 
 function buildPages(p: Props, s: S): ReactNode[] {
   const groom = tr(p.data.groom.name, p.locale);
