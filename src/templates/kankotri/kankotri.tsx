@@ -3,8 +3,8 @@ import { eventDateParts, longDate, photoTreatment, safeUrl, siteStyle, tr } from
 import type { ResolvedConfig, SiteLocale, WeddingData, WeddingEventData } from "../engine/types";
 import { GaneshMark } from "../sections/shared";
 import { kankotriSizes, kankotriStrings, type KankotriFormat, type KankotriSize } from "./strings";
-import { DiamondQr, isPatola, MotifMarker, PatolaFrame, PatolaInvocation } from "./patola";
-import { ArchQr, EmeraldFrame, EmeraldInvocation, FlowerMarker, isEmerald } from "./emerald";
+import { DiamondQr, isPatola, MotifMarker, PatolaFrame, PatolaInvocation, patolaKankotri } from "./patola";
+import { ArchQr, EmeraldFrame, EmeraldInvocation, FlowerMarker, isEmerald, emeraldKankotri } from "./emerald";
 import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
 import { midnightKankotri } from "../sections/midnight/kankotri";
 import { ivoryKankotri } from "../sections/ivory/kankotri";
@@ -42,7 +42,7 @@ import { noorKankotri } from "./noor";
 import { mahalKankotri } from "./mahal";
 import { toranKankotri } from "./toran";
 
-const extraStyles: KankotriStyle[] = [midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri, monoKankotri, sageKankotri, jannatKankotri, andaazKankotri, ayodhyaKankotri, bellissimoKankotri, cathedralKankotri, dakshinKankotri, filmyKankotri, garbaKankotri, haveliKankotri, kesarKankotri, palaceKankotri, safedrannKankotri, sheeshmahalKankotri, timesKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, kesariyaKankotri, gulbaharKankotri, shwetKankotri, noorKankotri, mahalKankotri, toranKankotri];
+const extraStyles: KankotriStyle[] = [patolaKankotri, emeraldKankotri, midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri, monoKankotri, sageKankotri, jannatKankotri, andaazKankotri, ayodhyaKankotri, bellissimoKankotri, cathedralKankotri, dakshinKankotri, filmyKankotri, garbaKankotri, haveliKankotri, kesarKankotri, palaceKankotri, safedrannKankotri, sheeshmahalKankotri, timesKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, kesariyaKankotri, gulbaharKankotri, shwetKankotri, noorKankotri, mahalKankotri, toranKankotri];
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
 const extraStyle = (c: ResolvedConfig) => extraStyles.find((s) => s.match(c));
 

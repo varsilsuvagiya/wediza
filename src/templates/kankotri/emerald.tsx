@@ -155,3 +155,11 @@ export function ArchQr({ svg }: { svg: string }) {
     </div>
   );
 }
+
+import type { KankotriStyle } from "../sections/extension";
+import { fullPages } from "./full-pages";
+
+export const emeraldKankotri: KankotriStyle = {
+  match: isEmerald,
+  Pages: (p) => fullPages(p, null, emeraldKankotri),
+};

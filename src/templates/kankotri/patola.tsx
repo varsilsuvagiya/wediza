@@ -1,4 +1,8 @@
+import type { ReactNode } from "react";
 import type { ResolvedConfig } from "../engine/types";
+import type { KankotriStyle } from "../sections/extension";
+import { siteStrings } from "../engine/strings";
+import { fullPages } from "./full-pages";
 import { GaneshMark } from "../sections/shared";
 import {
   bandTones,
@@ -172,3 +176,45 @@ export function DiamondQr({ svg, width }: { svg: string; width: string }) {
     </div>
   );
 }
+
+/**
+ * The "full invitation" for Patola. Patola is an older style (no `Cover`), so it is not registered in `kankotri.tsx`
+ * as a KankotriStyle yet: register `patolaKankotri` there (`match` is `isPatola`) to enable format=full.
+ */
+function PatolaTitlePage({ groom, bride, date, city, weds, saveTheDate }: { groom: string; bride: string; date: string; city: string; weds: string; saveTheDate: string }): ReactNode {
+  return (
+    <>
+      <PatolaFrame page={0} />
+      <div className="k-inner" style={{ justifyContent: "center", textAlign: "center" }}>
+        <p className="k-accent" style={{ fontSize: "0.8em", letterSpacing: "0.2em", textTransform: "uppercase" }}>{saveTheDate}</p>
+        <div className="k-rule" />
+        <p className="k-display" style={{ fontSize: "2.6em", lineHeight: 1.1 }}>{groom}</p>
+        <p className="k-accent k-display" style={{ fontSize: "1em", margin: "0.3em 0" }}>{weds}</p>
+        <p className="k-display" style={{ fontSize: "2.6em", lineHeight: 1.1 }}>{bride}</p>
+        <div className="k-rule" />
+        {date && <p className="k-display k-accent" style={{ fontSize: "1.2em" }}>{date}</p>}
+        {city && <p className="k-muted" style={{ fontSize: "0.9em" }}>{city}</p>}
+      </div>
+    </>
+  );
+}
+
+export const patolaKankotri: KankotriStyle = {
+  match: (c) => isPatola(c),
+  Frame: PatolaFrame,
+  Invocation: PatolaInvocation,
+  Marker: ({ kind }) => <MotifMarker kind={kind} />,
+  Qr: ({ svg, caption }) => (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <DiamondQr svg={svg} width="100%" />
+      {caption}
+    </div>
+  ),
+  nameClass: "k-display",
+  Pages: (p) => {
+    const t = siteStrings(p.locale);
+    const first = p.brideFirst ? p.bride : p.groom;
+    const second = p.brideFirst ? p.groom : p.bride;
+    return fullPages(p, <PatolaTitlePage groom={first} bride={second} date={p.date} city={p.city} weds={t.weds} saveTheDate={t.saveTheDate} />, patolaKankotri);
+  },
+};
