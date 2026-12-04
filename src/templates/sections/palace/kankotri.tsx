@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { fullPages } from "../../kankotri/full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import type { Look } from "../../engine/types";
 import { safeUrl, tr } from "../../engine/style";
@@ -206,6 +207,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const palaceKankotri: KankotriStyle = {
   match: (c) => c.base === "palace" || c.sections.find((s) => s.key === "hero")?.variant === "palace",
   Cover,
+  Pages: (p) => fullPages(p, <Cover {...p} />, palaceKankotri),
   Frame,
   Invocation,
   Marker,
