@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { framedFullPages } from "./framed-full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
 import { siteStrings } from "../engine/strings";
 
@@ -118,6 +119,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const shwetKankotri: KankotriStyle = {
   match: (c) => c.base === "shwet",
   Cover,
+  Pages: (p) => framedFullPages(p, <Cover {...p} />, { Frame, left: true, nameFont: "display" }),
   Frame,
   Invocation,
   Qr,
