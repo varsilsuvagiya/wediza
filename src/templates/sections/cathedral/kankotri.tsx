@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { framedFullPages } from "../../kankotri/framed-full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { siteStrings } from "../../engine/strings";
 import { cathedralStrings, initial } from "./strings";
@@ -127,6 +128,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 export const cathedralKankotri: KankotriStyle = {
   match: (c) => c.base === "cathedral" || c.sections.find((s) => s.key === "hero")?.variant === "cathedral",
   Cover,
+  Pages: (p) => framedFullPages(p, <Cover {...p} />, { Frame, nameFont: "display" }),
   Frame,
   Invocation,
   Qr,
