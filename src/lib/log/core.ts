@@ -206,7 +206,7 @@ export function createLogger(getConfig: () => LoggerConfig): Logger {
       const task = async () => {
         try {
           const ctx = await ctxP;
-          if (ctx.lowValue && LEVELS[level] < LEVELS.warn) return;
+          if (ctx.lowValue && LEVELS[level] < LEVELS.warn && !isSecurityEvent(event)) return;
           emit(c, buildRow(level, event, opts, ctx, at));
           await flush();
         } catch (e) {
@@ -257,6 +257,14 @@ function safeFallback(c: LoggerConfig, msg: string, e: unknown) {
       console.error(msg, e);
     } catch {}
   }
+}
+
+/**
+ * Security-relevant events are kept even for bot/prefetch traffic: a scripted client
+ * brute-forcing the admin login is exactly what must be recorded.
+ */
+export function isSecurityEvent(event: string): boolean {
+  return /^admin\.(login|logout|password)/.test(event);
 }
 
 /** Marks an error as already logged so onRequestError does not record it twice. */

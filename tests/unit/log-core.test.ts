@@ -156,3 +156,14 @@ describe("withLogging", () => {
     spy.mockRestore();
   });
 });
+
+describe("security events", () => {
+  it("keeps admin login events even for bot / headless traffic", async () => {
+    const { log, rows } = setup({ context: () => ({ lowValue: true }) });
+    log.info("admin.login_failed");
+    log.info("admin.logout");
+    log.info("preview.view");
+    await log.flush();
+    expect(rows.map((r) => r.event)).toEqual(["admin.login_failed", "admin.logout"]);
+  });
+});
