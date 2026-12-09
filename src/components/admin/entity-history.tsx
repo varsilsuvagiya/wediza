@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { entityHistory } from "@/features/logs/queries";
 import { changePair, logsHref } from "@/features/logs/filters";
 import { Card } from "@/components/admin/ui";
@@ -7,11 +8,17 @@ const fmt = (v: unknown) => (v == null || v === "" ? "—" : typeof v === "strin
 
 /** "Who changed what, when" for one or more records (server component; requireAdmin() is inside the query). */
 export async function EntityHistory({ title = "Change history", targets }: { title?: string; targets: { type: string; ids: string[] }[] }) {
-  const rows = await entityHistory(targets);
+  // A logging problem (table missing, DB hiccup) must never break the record page itself.
+  const rows = await entityHistory(targets).catch((e: unknown) => {
+    unstable_rethrow(e); // keep requireAdmin()'s redirect working
+    return null;
+  });
   const first = targets.find((t) => t.ids.length);
   return (
     <Card title={title} actions={first ? <Link href={logsHref({ entityType: first.type, entityId: first.ids[0] })} className="text-sm text-kumkum hover:underline">All logs</Link> : undefined}>
-      {rows.length === 0 ? (
+      {rows === null ? (
+        <p className="p-5 text-sm text-black/50">History is unavailable right now.</p>
+      ) : rows.length === 0 ? (
         <p className="p-5 text-sm text-black/50">No changes recorded yet.</p>
       ) : (
         <ol className="max-h-[32rem] divide-y divide-black/[0.05] overflow-y-auto text-sm">

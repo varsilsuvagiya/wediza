@@ -42,7 +42,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
   await requireAdmin();
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const [project, activity, options] = await Promise.all([getProject(id), getActivity(id), projectFormOptions()]);
+  const [project, activity, options] = await Promise.all([getProject(id), getActivity(id).catch(() => []), projectFormOptions()]);
   if (!project) notFound();
 
   const today = new Date().toISOString().slice(0, 10);
