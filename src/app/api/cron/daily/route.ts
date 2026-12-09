@@ -6,6 +6,7 @@ import { sendEmail } from "@/lib/email";
 import { site } from "@/lib/site";
 import { siteTag } from "@/features/site/published";
 import { planDigest } from "@/features/ops/digest";
+import { log } from "@/lib/log";
 
 export const maxDuration = 60;
 
@@ -24,6 +25,7 @@ const title = (w: { groom_name: string | null; bride_name: string | null; code: 
  * Daily job (Vercel Cron, see vercel.json). Vercel sends `Authorization: Bearer $CRON_SECRET`.
  * - Refreshes cached pages of sites that just expired (the page also checks expiry per request).
  * - Emails the owner one digest; expiry reminders are sent once per 14-day / 3-day window.
+ * - Deletes expired activity_logs rows (retention).
  */
 export async function GET(req: NextRequest) {
   if (!authorized(req)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -87,8 +89,17 @@ export async function GET(req: NextRequest) {
   // Record one-time reminders only once the email actually went out (otherwise retry tomorrow).
   if (emailed && plan.reminderKeys.length) {
     const rows = plan.reminderKeys.map((k) => ({ channel: "email", recipient: to!, template: `reminder:${k}`, status: "sent", sent_at: nowIso }));
-    await sql`insert into notifications ${sql(rows, "channel", "recipient", "template", "status", "sent_at")}`.catch((e) => console.error("[cron] reminders insert failed:", e instanceof Error ? e.message : e));
+    await sql`insert into notifications ${sql(rows, "channel", "recipient", "template", "status", "sent_at")}`.catch((e) => log.error("db.reminders_insert_failed", { error: e, actor: { type: "system" } }));
   }
 
-  return NextResponse.json({ ok: true, today, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
+  // Log retention (also scheduled with pg_cron where available): info/debug 90 days, warn/error 1 year.
+  const pruned = await sql<{ n: number }[]>`select public.prune_activity_logs()::int as n`
+    .then((r) => r[0]?.n ?? 0)
+    .catch((e) => {
+      log.error("logs.prune_failed", { error: e, actor: { type: "system" } });
+      return null;
+    });
+  log.info("cron.daily", { actor: { type: "system" }, meta: { emailed, pruned, items: plan.lines.length } });
+
+  return NextResponse.json({ ok: true, today, pruned, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
 }
