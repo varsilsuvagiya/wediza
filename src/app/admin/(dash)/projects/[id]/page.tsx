@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
+import { EntityHistory } from "@/components/admin/entity-history";
 import { getActivity, getProject, projectFormOptions } from "@/features/projects/queries";
 import { archiveProject, changeStatus, updateProject } from "@/features/projects/actions";
 import { signedUrls } from "@/lib/storage";
@@ -172,6 +173,8 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
               ))}
             </ol>
           </Card>
+
+          <EntityHistory targets={[{ type: "weddings", ids: [id] }]} />
 
           <form action={archive} className="flex justify-end">
             <Button variant="danger" type="submit">

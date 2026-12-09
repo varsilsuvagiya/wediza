@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EntityHistory } from "@/components/admin/entity-history";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -91,6 +92,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
           <Card title="Details">
             <CustomerForm action={update} initial={customer} submitLabel="Save changes" />
           </Card>
+          <EntityHistory targets={[{ type: "customers", ids: [id] }]} />
           <form action={archive} className="flex justify-end">
             <Button variant="danger" type="submit">
               Archive customer

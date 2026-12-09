@@ -109,9 +109,14 @@ export async function getProject(id: string): Promise<ProjectDetail | null> {
 }
 
 export async function getActivity(weddingId: string) {
+  // activity_logs (current) plus audit_logs (written before activity_logs existed).
   return sql<{ id: string; action: string; created_at: string; actor_type: string }[]>`
-    select id, action, created_at, actor_type from audit_logs
-     where entity_id = ${weddingId} order by created_at desc limit 50`;
+    select * from (
+      select id::text, event as action, created_at, actor_type from activity_logs
+       where entity_type = 'weddings' and entity_id = ${weddingId} and level <> 'debug'
+      union all
+      select id::text, action, created_at, actor_type::text from audit_logs where entity_id = ${weddingId}
+    ) a order by created_at desc limit 50`;
 }
 
 export async function projectFormOptions() {

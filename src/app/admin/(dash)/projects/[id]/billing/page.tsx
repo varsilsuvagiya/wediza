@@ -9,6 +9,7 @@ import { formatPaise } from "@/lib/format";
 import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
 import { QuoteEditor } from "./quote-editor";
 import { PaymentsPanel } from "./payments-panel";
+import { EntityHistory } from "@/components/admin/entity-history";
 
 export const metadata: Metadata = { title: "Billing" };
 
@@ -89,6 +90,16 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
             customerPhone={project.customer?.whatsapp ?? project.customer?.phone ?? null}
           />
         </Card>
+      </div>
+      <div className="mt-6">
+        <EntityHistory
+          title="Billing history"
+          targets={[
+            { type: "payments", ids: (payments ?? []).map((p) => p.id) },
+            { type: "orders", ids: order ? [order.id] : [] },
+            { type: "weddings", ids: [id] },
+          ]}
+        />
       </div>
     </AdminPage>
   );
