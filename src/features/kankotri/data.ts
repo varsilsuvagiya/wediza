@@ -14,6 +14,10 @@ import { builtInThemes } from "@/templates/themes";
 import { sampleForTheme } from "@/templates/sample";
 import { siteLocales, themeKeys, type ResolvedConfig, type SiteLocale, type ThemeKey, type WeddingData } from "@/templates/engine/types";
 import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
+import { sampleKankotri, sampleSajode } from "@/templates/kankotri/traditional/sample";
+import { venueMapUrl } from "@/templates/kankotri/traditional/resolve";
+
+const MUSLIM_DESIGNS = new Set<ThemeKey>(["andaaz", "jannatbagh", "noor"] as ThemeKey[]);
 
 export type KankotriOptions = { format: KankotriFormat; size: KankotriSize; locale: SiteLocale };
 
@@ -37,10 +41,15 @@ export async function loadKankotri(
   id: string,
   token: string | undefined,
   theme?: string,
+  /** Demo only: print the sample as a sajode card (two couples). */
+  sajode = false,
 ): Promise<{ config: ResolvedConfig; data: WeddingData; qrSvg: string | null; mapQrSvg: string | null } | null> {
   if (id === "demo") {
     const key = (themeKeys as readonly string[]).includes(theme ?? "") ? (theme as ThemeKey) : "kesariya";
-    return { config: resolveConfig(key, {}, (k) => builtInThemes[k]), data: sampleForTheme(key), qrSvg: await qr(`${site.url}/demo/${key}`), mapQrSvg: await mapQr(sampleForTheme(key)) };
+    const sample = sampleForTheme(key);
+    // Hindu traditional-card texts for the demo; the Muslim designs keep the generated (data-only) texts.
+    const data = sample.kankotri || MUSLIM_DESIGNS.has(key) ? sample : { ...sample, kankotri: sajode ? { ...sampleKankotri, sajode: sampleSajode } : sampleKankotri };
+    return { config: resolveConfig(key, {}, (k) => builtInThemes[k]), data, qrSvg: await qr(`${site.url}/demo/${key}`), mapQrSvg: await mapQr(data) };
   }
   if (!z.string().uuid().safeParse(id).success || !(await canPrint(id, token))) return null;
 
@@ -54,9 +63,17 @@ export async function loadKankotri(
 }
 
 /** QR code of the venue's map link (https only), for the "full" Kankotri's venue page. */
+/** QR code of the venue's location: the kankotri's link override, the project's map link, or a Maps search for the venue. */
 async function mapQr(data: WeddingData): Promise<string | null> {
-  const url = data.venue?.mapsUrl;
-  return url && /^https:\/\//i.test(url) ? qr(url) : null;
+  if (data.kankotri && !data.kankotri.maps.venue_qr) return null;
+  const url = venueMapUrl(data);
+  return url ? linked(await qr(url), url) : null;
+}
+
+/** The QR code wrapped in an SVG link, so the code itself is clickable wherever a design prints it (and in the PDF). */
+function linked(svg: string, url: string): string {
+  const href = url.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return svg.replace(/(<svg\b[^>]*>)([\s\S]*)(<\/svg>\s*)$/, `$1<a href="${href}" target="_blank" rel="noopener noreferrer">$2</a>$3`);
 }
 
 function qr(url: string) {

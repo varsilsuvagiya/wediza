@@ -23,7 +23,7 @@ async function Print({ params, searchParams }: PageProps<"/print/kankotri/[id]">
   const sp = await searchParams;
   const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const opts = optionsSchema.parse({ format: str("format"), size: str("size"), locale: str("lang") });
-  const loaded = await loadKankotri(id, str("t"), str("theme"));
+  const loaded = await loadKankotri(id, str("t"), str("theme"), str("sajode") === "1");
   if (!loaded) notFound();
   return <Kankotri {...loaded} locale={opts.locale} format={opts.format} size={opts.size} />;
 }

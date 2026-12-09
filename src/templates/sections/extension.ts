@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import type { ResolvedConfig, SectionKey, SiteLocale, WeddingData } from "../engine/types";
 import type { SectionProps } from "./shared";
+import type { TraditionalSkin } from "../kankotri/traditional/skin";
 
 /**
  * Contract for self-contained templates (Midnight, Ivory, Velvet). Each template folder exports
@@ -101,4 +102,6 @@ export type KankotriStyle = {
   Qr?: ComponentType<{ svg: string; caption: ReactNode }>;
   /** Class for the couple's names (default "k-script"); "k-display" uses the display font. */
   nameClass?: string;
+  /** The template's look for the "traditional" format (the Gujarati digital kankotri); without one it uses the default skin. */
+  Traditional?: TraditionalSkin;
 };

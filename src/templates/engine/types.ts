@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { KankotriContent } from "../kankotri/traditional/content";
 
 /**
  * Template engine types.
@@ -194,6 +195,8 @@ export type WeddingData = {
   grandparents?: L10n;
   /** How photos are presented (originals are never changed). Absent: templates use their own default. */
   photoTreatment?: { default: PhotoTreatment; byUrl: Record<string, PhotoTreatment> };
+  /** Texts of the traditional kankotri (weddings.content.kankotri). Absent: everything is generated from the data above. */
+  kankotri?: KankotriContent;
 };
 
 /** Newspaper content of The Shaadi Times (ticker, front-page article, market watch, interview, puzzle, horoscope, published letters). */

@@ -30,6 +30,8 @@ export async function renderPdf(url: string, overflowSelector?: string): Promise
         Array.from(document.images).map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))),
       );
     });
+    // Text windows of the traditional kankotri shrink their text to fit; wait until each has finished.
+    await page.waitForFunction(() => !document.querySelector("[data-kt-fit]:not([data-fitted])"), null, { timeout: 8000 }).catch(() => {});
     await shrinkImages(page);
     await page.emulateMedia({ media: "print" });
     // Pages whose content is taller than the page (would be clipped in print).
@@ -97,6 +99,31 @@ async function shrinkImages(page: import("playwright-core").Page) {
         await (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
       } catch {
         /* tainted canvas or decode error: keep the original */
+      }
+    }
+
+    // SVG <image> (painted borders cut from a card through patterns) is embedded once per use, losslessly: replace each
+    // source with one JPEG at half size. The element keeps its width/height, so the crops stay where they were.
+    const svgCache = new Map<string, string>();
+    for (const el of Array.from(document.querySelectorAll("svg image"))) {
+      const href = el.getAttribute("href") ?? el.getAttribute("xlink:href") ?? "";
+      if (!href || href.startsWith("data:") || href.endsWith(".svg")) continue;
+      try {
+        let url = svgCache.get(href);
+        if (!url) {
+          const im = new Image();
+          im.src = href;
+          await im.decode();
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(im.naturalWidth / 2));
+          c.height = Math.max(1, Math.round(im.naturalHeight / 2));
+          c.getContext("2d")!.drawImage(im, 0, 0, c.width, c.height);
+          url = c.toDataURL("image/jpeg", 0.85);
+          svgCache.set(href, url);
+        }
+        el.setAttribute("href", url);
+      } catch {
+        /* keep the original */
       }
     }
   });

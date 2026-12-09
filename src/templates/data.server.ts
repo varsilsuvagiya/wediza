@@ -4,8 +4,10 @@ import { blessingText, siteContentSchema, type SiteContent } from "@/features/si
 import { signedUrls } from "@/lib/storage";
 import { toE164 } from "@/lib/phone";
 import type { L10n, WeddingData } from "./engine/types";
+import { kankotriContentOf } from "./kankotri/traditional/content";
 
 type FormContent = {
+  kankotri?: unknown;
   families?: { bride_parents?: string | null; groom_parents?: string | null };
   contact?: { person?: string | null; phone?: string | null };
   venue?: { name?: string | null; address?: string | null; maps_url?: string | null };
@@ -78,7 +80,7 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
       program: e.details?.program ?? [],
       colors: e.details?.colors ?? [],
     })),
-    venue: c.venue?.name || c.venue?.address ? { name: c.venue.name ?? null, address: c.venue.address ?? null, mapsUrl: c.venue.maps_url ?? null } : null,
+    venue: c.venue?.name || c.venue?.address || c.venue?.maps_url ? { name: c.venue.name ?? null, address: c.venue.address ?? null, mapsUrl: c.venue.maps_url ?? null } : null,
     gallery: plan.gallery
       .map((id) => ({ url: photoUrl(id), caption: site?.photo_captions?.[id] }))
       .filter((g): g is { url: string; caption: string | undefined } => !!g.url)
@@ -99,6 +101,7 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     closing: site?.closing ?? {},
     blessedBy: site?.blessed_by ?? {},
     grandparents: site?.grandparents ?? {},
+    kankotri: kankotriContentOf(c.kankotri),
     photoTreatment:
       site?.photo_treatment || site?.photo_treatments
         ? {

@@ -41,6 +41,10 @@ import { shwetKankotri } from "./shwet";
 import { noorKankotri } from "./noor";
 import { mahalKankotri } from "./mahal";
 import { toranKankotri } from "./toran";
+import { traditionalPages } from "./traditional/pages";
+import { defaultTraditionalSkin } from "./traditional/default-skin";
+import { frameSkin } from "./traditional/frame-skin";
+import { venueMapUrl } from "./traditional/resolve";
 
 const extraStyles: KankotriStyle[] = [patolaKankotri, emeraldKankotri, midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri, monoKankotri, sageKankotri, jannatKankotri, andaazKankotri, ayodhyaKankotri, bellissimoKankotri, cathedralKankotri, dakshinKankotri, filmyKankotri, garbaKankotri, haveliKankotri, kesarKankotri, palaceKankotri, safedrannKankotri, sheeshmahalKankotri, timesKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, kesariyaKankotri, gulbaharKankotri, shwetKankotri, noorKankotri, mahalKankotri, toranKankotri];
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
@@ -54,17 +58,22 @@ type Props = { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; fo
  */
 export function Kankotri(props: Props) {
   const extra = extraStyle(props.config);
+  const traditional = props.format === "traditional";
   // "Full invitation" needs the template's own page list; without one it prints as the booklet.
   const customPages = props.format === "full" ? extra?.Pages : undefined;
   const p: Props = props.format === "full" && !customPages ? { ...props, format: "booklet" } : props;
   const { w, h } = kankotriSizes[p.size];
   const s = kankotriStrings[p.locale];
-  const pages = customPages ? [] : buildPages(p, s);
+  const pages = customPages || traditional ? [] : buildPages(p, s);
   const patola = isPatola(p.config);
   const emerald = isEmerald(p.config);
-  const Cover = p.format !== "single" && !customPages ? extra?.Cover : undefined;
+  const Cover = p.format !== "single" && !customPages && !traditional ? extra?.Cover : undefined;
   const cover: KankotriCoverProps | null = Cover ? coverProps(p, s, p.format as "two" | "booklet") : null;
-  const fullPages = customPages ? customPages({ ...coverProps(p, s, "full"), qrSvg: p.qrSvg, mapQrSvg: p.mapQrSvg ?? null }) : null;
+  const fullPages = traditional
+    ? traditionalPages(p.data, p.locale, extra?.Traditional ?? (extra?.Frame ? frameSkin(extra.Frame) : defaultTraditionalSkin), { mapQrSvg: p.mapQrSvg ?? null })
+    : customPages
+      ? customPages({ ...coverProps(p, s, "full"), qrSvg: p.qrSvg, mapQrSvg: p.mapQrSvg ?? null })
+      : null;
   // ≈ 10.5pt on A5, scaled with the page; single-page cards hold everything, so they run smaller.
   const base = (w / 148) * (p.format === "single" ? 3.15 : 3.7);
 
@@ -164,6 +173,7 @@ function buildPages(p: Props, s: S): ReactNode[] {
         <div className="k-rule" />
         {invitationBlock}
         <Programme events={p.data.events} p={p} s={s} compact />
+        <MapLink p={p} />
         <div style={{ marginTop: "auto", width: "100%" }}>
           <Closing p={p} s={s} compact />
         </div>
@@ -317,6 +327,22 @@ function Programme({ events, p, s, compact, title = true }: { events: WeddingEve
   );
 }
 
+const MAP_LINK: Record<SiteLocale, string> = { gu: "નકશા માટે અહીં ક્લિક કરો", hi: "नक्शे के लिए यहाँ क्लिक करें", en: "Click for location" };
+
+/** The venue's clickable map button (the single-page card prints only this; the others under the venue). */
+function MapLink({ p }: { p: Props }) {
+  const map = venueMapUrl(p.data);
+  if (!map) return null;
+  return (
+    <a href={map} target="_blank" rel="noopener noreferrer" className="k-accent" style={{ display: "inline-flex", alignItems: "center", gap: "0.3em", marginTop: "0.35em", fontSize: "0.8em", fontWeight: 600, textDecoration: "none", border: "0.2mm solid currentColor", borderRadius: "999px", padding: "0.15em 0.8em" }}>
+      <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden>
+        <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+      </svg>
+      {MAP_LINK[p.locale]}
+    </a>
+  );
+}
+
 function Venue({ p, s }: { p: Props; s: S }) {
   const v = p.data.venue!;
   return (
@@ -324,6 +350,7 @@ function Venue({ p, s }: { p: Props; s: S }) {
       <p className="k-accent" style={{ fontSize: "0.85em" }}>{s.venue}</p>
       <p className="k-display" style={{ fontSize: "1.35em", marginTop: "0.2em" }}>{v.name}</p>
       {v.address && <p className="k-muted" style={{ fontSize: "0.85em" }}>{v.address}</p>}
+      <MapLink p={p} />
     </div>
   );
 }
