@@ -140,7 +140,7 @@ export function diffRecords(
   for (const k of all) {
     const bv = norm(b[k]);
     const av = norm(a[k]);
-    if (JSON.stringify(bv) === JSON.stringify(av)) continue;
+    if (stableJson(bv) === stableJson(av)) continue; // jsonb reorders keys: compare key-order-independently
     out[k] = isSensitiveKey(k) ? [REDACTED, REDACTED] : [bv, av];
   }
   return out;
@@ -150,4 +150,11 @@ function norm(v: unknown): unknown {
   if (v === undefined || v === "") return null;
   if (v instanceof Date) return v.toISOString();
   return v;
+}
+
+/** JSON with object keys sorted at every depth, for order-independent equality. */
+function stableJson(v: unknown): string {
+  return JSON.stringify(v, (_k, x) =>
+    x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, (x as Record<string, unknown>)[k]])) : x,
+  );
 }

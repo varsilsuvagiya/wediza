@@ -88,3 +88,11 @@ describe("redaction", () => {
     expect(row.ip).toBe("1.2.3.0");
   });
 });
+
+describe("diffRecords with jsonb values", () => {
+  it("ignores key order (Postgres jsonb reorders keys)", () => {
+    const before = { maps: { venue_url: "", venue_qr: true }, title: "A" };
+    const after = { maps: { venue_qr: true, venue_url: "" }, title: "B" };
+    expect(diffRecords(before, after)).toEqual({ title: ["A", "B"] });
+  });
+});

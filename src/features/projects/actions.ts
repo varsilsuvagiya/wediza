@@ -103,8 +103,10 @@ export const saveEvent = withLogging("action.projects.saveEvent", async function
   const name = sql.json(row.name as never);
   const description = sql.json(row.description as never);
   const details = sql.json(row.details as never);
+  let beforeEvent: Record<string, unknown> | undefined;
   try {
     if (eventId) {
+      [beforeEvent] = await sql`select ${sql(Object.keys(row))} from wedding_events where id = ${eventId} and wedding_id = ${weddingId}`;
       await sql`
         update wedding_events set kind = ${row.kind}, name = ${name}, starts_at = ${row.starts_at}, ends_at = ${row.ends_at}, venue_name = ${row.venue_name},
           address = ${row.address}, maps_url = ${row.maps_url}, dress_code = ${row.dress_code}, description = ${description},
@@ -119,7 +121,8 @@ export const saveEvent = withLogging("action.projects.saveEvent", async function
     return { error: `Could not save event: ${dbError(e)}`, values };
   }
 
-  await audit({ actorId: admin.userId, actorType: "admin", action: eventId ? "event.update" : "event.create", entity: "weddings", entityId: weddingId });
+  await audit({ actorId: admin.userId, actorType: "admin", action: eventId ? "event.update" : "event.create", entity: "weddings", entityId: weddingId,
+    diff: { eventId, changes: eventId ? diffRecords(beforeEvent, row as unknown as Record<string, unknown>) : undefined, name: row.name } });
   revalidatePath(`/admin/projects/${weddingId}`);
   return { ok: true, values: eventId ? values : undefined };
 });
@@ -132,7 +135,7 @@ export const deleteEvent = withLogging("action.projects.deleteEvent", async func
   } catch (e) {
     return { error: dbError(e) };
   }
-  await audit({ actorId: admin.userId, actorType: "admin", action: "event.delete", entity: "weddings", entityId: weddingId });
+  await audit({ actorId: admin.userId, actorType: "admin", action: "event.delete", entity: "weddings", entityId: weddingId, diff: { eventId } });
   revalidatePath(`/admin/projects/${weddingId}`);
   return {};
 });
