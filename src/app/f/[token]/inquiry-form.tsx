@@ -71,6 +71,42 @@ export function InquiryForm({
     };
   }, [status, data, uploads, save]);
 
+  // Local backup of unsaved typing: a reload or closed tab inside the 2.5s autosave window
+  // restores it from this browser, then autosave sends it to the server.
+  const backupKey = `wediza-form:${token.slice(0, 16)}`;
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(backupKey);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as Data;
+      if (JSON.stringify(saved) === JSON.stringify(initialData)) return localStorage.removeItem(backupKey);
+      // localStorage is browser-only, so the restore has to happen after mount (not during render).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setData(saved);
+      setStatus("dirty");
+    } catch {}
+    // Runs once on mount: only the first render's server data is compared.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    try {
+      if (status === "dirty") localStorage.setItem(backupKey, JSON.stringify(data));
+      else if (status === "saved") localStorage.removeItem(backupKey);
+    } catch {}
+  }, [status, data, backupKey]);
+
+  // Save straight away when the tab is hidden (app switch on a phone).
+  useEffect(() => {
+    if (status !== "dirty") return;
+    const flush = () => {
+      if (document.visibilityState !== "hidden") return;
+      if (timer.current) clearTimeout(timer.current);
+      void save();
+    };
+    document.addEventListener("visibilitychange", flush);
+    return () => document.removeEventListener("visibilitychange", flush);
+  }, [status, save]);
+
   const set = (key: string, value: unknown) => {
     setData((d) => ({ ...d, [key]: value }));
     setErrors((e) => Object.fromEntries(Object.entries(e).filter(([k]) => k !== key && !k.startsWith(`${key}.`))));
@@ -84,6 +120,7 @@ export function InquiryForm({
     startSubmit(async () => {
       const r = await submitForm(token, payload());
       if (r.ok) {
+        try { localStorage.removeItem(backupKey); } catch {}
         router.refresh();
         return;
       }
