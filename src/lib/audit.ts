@@ -1,6 +1,5 @@
 import "server-only";
-import { sql } from "@/lib/db/sql";
-import { clientIp } from "@/lib/request";
+import { log } from "@/lib/log";
 
 type AuditEntry = {
   actorId?: string | null;
@@ -11,17 +10,19 @@ type AuditEntry = {
   diff?: Record<string, unknown> | null;
 };
 
+const ACTOR = { admin: "admin", customer_token: "customer", guest: "guest", system: "system", webhook: "system" } as const;
+
 /**
- * Append an audit log entry. Written directly so it works for every actor type
- * (customers and webhooks have no session). Never throws: auditing must not break the action.
+ * Record a business event in activity_logs (info level). Kept for existing call sites; new code
+ * should call `log.info(event, { entity, meta })` from "@/lib/log" directly.
+ * Admin and customer actors are picked up from the request; pass actorId only when the request
+ * can't know it (login) or for system/webhook events. Never throws, never blocks.
  */
 export async function audit(entry: AuditEntry): Promise<void> {
-  try {
-    await sql`
-      insert into audit_logs (actor_id, actor_type, action, entity, entity_id, diff, ip)
-      values (${entry.actorId ?? null}, ${entry.actorType}, ${entry.action}, ${entry.entity}, ${entry.entityId ?? null},
-              ${entry.diff ? sql.json(entry.diff as never) : null}, ${await clientIp()})`;
-  } catch (e) {
-    console.error("[audit] failed:", e instanceof Error ? e.message : e);
-  }
+  const explicit = entry.actorId != null || entry.actorType === "system" || entry.actorType === "webhook";
+  log.info(entry.action, {
+    entity: { type: entry.entity, id: entry.entityId ?? null },
+    meta: entry.diff ?? null,
+    actor: explicit ? { type: ACTOR[entry.actorType], id: entry.actorId ?? null } : null,
+  });
 }

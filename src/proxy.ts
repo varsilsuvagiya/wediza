@@ -6,24 +6,53 @@ import { rateLimit } from "@/lib/ratelimit-core";
 const intl = createIntlMiddleware(routing);
 
 /**
+ * Every non-static request gets an `x-request-id` (logged on every activity_logs row and echoed in the
+ * response) and an `x-wz-path` header so server code knows the route (for logging; redacted before storage).
+ *
  * /admin: optimistically redirect requests without a session cookie to the login page.
  *   This is NOT the authorization boundary: every admin page/action calls requireAdmin(), which checks the session in the database.
- * Everything else in the matcher: locale routing for the marketing site.
+ * Marketing pages: locale routing. Everything else (API, wedding sites, customer links, print): passed through.
  */
 export async function proxy(request: NextRequest) {
+  const requestId = crypto.randomUUID(); // never trust an incoming x-request-id
+  const fwd = new Headers(request.headers);
+  fwd.set("x-request-id", requestId);
+  fwd.set("x-wz-path", request.nextUrl.pathname);
+  const res = await route(request, fwd);
+  res.headers.set("x-request-id", requestId);
+  return res;
+}
+
+/** Paths that never go through locale routing. */
+const NON_INTL = /^\/(api(\/|$)|(w|f|p|pay|print|demo|preview)\/)/;
+
+async function route(request: NextRequest, fwd: Headers): Promise<NextResponse> {
   const guard = await scrapeGuard(request);
   if (guard) return guard;
-  // Guarded non-localized routes are matched only for scrapeGuard; never send them through i18n.
-  if (GUARDED.test(request.nextUrl.pathname)) return NextResponse.next();
+  // Guarded and non-localized routes (API, wedding sites, customer links, print) never go through i18n or subdomain rewrites.
+  if (NON_INTL.test(request.nextUrl.pathname)) return NextResponse.next({ request: { headers: fwd } });
   const sub = weddingSubdomain(request.headers.get("host"));
   if (sub) {
     // rahul-weds-priya.<root> → /w/rahul-weds-priya (no DB lookup; the page 404s unknown slugs).
     const url = request.nextUrl.clone();
     url.pathname = `/w/${sub}${url.pathname === "/" ? "" : url.pathname}`;
-    return NextResponse.rewrite(url);
+    return NextResponse.rewrite(url, { request: { headers: fwd } });
   }
-  if (request.nextUrl.pathname.startsWith("/admin")) return adminProxy(request);
-  return intl(request);
+  if (request.nextUrl.pathname.startsWith("/admin")) return adminProxy(request, fwd);
+  return forwardHeaders(intl(request), fwd);
+}
+
+/**
+ * Pass the request-id headers through next-intl's response. NextResponse.next({ request }) encodes
+ * forwarded request headers as x-middleware-* response headers; copy those onto intl's rewrite/next.
+ */
+function forwardHeaders(res: NextResponse, fwd: Headers): NextResponse {
+  if (res.headers.has("location")) return res; // redirect: nothing reaches the app
+  const carrier = NextResponse.next({ request: { headers: fwd } });
+  carrier.headers.forEach((v, k) => {
+    if (k.startsWith("x-middleware-request-") || k === "x-middleware-override-headers") res.headers.set(k, v);
+  });
+  return res;
 }
 
 /** Wedding slug from a subdomain of NEXT_PUBLIC_ROOT_DOMAIN, or null. */
@@ -74,15 +103,15 @@ async function scrapeGuard(request: NextRequest): Promise<NextResponse | null> {
 /** Session cookie name; must match ADMIN_COOKIE in src/lib/admin-session.ts (not imported: server-only). */
 const ADMIN_COOKIE = "wz_admin";
 
-function adminProxy(request: NextRequest) {
+function adminProxy(request: NextRequest, fwd: Headers) {
   const signedIn = request.cookies.has(ADMIN_COOKIE);
   if (!signedIn && request.nextUrl.pathname !== "/admin/login") {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
-  return NextResponse.next();
+  return NextResponse.next({ request: { headers: fwd } });
 }
 
 export const config = {
-  // Skip API, Next internals, static files, and non-localized routes (wedding sites, customer links, print).
-  matcher: ["/((?!api|_next|_vercel|w/|f/|p/|pay/|print/|demo/|preview/|.*\\..*).*)", "/demo/:path*", "/w/:path*", "/p/:path*"],
+  // Everything except Next internals and static files (anything with a file extension).
+  matcher: ["/((?!_next|_vercel|.*\\..*).*)"],
 };
