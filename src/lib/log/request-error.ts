@@ -19,8 +19,12 @@ export async function recordRequestError(err: unknown, request: Req, context: Ct
   if (token) {
     actorType = "customer";
     actorId = `tok_${createHash("sha256").update(token, "utf8").digest("hex").slice(0, 16)}`;
-  } else if (/(^|;\s*)wz_admin=/.test(one(h.cookie) ?? "")) {
-    actorType = "admin"; // id unknown here without a DB lookup; the request id links to the admin's other rows
+  } else {
+    const session = (one(h.cookie) ?? "").match(/(?:^|;\s*)wz_admin=([A-Za-z0-9_-]{43})/)?.[1];
+    if (session) {
+      actorType = "admin";
+      actorId = await adminIdForSession(session);
+    }
   }
   const kind = context.routeType === "route" ? "route" : context.routeType === "action" ? "action" : context.routeType === "proxy" ? "proxy" : "render";
   await log.write(
@@ -36,4 +40,17 @@ export async function recordRequestError(err: unknown, request: Req, context: Ct
       actorId,
     },
   );
+}
+
+/** Admin user id behind a session token (same lookup as readAdminSession, without cookies()). */
+async function adminIdForSession(token: string): Promise<string | null> {
+  try {
+    const { sql } = await import("@/lib/db/sql");
+    const [row] = await sql<{ user_id: string }[]>`
+      select s.user_id from admin_sessions s
+       where s.token_hash = ${createHash("sha256").update(token, "utf8").digest("hex")} and s.expires_at > now()`;
+    return row?.user_id ?? null;
+  } catch {
+    return null;
+  }
 }
