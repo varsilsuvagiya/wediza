@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import type { TraditionalSkin } from "../../kankotri/traditional/skin";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { dateText, initial } from "../dsi/format";
 import { fullPages } from "../../kankotri/full-pages";
@@ -128,6 +129,14 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   );
 }
 
+/** Traditional kankotri in the garba look: peach-to-cream page, dandiya stripes, mirror-work keyline. */
+const garbaTraditional: TraditionalSkin = {
+  tokens: () => ({ title: DEEP, text: "#3B0B2E", name: PINK, label: MARIGOLD, labelInk: "#3B0B2E", rule: "#E4A1B8", fontTitle: F_D, fontText: F_B, fontName: F_D }),
+  Art: () => <Frame page={1} />,
+  window: () => ({ top: 78, bottom: 66, left: 66, right: 66 }),
+  base: 12.5,
+};
+
 export const garbaKankotri: KankotriStyle = {
   match: (c) => c.base === "garba" || c.sections.find((s) => s.key === "hero")?.variant === "garba",
   Cover,
@@ -137,4 +146,5 @@ export const garbaKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "k-display",
+  Traditional: garbaTraditional,
 };

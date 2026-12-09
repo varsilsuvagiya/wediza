@@ -3,6 +3,7 @@ import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { dateText } from "../dsi/format";
 import { AYODHYA_ART } from "./art";
 import { ayodhyaPages } from "./kankotri-pages";
+import { ayodhyaTraditional } from "./traditional";
 import { ayodhyaCopy } from "./strings";
 
 /**
@@ -211,4 +212,5 @@ export const ayodhyaKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "k-ay-name",
+  Traditional: ayodhyaTraditional,
 };

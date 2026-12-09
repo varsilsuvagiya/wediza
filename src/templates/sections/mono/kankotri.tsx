@@ -1,3 +1,4 @@
+import { monoTraditional } from "./traditional";
 import type { ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { StaticPage, sectionProps } from "../kankotri-static-kit";
@@ -153,4 +154,5 @@ export const monoKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "k-display",
+  Traditional: monoTraditional,
 };

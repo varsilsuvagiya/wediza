@@ -6,6 +6,7 @@ import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { ART } from "./art";
 import { dakshinPages } from "./kankotri-pages";
 import { dakshinStrings } from "./strings";
+import { dakshinTraditional } from "./traditional";
 
 /**
  * Dakshin Kankotri. The cover is the website hero rebuilt for print: the watercolour arch with the temple bells, Ganesha
@@ -212,4 +213,5 @@ export const dakshinKankotri: KankotriStyle = {
   Invocation,
   Marker,
   Qr,
+  Traditional: dakshinTraditional,
 };

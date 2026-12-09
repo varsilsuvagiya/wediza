@@ -1,3 +1,4 @@
+import { terraTraditional } from "./traditional";
 import type { ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { StaticPage, sectionProps } from "../kankotri-static-kit";
@@ -140,4 +141,5 @@ export const terraKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "k-display",
+  Traditional: terraTraditional,
 };

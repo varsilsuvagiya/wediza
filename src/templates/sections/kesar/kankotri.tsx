@@ -4,6 +4,7 @@ import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { ART } from "./art";
 import { eventArt, kesarStrings, type EventArt } from "./strings";
 import { kesarPages } from "./kankotri-pages";
+import { kesarTraditional } from "./traditional";
 
 /**
  * Kesar Kankotri. The cover is the website hero rebuilt for print: the painted courtyard with Ganesh above, the
@@ -111,4 +112,5 @@ export const kesarKankotri: KankotriStyle = {
   Invocation,
   Marker,
   Qr,
+  Traditional: kesarTraditional,
 };

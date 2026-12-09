@@ -1,6 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { siteStrings } from "../../engine/strings";
 import { vrindavanPages } from "./kankotri-pages";
+import { vrindavanTraditional } from "./traditional";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 
 /**
@@ -212,4 +213,5 @@ export const vrindavanKankotri: KankotriStyle = {
   Invocation,
   Marker,
   Qr,
+  Traditional: vrindavanTraditional,
 };
