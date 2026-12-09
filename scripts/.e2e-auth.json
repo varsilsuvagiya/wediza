@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "wz_admin",
+      "value": "_vfp136xyyfyEIdAMpF_8pRmhuGXn6BJrkuZ6YF6jeM",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1797425767.688762,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
