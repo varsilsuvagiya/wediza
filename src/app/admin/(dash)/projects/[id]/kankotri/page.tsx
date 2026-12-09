@@ -6,8 +6,15 @@ import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
 import { kankotriSizes } from "@/templates/kankotri/strings";
+import { publicUrl } from "@/lib/storage";
+import { previewWeddingData } from "@/templates/data.server";
+import { mainVenue, resolveTexts } from "@/templates/kankotri/traditional/resolve";
+import { kankotriContentOf } from "@/templates/kankotri/traditional/content";
+import { tr } from "@/templates/engine/style";
+import { eventIconFor } from "@/templates/kankotri/traditional/icons";
 import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
 import { KankotriStudio } from "./kankotri-studio";
+import { KankotriContentEditor, type KankotriDefaults } from "./kankotri-content-editor";
 
 export const metadata: Metadata = { title: "Kankotri" };
 
@@ -21,6 +28,49 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
   const pdfs = await sql<{ id: string; meta: unknown; created_at: string }[]>`
     select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`;
   const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
+
+  // Placeholders: what prints for each empty field, written from the project's own data.
+  const data = await previewWeddingData(project, (path) => publicUrl("wedding-public", path));
+  const bare = { ...data, kankotri: kankotriContentOf(null) };
+  const defaults = Object.fromEntries(
+    (["gu", "hi", "en"] as const).map((l) => {
+      const x = resolveTexts({ ...bare, kankotri: { ...bare.kankotri, side: data.kankotri?.side ?? "bride" } }, l);
+      return [
+        l,
+        {
+          invocation: x.invocations[0] ?? "",
+          coverTitle: x.coverTitle,
+          coupleLine: x.coupleLine,
+          invitationTitle: x.invitation.title,
+          lead: x.invitation.lead,
+          connector: x.invitation.connector,
+          after: x.invitation.after,
+          inviterTitle: x.inviter.title,
+          inviterText: x.inviter.text,
+          eventsTitle: x.events.title,
+          venueTitle: x.events.venueTitle,
+          venueText: x.events.venueText,
+          tithis: Object.fromEntries(x.events.days.filter((d) => d.ymd).map((d) => [d.ymd!, d.tithi])),
+          closingTitle: x.closing?.title ?? "",
+          closingText: x.closing?.lines.join("\n") ?? "",
+        },
+      ];
+    }),
+  ) as KankotriDefaults;
+  const eventDays = resolveTexts(bare, "en").events.days.map((d) => d.ymd).filter((d): d is string => !!d);
+  const days = [...new Set([...(data.date ? [data.date] : []), ...eventDays])].sort();
+  const events = data.events.map((e) => ({
+    id: e.id,
+    name: tr(e.name, "en") || tr(e.name, "gu"),
+    when: e.startsAt ? e.startsAt.slice(0, 16).replace("T", " ") : "no date",
+    autoIcon: eventIconFor(undefined, e.kind, Object.values(e.name ?? {}).filter((v): v is string => typeof v === "string")),
+    place: { name: e.venue, address: e.address, mapsUrl: e.mapsUrl },
+  }));
+  const photos = [
+    ...(data.heroImage ? [{ url: data.heroImage, label: "Main photo" }] : []),
+    ...data.families.flatMap((f, i) => (f.photo ? [{ url: f.photo, label: tr(f.title, "en") || `Family ${i + 1}` }] : [])),
+    ...data.gallery.map((g, i) => ({ url: g.url, label: g.alt || `Gallery ${i + 1}` })),
+  ].filter((p, i, all) => all.findIndex((q) => q.url === p.url) === i);
   const langName: Record<string, string> = { gu: "Gujarati", hi: "Hindi", en: "English" };
   const formatName: Record<string, string> = { single: "Single page", two: "Two page", booklet: "Booklet", full: "Full invitation" };
 
@@ -28,6 +78,9 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
     <AdminPage className="max-w-[1300px]">
       <PageTitle title="Kankotri PDF" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
       <KankotriStudio weddingId={id} defaultLocale={(project.primary_language as "gu" | "hi" | "en") ?? "gu"} />
+      <div className="mt-6">
+        <KankotriContentEditor weddingId={id} initial={data.kankotri ?? kankotriContentOf(null)} defaults={defaults} events={events} days={days} photos={photos} venue={mainVenue(data)} />
+      </div>
       <Card title="Generated PDFs" className="mt-6">
         {!pdfs?.length ? (
           <p className="px-5 py-8 text-center text-sm text-black/45">No PDFs generated yet.</p>

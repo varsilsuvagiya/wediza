@@ -6,12 +6,18 @@ import { Download, ExternalLink, FileText } from "lucide-react";
 import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
 import { Button, Card, inputClass, Notice } from "@/components/admin/ui";
 
-const formatLabels: Record<KankotriFormat, string> = { single: "Single page", two: "Two page", booklet: "Booklet (multi-page)", full: "Full invitation (same pages as the website)" };
+const formatLabels: Record<KankotriFormat, string> = {
+  traditional: "Traditional kankotri (cover, invitation, functions, family, extra pages)",
+  single: "Single page",
+  two: "Two page",
+  booklet: "Booklet (multi-page)",
+  full: "Full invitation (same pages as the website)",
+};
 
 export function KankotriStudio({ weddingId, defaultLocale }: { weddingId: string; defaultLocale: "gu" | "hi" | "en" }) {
   const router = useRouter();
-  const [format, setFormat] = useState<KankotriFormat>("two");
-  const [size, setSize] = useState<KankotriSize>("a5");
+  const [format, setFormat] = useState<KankotriFormat>("traditional");
+  const [size, setSize] = useState<KankotriSize>("a4");
   const [locale, setLocale] = useState(defaultLocale);
   const [result, setResult] = useState<{ tone: "success" | "error"; text: string; url?: string } | null>(null);
   const [pending, start] = useTransition();
