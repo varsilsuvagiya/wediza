@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging } from "@/lib/log";
 import { redirect } from "next/navigation";
 import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
@@ -10,7 +11,7 @@ import { loginSchema, type LoginState } from "./schema";
 
 const GENERIC = "Email or password is incorrect.";
 
-export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
+export const login = withLogging("action.auth.login", async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const parsed = loginSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
   const email = typeof formData.get("email") === "string" ? String(formData.get("email")).slice(0, 254) : "";
   if (!parsed.success) return { error: GENERIC, email };
@@ -41,11 +42,11 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   await createAdminSession(admin.user_id);
   await audit({ actorId: admin.user_id, actorType: "admin", action: "admin.login", entity: "auth" });
   redirect("/admin");
-}
+});
 
-export async function logout(): Promise<void> {
+export const logout = withLogging("action.auth.logout", async function logout(): Promise<void> {
   const s = await readAdminSession();
   await destroyAdminSession();
   if (s) await audit({ actorId: s.userId, actorType: "admin", action: "admin.logout", entity: "auth" });
   redirect("/admin/login");
-}
+});

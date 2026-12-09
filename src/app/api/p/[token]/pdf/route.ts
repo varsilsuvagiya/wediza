@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { log } from "@/lib/log";
 import { sql } from "@/lib/db/sql";
 import { signedUrl } from "@/lib/storage";
 import { hashToken, isWellFormedToken } from "@/lib/tokens";
@@ -19,8 +20,10 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/api/p/[token]/p
   let url: string;
   try {
     url = await signedUrl(upload.bucket, upload.path, 300, { download: "kankotri.pdf" });
-  } catch {
+  } catch (e) {
+    log.error("storage.sign_failed", { error: e, meta: { bucket: upload.bucket, purpose: "preview_pdf" } });
     return NextResponse.json({ error: "server" }, { status: 500 });
   }
+  log.info("preview.pdf_download");
   return NextResponse.redirect(url, { headers: { "Referrer-Policy": "no-referrer" } });
 }

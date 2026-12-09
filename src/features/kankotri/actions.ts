@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -10,7 +11,7 @@ import { kankotriContentSchema } from "@/templates/kankotri/traditional/content"
 type Result = { ok?: boolean; error?: string };
 
 /** Save the traditional kankotri texts into weddings.content.kankotri (the rest of content is kept). */
-export async function saveKankotriContent(weddingId: string, input: unknown): Promise<Result> {
+export const saveKankotriContent = withLogging("action.kankotri.saveKankotriContent", async function saveKankotriContent(weddingId: string, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(weddingId).success) return { error: "Invalid project." };
   const parsed = kankotriContentSchema.safeParse(input);
@@ -32,4 +33,4 @@ export async function saveKankotriContent(weddingId: string, input: unknown): Pr
   await audit({ actorId: admin.userId, actorType: "admin", action: "kankotri.content", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}/kankotri`);
   return { ok: true };
-}
+});

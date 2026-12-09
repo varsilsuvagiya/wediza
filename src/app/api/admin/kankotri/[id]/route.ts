@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { log } from "@/lib/log";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
@@ -29,10 +30,13 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/k
 
   let pdf: Buffer;
   let overflowingPages: number[] = [];
+  let renderMs = 0;
   try {
+    const t0 = performance.now();
     ({ pdf, overflowingPages } = await renderPdf(url, ".k-inner"));
+    renderMs = performance.now() - t0;
   } catch (e) {
-    console.error("[kankotri] render failed:", e instanceof Error ? e.message : e);
+    log.error("pdf.render_failed", { entity: { type: "weddings", id }, error: e, meta: { kind: "kankotri", ...opts } });
     return NextResponse.json({ error: "render_failed" }, { status: 500 });
   }
 
@@ -40,6 +44,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/k
   try {
     await uploadObject("deliverables", path, pdf, { contentType: "application/pdf" });
   } catch {
+    // logged by uploadObject()
     return NextResponse.json({ error: "storage_failed" }, { status: 500 });
   }
 
@@ -52,10 +57,10 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/k
       insert into deliverables (wedding_id, kind, status, upload_id, meta)
       values (${id}, 'pdf', 'ready', ${upload?.id ?? null}, ${sql.json({ ...opts, bytes: pdf.length, overflowingPages } as never)})`;
   } catch (e) {
-    console.error("[kankotri] record failed:", e instanceof Error ? e.message : e);
+    log.error("db.deliverable_insert_failed", { entity: { type: "weddings", id }, error: e });
   }
 
-  await audit({ actorId: admin.userId, actorType: "admin", action: "kankotri.generate", entity: "weddings", entityId: id, diff: opts });
+  await audit({ actorId: admin.userId, actorType: "admin", action: "kankotri.generate", entity: "weddings", entityId: id, diff: { ...opts, bytes: pdf.length, overflowingPages, renderMs: Math.round(renderMs) } });
   const signed = await signedUrl("deliverables", path, 600, { download: `${wedding.code}-kankotri-${opts.locale}.pdf` }).catch(() => null);
   return NextResponse.json({ ok: true, url: signed, bytes: pdf.length, overflowingPages });
 }

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { log } from "@/lib/log";
 import { connection } from "next/server";
 import { loadFormByToken } from "@/features/inquiries/public";
 import { formLocales, type FormLocale } from "@/features/inquiries/form-schema";
@@ -20,6 +21,7 @@ async function FormLoader({ params, searchParams }: PageProps<"/f/[token]">) {
   const { token } = await params;
   const sp = await searchParams;
   const form = await loadFormByToken(token, { markOpened: true });
+  log.info("inquiry_form.open", { entity: { type: "inquiry_forms", id: "id" in form ? String(form.id) : null }, meta: { state: form.state } });
   const requested = typeof sp.lang === "string" && (formLocales as readonly string[]).includes(sp.lang) ? (sp.lang as FormLocale) : null;
 
   if (form.state === "invalid" || form.state === "expired") {

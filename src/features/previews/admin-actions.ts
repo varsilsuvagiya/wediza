@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -21,7 +22,7 @@ const sendSchema = z.object({ message: z.string().trim().max(2000).optional(), a
  * Send the latest saved design as a new preview revision. Freezes the design revision and a copy
  * of the wedding data; the raw link is returned once (only its hash is stored).
  */
-export async function sendPreview(weddingId: string, input: unknown): Promise<Result> {
+export const sendPreview = withLogging("action.previews.sendPreview", async function sendPreview(weddingId: string, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   const parsed = sendSchema.safeParse(input);
@@ -66,9 +67,9 @@ export async function sendPreview(weddingId: string, input: unknown): Promise<Re
   revalidatePath(`/admin/projects/${weddingId}/previews`);
   revalidatePath(`/admin/projects/${weddingId}`);
   return { ok: true, link: `${site.url}/p/${token}`, revision: number };
-}
+});
 
-export async function revokePreview(weddingId: string, revisionId: string): Promise<Result> {
+export const revokePreview = withLogging("action.previews.revokePreview", async function revokePreview(weddingId: string, revisionId: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success || !uuid.safeParse(revisionId).success) return { error: "Invalid." };
   try {
@@ -79,9 +80,9 @@ export async function revokePreview(weddingId: string, revisionId: string): Prom
   await audit({ actorId: admin.userId, actorType: "admin", action: "preview.revoke", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}/previews`);
   return { ok: true };
-}
+});
 
-export async function setFeedbackResolved(weddingId: string, feedbackId: string, resolved: boolean): Promise<Result> {
+export const setFeedbackResolved = withLogging("action.previews.setFeedbackResolved", async function setFeedbackResolved(weddingId: string, feedbackId: string, resolved: boolean): Promise<Result> {
   await requireAdmin();
   if (!uuid.safeParse(weddingId).success || !uuid.safeParse(feedbackId).success) return { error: "Invalid." };
   try {
@@ -91,4 +92,4 @@ export async function setFeedbackResolved(weddingId: string, feedbackId: string,
   }
   revalidatePath(`/admin/projects/${weddingId}/previews`);
   return { ok: true };
-}
+});

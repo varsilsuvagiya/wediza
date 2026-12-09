@@ -1,5 +1,6 @@
 "use server";
 
+import { log, withLogging } from "@/lib/log";
 import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -15,7 +16,7 @@ import { siteTag } from "./published";
 type Result = { ok?: boolean; error?: string; fieldErrors?: Record<string, string>; url?: string };
 const uuid = z.string().uuid();
 
-export async function saveSiteContent(weddingId: string, input: unknown): Promise<Result> {
+export const saveSiteContent = withLogging("action.site.saveSiteContent", async function saveSiteContent(weddingId: string, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   const parsed = siteContentSchema.safeParse(input);
@@ -45,13 +46,13 @@ export async function saveSiteContent(weddingId: string, input: unknown): Promis
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.content", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}/site`);
   return { ok: true };
-}
+});
 
 /**
  * Publish (or republish) the site: freeze a snapshot, copy chosen photos to public storage,
  * set slug/visibility/password/expiry, and refresh the cached page immediately.
  */
-export async function publishSite(weddingId: string, input: unknown): Promise<Result> {
+export const publishSite = withLogging("action.site.publishSite", async function publishSite(weddingId: string, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   const parsed = publishSchema.safeParse(input);
@@ -110,7 +111,7 @@ export async function publishSite(weddingId: string, input: unknown): Promise<Re
         (${weddingId}, 'website', 'ready', ${url}, ${sql.json({ visibility } as never)}),
         (${weddingId}, 'qr', 'ready', ${`/api/admin/qr/${weddingId}`}, ${sql.json({ target: url } as never)})`;
   } catch (e) {
-    console.error("[publish] deliverables update failed:", dbError(e));
+    log.error("site.publish_deliverables_failed", { entity: { type: "weddings", id: weddingId }, error: e });
   }
 
   updateTag(siteTag(slug));
@@ -119,9 +120,9 @@ export async function publishSite(weddingId: string, input: unknown): Promise<Re
   revalidatePath(`/admin/projects/${weddingId}/site`);
   revalidatePath(`/admin/projects/${weddingId}`);
   return { ok: true, url };
-}
+});
 
-export async function unpublishSite(weddingId: string): Promise<Result> {
+export const unpublishSite = withLogging("action.site.unpublishSite", async function unpublishSite(weddingId: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   let data: { slug: string | null } | undefined;
@@ -135,9 +136,9 @@ export async function unpublishSite(weddingId: string): Promise<Result> {
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.unpublish", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}/site`);
   return { ok: true };
-}
+});
 
-export async function setExpiry(weddingId: string, date: string | null): Promise<Result> {
+export const setExpiry = withLogging("action.site.setExpiry", async function setExpiry(weddingId: string, date: string | null): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   if (date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: "Invalid date." };
@@ -152,4 +153,4 @@ export async function setExpiry(weddingId: string, date: string | null): Promise
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.expiry", entity: "weddings", entityId: weddingId, diff: { date } });
   revalidatePath(`/admin/projects/${weddingId}/site`);
   return { ok: true };
-}
+});

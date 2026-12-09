@@ -1,4 +1,6 @@
 import "server-only";
+import { log } from "@/lib/log";
+import { markLogged } from "@/lib/log/core";
 import { DeleteObjectsCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
@@ -31,6 +33,18 @@ function s3(): S3Client {
   return g.__wzS3;
 }
 
+/** Log a failed storage call (bucket, op, duration; never the signed URL) and rethrow it unchanged. */
+async function tracked<T>(op: string, bucket: string, fn: () => Promise<T>): Promise<T> {
+  const t0 = performance.now();
+  try {
+    return await fn();
+  } catch (e) {
+    log.error(`storage.${op}_failed`, { error: e, durationMs: performance.now() - t0, meta: { bucket } });
+    markLogged(e);
+    throw e;
+  }
+}
+
 type Body = Buffer | Uint8Array | Blob | ArrayBuffer;
 
 async function toBytes(body: Body): Promise<Uint8Array> {
@@ -41,27 +55,30 @@ async function toBytes(body: Body): Promise<Uint8Array> {
 
 /** Upload (overwrites an existing object). Throws on failure. */
 export async function uploadObject(bucket: string, path: string, body: Body, opts: { contentType?: string; cacheControl?: string } = {}): Promise<void> {
-  await s3().send(
-    new PutObjectCommand({ Bucket: bucket, Key: path, Body: await toBytes(body), ContentType: opts.contentType, CacheControl: opts.cacheControl }),
+  const bytes = await toBytes(body);
+  await tracked("upload", bucket, () =>
+    s3().send(new PutObjectCommand({ Bucket: bucket, Key: path, Body: bytes, ContentType: opts.contentType, CacheControl: opts.cacheControl })),
   );
 }
 
 /** Download an object's bytes. Throws when it doesn't exist. */
 export async function downloadObject(bucket: string, path: string): Promise<Buffer> {
-  const res = await s3().send(new GetObjectCommand({ Bucket: bucket, Key: path }));
-  if (!res.Body) throw new Error(`Empty object ${bucket}/${path}`);
-  return Buffer.from(await res.Body.transformToByteArray());
+  return tracked("download", bucket, async () => {
+    const res = await s3().send(new GetObjectCommand({ Bucket: bucket, Key: path }));
+    if (!res.Body) throw new Error(`Empty object ${bucket}/${path}`);
+    return Buffer.from(await res.Body.transformToByteArray());
+  });
 }
 
 /** Delete objects. Missing objects are ignored. */
 export async function removeObjects(bucket: string, paths: string[]): Promise<void> {
   if (paths.length === 0) return;
-  await s3().send(new DeleteObjectsCommand({ Bucket: bucket, Delete: { Objects: paths.map((Key) => ({ Key })), Quiet: true } }));
+  await tracked("remove", bucket, () => s3().send(new DeleteObjectsCommand({ Bucket: bucket, Delete: { Objects: paths.map((Key) => ({ Key })), Quiet: true } })));
 }
 
 /** Short-lived signed GET URL. `download` forces a file download with that name. Call only after authorising the viewer. */
 export async function signedUrl(bucket: string, path: string, expiresIn = 600, opts: { download?: string } = {}): Promise<string> {
-  return getSignedUrl(
+  return tracked("sign", bucket, () => getSignedUrl(
     s3(),
     new GetObjectCommand({
       Bucket: bucket,
@@ -69,7 +86,7 @@ export async function signedUrl(bucket: string, path: string, expiresIn = 600, o
       ResponseContentDisposition: opts.download ? `attachment; filename="${opts.download.replace(/["\\\r\n]/g, "")}"` : undefined,
     }),
     { expiresIn },
-  );
+  ));
 }
 
 /** Signed URLs for many objects, keyed by path. Failures are logged and skipped. */
@@ -80,7 +97,7 @@ export async function signedUrls(bucket: string, paths: string[], expiresIn = 60
       try {
         out.set(p, await signedUrl(bucket, p, expiresIn));
       } catch (e) {
-        console.error("[storage] sign failed:", p, e instanceof Error ? e.message : e);
+        void e; // already logged by signedUrl()
       }
     }),
   );

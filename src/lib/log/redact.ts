@@ -15,7 +15,7 @@ const SENSITIVE_KEY =
   /^(pass(word)?|pwd|newpassword|currentpassword|secret|clientsecret|token|accesstoken|refreshtoken|idtoken|apikey|key|privatekey|cookie|cookies|setcookie|authorization|auth|session|sessionid|sessiontoken|signature|sig|otp|pin|cvv|card|cardnumber|email|emails|emailaddress|phone|phones|mobile|whatsapp|contactnumber|tel|telephone|xamzsignature|xamzcredential|xamzsecuritytoken)$/i;
 
 /** Keys that merely end in these words are sensitive too (e.g. bride_phone, owner_email, upload_token). */
-const SENSITIVE_SUFFIX = /(password|secret|token|apikey|cookie|phone|mobile|email|whatsapp|signature)$/i;
+const SENSITIVE_SUFFIX = /(password|secret|token|apikey|cookie|phone|phonenumber|mobile|mobilenumber|email|whatsapp|whatsappnumber|signature)$/i;
 
 export function isSensitiveKey(key: string): boolean {
   const k = key.replace(/[_\-\s.]/g, "");

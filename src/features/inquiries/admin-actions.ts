@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -35,7 +36,7 @@ function togglesFrom(formData: FormData) {
  * Create a tokenised inquiry form for a customer. The raw token is returned exactly once
  * (only its SHA-256 hash is stored). If the link is lost, generate a new one.
  */
-export async function sendInquiryForm(_prev: SendFormState, formData: FormData): Promise<SendFormState> {
+export const sendInquiryForm = withLogging("action.inquiries.sendInquiryForm", async function sendInquiryForm(_prev: SendFormState, formData: FormData): Promise<SendFormState> {
   const admin = await requireAdmin();
   const parsed = sendSchema.safeParse({
     customerId: formData.get("customerId"),
@@ -67,10 +68,10 @@ export async function sendInquiryForm(_prev: SendFormState, formData: FormData):
   revalidatePath(`/admin/customers/${parsed.data.customerId}`);
   revalidatePath("/admin/inquiries");
   return { link: `${site.url}/f/${token}`, formId: data.id };
-}
+});
 
 /** Replace a form's token (old link stops working) and return the new link once. */
-export async function regenerateFormLink(formId: string): Promise<SendFormState> {
+export const regenerateFormLink = withLogging("action.inquiries.regenerateFormLink", async function regenerateFormLink(formId: string): Promise<SendFormState> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
   const { token, hash } = generateToken();
@@ -83,9 +84,9 @@ export async function regenerateFormLink(formId: string): Promise<SendFormState>
   revalidatePath(`/admin/customers/${data.customer_id}`);
   revalidatePath(`/admin/inquiries/${formId}`);
   return { link: `${site.url}/f/${token}`, formId };
-}
+});
 
-export async function revokeForm(formId: string): Promise<{ error?: string }> {
+export const revokeForm = withLogging("action.inquiries.revokeForm", async function revokeForm(formId: string): Promise<{ error?: string }> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
   const [data] = await sql<{ customer_id: string }[]>`
@@ -95,10 +96,10 @@ export async function revokeForm(formId: string): Promise<{ error?: string }> {
   revalidatePath(`/admin/customers/${data.customer_id}`);
   revalidatePath(`/admin/inquiries/${formId}`);
   return {};
-}
+});
 
 /** Reopen a submitted form so the customer can edit and resubmit. */
-export async function reopenForm(formId: string): Promise<{ error?: string }> {
+export const reopenForm = withLogging("action.inquiries.reopenForm", async function reopenForm(formId: string): Promise<{ error?: string }> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
   try {
@@ -110,10 +111,10 @@ export async function reopenForm(formId: string): Promise<{ error?: string }> {
   await audit({ actorId: admin.userId, actorType: "admin", action: "inquiry_form.reopen", entity: "inquiry_forms", entityId: formId });
   revalidatePath(`/admin/inquiries/${formId}`);
   return {};
-}
+});
 
 /** Turn a submitted form into a wedding project (atomic database function). */
-export async function convertToProject(formId: string): Promise<{ error?: string; weddingId?: string }> {
+export const convertToProject = withLogging("action.inquiries.convertToProject", async function convertToProject(formId: string): Promise<{ error?: string; weddingId?: string }> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(formId).success) return { error: "Invalid form." };
   const [form] = await sql<{ id: string; customer_id: string; status: string; schema_snapshot: unknown; sub_data: unknown }[]>`
@@ -144,4 +145,4 @@ export async function convertToProject(formId: string): Promise<{ error?: string
   revalidatePath(`/admin/customers/${form.customer_id}`);
   revalidatePath("/admin");
   return { weddingId };
-}
+});

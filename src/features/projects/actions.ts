@@ -1,5 +1,6 @@
 "use server";
 
+import { log, withLogging, diffRecords } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -18,7 +19,7 @@ function readProject(formData: FormData) {
   return { values, input: { ...values, languages } };
 }
 
-export async function createProject(_prev: ActionState, formData: FormData): Promise<ActionState> {
+export const createProject = withLogging("action.projects.createProject", async function createProject(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   const { values, input } = readProject(formData);
   const parsed = projectSchema.safeParse(input);
@@ -39,9 +40,9 @@ export async function createProject(_prev: ActionState, formData: FormData): Pro
   revalidatePath("/admin/projects");
   revalidatePath("/admin");
   redirect(`/admin/projects/${data.id}`);
-}
+});
 
-export async function updateProject(id: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
+export const updateProject = withLogging("action.projects.updateProject", async function updateProject(id: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(id).success) return { error: "Invalid project." };
   const { values, input } = readProject(formData);
@@ -49,7 +50,10 @@ export async function updateProject(id: string, _prev: ActionState, formData: Fo
   if (!parsed.success) return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error), values };
 
   const d = parsed.data;
+  const keys = [...projectKeys, "languages"] as string[];
+  let before: Record<string, unknown> | undefined;
   try {
+    [before] = await sql`select ${sql(keys)} from weddings where id = ${id}`;
     await sql`
       update weddings set customer_id = ${d.customer_id}, package_id = ${d.package_id}, bride_name = ${d.bride_name}, groom_name = ${d.groom_name},
         wedding_date = ${d.wedding_date}, city = ${d.city}, delivery_deadline = ${d.delivery_deadline}, primary_language = ${d.primary_language},
@@ -59,13 +63,13 @@ export async function updateProject(id: string, _prev: ActionState, formData: Fo
     return { error: `Could not save: ${dbError(e)}`, values };
   }
 
-  await audit({ actorId: admin.userId, actorType: "admin", action: "project.update", entity: "weddings", entityId: id });
+  await audit({ actorId: admin.userId, actorType: "admin", action: "project.update", entity: "weddings", entityId: id, diff: { changes: diffRecords(before, d as Record<string, unknown>, keys) } });
   revalidatePath(`/admin/projects/${id}`);
   revalidatePath("/admin/projects");
   return { ok: true, values };
-}
+});
 
-export async function changeStatus(id: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
+export const changeStatus = withLogging("action.projects.changeStatus", async function changeStatus(id: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(id).success) return { error: "Invalid project." };
   const parsed = statusChangeSchema.safeParse({ status: formData.get("status"), note: formData.get("note") || undefined });
@@ -82,9 +86,9 @@ export async function changeStatus(id: string, _prev: ActionState, formData: For
   revalidatePath("/admin/projects");
   revalidatePath("/admin");
   return { ok: true };
-}
+});
 
-export async function saveEvent(weddingId: string, eventId: string | null, _prev: ActionState, formData: FormData): Promise<ActionState> {
+export const saveEvent = withLogging("action.projects.saveEvent", async function saveEvent(weddingId: string, eventId: string | null, _prev: ActionState, formData: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success || (eventId && !uuid.safeParse(eventId).success)) return { error: "Invalid event." };
   const values = formToObject(formData, eventKeys);
@@ -118,9 +122,9 @@ export async function saveEvent(weddingId: string, eventId: string | null, _prev
   await audit({ actorId: admin.userId, actorType: "admin", action: eventId ? "event.update" : "event.create", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}`);
   return { ok: true, values: eventId ? values : undefined };
-}
+});
 
-export async function deleteEvent(weddingId: string, eventId: string): Promise<{ error?: string }> {
+export const deleteEvent = withLogging("action.projects.deleteEvent", async function deleteEvent(weddingId: string, eventId: string): Promise<{ error?: string }> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success || !uuid.safeParse(eventId).success) return { error: "Invalid event." };
   try {
@@ -131,15 +135,15 @@ export async function deleteEvent(weddingId: string, eventId: string): Promise<{
   await audit({ actorId: admin.userId, actorType: "admin", action: "event.delete", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}`);
   return {};
-}
+});
 
 /** Soft delete. */
-export async function archiveProject(id: string): Promise<void> {
+export const archiveProject = withLogging("action.projects.archiveProject", async function archiveProject(id: string): Promise<void> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(id).success) return;
-  await sql`update weddings set deleted_at = ${new Date().toISOString()} where id = ${id}`.catch((e) => console.error("[archive] failed:", dbError(e)));
+  await sql`update weddings set deleted_at = ${new Date().toISOString()} where id = ${id}`.catch((e) => log.error("project.archive_failed", { entity: { type: "weddings", id }, error: e }));
   await audit({ actorId: admin.userId, actorType: "admin", action: "project.archive", entity: "weddings", entityId: id });
   revalidatePath("/admin/projects");
   revalidatePath("/admin");
   redirect("/admin/projects");
-}
+});

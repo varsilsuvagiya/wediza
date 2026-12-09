@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { log } from "@/lib/log";
 import { z } from "zod";
 import { sql, dbError } from "@/lib/db/sql";
 import { removeObjects, signedUrl, uploadObject } from "@/lib/storage";
@@ -13,6 +14,7 @@ import { clientIp } from "@/lib/request";
 const BUCKET = "customer-private";
 
 function fail(status: number, error: string) {
+  if (status < 500) log.warn("upload.rejected", { meta: { status, reason: error } });
   return NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
@@ -61,9 +63,8 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/f/[toke
   const path = `forms/${form.id}/${crypto.randomUUID()}.jpg`;
   try {
     await uploadObject(BUCKET, path, image.data, { contentType: "image/jpeg" });
-  } catch (e) {
-    console.error("[upload] storage failed:", dbError(e));
-    return fail(500, "server");
+  } catch {
+    return fail(500, "server"); // logged by uploadObject()
   }
 
   let row: { id: string };
@@ -74,10 +75,11 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/f/[toke
       returning id`;
   } catch (e) {
     await removeObjects(BUCKET, [path]).catch(() => {});
-    console.error("[upload] row failed:", dbError(e));
+    log.error("db.upload_insert_failed", { entity: { type: "inquiry_forms", id: form.id }, error: e });
     return fail(500, "server");
   }
 
+  log.info("upload.create", { entity: { type: "inquiry_forms", id: form.id }, meta: { uploadId: row.id, field: field.key, bytes: image.data.length } });
   const url = await signedUrl(BUCKET, path, 3600).catch(() => null);
   return NextResponse.json({ id: row.id, url }, { headers: { "Cache-Control": "no-store" } });
 }
@@ -94,6 +96,7 @@ export async function DELETE(request: NextRequest, ctx: RouteContext<"/api/f/[to
   if (!upload) return fail(404, "not_found");
 
   await removeObjects(BUCKET, [upload.path]).catch(() => {});
-  await sql`delete from uploads where id = ${upload.id} and inquiry_form_id = ${form.id}`.catch(() => {});
+  await sql`delete from uploads where id = ${upload.id} and inquiry_form_id = ${form.id}`.catch((e) => log.error("db.upload_delete_failed", { entity: { type: "inquiry_forms", id: form.id }, error: e }));
+  log.info("upload.delete", { entity: { type: "inquiry_forms", id: form.id }, meta: { uploadId: upload.id } });
   return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
 }

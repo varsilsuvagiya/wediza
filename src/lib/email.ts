@@ -1,4 +1,5 @@
 import "server-only";
+import { log } from "@/lib/log";
 import { Resend } from "resend";
 import { sql } from "@/lib/db/sql";
 
@@ -31,8 +32,9 @@ export async function sendEmail(mail: Mail): Promise<{ ok: boolean; error?: stri
       values ('email', ${mail.to}, ${mail.template}, ${mail.subject}, ${sql.json((mail.payload ?? {}) as never)}, ${mail.weddingId ?? null},
               ${result.ok ? "sent" : "failed"}, ${result.error ?? null}, ${result.ok ? new Date().toISOString() : null})`;
   } catch (e) {
-    console.error("[email] could not record notification:", e instanceof Error ? e.message : e);
+    log.error("db.notification_insert_failed", { error: e, meta: { template: mail.template } });
   }
-  if (!result.ok) console.warn(`[email] ${mail.template} not sent: ${result.error}`);
+  if (!result.ok) log.error("email.send_failed", { message: result.error ?? "send failed", meta: { template: mail.template, configured: !!apiKey }, entity: mail.weddingId ? { type: "weddings", id: mail.weddingId } : null });
+  else log.info("email.sent", { meta: { template: mail.template }, entity: mail.weddingId ? { type: "weddings", id: mail.weddingId } : null });
   return result;
 }

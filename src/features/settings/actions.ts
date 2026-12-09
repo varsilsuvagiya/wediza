@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging, diffRecords } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -18,13 +19,15 @@ const settingsSchema = z.object({
   contact_email: z.string().trim().max(254).refine((v) => !v || z.string().email().safeParse(v).success, "Invalid email"),
 });
 
-export async function saveStudioSettings(input: unknown): Promise<Result> {
+export const saveStudioSettings = withLogging("action.settings.saveStudioSettings", async function saveStudioSettings(input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   const s = settingsSchema.safeParse(input);
   if (!s.success) return { error: s.error.issues[0]?.message ?? "Invalid settings." };
   const phone = s.data.whatsapp_number ? toE164(s.data.whatsapp_number) : null;
   if (s.data.whatsapp_number && !phone) return { error: "Enter a valid WhatsApp number." };
+  let before: Record<string, unknown> | undefined;
   try {
+    [before] = await sql`select monthly_slots, whatsapp_number, contact_email from studio_settings where id = true`;
     await sql`
       insert into studio_settings (id, monthly_slots, whatsapp_number, contact_email)
       values (true, ${s.data.monthly_slots}, ${phone}, ${s.data.contact_email || null})
@@ -32,10 +35,10 @@ export async function saveStudioSettings(input: unknown): Promise<Result> {
   } catch (e) {
     return { error: dbError(e) };
   }
-  await audit({ actorId: admin.userId, actorType: "admin", action: "settings.update", entity: "studio_settings" });
+  await audit({ actorId: admin.userId, actorType: "admin", action: "settings.update", entity: "studio_settings", diff: { changes: diffRecords(before, { monthly_slots: s.data.monthly_slots, whatsapp_number: phone, contact_email: s.data.contact_email || null }) } });
   revalidatePath("/admin/settings");
   return { ok: true };
-}
+});
 
 const passwordSchema = z.object({
   current: z.string().min(1).max(200),
@@ -44,7 +47,7 @@ const passwordSchema = z.object({
 }).refine((v) => v.next === v.confirm, { message: "Passwords don't match", path: ["confirm"] }).refine((v) => v.next !== v.current, { message: "Choose a different password", path: ["next"] });
 
 /** Change the admin password. Re-verifies the current password first. */
-export async function changePassword(input: unknown): Promise<Result> {
+export const changePassword = withLogging("action.settings.changePassword", async function changePassword(input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!(await rateLimit("password-change", admin.userId, 5, "15 m")).success) return { error: "Too many attempts. Try again later." };
   const p = passwordSchema.safeParse(input);
@@ -64,4 +67,4 @@ export async function changePassword(input: unknown): Promise<Result> {
   await revokeOtherSessions(admin.userId);
   await audit({ actorId: admin.userId, actorType: "admin", action: "admin.password_changed", entity: "auth" });
   return { ok: true };
-}
+});

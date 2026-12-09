@@ -1,5 +1,6 @@
 "use server";
 
+import { log, withLogging } from "@/lib/log";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { sql, dbError } from "@/lib/db/sql";
@@ -11,7 +12,7 @@ import { getPublishedSite, isExpired, isUnlocked, setUnlockCookie } from "./publ
 
 export type GuestResult = { ok: true } | { ok: false; error: "invalid" | "rate_limited" | "wrong_password" | "validation" | "closed" | "server" };
 
-export async function unlockSite(slug: string, password: string): Promise<GuestResult> {
+export const unlockSite = withLogging("action.site.unlockSite", async function unlockSite(slug: string, password: string): Promise<GuestResult> {
   const ip = (await clientIp()) ?? "unknown";
   const limit = await rateLimit("site-unlock", `${ip}:${slug}`, 8, "15 m");
   if (!limit.success) return { ok: false, error: "rate_limited" };
@@ -20,7 +21,7 @@ export async function unlockSite(slug: string, password: string): Promise<GuestR
   if (typeof password !== "string" || password.length > 100 || !(await verifyPassword(password, site.passwordHash))) return { ok: false, error: "wrong_password" };
   await setUnlockCookie(site);
   return { ok: true };
-}
+});
 
 const rsvpSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -32,7 +33,7 @@ const rsvpSchema = z.object({
   website: z.string().max(0).optional(), // honeypot: real people leave it empty
 });
 
-export async function submitRsvp(slug: string, input: unknown): Promise<GuestResult> {
+export const submitRsvp = withLogging("action.site.submitRsvp", async function submitRsvp(slug: string, input: unknown): Promise<GuestResult> {
   const ip = (await clientIp()) ?? "unknown";
   const limit = await rateLimit("rsvp", `${ip}:${slug}`, 10, "1 h");
   if (!limit.success) return { ok: false, error: "rate_limited" };
@@ -59,8 +60,8 @@ export async function submitRsvp(slug: string, input: unknown): Promise<GuestRes
       insert into rsvps (wedding_id, guest_name, phone, guests_count, status, event_ids, message, ip_hash)
       values (${site.id}, ${parsed.data.name}, ${phone}, ${parsed.data.guests}, ${parsed.data.status}, ${eventIds}, ${parsed.data.message || null}, ${ipHash})`;
   } catch (e) {
-    console.error("[rsvp] insert failed:", dbError(e));
+    log.error("rsvp.save_failed", { entity: { type: "weddings", id: site.id }, error: e });
     return { ok: false, error: "server" };
   }
   return { ok: true };
-}
+});

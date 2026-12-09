@@ -1,5 +1,6 @@
 "use server";
 
+import { log, withLogging } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { sql, dbError } from "@/lib/db/sql";
@@ -36,13 +37,20 @@ function filesBelongToForm(schema: FormSchema, data: Record<string, unknown>, up
 async function persist(token: string, raw: unknown, mode: "draft" | "submit"): Promise<PublicFormResult> {
   const ip = (await clientIp()) ?? "unknown";
   const limit = await rateLimit(`form-${mode}`, `${ip}:${token.slice(0, 12)}`, mode === "draft" ? 60 : 10, "10 m");
-  if (!limit.success) return { ok: false, error: "rate_limited" };
+  if (!limit.success) {
+    log.warn("inquiry_form.rate_limited", { meta: { mode } });
+    return { ok: false, error: "rate_limited" };
+  }
 
   const form = await loadFormByToken(token);
   if (form.state !== "open") return { ok: false, error: "invalid" };
 
   const parsed = buildSubmissionSchema(form.schema, mode).safeParse(raw);
-  if (!parsed.success) return { ok: false, error: "validation", fieldErrors: issuesToFieldErrors(parsed.error) };
+  if (!parsed.success) {
+    const fieldErrors = issuesToFieldErrors(parsed.error);
+    log.warn("inquiry_form.validation_failed", { entity: { type: "inquiry_forms", id: form.id }, meta: { mode, fields: Object.keys(fieldErrors) } });
+    return { ok: false, error: "validation", fieldErrors };
+  }
   if (!filesBelongToForm(form.schema, parsed.data, form.uploads)) return { ok: false, error: "validation", fieldErrors: { _form: "files" } };
 
   const now = new Date().toISOString();
@@ -61,7 +69,7 @@ async function persist(token: string, raw: unknown, mode: "draft" | "submit"): P
         on conflict (inquiry_form_id) do update set data = excluded.data, is_draft = excluded.is_draft`;
     }
   } catch (e) {
-    console.error("[inquiry] save failed:", dbError(e));
+    log.error("inquiry_form.save_failed", { entity: { type: "inquiry_forms", id: form.id }, error: e, message: `save failed: ${dbError(e)}`, meta: { mode } });
     return { ok: false, error: "server" };
   }
 
@@ -98,18 +106,20 @@ async function persist(token: string, raw: unknown, mode: "draft" | "submit"): P
         payload: { formId: form.id },
       });
     } else {
-      console.warn("[inquiry] ADMIN_NOTIFY_EMAIL not set; no submission email sent.");
+      log.warn("email.not_configured", { message: "ADMIN_NOTIFY_EMAIL not set; no submission email sent.", entity: { type: "inquiry_forms", id: form.id } });
     }
     revalidatePath("/admin");
     revalidatePath("/admin/inquiries");
+  } else {
+    log.info("inquiry_form.save", { entity: { type: "inquiry_forms", id: form.id } });
   }
   return { ok: true, savedAt: now };
 }
 
-export async function saveDraft(token: string, data: unknown): Promise<PublicFormResult> {
+export const saveDraft = withLogging("action.inquiries.saveDraft", async function saveDraft(token: string, data: unknown): Promise<PublicFormResult> {
   return persist(token, data, "draft");
-}
+});
 
-export async function submitForm(token: string, data: unknown): Promise<PublicFormResult> {
+export const submitForm = withLogging("action.inquiries.submitForm", async function submitForm(token: string, data: unknown): Promise<PublicFormResult> {
   return persist(token, data, "submit");
-}
+});

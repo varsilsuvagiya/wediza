@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { log } from "@/lib/log";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
@@ -20,12 +21,14 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/admin/pa
 
   const origin = process.env.PDF_RENDER_ORIGIN || request.nextUrl.origin;
   try {
+    const t0 = performance.now();
     const { pdf } = await renderPdf(`${origin}/print/receipt/${id}?t=${encodeURIComponent(sign(`receipt:${id}`, process.env.TOKEN_SECRET, 300))}`);
+    log.info("receipt.generate", { entity: { type: "payments", id }, durationMs: performance.now() - t0, meta: { bytes: pdf.length } });
     return new NextResponse(new Uint8Array(pdf), {
       headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${p.receipt_no ?? "receipt"}.pdf"`, "Cache-Control": "private, no-store" },
     });
   } catch (e) {
-    console.error("[receipt] render failed:", e instanceof Error ? e.message : e);
+    log.error("pdf.render_failed", { entity: { type: "payments", id }, error: e, meta: { kind: "receipt" } });
     return NextResponse.json({ error: "render_failed" }, { status: 500 });
   }
 }

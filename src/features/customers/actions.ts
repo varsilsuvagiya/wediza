@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging, diffRecords } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -10,7 +11,7 @@ import { customerSchema, fieldErrors, formToObject, type ActionState } from "./s
 
 const KEYS = ["full_name", "phone", "whatsapp", "email", "city", "source", "notes"] as const;
 
-export async function createCustomer(_prev: ActionState, formData: FormData): Promise<ActionState> {
+export const createCustomer = withLogging("action.customers.createCustomer", async function createCustomer(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   const values = formToObject(formData, KEYS);
   const parsed = customerSchema.safeParse(values);
@@ -26,29 +27,31 @@ export async function createCustomer(_prev: ActionState, formData: FormData): Pr
   await audit({ actorId: admin.userId, actorType: "admin", action: "customer.create", entity: "customers", entityId: data.id });
   revalidatePath("/admin/customers");
   redirect(`/admin/customers/${data.id}`);
-}
+});
 
-export async function updateCustomer(id: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
+export const updateCustomer = withLogging("action.customers.updateCustomer", async function updateCustomer(id: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(id).success) return { error: "Invalid customer." };
   const values = formToObject(formData, KEYS);
   const parsed = customerSchema.safeParse(values);
   if (!parsed.success) return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error), values };
 
+  let before: Record<string, unknown> | undefined;
   try {
+    [before] = await sql`select ${sql(Object.keys(parsed.data))} from customers where id = ${id}`;
     await sql`update customers set ${sql(parsed.data)} where id = ${id} and deleted_at is null`;
   } catch (e) {
     return { error: `Could not save: ${dbError(e)}`, values };
   }
 
-  await audit({ actorId: admin.userId, actorType: "admin", action: "customer.update", entity: "customers", entityId: id, diff: parsed.data });
+  await audit({ actorId: admin.userId, actorType: "admin", action: "customer.update", entity: "customers", entityId: id, diff: { changes: diffRecords(before, parsed.data, Object.keys(parsed.data)) } });
   revalidatePath(`/admin/customers/${id}`);
   revalidatePath("/admin/customers");
   return { ok: true, values };
-}
+});
 
 /** Soft delete. Blocked when the customer has active projects. */
-export async function archiveCustomer(id: string): Promise<ActionState> {
+export const archiveCustomer = withLogging("action.customers.archiveCustomer", async function archiveCustomer(id: string): Promise<ActionState> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(id).success) return { error: "Invalid customer." };
   const [{ count }] = await sql<{ count: number }[]>`
@@ -64,4 +67,4 @@ export async function archiveCustomer(id: string): Promise<ActionState> {
   await audit({ actorId: admin.userId, actorType: "admin", action: "customer.archive", entity: "customers", entityId: id });
   revalidatePath("/admin/customers");
   redirect("/admin/customers");
-}
+});

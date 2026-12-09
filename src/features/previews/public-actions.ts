@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging } from "@/lib/log";
 import { z } from "zod";
 import { sql } from "@/lib/db/sql";
 import { setWeddingStatus } from "@/features/payments/server";
@@ -26,7 +27,7 @@ async function notifyAdmin(subject: string, lines: string[], weddingId: string) 
   await sendEmail({ to, subject, template: "preview_response", weddingId, text: [...lines, "", `Open: ${site.url}/admin/projects/${weddingId}/previews`].join("\n") });
 }
 
-export async function submitPreviewFeedback(token: string, input: unknown): Promise<PreviewResult> {
+export const submitPreviewFeedback = withLogging("action.previews.submitPreviewFeedback", async function submitPreviewFeedback(token: string, input: unknown): Promise<PreviewResult> {
   const ip = (await clientIp()) ?? "unknown";
   if (!(await rateLimit("preview-feedback", `${ip}:${String(token).slice(0, 12)}`, 20, "1 h")).success) return { ok: false, error: "rate_limited" };
   const p = await loadPreview(String(token));
@@ -48,9 +49,9 @@ export async function submitPreviewFeedback(token: string, input: unknown): Prom
   await audit({ actorType: "customer_token", action: "preview.feedback", entity: "weddings", entityId: p.weddingId, diff: { revision: p.number } });
   await notifyAdmin(`Changes requested (preview ${p.number})`, [parsed.data.name ? `From: ${parsed.data.name}` : "", parsed.data.section ? `Section: ${parsed.data.section}` : "", "", parsed.data.message].filter(Boolean), p.weddingId);
   return { ok: true };
-}
+});
 
-export async function approvePreview(token: string, input: unknown): Promise<PreviewResult> {
+export const approvePreview = withLogging("action.previews.approvePreview", async function approvePreview(token: string, input: unknown): Promise<PreviewResult> {
   const ip = (await clientIp()) ?? "unknown";
   if (!(await rateLimit("preview-approve", `${ip}:${String(token).slice(0, 12)}`, 10, "1 h")).success) return { ok: false, error: "rate_limited" };
   const p = await loadPreview(String(token));
@@ -77,4 +78,4 @@ export async function approvePreview(token: string, input: unknown): Promise<Pre
   await audit({ actorType: "customer_token", action: "preview.approve", entity: "weddings", entityId: p.weddingId, diff: { revision: p.number, name: parsed.data.name } });
   await notifyAdmin(`Design approved (preview ${p.number})`, [`Approved by ${parsed.data.name} on ${new Date(now).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}.`], p.weddingId);
   return { ok: true };
-}
+});

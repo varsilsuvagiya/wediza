@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging } from "@/lib/log";
 import { revalidatePath, updateTag } from "next/cache";
 import { templatesTag } from "@/templates/registry.server";
 import { z } from "zod";
@@ -12,7 +13,7 @@ import { ensureTemplateVersion } from "./server";
 type Result = { ok?: boolean; error?: string; revision?: number; version?: number };
 
 /** Save an edited template config as a new published version. Old versions stay for pinned projects. */
-export async function saveTemplateVersion(key: string, config: unknown, changelog: string): Promise<Result> {
+export const saveTemplateVersion = withLogging("action.templates.saveTemplateVersion", async function saveTemplateVersion(key: string, config: unknown, changelog: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!(themeKeys as readonly string[]).includes(key)) return { error: "Unknown template." };
   const parsed = templateConfigSchema.safeParse(config);
@@ -35,9 +36,9 @@ export async function saveTemplateVersion(key: string, config: unknown, changelo
   revalidatePath("/admin/templates");
   revalidatePath(`/admin/templates/${key}`);
   return { ok: true, version };
-}
+});
 
-export async function setTemplateStatus(key: string, status: string): Promise<Result> {
+export const setTemplateStatus = withLogging("action.templates.setTemplateStatus", async function setTemplateStatus(key: string, status: string): Promise<Result> {
   const admin = await requireAdmin();
   const s = z.enum(["draft", "active", "archived"]).safeParse(status);
   if (!s.success || !(themeKeys as readonly string[]).includes(key)) return { error: "Invalid." };
@@ -53,10 +54,10 @@ export async function setTemplateStatus(key: string, status: string): Promise<Re
   revalidatePath("/admin/templates");
   revalidatePath(`/admin/templates/${key}`);
   return { ok: true };
-}
+});
 
 /** Save a project's design as a new customisation revision (pinned to the base template's current version). */
-export async function saveCustomization(weddingId: string, base: string, overrides: unknown, note: string): Promise<Result> {
+export const saveCustomization = withLogging("action.templates.saveCustomization", async function saveCustomization(weddingId: string, base: string, overrides: unknown, note: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!z.string().uuid().safeParse(weddingId).success) return { error: "Invalid project." };
   if (!(themeKeys as readonly string[]).includes(base)) return { error: "Choose a base design." };
@@ -82,4 +83,4 @@ export async function saveCustomization(weddingId: string, base: string, overrid
   await audit({ actorId: admin.userId, actorType: "admin", action: "design.save", entity: "weddings", entityId: weddingId, diff: { revision, base } });
   revalidatePath(`/admin/projects/${weddingId}/design`);
   return { ok: true, revision };
-}
+});

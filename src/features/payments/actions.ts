@@ -1,5 +1,6 @@
 "use server";
 
+import { withLogging, diffRecords } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -32,14 +33,16 @@ const packageSchema = z.object({
   sort_order: z.number().int().min(0).max(1000),
 });
 
-export async function savePackage(id: string | null, input: unknown): Promise<Result> {
+export const savePackage = withLogging("action.payments.savePackage", async function savePackage(id: string | null, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (id && !uuid.safeParse(id).success) return { error: "Invalid package." };
   const p = packageSchema.safeParse(input);
   if (!p.success) return { error: `${p.error.issues[0]?.path.join(".")}: ${p.error.issues[0]?.message}` };
   const d = p.data;
   let rowId: string;
+  let before: Record<string, unknown> | undefined;
   try {
+    if (id) [before] = await sql`select ${sql(Object.keys(d))} from packages where id = ${id}`;
     const [row] = id
       ? await sql<{ id: string }[]>`
           update packages set name = ${d.name}, slug = ${d.slug}, description = ${d.description}, price_paise = ${d.price_paise},
@@ -57,10 +60,10 @@ export async function savePackage(id: string | null, input: unknown): Promise<Re
   } catch (e) {
     return { error: isUniqueViolation(e) ? "That slug is already used." : dbError(e) };
   }
-  await audit({ actorId: admin.userId, actorType: "admin", action: id ? "package.update" : "package.create", entity: "packages", entityId: rowId });
+  await audit({ actorId: admin.userId, actorType: "admin", action: id ? "package.update" : "package.create", entity: "packages", entityId: rowId, diff: { changes: diffRecords(before, d as Record<string, unknown>, Object.keys(d)) } });
   revalidatePath("/admin/packages");
   return { ok: true };
-}
+});
 
 const addonSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -71,7 +74,7 @@ const addonSchema = z.object({
   sort_order: z.number().int().min(0).max(1000),
 });
 
-export async function saveAddon(id: string | null, input: unknown): Promise<Result> {
+export const saveAddon = withLogging("action.payments.saveAddon", async function saveAddon(id: string | null, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (id && !uuid.safeParse(id).success) return { error: "Invalid add-on." };
   const a = addonSchema.safeParse(input);
@@ -93,7 +96,7 @@ export async function saveAddon(id: string | null, input: unknown): Promise<Resu
   await audit({ actorId: admin.userId, actorType: "admin", action: id ? "addon.update" : "addon.create", entity: "addons" });
   revalidatePath("/admin/packages");
   return { ok: true };
-}
+});
 
 // ───────────── quotes ─────────────
 
@@ -105,7 +108,7 @@ const quoteSchema = z.object({
   quote_note: z.string().trim().max(2000).optional(),
 });
 
-export async function saveQuote(weddingId: string, input: unknown): Promise<Result> {
+export const saveQuote = withLogging("action.payments.saveQuote", async function saveQuote(weddingId: string, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   const q = quoteSchema.safeParse(input);
@@ -145,9 +148,9 @@ export async function saveQuote(weddingId: string, input: unknown): Promise<Resu
   await audit({ actorId: admin.userId, actorType: "admin", action: "quote.save", entity: "weddings", entityId: weddingId, diff: { total } });
   revalidatePath(`/admin/projects/${weddingId}/billing`);
   return { ok: true };
-}
+});
 
-export async function markQuoteSent(weddingId: string): Promise<Result> {
+export const markQuoteSent = withLogging("action.payments.markQuoteSent", async function markQuoteSent(weddingId: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   const [order] = await sql<{ id: string; status: string }[]>`
@@ -161,7 +164,7 @@ export async function markQuoteSent(weddingId: string): Promise<Result> {
   await audit({ actorId: admin.userId, actorType: "admin", action: "quote.sent", entity: "weddings", entityId: weddingId });
   revalidatePath(`/admin/projects/${weddingId}/billing`);
   return { ok: true };
-}
+});
 
 // ───────────── payments ─────────────
 
@@ -170,7 +173,7 @@ const linkSchema = z.object({ purpose: z.enum(["advance", "balance", "custom"]),
 type LinkWedding = { code: string; groom_name: string | null; bride_name: string | null; customer: { full_name: string; phone: string | null; whatsapp: string | null; email: string | null } };
 
 /** Create a Razorpay Payment Link. The payment row stays "created" until the webhook confirms it. */
-export async function createPaymentLinkAction(weddingId: string, input: unknown): Promise<Result> {
+export const createPaymentLinkAction = withLogging("action.payments.createPaymentLinkAction", async function createPaymentLinkAction(weddingId: string, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   if (!razorpayConfigured()) return { error: "Razorpay keys are not set (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET)." };
@@ -219,9 +222,9 @@ export async function createPaymentLinkAction(weddingId: string, input: unknown)
     await sql`update payments set status = 'failed', note = ${e instanceof Error ? e.message.slice(0, 500) : "link failed"} where id = ${pay.id}`;
     return { error: e instanceof Error ? e.message : "Could not create payment link." };
   }
-}
+});
 
-export async function cancelPaymentLinkAction(weddingId: string, paymentId: string): Promise<Result> {
+export const cancelPaymentLinkAction = withLogging("action.payments.cancelPaymentLinkAction", async function cancelPaymentLinkAction(weddingId: string, paymentId: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success || !uuid.safeParse(paymentId).success) return { error: "Invalid." };
   const [p] = await sql<{ razorpay_link_id: string | null; status: string }[]>`
@@ -236,7 +239,7 @@ export async function cancelPaymentLinkAction(weddingId: string, paymentId: stri
   await audit({ actorId: admin.userId, actorType: "admin", action: "payment.cancel", entity: "payments", entityId: paymentId });
   revalidatePath(`/admin/projects/${weddingId}/billing`);
   return { ok: true };
-}
+});
 
 const manualSchema = z.object({
   purpose: z.enum(["advance", "balance", "custom"]),
@@ -247,7 +250,7 @@ const manualSchema = z.object({
 });
 
 /** Record money received outside Razorpay (cash, direct UPI, bank transfer). Entered by the admin only. */
-export async function recordManualPayment(weddingId: string, input: unknown): Promise<Result> {
+export const recordManualPayment = withLogging("action.payments.recordManualPayment", async function recordManualPayment(weddingId: string, input: unknown): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
   const m = manualSchema.safeParse(input);
@@ -268,10 +271,10 @@ export async function recordManualPayment(weddingId: string, input: unknown): Pr
   await audit({ actorId: admin.userId, actorType: "admin", action: "payment.manual", entity: "payments", entityId: data.id, diff: { amount: m.data.amount_paise, method: m.data.method } });
   revalidatePath(`/admin/projects/${weddingId}/billing`);
   return { ok: true };
-}
+});
 
 /** Track a refund (issued in the Razorpay dashboard or by bank). Razorpay refunds also arrive via webhook. */
-export async function recordRefund(weddingId: string, paymentId: string, amountPaise: number): Promise<Result> {
+export const recordRefund = withLogging("action.payments.recordRefund", async function recordRefund(weddingId: string, paymentId: string, amountPaise: number): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success || !uuid.safeParse(paymentId).success || !paise.safeParse(amountPaise).success || amountPaise < 100) return { error: "Invalid refund." };
   const [p] = await sql<{ order_id: string; amount_paise: number; refunded_paise: number; status: string }[]>`
@@ -284,11 +287,11 @@ export async function recordRefund(weddingId: string, paymentId: string, amountP
   await audit({ actorId: admin.userId, actorType: "admin", action: "payment.refund", entity: "payments", entityId: paymentId, diff: { amount: amountPaise } });
   revalidatePath(`/admin/projects/${weddingId}/billing`);
   return { ok: true };
-}
+});
 
 // ───────────── deliveries ─────────────
 
-export async function addDeliverable(weddingId: string, kind: string, url: string): Promise<Result> {
+export const addDeliverable = withLogging("action.payments.addDeliverable", async function addDeliverable(weddingId: string, kind: string, url: string): Promise<Result> {
   const admin = await requireAdmin();
   const k = z.enum(deliverableKinds).safeParse(kind);
   const u = z.string().trim().url().startsWith("https://").max(1000).safeParse(url);
@@ -303,9 +306,9 @@ export async function addDeliverable(weddingId: string, kind: string, url: strin
   await audit({ actorId: admin.userId, actorType: "admin", action: "deliverable.add", entity: "weddings", entityId: weddingId, diff: { kind } });
   revalidatePath("/admin/deliveries");
   return { ok: true };
-}
+});
 
-export async function setDelivered(deliverableId: string, delivered: boolean): Promise<Result> {
+export const setDelivered = withLogging("action.payments.setDelivered", async function setDelivered(deliverableId: string, delivered: boolean): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(deliverableId).success) return { error: "Invalid." };
   let data: { wedding_id: string } | undefined;
@@ -322,4 +325,4 @@ export async function setDelivered(deliverableId: string, delivered: boolean): P
   await audit({ actorId: admin.userId, actorType: "admin", action: delivered ? "deliverable.delivered" : "deliverable.undelivered", entity: "weddings", entityId: data.wedding_id });
   revalidatePath("/admin/deliveries");
   return { ok: true };
-}
+});

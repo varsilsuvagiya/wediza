@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { log } from "@/lib/log";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { loadPreview } from "@/features/previews/public";
@@ -21,6 +22,7 @@ async function Preview({ params, searchParams }: PageProps<"/p/[token]">) {
   const { token } = await params;
   const sp = await searchParams;
   const p = await loadPreview(token, { markViewed: true });
+  log.info("preview.view", { entity: { type: "weddings", id: p.state === "ok" ? p.weddingId : null }, meta: p.state === "ok" ? { revision: p.number, status: p.status } : { state: p.state } });
 
   if (p.state !== "ok") {
     return (
