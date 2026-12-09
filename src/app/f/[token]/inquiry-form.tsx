@@ -7,6 +7,7 @@ import { saveDraft, submitForm, type PublicFormResult } from "@/features/inquiri
 import { eventKindLabels, eventKinds, formLocales, type EventInput, type FieldDef, type FormLocale, type FormSchema } from "@/features/inquiries/form-schema";
 import { uiStrings, type UiStrings } from "@/features/inquiries/ui-strings";
 import { cn } from "@/lib/utils";
+import { mapsSearchUrl, safeHttpsUrl } from "@/templates/kankotri/traditional/maps";
 
 type Upload = { id: string; field: string; url: string | null };
 type Data = Record<string, unknown>;
@@ -134,6 +135,7 @@ export function InquiryForm({
                     value={data[field.key]}
                     errors={errors}
                     onChange={(v) => set(field.key, v)}
+                    place={field.key === "maps_url" ? { name: typeof data.venue_name === "string" ? data.venue_name : "", address: typeof data.venue_address === "string" ? data.venue_address : "" } : undefined}
                     uploads={uploads.filter((u) => u.field === field.key)}
                     token={token}
                     onUploadsChange={(next) => {
@@ -173,10 +175,12 @@ export function InquiryForm({
 }
 
 function FieldInput({
-  field, locale, t, value, errors, onChange, uploads, token, onUploadsChange,
+  field, locale, t, value, errors, onChange, uploads, token, onUploadsChange, place,
 }: {
   field: FieldDef; locale: FormLocale; t: UiStrings; value: unknown; errors: Record<string, string>;
   onChange: (v: unknown) => void; uploads: Upload[]; token: string; onUploadsChange: (u: Upload[]) => void;
+  /** The venue typed so far, for the map field's "find it" link. */
+  place?: { name: string; address: string };
 }) {
   const id = `field-${field.key}`;
   const error = errors[field.key];
@@ -253,6 +257,7 @@ function FieldInput({
       </label>
       {field.help && <p className="mt-0.5 text-sm text-muted-foreground">{field.help[locale]}</p>}
       <div className="mt-2">{control}</div>
+      {field.type === "url" && field.key === "maps_url" && <MapLinkHelp t={t} value={str} name={place?.name} address={place?.address} />}
       {errText && (
         <p id={`${id}-error`} className="mt-1.5 text-sm text-red-600">
           {errText}
@@ -298,7 +303,10 @@ function EventsEditor({
             <Mini label={t.end} type="time" value={ev.end_time} onChange={(v) => update(i, { end_time: v })} invalid={err(i, "end_time")} />
             <Mini label={t.venue} className="sm:col-span-3" value={ev.venue} onChange={(v) => update(i, { venue: v })} />
             <Mini label={t.address} className="sm:col-span-3" value={ev.address} onChange={(v) => update(i, { address: v })} />
-            <Mini label={t.mapsLink} type="url" className="sm:col-span-3" value={ev.maps_url} onChange={(v) => update(i, { maps_url: v })} invalid={err(i, "maps_url")} />
+            <div className="sm:col-span-3">
+              <Mini label={t.mapsLink} type="url" value={ev.maps_url} onChange={(v) => update(i, { maps_url: v })} invalid={err(i, "maps_url")} />
+              <MapLinkHelp t={t} value={ev.maps_url ?? ""} name={ev.venue} address={ev.address} compact />
+            </div>
             <Mini label={t.dressCode} className="sm:col-span-3" value={ev.dress_code} onChange={(v) => update(i, { dress_code: v })} />
             <Mini label={t.description} className="sm:col-span-3" value={ev.description} onChange={(v) => update(i, { description: v })} />
           </div>
@@ -313,6 +321,29 @@ function EventsEditor({
           <Plus className="size-4" aria-hidden /> {t.addEvent}
         </button>
       )}
+    </div>
+  );
+}
+
+/** How to get the Google Maps link, a search for the typed venue, and a check of the pasted link. */
+function MapLinkHelp({ t, value, name, address, compact }: { t: UiStrings; value: string; name?: string; address?: string; compact?: boolean }) {
+  const v = value.trim();
+  const ok = safeHttpsUrl(v);
+  const find = mapsSearchUrl(name, address) ?? "https://www.google.com/maps";
+  return (
+    <div className="mt-1.5 space-y-1 text-xs text-muted-foreground">
+      {!compact && <p>{t.mapsHelp}</p>}
+      {v && !ok && <p className="text-red-600">{t.mapsBad}</p>}
+      <p className="flex flex-wrap gap-x-4 gap-y-1">
+        <a href={find} target="_blank" rel="noopener noreferrer" className="font-medium text-kumkum hover:underline">
+          {t.mapsFind} ↗
+        </a>
+        {ok && (
+          <a href={ok} target="_blank" rel="noopener noreferrer" className="font-medium text-kumkum hover:underline">
+            {t.mapsCheck} ↗
+          </a>
+        )}
+      </p>
     </div>
   );
 }
