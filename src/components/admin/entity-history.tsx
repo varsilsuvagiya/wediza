@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { entityHistory } from "@/features/logs/queries";
-import { logsHref } from "@/features/logs/filters";
+import { changePair, logsHref } from "@/features/logs/filters";
 import { Card } from "@/components/admin/ui";
 
 const fmt = (v: unknown) => (v == null || v === "" ? "—" : typeof v === "string" ? v : JSON.stringify(v));
@@ -30,9 +30,9 @@ export async function EntityHistory({ title = "Change history", targets }: { tit
                 <p className="text-xs text-black/55">by {r.actor_name ?? r.actor_type}</p>
                 {changes && Object.keys(changes).length > 0 && (
                   <ul className="mt-1 space-y-0.5 text-xs">
-                    {Object.entries(changes).map(([k, [b, a]]) => (
+                    {Object.entries(changes).map(([k, v]) => { const [b, a] = changePair(v); return (
                       <li key={k} className="break-all"><span className="font-mono text-black/60">{k}</span>: <span className="text-red-700/80 line-through decoration-red-300">{fmt(b)}</span> → <span className="text-emerald-800">{fmt(a)}</span></li>
-                    ))}
+                    ); })}
                   </ul>
                 )}
               </li>

@@ -68,3 +68,8 @@ export function logsHref(params: Record<string, string | null | undefined>): str
   const s = q.toString();
   return `/admin/logs${s ? `?${s}` : ""}`;
 }
+
+/** One meta.changes entry as [before, after]. Redacted fields are stored as a single "[REDACTED]" string. */
+export function changePair(v: unknown): [unknown, unknown] {
+  return Array.isArray(v) && v.length === 2 ? [v[0], v[1]] : [v, v];
+}

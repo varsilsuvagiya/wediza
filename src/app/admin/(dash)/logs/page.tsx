@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { getLog, listLogs, logStats, knownEvents, parseLogFilters, type LogDetail, type LogListRow } from "@/features/logs/queries";
-import { logsHref, LEVEL_NAMES, ACTOR_TYPES } from "@/features/logs/filters";
+import { changePair, logsHref, LEVEL_NAMES, ACTOR_TYPES } from "@/features/logs/filters";
 import { AdminPage, Card, EmptyState, PageTitle, inputClass } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 
@@ -212,9 +212,9 @@ function Drawer({ row, closeHref }: { row: LogDetail; closeHref: string }) {
               <table className="w-full text-[0.8rem]">
                 <thead className="text-left text-black/50"><tr><th className="py-1 pr-2 font-medium">Field</th><th className="py-1 pr-2 font-medium">Before</th><th className="py-1 font-medium">After</th></tr></thead>
                 <tbody className="divide-y divide-black/[0.05]">
-                  {Object.entries(changes).map(([k, [b, a]]) => (
+                  {Object.entries(changes).map(([k, v]) => { const [b, a] = changePair(v); return (
                     <tr key={k}><td className="py-1 pr-2 font-mono">{k}</td><td className="py-1 pr-2 break-all text-red-700/80 line-through decoration-red-300">{fmt(b)}</td><td className="py-1 break-all text-emerald-800">{fmt(a)}</td></tr>
-                  ))}
+                  ); })}
                 </tbody>
               </table>
             </section>

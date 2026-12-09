@@ -68,3 +68,11 @@ describe("log filters", () => {
     expect(decodeCursor("1;drop table")).toBeNull();
   });
 });
+
+describe("changePair", async () => {
+  const { changePair } = await import("@/features/logs/filters");
+  it("handles redacted fields stored as one string", () => {
+    expect(changePair(["Surat", "Rajkot"])).toEqual(["Surat", "Rajkot"]);
+    expect(changePair("[REDACTED]")).toEqual(["[REDACTED]", "[REDACTED]"]);
+  });
+});
