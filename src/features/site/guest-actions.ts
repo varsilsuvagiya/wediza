@@ -3,7 +3,7 @@
 import { log, withLogging } from "@/lib/log";
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { sql, dbError } from "@/lib/db/sql";
+import { sql } from "@/lib/db/sql";
 import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { verifyPassword } from "@/lib/password";

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { log } from "@/lib/log";
 import { z } from "zod";
-import { sql, dbError } from "@/lib/db/sql";
+import { sql } from "@/lib/db/sql";
 import { removeObjects, signedUrl, uploadObject } from "@/lib/storage";
 import { loadFormByToken } from "@/features/inquiries/public";
 import { enabledFields } from "@/features/inquiries/form-schema";
