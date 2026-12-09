@@ -1,33 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { KeyRound, Mouse } from "lucide-react";
 import { tr } from "../../engine/style";
 import { OPEN_EVENT } from "../intro";
 import type { SectionProps } from "../shared";
 
+const noopSubscribe = () => () => {};
+
 export function AndaazHero(p: SectionProps) {
   const video = useRef<HTMLVideoElement>(null);
-  const [entered, setEntered] = useState(false);
+  const introKey = `wz-intro-${p.live?.slug ?? "preview"}`;
+  // Returning guest in this tab: skip the intro. Read from sessionStorage after hydration (server snapshot: false).
+  const seen = useSyncExternalStore(
+    noopSubscribe,
+    () => p.mode === "live" && sessionStorage.getItem(introKey) !== null,
+    () => false,
+  );
+  const [enteredState, setEntered] = useState(false);
   const [opening, setOpening] = useState(false);
-  const [videoDone, setVideoDone] = useState(false);
+  const [videoDoneState, setVideoDone] = useState(false);
+  const entered = enteredState || seen;
+  const videoDone = videoDoneState || seen;
   const eventName = tr(p.data.events[0]?.name, p.locale) || "Celebration";
   const family =
     (p.data.families[0]?.title && tr(p.data.families[0].title, p.locale)) ||
     `${tr(p.data.groom.name, p.locale)} & ${p.t.family.toLowerCase()}`;
 
   useEffect(() => {
-    const key = `wz-intro-${p.live?.slug ?? "preview"}`;
-    if (p.mode === "live" && sessionStorage.getItem(key)) {
-      setEntered(true);
-      setVideoDone(true);
-      return;
-    }
+    if (seen) return;
     document.documentElement.style.overflow = "hidden";
     return () => {
       document.documentElement.style.overflow = "";
     };
-  }, [p.live?.slug, p.mode]);
+  }, [seen]);
 
   const open = () => {
     if (opening) return;
