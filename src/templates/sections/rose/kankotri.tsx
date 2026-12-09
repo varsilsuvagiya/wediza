@@ -1,3 +1,4 @@
+import { roseTraditional } from "./traditional";
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { fullPages } from "../kankotri-full";
@@ -235,4 +236,5 @@ export const roseKankotri: KankotriStyle = {
       },
     }),
   ...style,
+  Traditional: roseTraditional,
 };

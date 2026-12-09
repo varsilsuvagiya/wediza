@@ -1,3 +1,4 @@
+import { sageTraditional } from "./traditional";
 import type { ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { StaticPage, sectionProps } from "../kankotri-static-kit";
@@ -78,4 +79,5 @@ export const sageKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "k-display",
+  Traditional: sageTraditional,
 };

@@ -1,3 +1,4 @@
+import { midnightTraditional } from "./traditional";
 import type { CSSProperties } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { siteStrings } from "../../engine/strings";
@@ -166,4 +167,5 @@ export const midnightKankotri: KankotriStyle = {
       },
     }),
   ...style,
+  Traditional: midnightTraditional,
 };

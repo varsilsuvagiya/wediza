@@ -3,6 +3,7 @@ import { framedFullPages } from "../../kankotri/framed-full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { siteStrings } from "../../engine/strings";
 import { cathedralStrings, initial } from "./strings";
+import { cathedralTraditional } from "./traditional";
 
 /**
  * Cathedral Kankotri. The cover is the website hero rebuilt for print: black page, the family blessing, the tracked
@@ -133,4 +134,5 @@ export const cathedralKankotri: KankotriStyle = {
   Invocation,
   Qr,
   nameClass: "kc-name",
+  Traditional: cathedralTraditional,
 };

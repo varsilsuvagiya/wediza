@@ -1,3 +1,4 @@
+import { ivoryTraditional } from "./traditional";
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { fullPages } from "../kankotri-full";
@@ -133,4 +134,5 @@ export const ivoryKankotri: KankotriStyle = {
       },
     }),
   ...style,
+  Traditional: ivoryTraditional,
 };

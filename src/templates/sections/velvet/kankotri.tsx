@@ -1,3 +1,4 @@
+import { velvetTraditional } from "./traditional";
 import type { CSSProperties } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { fullPages } from "../kankotri-full";
@@ -149,4 +150,5 @@ export const velvetKankotri: KankotriStyle = {
       },
     }),
   ...style,
+  Traditional: velvetTraditional,
 };

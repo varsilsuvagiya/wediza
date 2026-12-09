@@ -4,6 +4,7 @@ import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import type { SiteLocale } from "../../engine/types";
 import { kankotriStrings } from "../../kankotri/strings";
 import { bellissimoStrings } from "./strings";
+import { bellissimoTraditional } from "./traditional";
 
 /**
  * Bellissimo Kankotri. The cover is the website hero rebuilt for print: deep navy with the faint floral linework, the
@@ -152,4 +153,5 @@ export const bellissimoKankotri: KankotriStyle = {
   Invocation,
   Marker,
   Qr,
+  Traditional: bellissimoTraditional,
 };

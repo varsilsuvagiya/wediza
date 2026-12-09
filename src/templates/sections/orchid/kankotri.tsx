@@ -1,3 +1,4 @@
+import { orchidTraditional } from "./traditional";
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { tr } from "../../engine/style";
@@ -171,4 +172,5 @@ export const orchidKankotri: KankotriStyle = {
   Cover,
   Pages: (p) => fullPages(p, <Cover {...p} />, { ...style, Rule, Crest }),
   ...style,
+  Traditional: orchidTraditional,
 };

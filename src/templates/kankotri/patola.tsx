@@ -1,3 +1,4 @@
+import { patolaTraditional } from "../sections/patola/traditional";
 import type { ReactNode } from "react";
 import type { ResolvedConfig } from "../engine/types";
 import type { KankotriStyle } from "../sections/extension";
@@ -217,4 +218,5 @@ export const patolaKankotri: KankotriStyle = {
     const second = p.brideFirst ? p.groom : p.bride;
     return fullPages(p, <PatolaTitlePage groom={first} bride={second} date={p.date} city={p.city} weds={t.weds} saveTheDate={t.saveTheDate} />, patolaKankotri);
   },
+  Traditional: patolaTraditional,
 };

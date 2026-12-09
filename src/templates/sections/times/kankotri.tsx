@@ -1,3 +1,4 @@
+import { timesTraditional } from "./traditional";
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { longDate, safeUrl, tr } from "../../engine/style";
@@ -177,4 +178,5 @@ export const timesKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "kt-name",
+  Traditional: timesTraditional,
 };
