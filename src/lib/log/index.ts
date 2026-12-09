@@ -5,6 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 import { createHash, randomUUID } from "node:crypto";
 import { createLogger, parseLevel, wrapWithLogging, type LogContext, type LoggerConfig, type LogRow } from "./core";
 import { maybeAlertOnErrors } from "./alert";
+import { insertLogRows } from "./sink";
 
 export type { Level, LogOptions, ActorType, LogContext } from "./core";
 export { diffRecords } from "./redact";
@@ -60,18 +61,9 @@ function isControlFlow(e: unknown): boolean {
   }
 }
 
-const COLUMNS = [
-  "created_at", "level", "event", "message", "actor_type", "actor_id", "entity_type", "entity_id",
-  "request_id", "route", "ip", "user_agent", "duration_ms", "meta", "stack", "digest",
-] as const;
-
 async function dbSink(rows: LogRow[]): Promise<void> {
   const { sql } = await import("@/lib/db/sql");
-  const cols = COLUMNS.join(", ");
-  await sql.unsafe(
-    `insert into activity_logs (${cols}) select ${cols} from jsonb_populate_recordset(null::activity_logs, $1::jsonb)`,
-    [JSON.stringify(rows)],
-  );
+  await insertLogRows(sql, rows);
   if (rows.some((r) => r.level === "error")) await maybeAlertOnErrors().catch(() => {});
 }
 
