@@ -206,7 +206,7 @@ export function createLogger(getConfig: () => LoggerConfig): Logger {
       const task = async () => {
         try {
           const ctx = await ctxP;
-          if (ctx.lowValue && LEVELS[level] < LEVELS.warn && !isSecurityEvent(event)) return;
+          if (ctx.lowValue && LEVELS[level] < LEVELS.warn && !isSecurityEvent(event) && opts.actor?.type !== "system") return; // cron/webhooks have non-browser UAs
           emit(c, buildRow(level, event, opts, ctx, at));
           await flush();
         } catch (e) {

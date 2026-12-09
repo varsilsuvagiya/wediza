@@ -166,4 +166,11 @@ describe("security events", () => {
     await log.flush();
     expect(rows.map((r) => r.event)).toEqual(["admin.login_failed", "admin.logout"]);
   });
+
+  it("keeps system events (cron, webhooks) whose user agent looks like a bot", async () => {
+    const { log, rows } = setup({ context: () => ({ lowValue: true }) });
+    log.info("cron.daily", { actor: { type: "system" } });
+    await log.flush();
+    expect(rows.map((r) => r.event)).toEqual(["cron.daily"]);
+  });
 });
