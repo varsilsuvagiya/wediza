@@ -38,7 +38,7 @@ describe("redaction", () => {
       nested: { token: TOKEN, cookie: "wz_admin=abc", Authorization: "Bearer x", bride_phone: "9876543210", owner_email: "a@b.co" },
       list: [{ email: "x@y.com", ok: 1 }],
       fine: "hello",
-    }) as Record<string, any>;
+    }) as Record<string, Record<string, unknown> & unknown[] & string>;
     expect(out.password).toBe(REDACTED);
     expect(out.nested).toEqual({ token: REDACTED, cookie: REDACTED, Authorization: REDACTED, bride_phone: REDACTED, owner_email: REDACTED });
     expect(out.list[0]).toEqual({ email: REDACTED, ok: 1 });
@@ -51,7 +51,7 @@ describe("redaction", () => {
     fd.set("password", "hunter2");
     const cyc: Record<string, unknown> = { a: 1 };
     cyc.self = cyc;
-    const out = redact({ body: fd, buf: Buffer.from("secret"), fn: () => 1, cyc }) as Record<string, any>;
+    const out = redact({ body: fd, buf: Buffer.from("secret"), fn: () => 1, cyc }) as Record<string, Record<string, unknown> & unknown[] & string>;
     expect(out.body).toBe("[form data]");
     expect(out.buf).toBe("[6 bytes]");
     expect("fn" in out).toBe(false);

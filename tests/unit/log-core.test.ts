@@ -101,11 +101,11 @@ describe("withLogging", () => {
     const { log, rows } = setup();
     let t = 0;
     const err = new Error("S3 upload failed for a@b.co");
-    const action = wrapWithLogging(log, "upload.create", async (_x: number) => {
+    const action = wrapWithLogging(log, "upload.create", async () => {
       t = 42;
       throw err;
     }, { now: () => t });
-    await expect(action(1)).rejects.toBe(err);
+    await expect(action()).rejects.toBe(err);
     await log.flush();
     const failed = rows.find((r) => r.event === "upload.create.failed")!;
     expect(failed).toMatchObject({ level: "error", duration_ms: 42 });
