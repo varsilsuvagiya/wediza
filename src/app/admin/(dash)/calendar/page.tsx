@@ -35,7 +35,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/admin/c
   const monthItems = grid.days.filter((d) => d.inMonth && byDate.has(d.date));
 
   return (
-    <AdminPage className="max-w-[1200px]">
+    <AdminPage>
       <PageTitle
         title="Calendar"
         actions={

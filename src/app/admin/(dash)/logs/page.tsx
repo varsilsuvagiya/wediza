@@ -42,7 +42,7 @@ export default async function LogsPage({ searchParams }: PageProps<"/admin/logs"
   const filtered = FILTER_KEYS.some((k) => current[k]);
 
   return (
-    <AdminPage className="max-w-[1300px]">
+    <AdminPage>
       <PageTitle title="Logs" description="What happened, who did it, and what failed. Sensitive values are redacted before they are stored." />
 
       <div className="mb-6 grid gap-4 lg:grid-cols-3">

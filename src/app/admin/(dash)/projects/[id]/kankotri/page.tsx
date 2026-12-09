@@ -75,7 +75,7 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
   const formatName: Record<string, string> = { single: "Single page", two: "Two page", booklet: "Booklet", full: "Full invitation" };
 
   return (
-    <AdminPage className="max-w-[1300px]">
+    <AdminPage>
       <PageTitle title="Kankotri PDF" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
       <KankotriStudio weddingId={id} defaultLocale={(project.primary_language as "gu" | "hi" | "en") ?? "gu"} />
       <div className="mt-6">

@@ -33,7 +33,7 @@ export default async function DeliveriesPage() {
   }[];
 
   return (
-    <AdminPage className="max-w-[1100px]">
+    <AdminPage>
       <PageTitle title="Deliveries" description="Deliverables per project from its package. Mark items delivered once sent to the family." />
       {rows.length === 0 ? (
         <Card><EmptyState title="No projects yet" /></Card>

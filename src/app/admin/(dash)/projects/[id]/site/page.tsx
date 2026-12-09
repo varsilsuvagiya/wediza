@@ -62,7 +62,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
   const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   return (
-    <AdminPage className="max-w-[1200px]">
+    <AdminPage>
       <PageTitle title="Website" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <ContentEditor

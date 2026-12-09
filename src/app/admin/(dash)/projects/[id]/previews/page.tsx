@@ -54,7 +54,7 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
   const customerPhone = project.customer?.whatsapp ?? project.customer?.phone ?? null;
 
   return (
-    <AdminPage className="max-w-[1100px]">
+    <AdminPage>
       <PageTitle
         title="Customer previews"
         description={`${title} · ${rounds} change round${rounds === 1 ? "" : "s"}${pack ? ` of ${pack.revisions_included} included (${pack.name})` : ""}`}

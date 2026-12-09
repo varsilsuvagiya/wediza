@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "New customer" };
 export default async function NewCustomerPage() {
   await requireAdmin();
   return (
-    <AdminPage className="max-w-2xl">
+    <AdminPage>
       <PageTitle title="New customer" back={{ href: "/admin/customers", label: "Customers" }} />
       <Card>
         <CustomerForm action={createCustomer} submitLabel="Create customer" />

@@ -30,7 +30,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/admin/p
   };
 
   return (
-    <AdminPage className="max-w-[1400px]">
+    <AdminPage>
       <PageTitle
         title="Projects"
         description={result.ok ? `${result.rows.length} shown` : undefined}

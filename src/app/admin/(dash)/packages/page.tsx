@@ -17,7 +17,7 @@ export default async function PackagesPage() {
   ]);
 
   return (
-    <AdminPage className="max-w-4xl">
+    <AdminPage>
       <PageTitle title="Packages & add-ons" description="Used in quotes. Prices include tax. Changes don't alter quotes already saved." />
       <div className="space-y-4">
         {(packages ?? []).map((p) => (

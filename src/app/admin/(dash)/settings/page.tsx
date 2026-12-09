@@ -30,7 +30,7 @@ export default async function SettingsPage() {
     select monthly_slots, whatsapp_number, contact_email from studio_settings limit 1`.catch(() => []);
 
   return (
-    <AdminPage className="max-w-3xl">
+    <AdminPage>
       <PageTitle title="Settings" />
       <div className="space-y-6">
         <Card title="Studio">

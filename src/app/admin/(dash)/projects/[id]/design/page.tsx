@@ -33,7 +33,7 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   return (
-    <AdminPage className="max-w-[1400px]">
+    <AdminPage>
       <PageTitle title="Design" description={`${title} · ${current ? `revision ${current.revision}` : "no design saved yet"}`} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
       <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} hasSaved={!!current} primaryLanguage={project.primary_language} />
       {revisions && revisions.length > 0 && (

@@ -26,7 +26,7 @@ export default async function TemplatePage({ params }: PageProps<"/admin/templat
   const config = latest?.success ? latest.data : builtInThemes[k];
 
   return (
-    <AdminPage className="max-w-[1400px]">
+    <AdminPage>
       <PageTitle title={themeMeta[k].name} description={`${themeMeta[k].style} · ${versions.length ? `version ${versions[0].version}` : "built-in (not yet versioned)"}`} back={{ href: "/admin/templates", label: "Templates" }} />
       <TemplateEditor themeKey={k} initial={config} status={(tpl?.status as string) ?? null} />
       {versions.length > 0 && (

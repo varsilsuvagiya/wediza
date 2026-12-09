@@ -45,7 +45,7 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
   const statusLabel: Record<string, string> = { quoted: "Quote drafted", advance_due: "Advance due", advance_paid: "Advance paid", balance_due: "Balance due", paid: "Paid in full", refunded: "Refunded", cancelled: "Cancelled" };
 
   return (
-    <AdminPage className="max-w-[1100px]">
+    <AdminPage>
       <PageTitle title="Billing" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
       {order && (
         <dl className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-black/[0.06] bg-black/[0.06] sm:grid-cols-5">

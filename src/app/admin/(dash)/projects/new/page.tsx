@@ -14,7 +14,7 @@ export default async function NewProjectPage({ searchParams }: PageProps<"/admin
   const customerId = typeof sp.customer === "string" ? sp.customer : undefined;
 
   return (
-    <AdminPage className="max-w-3xl">
+    <AdminPage>
       <PageTitle title="New project" back={{ href: "/admin/projects", label: "Projects" }} description="Usually created by converting a submitted form. Use this for projects you start manually." />
       <Card>
         {customers.length === 0 ? (

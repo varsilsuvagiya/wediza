@@ -16,7 +16,7 @@ export default async function OverviewPage() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+    <main className="w-full px-5 py-8 sm:px-8 xl:px-10">
       <header>
         <p className="text-sm text-black/45">{formatDate(today)}</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">Welcome back, {admin.displayName}</h1>

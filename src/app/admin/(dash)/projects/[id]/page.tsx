@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
   const phone = project.customer?.whatsapp ?? project.customer?.phone;
 
   return (
-    <AdminPage className="max-w-[1200px]">
+    <AdminPage>
       <PageTitle
         title={title}
         back={{ href: "/admin/projects", label: "Projects" }}
