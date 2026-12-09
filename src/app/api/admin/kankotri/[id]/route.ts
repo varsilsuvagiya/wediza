@@ -18,7 +18,8 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/k
   if (!z.string().uuid().safeParse(id).success) return NextResponse.json({ error: "bad_request" }, { status: 400 });
   if (!process.env.TOKEN_SECRET) return NextResponse.json({ error: "TOKEN_SECRET not configured" }, { status: 500 });
 
-  const body = await request.json().catch(() => ({}));
+  const raw: unknown = await request.json().catch(() => ({}));
+  const body = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
   const opts = optionsSchema.parse({ format: body.format, size: body.size, locale: body.locale });
 
   const [wedding] = await sql<{ id: string; code: string }[]>`select id, code from weddings where id = ${id} and deleted_at is null`;
