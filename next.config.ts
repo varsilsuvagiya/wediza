@@ -57,6 +57,13 @@ const nextConfig: NextConfig = {
   images: { qualities: [75, 90] },
   // Headless Chromium for PDF rendering must not be bundled.
   serverExternalPackages: ["playwright-core", "@sparticuz/chromium"],
+  // Both load files at runtime that tracing can't see (playwright-core/browsers.json, the chromium/bin/*.br
+  // archives). Without these the PDF routes crash on Vercel with "Cannot find module". Only the two routes
+  // that render PDFs get them, so other functions stay small.
+  outputFileTracingIncludes: {
+    "/api/admin/kankotri/\\[id\\]": ["node_modules/playwright-core/**/*", "node_modules/@sparticuz/chromium/**/*"],
+    "/api/admin/payments/\\[id\\]/receipt": ["node_modules/playwright-core/**/*", "node_modules/@sparticuz/chromium/**/*"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
