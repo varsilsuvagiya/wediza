@@ -1,13 +1,6 @@
-/** Navigation fallback for admin pages, so request-time data loads inside a Suspense boundary. */
+import { DashboardSkeleton } from "@/components/admin/skeletons";
+
+/** Overview and fallback for any admin page without its own loading.tsx. */
 export default function Loading() {
-  return (
-    <div className="w-full animate-pulse px-5 py-8 sm:px-8">
-      <div className="h-8 w-48 rounded bg-black/[0.06]" />
-      <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="h-24 rounded-xl bg-black/[0.04]" />
-        ))}
-      </div>
-    </div>
-  );
+  return <DashboardSkeleton />;
 }

@@ -3,8 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function AdminPage({ children, className }: { children: ReactNode; className?: string }) {
-  return <main className={cn("px-5 py-8 sm:px-8 xl:px-10", className)}>{children}</main>;
+/** Page wrapper. `reveal` fades the page in when it replaces a loading skeleton (off for skeletons themselves). */
+export function AdminPage({ children, className, reveal = true }: { children: ReactNode; className?: string; reveal?: boolean }) {
+  return <main className={cn("px-5 py-8 sm:px-8 xl:px-10", reveal && "wz-fade-in", className)}>{children}</main>;
 }
 
 export function PageTitle({ title, description, actions, back }: { title: string; description?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {
