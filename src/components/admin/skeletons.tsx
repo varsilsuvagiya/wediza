@@ -18,16 +18,17 @@ import { cn } from "@/lib/utils";
  * doesn't change when data arrives; data regions are skeletons with the same box sizes.
  */
 
-type Title = { title?: string; description?: string; back?: { href: string; label: string }; actions?: number };
+type Title = { title?: string; description?: string; back?: { href?: string; label: string }; backLabel?: string; actions?: number };
 
-function Header({ title, description, back, actions = 0 }: Title) {
+function Header({ title, description, back, backLabel, actions = 0 }: Title) {
+  if (backLabel) back = { label: backLabel };
   if (title) {
     return (
       <PageTitle
         title={title}
         description={description}
         back={back}
-        actions={actions ? <div className="flex gap-2">{Array.from({ length: actions }).map((_, i) => <Skeleton key={i} className="h-10 w-28 rounded-lg" />)}</div> : undefined}
+        actions={actions ? <div className="flex gap-2">{Array.from({ length: actions }).map((_, i) => <Skeleton key={i} className="h-9 w-28 rounded-lg" />)}</div> : undefined}
       />
     );
   }

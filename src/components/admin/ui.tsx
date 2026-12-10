@@ -8,14 +8,18 @@ export function AdminPage({ children, className, reveal = true }: { children: Re
   return <main className={cn("px-5 py-8 sm:px-8 xl:px-10", reveal && "wz-fade-in", className)}>{children}</main>;
 }
 
-export function PageTitle({ title, description, actions, back }: { title: string; description?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {
+export function PageTitle({ title, description, actions, back }: { title: string; description?: ReactNode; actions?: ReactNode; back?: { href?: string; label: string } }) {
   return (
     <header className="mb-6">
-      {back && (
-        <Link href={back.href} className="text-sm text-black/50 hover:text-ink">
-          ← {back.label}
-        </Link>
-      )}
+      {back &&
+        (back.href ? (
+          <Link href={back.href} className="text-sm text-black/50 hover:text-ink">
+            ← {back.label}
+          </Link>
+        ) : (
+          // Skeletons: same line, not yet a link (the target needs data that is still loading).
+          <span className="text-sm text-black/50">← {back.label}</span>
+        ))}
       <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>

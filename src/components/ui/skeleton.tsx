@@ -29,7 +29,7 @@ export function SkeletonAvatar({ className }: { className?: string }) {
 export function SkeletonPageTitle({ back = false, description = false, actions = 0 }: { back?: boolean; description?: boolean; actions?: number }) {
   return (
     <header aria-hidden className="mb-6">
-      {back && <SkeletonText width="w-20" />}
+      {back && <SkeletonText size="base" width="w-20" />}
       <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
         <div>
           <SkeletonText size="2xl" width="w-56" />
@@ -38,7 +38,7 @@ export function SkeletonPageTitle({ back = false, description = false, actions =
         {actions > 0 && (
           <div className="flex gap-2">
             {Array.from({ length: actions }).map((_, i) => (
-              <Skeleton key={i} className="h-10 w-24 rounded-lg" />
+              <Skeleton key={i} className="h-9 w-24 rounded-lg" />
             ))}
           </div>
         )}
