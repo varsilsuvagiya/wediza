@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { LoadingLabel, Skeleton, SkeletonField, SkeletonText } from "@/components/ui/skeleton";
 import { log } from "@/lib/log";
 import { connection } from "next/server";
 import { loadFormByToken } from "@/features/inquiries/public";
@@ -9,7 +10,7 @@ import { InquiryForm } from "./inquiry-form";
 
 export default function FormPage(props: PageProps<"/f/[token]">) {
   return (
-    <Suspense fallback={<Shell><div className="h-96 animate-pulse rounded-3xl bg-black/[0.03]" /></Shell>}>
+    <Suspense fallback={<Shell><FormSkeleton /></Shell>}>
       <FormLoader {...props} />
     </Suspense>
   );
@@ -67,6 +68,27 @@ function Message({ title, body }: { title: string; body: string }) {
     <div className="rounded-3xl border border-hairline bg-paper p-10 text-center">
       <h1 className="font-display text-4xl">{title}</h1>
       <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">{body}</p>
+    </div>
+  );
+}
+
+/** Same outline as InquiryForm: heading, greeting, language pills, then fieldset cards. */
+function FormSkeleton() {
+  return (
+    <div aria-hidden>
+      <LoadingLabel />
+      <div className="flex flex-col items-center">
+        <Skeleton className="h-9 w-64 rounded-lg" />
+        <SkeletonText width="w-40" className="mt-2" />
+        <SkeletonText width="w-80 max-w-full" className="mt-3" />
+        <div className="mt-4 flex gap-2"><Skeleton className="h-7 w-16 rounded-full" /><Skeleton className="h-7 w-16 rounded-full" /><Skeleton className="h-7 w-16 rounded-full" /></div>
+      </div>
+      {[5, 4].map((n, i) => (
+        <div key={i} className="mt-8 space-y-5 rounded-3xl border border-ink/10 p-5 sm:p-7">
+          <SkeletonText size="lg" width="w-48" />
+          {Array.from({ length: n }).map((_, j) => <SkeletonField key={j} />)}
+        </div>
+      ))}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { SiteSkeleton } from "@/components/ui/skeleton";
 import { notFound } from "next/navigation";
 import { WeddingSite } from "@/templates/engine/render";
 import { resolveConfig } from "@/templates/engine/resolve";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/demo/[key]">): Pr
 
 export default function DemoPage(props: PageProps<"/demo/[key]">) {
   return (
-    <Suspense>
+    <Suspense fallback={<SiteSkeleton />}>
       <Demo {...props} />
     </Suspense>
   );

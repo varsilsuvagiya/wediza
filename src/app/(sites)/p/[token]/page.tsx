@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { log } from "@/lib/log";
 import { Suspense } from "react";
+import { SiteSkeleton } from "@/components/ui/skeleton";
 import { connection } from "next/server";
 import { loadPreview } from "@/features/previews/public";
 import { WeddingSite } from "@/templates/engine/render";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "Invitation preview · Wediza", robot
 
 export default function PreviewPage(props: PageProps<"/p/[token]">) {
   return (
-    <Suspense>
+    <Suspense fallback={<SiteSkeleton topBar />}>
       <Preview {...props} />
     </Suspense>
   );

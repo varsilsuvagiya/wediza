@@ -141,3 +141,47 @@ export function LoadingLabel({ children = "Loading…" }: { children?: React.Rea
     </span>
   );
 }
+
+/**
+ * Wedding-site stand-in: every template opens on a full-viewport hero/envelope, so the skeleton
+ * is a full-height ivory screen with the centred title block where the couple's names will be.
+ */
+export function SiteSkeleton({ topBar = false }: { topBar?: boolean }) {
+  return (
+    <div aria-hidden className="min-h-dvh bg-[#f8f3ea]">
+      <LoadingLabel />
+      {topBar && (
+        <div className="flex h-14 items-center justify-between border-b border-black/[0.06] bg-white/80 px-4">
+          <SkeletonText width="w-28" />
+          <div className="flex gap-2"><Skeleton className="h-9 w-20 rounded-lg" /><Skeleton className="h-9 w-32 rounded-lg" /></div>
+        </div>
+      )}
+      <div className={cn("grid place-items-center px-6 text-center", topBar ? "min-h-[calc(100dvh-3.5rem)]" : "min-h-dvh")}>
+        <div className="flex flex-col items-center">
+          <SkeletonText size="xs" width="w-40" />
+          <Skeleton className="mt-6 h-12 w-72 max-w-[80vw] rounded-lg" />
+          <SkeletonText width="w-32" className="mt-6" />
+          <Skeleton className="mt-8 h-11 w-40 rounded-full" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Marketing page body under the site header: hero block then a row of cards. */
+export function MarketingSkeleton() {
+  return (
+    <div aria-hidden className="mx-auto w-full max-w-6xl flex-1 px-5 py-16 sm:px-8">
+      <LoadingLabel />
+      <SkeletonText size="xs" width="w-24" />
+      <Skeleton className="mt-4 h-12 w-full max-w-2xl rounded-lg" />
+      <SkeletonText width="w-full max-w-xl" className="mt-4" />
+      <SkeletonText width="w-2/3 max-w-lg" />
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
+        ))}
+      </div>
+    </div>
+  );
+}

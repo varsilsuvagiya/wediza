@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { SiteSkeleton } from "@/components/ui/skeleton";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getPublishedSite, isExpired, isUnlocked, type PublishedSite } from "@/features/site/published";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/w/[slug]">): Prom
  */
 export default function WeddingPage(props: PageProps<"/w/[slug]">) {
   return (
-    <Suspense>
+    <Suspense fallback={<SiteSkeleton />}>
       <Wedding {...props} />
     </Suspense>
   );
