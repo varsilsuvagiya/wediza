@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { DashboardBodySkeleton } from "@/components/admin/skeletons";
 import Link from "next/link";
 import { AlertTriangle, CalendarClock, Hourglass } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
@@ -12,29 +14,34 @@ export const metadata: Metadata = { title: "Overview" };
 
 export default async function OverviewPage() {
   const admin = await requireAdmin();
-  const result = await getDashboardStats();
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <main className="w-full px-5 py-8 sm:px-8 xl:px-10">
+    <main className="wz-fade-in w-full px-5 py-8 sm:px-8 xl:px-10">
       <header>
         <p className="text-sm text-black/45">{formatDate(today)}</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">Welcome back, {admin.displayName}</h1>
       </header>
-
-      {result.ok ? (
-        <Dashboard stats={result.data} today={today} />
-      ) : (
-        <div role="alert" className="mt-8 flex gap-3 rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800">
-          <AlertTriangle className="size-5 shrink-0" aria-hidden />
-          <div>
-            <p className="font-medium">Couldn&apos;t load dashboard data.</p>
-            <p className="mt-1 text-red-700/80">{result.error}</p>
-            <p className="mt-2 text-red-700/80">Check that all migrations are applied (npm run db:push).</p>
-          </div>
-        </div>
-      )}
+      {/* The greeting shows immediately; the stats stream in. */}
+      <Suspense fallback={<DashboardBodySkeleton />}>
+        <DashboardData today={today} />
+      </Suspense>
     </main>
+  );
+}
+
+async function DashboardData({ today }: { today: string }) {
+  const result = await getDashboardStats();
+  if (result.ok) return <div className="wz-fade-in"><Dashboard stats={result.data} today={today} /></div>;
+  return (
+    <div role="alert" className="mt-8 flex gap-3 rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800">
+      <AlertTriangle className="size-5 shrink-0" aria-hidden />
+      <div>
+        <p className="font-medium">Couldn&apos;t load dashboard data.</p>
+        <p className="mt-1 text-red-700/80">{result.error}</p>
+        <p className="mt-2 text-red-700/80">Check that all migrations are applied (npm run db:push).</p>
+      </div>
+    </div>
   );
 }
 
