@@ -18,14 +18,17 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   await requireAdmin();
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const project = await getProject(id);
-  if (!project) notFound();
 
-  const [current, versions, revisions] = await Promise.all([
-    getCustomization(id),
-    latestTemplateVersions(),
-    sql<{ revision: number; note: string | null; created_at: string }[]>`select revision, note, created_at from customization_configs where wedding_id = ${id} order by revision desc limit 30`,
+  // getProject runs in parallel with the queries that only need the id.
+  const [project, [current, versions, revisions]] = await Promise.all([
+    getProject(id),
+    Promise.all([
+      getCustomization(id),
+      latestTemplateVersions(),
+      sql<{ revision: number; note: string | null; created_at: string }[]>`select revision, note, created_at from customization_configs where wedding_id = ${id} order by revision desc limit 30`,
+    ]),
   ]);
+  if (!project) notFound();
 
   // Latest config of every template, for "take X from template Y" in the editor.
   const configs = Object.fromEntries(themeKeys.map((k) => [k, versions[k]?.config ?? builtInThemes[k]])) as Record<ThemeKey, TemplateConfig>;

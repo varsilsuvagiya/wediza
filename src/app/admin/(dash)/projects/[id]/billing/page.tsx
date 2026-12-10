@@ -17,22 +17,25 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
   await requireAdmin();
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const project = await getProject(id);
-  if (!project) notFound();
 
   type OrderItem = { addon_id: string | null; description: string; quantity: number; unit_price_paise: number };
   type Order = { id: string; package_id: string | null; subtotal_paise: number; discount_paise: number; total_paise: number; advance_paise: number; status: string; quote_note: string | null; quote_sent_at: string | null; order_items: OrderItem[] };
   type Payment = { id: string; purpose: string; amount_paise: number; refunded_paise: number; status: string; method: string | null; receipt_no: string | null; paid_at: string | null; short_url: string | null; link_expires_at: string | null; note: string | null; created_at: string };
-  const [[order], packages, addons] = await Promise.all([
-    sql<Order[]>`
-      select o.id, o.package_id, o.subtotal_paise, o.discount_paise, o.total_paise, o.advance_paise, o.status::text as status, o.quote_note, o.quote_sent_at,
-        coalesce((select json_agg(json_build_object('addon_id', i.addon_id, 'description', i.description, 'quantity', i.quantity, 'unit_price_paise', i.unit_price_paise))
-          from order_items i where i.order_id = o.id), '[]'::json) as order_items
-      from orders o where o.wedding_id = ${id}`,
-    sql<{ id: string; name: string; price_paise: number; advance_percent: number }[]>`
-      select id, name, price_paise, advance_percent from packages where deleted_at is null and active order by sort_order`,
-    sql<{ id: string; name: string; price_paise: number }[]>`select id, name, price_paise from addons where active order by sort_order`,
+  // getProject runs in parallel with the queries that only need the id.
+  const [project, [[order], packages, addons]] = await Promise.all([
+    getProject(id),
+    Promise.all([
+      sql<Order[]>`
+        select o.id, o.package_id, o.subtotal_paise, o.discount_paise, o.total_paise, o.advance_paise, o.status::text as status, o.quote_note, o.quote_sent_at,
+          coalesce((select json_agg(json_build_object('addon_id', i.addon_id, 'description', i.description, 'quantity', i.quantity, 'unit_price_paise', i.unit_price_paise))
+            from order_items i where i.order_id = o.id), '[]'::json) as order_items
+        from orders o where o.wedding_id = ${id}`,
+      sql<{ id: string; name: string; price_paise: number; advance_percent: number }[]>`
+        select id, name, price_paise, advance_percent from packages where deleted_at is null and active order by sort_order`,
+      sql<{ id: string; name: string; price_paise: number }[]>`select id, name, price_paise from addons where active order by sort_order`,
+    ]),
   ]);
+  if (!project) notFound();
   const payments: Payment[] = order
     ? await sql<Payment[]>`
         select id, purpose::text as purpose, amount_paise, refunded_paise, status::text as status, method, receipt_no, paid_at, short_url, link_expires_at, note, created_at

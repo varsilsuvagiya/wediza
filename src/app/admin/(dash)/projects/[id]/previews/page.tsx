@@ -24,23 +24,26 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
   await requireAdmin();
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const project = await getProject(id);
-  if (!project) notFound();
 
-  const [revisions, [pkg], [{ designs }], [{ pdfs }]] = await Promise.all([
-    sql`
-      select dr.id, dr.number, dr.status::text as status, dr.sent_at, dr.expires_at, dr.revoked_at, dr.first_viewed_at, dr.last_viewed_at, dr.approved_at,
-        dr.approved_by_name, dr.approved_ip::text as approved_ip, dr.message, dr.changes_requested_at,
-        (select json_build_object('revision', cc.revision) from customization_configs cc where cc.id = dr.customization_config_id) as customization,
-        coalesce((select json_agg(json_build_object('id', f.id, 'message', f.message, 'section_key', f.section_key, 'author_name', f.author_name, 'created_at', f.created_at, 'resolved_at', f.resolved_at))
-          from customer_feedback f where f.design_revision_id = dr.id), '[]'::json) as feedback
-      from design_revisions dr where dr.wedding_id = ${id} order by dr.number desc`,
-    sql<{ package: unknown }[]>`
-      select (select json_build_object('name', pk.name, 'revisions_included', pk.revisions_included) from packages pk where pk.id = w.package_id) as package
-      from weddings w where w.id = ${id}`,
-    sql<{ designs: number }[]>`select count(*)::int as designs from customization_configs where wedding_id = ${id}`,
-    sql<{ pdfs: number }[]>`select count(*)::int as pdfs from deliverables where wedding_id = ${id} and kind = 'pdf'`,
+  // getProject runs in parallel with the queries that only need the id.
+  const [project, [revisions, [pkg], [{ designs }], [{ pdfs }]]] = await Promise.all([
+    getProject(id),
+    Promise.all([
+      sql`
+        select dr.id, dr.number, dr.status::text as status, dr.sent_at, dr.expires_at, dr.revoked_at, dr.first_viewed_at, dr.last_viewed_at, dr.approved_at,
+          dr.approved_by_name, dr.approved_ip::text as approved_ip, dr.message, dr.changes_requested_at,
+          (select json_build_object('revision', cc.revision) from customization_configs cc where cc.id = dr.customization_config_id) as customization,
+          coalesce((select json_agg(json_build_object('id', f.id, 'message', f.message, 'section_key', f.section_key, 'author_name', f.author_name, 'created_at', f.created_at, 'resolved_at', f.resolved_at))
+            from customer_feedback f where f.design_revision_id = dr.id), '[]'::json) as feedback
+        from design_revisions dr where dr.wedding_id = ${id} order by dr.number desc`,
+      sql<{ package: unknown }[]>`
+        select (select json_build_object('name', pk.name, 'revisions_included', pk.revisions_included) from packages pk where pk.id = w.package_id) as package
+        from weddings w where w.id = ${id}`,
+      sql<{ designs: number }[]>`select count(*)::int as designs from customization_configs where wedding_id = ${id}`,
+      sql<{ pdfs: number }[]>`select count(*)::int as pdfs from deliverables where wedding_id = ${id} and kind = 'pdf'`,
+    ]),
   ]);
+  if (!project) notFound();
 
   const rows = (revisions ?? []) as unknown as {
     id: string; number: number; status: string; sent_at: string | null; expires_at: string | null; revoked_at: string | null; first_viewed_at: string | null; last_viewed_at: string | null;

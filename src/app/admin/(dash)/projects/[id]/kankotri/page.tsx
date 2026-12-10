@@ -22,11 +22,12 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
   await requireAdmin();
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const project = await getProject(id);
+  const [project, pdfs] = await Promise.all([
+    getProject(id),
+    sql<{ id: string; meta: unknown; created_at: string }[]>`
+      select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`,
+  ]);
   if (!project) notFound();
-
-  const pdfs = await sql<{ id: string; meta: unknown; created_at: string }[]>`
-    select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`;
   const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   // Placeholders: what prints for each empty field, written from the project's own data.

@@ -21,16 +21,19 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
   await requireAdmin();
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const project = await getProject(id);
-  if (!project) notFound();
 
-  const [[pub], rsvps, [{ designs }]] = await Promise.all([
-    sql<{ slug: string | null; visibility: "public" | "unlisted" | "password"; published_at: string | null; expires_at: string | null; password_hash: string | null }[]>`
-      select slug, visibility, published_at, expires_at, password_hash from weddings where id = ${id}`,
-    sql<{ id: string; guest_name: string; phone: string | null; guests_count: number; status: string; event_ids: string[]; message: string | null; created_at: string }[]>`
-      select id, guest_name, phone, guests_count, status, event_ids, message, created_at from rsvps where wedding_id = ${id} order by created_at desc limit 500`,
-    sql<{ designs: number }[]>`select count(*)::int as designs from customization_configs where wedding_id = ${id}`,
+  // getProject runs in parallel with the queries that only need the id.
+  const [project, [[pub], rsvps, [{ designs }]]] = await Promise.all([
+    getProject(id),
+    Promise.all([
+      sql<{ slug: string | null; visibility: "public" | "unlisted" | "password"; published_at: string | null; expires_at: string | null; password_hash: string | null }[]>`
+        select slug, visibility, published_at, expires_at, password_hash from weddings where id = ${id}`,
+      sql<{ id: string; guest_name: string; phone: string | null; guests_count: number; status: string; event_ids: string[]; message: string | null; created_at: string }[]>`
+        select id, guest_name, phone, guests_count, status, event_ids, message, created_at from rsvps where wedding_id = ${id} order by created_at desc limit 500`,
+      sql<{ designs: number }[]>`select count(*)::int as designs from customization_configs where wedding_id = ${id}`,
+    ]),
   ]);
+  if (!project) notFound();
 
   const photos = project.uploads.filter((u) => u.bucket === "customer-private");
   const urls = await signedUrls("customer-private", photos.map((u) => u.path), 1800);
