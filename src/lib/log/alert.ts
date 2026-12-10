@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * Error-spike email to ADMIN_NOTIFY_EMAIL through Resend.
+ * Error-spike email to ADMIN_NOTIFY_EMAIL through Gmail SMTP.
  * Fires when more than LOG_ALERT_THRESHOLD (default 20) errors were logged in the last 15 minutes,
  * at most once per 15 minutes across all instances (checked against the notifications table).
  * Never throws.
@@ -11,7 +11,7 @@ const g = globalThis as unknown as { __wzAlertCheckedAt?: number; __wzAlerting?:
 
 export async function maybeAlertOnErrors(): Promise<void> {
   const to = process.env.ADMIN_NOTIFY_EMAIL;
-  if (!to || !process.env.RESEND_API_KEY || process.env.LOG_ALERTS === "off") return;
+  if (!to || !process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD || process.env.LOG_ALERTS === "off") return;
   // At most one DB check per instance per minute, and never re-enter while sending.
   const now = Date.now();
   if (g.__wzAlerting || (g.__wzAlertCheckedAt && now - g.__wzAlertCheckedAt < 60_000)) return;

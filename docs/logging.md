@@ -59,7 +59,7 @@ The old `audit_logs` table is no longer written to. It is kept read-only, and th
 
 ## Error-spike email
 
-If `ADMIN_NOTIFY_EMAIL` and `RESEND_API_KEY` are set, more than `LOG_ALERT_THRESHOLD` errors (default 20) in 15 minutes sends one email through Resend. At most one email is sent every 15 minutes across all instances. Set `LOG_ALERTS=off` to disable it.
+If `ADMIN_NOTIFY_EMAIL` and `GMAIL_USER` and `GMAIL_APP_PASSWORD` are set, more than `LOG_ALERT_THRESHOLD` errors (default 20) in 15 minutes sends one email through Gmail. At most one email is sent every 15 minutes across all instances. Set `LOG_ALERTS=off` to disable it.
 
 ## Redaction rules (src/lib/log/redact.ts)
 

@@ -16,7 +16,7 @@ function integrations() {
     { name: "Token secret", ok: (process.env.TOKEN_SECRET?.length ?? 0) >= 32, note: "Signs preview, print and unlock tokens" },
     { name: "Razorpay", ok: set("RAZORPAY_KEY_ID") && set("RAZORPAY_KEY_SECRET"), note: "Payment links" },
     { name: "Razorpay webhook", ok: set("RAZORPAY_WEBHOOK_SECRET"), note: "Confirms payments" },
-    { name: "Resend email", ok: set("RESEND_API_KEY") && set("ADMIN_NOTIFY_EMAIL"), note: "Notifications and daily digest" },
+    { name: "Gmail email", ok: set("GMAIL_USER") && set("GMAIL_APP_PASSWORD") && set("ADMIN_NOTIFY_EMAIL"), note: "Notifications and daily digest (Gmail app password)" },
     { name: "Cron secret", ok: set("CRON_SECRET"), note: "Daily reminders job" },
     { name: "Public WhatsApp / email", ok: set("NEXT_PUBLIC_WHATSAPP_NUMBER") || set("NEXT_PUBLIC_CONTACT_EMAIL"), note: "Shown on the website" },
     { name: "Wedding subdomains", ok: set("NEXT_PUBLIC_ROOT_DOMAIN"), note: "Optional: name.your-domain" },

@@ -9,7 +9,7 @@ One Next.js app on **Vercel** + one **Supabase** project, used only as a plain P
 | Vercel | **Pro** | Commercial use is not allowed on Hobby; PDF/receipt rendering needs 60 s functions; cron |
 | Supabase | **Pro** | Daily backups, no project pausing |
 | Razorpay | Live account (KYC) | Payments |
-| Resend | Free → paid as volume grows | Emails; verify your sending domain |
+| Gmail | Free (about 500 emails/day) | Emails via a Gmail app password |
 
 ## 2. Supabase
 
@@ -44,7 +44,7 @@ One Next.js app on **Vercel** + one **Supabase** project, used only as a plain P
 | `TOKEN_SECRET` | ✅ | 64 hex chars: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `CRON_SECRET` | ✅ | random string; Vercel sends it to the cron route |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | ✅ for payments | use **test** keys first |
-| `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | recommended | `EMAIL_FROM` must use a domain verified in Resend |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_NOTIFY_EMAIL` | recommended | Gmail address + 16-character app password; optional `EMAIL_FROM_NAME` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CONTACT_EMAIL` | recommended | shown on the marketing site |
 | `BUSINESS_NAME`, `BUSINESS_ADDRESS`, `BUSINESS_GSTIN` | optional | printed on receipts |
 | `NEXT_PUBLIC_ROOT_DOMAIN` | optional | enables `<slug>.<root>` wedding subdomains |
@@ -70,9 +70,9 @@ Do **not** set `DIRECT_URL` on Vercel; it is only for running migrations.
 3. Test with test keys: create a payment link from a project's Billing page, pay with Razorpay test UPI/card, confirm it turns **Received**. Then switch to live keys.
 4. Invalid or unsigned webhook calls are logged in `payment_webhook_events` (`signature_valid = false`) and ignored.
 
-## 6. Email (Resend)
+## 6. Email (Gmail)
 
-Verify your domain in Resend (SPF/DKIM DNS records), then set `EMAIL_FROM="Wediza <hello@your-domain.com>"`. Every send is logged in `notifications`; unsent emails show `status = failed` with the reason.
+Turn on 2-Step Verification for the Gmail account, create an app password (Google Account → Security → App passwords), then set `GMAIL_USER` and `GMAIL_APP_PASSWORD`. Emails are sent from that Gmail address; `EMAIL_FROM_NAME` sets the display name. Every send is logged in `notifications`; unsent emails show `status = failed` with the reason.
 
 ## 7. Scheduled job
 

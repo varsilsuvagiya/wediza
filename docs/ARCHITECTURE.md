@@ -48,7 +48,7 @@ Premium done-for-you Indian wedding invitation studio. Admin builds everything; 
                     │ api/         /api/webhooks/razorpay  /api/pdf/[id]  /api/og/[slug]         │
                     └───────┬───────────────┬──────────────┬───────────────┬─────────────────────┘
                             │               │              │               │
-                   Supabase Postgres  Supabase Storage  Razorpay        Resend (email)
+                   Supabase Postgres  Supabase Storage  Razorpay        Gmail SMTP (email)
                    (RLS, migrations)  (private+public)  (orders+webhook)
                                                                          Chromium (PDF render)
 ```
@@ -224,7 +224,7 @@ render(ResolvedConfig, WeddingData, locale) → <WeddingSite/>
 | Vercel | Hosting | Hobby free is **non-commercial** → Pro $20/mo required for a business |
 | Supabase | DB/Auth/Storage | Free tier for dev; Pro $25/mo for prod (backups, no pausing) |
 | Razorpay | Payments | No setup fee; ~2% per transaction (+GST) |
-| Resend | Email | Free 3k/mo; $20/mo beyond |
+| Gmail SMTP | Email | Free, about 500/day |
 | Domain | brand domain | ~₹800–1,500/yr |
 | Fonts | Noto/Google fonts | Free (OFL) |
 | Remotion (later) | MP4 | Free ≤3-person company; Lambda usage pennies/video |
