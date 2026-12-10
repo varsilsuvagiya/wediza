@@ -1,5 +1,7 @@
 import type { Viewport } from "next";
 import { ContentGuard } from "@/components/content-guard";
+import { Suspense } from "react";
+import { NavProgress } from "@/components/ui/nav-progress";
 import "@/fonts/app.css";
 import "@/fonts/templates.css";
 import "../globals.css";
@@ -11,6 +13,7 @@ export default function SitesLayout({ children }: { children: React.ReactNode })
   return (
     <html lang="en" className="fonts-site">
       <body>
+        <Suspense fallback={null}><NavProgress /></Suspense>
         <ContentGuard />
         {children}
       </body>

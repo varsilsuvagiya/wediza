@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
@@ -34,6 +34,23 @@ const groups: { label?: string; items: Item[] }[] = [
   },
   { items: [{ href: "/admin/logs", label: "Logs", icon: ScrollText }, { href: "/admin/settings", label: "Settings", icon: Settings }] },
 ];
+
+/**
+ * Fixed-size spinner at the end of a nav item, shown while that link's navigation is pending.
+ * Always rendered (opacity toggles) so nothing shifts; appears after 100ms so fast navigations don't flash.
+ */
+function PendingHint() {
+  const { pending } = useLinkStatus();
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "ml-auto size-3.5 rounded-full border-[1.5px] border-current border-r-transparent opacity-0 transition-opacity",
+        pending && "animate-spin opacity-60 delay-100",
+      )}
+    />
+  );
+}
 
 export function Sidebar({ footer }: { footer: React.ReactNode }) {
   const pathname = usePathname();
@@ -75,6 +92,7 @@ export function Sidebar({ footer }: { footer: React.ReactNode }) {
                   >
                     <Icon className="size-4" aria-hidden />
                     {item.label}
+                    <PendingHint />
                   </Link>
                 </li>
               );

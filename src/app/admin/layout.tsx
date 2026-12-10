@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { NavProgress } from "@/components/ui/nav-progress";
 import "@/fonts/app.css";
 import "../globals.css";
 
@@ -19,7 +21,10 @@ export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="en" className="fonts-site">
       {/* suppressHydrationWarning: browser extensions inject attributes into <body> before React hydrates. */}
-      <body suppressHydrationWarning className="min-h-dvh bg-[#f6f4f0] text-ink">{children}</body>
+      <body suppressHydrationWarning className="min-h-dvh bg-[#f6f4f0] text-ink">
+        <Suspense fallback={null}><NavProgress /></Suspense>
+        {children}
+      </body>
     </html>
   );
 }

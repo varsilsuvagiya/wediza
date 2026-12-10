@@ -7,6 +7,8 @@ import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { ContentGuard } from "@/components/content-guard";
+import { Suspense } from "react";
+import { NavProgress } from "@/components/ui/nav-progress";
 import { appFontPreloads } from "@/fonts/preload";
 import "@/fonts/app.css";
 import "../globals.css";
@@ -38,6 +40,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} className="fonts-site">
       {/* suppressHydrationWarning: browser extensions inject attributes into <body> before React hydrates. */}
       <body suppressHydrationWarning className="flex min-h-dvh flex-col">
+        <Suspense fallback={null}><NavProgress /></Suspense>
         {/* React hoists these into <head>: hero fonts start downloading before the CSS is parsed. */}
         {appFontPreloads.map((href) => (
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />

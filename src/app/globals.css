@@ -356,3 +356,17 @@ html[data-intro-seen] .w-intro { display: none !important; }
 [data-treatment="bw"] { filter: grayscale(1); }
 [data-treatment="contrast"] { filter: grayscale(1) contrast(1.35) brightness(0.96); }
 [data-treatment="soft"] { filter: grayscale(1) contrast(0.86) brightness(1.06); }
+
+/* ── Loading states ─────────────────────────────────────────── */
+/* Content that replaces a skeleton fades in (opacity only, so no layout shift). */
+@keyframes wz-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.wz-fade-in { animation: wz-fade-in 180ms ease-out both; }
+/* Skeleton shimmer: a slow pulse, recessive on ivory. */
+@keyframes wz-skeleton-pulse { 50% { opacity: 0.55; } }
+.wz-skeleton { background: color-mix(in oklch, var(--ink) 7%, transparent); animation: wz-skeleton-pulse 1.6s ease-in-out infinite; }
+/* Top navigation progress bar (components/ui/nav-progress.tsx). */
+.wz-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 100; pointer-events: none; }
+.wz-progress > div { height: 100%; background: var(--kumkum); box-shadow: 0 0 6px color-mix(in oklch, var(--kumkum) 50%, transparent); transform-origin: left; transition: transform 200ms ease-out, opacity 250ms ease 150ms; }
+@media (prefers-reduced-motion: reduce) {
+  .wz-fade-in, .wz-skeleton { animation: none !important; }
+}
