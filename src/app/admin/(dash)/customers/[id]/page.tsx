@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SubmitButton } from "@/components/admin/submit-button";
 import { EntityHistory } from "@/components/admin/entity-history";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,7 @@ import { getCustomer } from "@/features/customers/queries";
 import { archiveCustomer, updateCustomer } from "@/features/customers/actions";
 import { formatDate } from "@/lib/format";
 import { StatusBadge } from "@/components/admin/status-badge";
-import { AdminPage, Button, Card, EmptyState, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card, EmptyState, PageTitle } from "@/components/admin/ui";
 import { CustomerForm } from "../customer-form";
 import { SendForm } from "./send-form";
 import { FormStatusBadge } from "../../inquiries/form-status";
@@ -94,9 +95,9 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
           </Card>
           <EntityHistory targets={[{ type: "customers", ids: [id] }]} />
           <form action={archive} className="flex justify-end">
-            <Button variant="danger" type="submit">
+            <SubmitButton variant="danger">
               Archive customer
-            </Button>
+            </SubmitButton>
           </form>
         </div>
       </div>

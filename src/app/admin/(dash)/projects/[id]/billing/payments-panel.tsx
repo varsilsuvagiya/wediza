@@ -84,7 +84,7 @@ export function PaymentsPanel({ weddingId, hasOrder, razorpay, suggested, paymen
               <input name="note" maxLength={500} placeholder="Reference / note" className={`${inputClass} col-span-2`} aria-label="Note" />
             </div>
           )}
-          <Button type="submit" disabled={pending || (mode === "link" && !razorpay)}>{pending ? "Working…" : mode === "link" ? "Create Razorpay link" : "Record payment"}</Button>
+          <Button type="submit" pending={pending} disabled={(mode === "link" && !razorpay)}>{pending ? "Working…" : mode === "link" ? "Create Razorpay link" : "Record payment"}</Button>
         </form>
       )}
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}

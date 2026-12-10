@@ -67,7 +67,7 @@ export function SendForm({ customerId, whatsapp }: { customerId: string; whatsap
 
       {state.error && <Notice tone="error">{state.error}</Notice>}
       <div className="flex justify-end">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" pending={pending}>
           {pending ? "Creating…" : "Create form link"}
         </Button>
       </div>

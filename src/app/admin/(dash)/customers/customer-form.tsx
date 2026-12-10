@@ -48,7 +48,7 @@ export function CustomerForm({
       {state.error && <Notice tone="error">{state.error}</Notice>}
       {state.ok && <Notice tone="success">Saved.</Notice>}
       <div className="flex justify-end">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" pending={pending}>
           {pending ? "Saving…" : submitLabel}
         </Button>
       </div>

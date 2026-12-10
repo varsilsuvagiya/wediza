@@ -61,7 +61,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
             </button>
           ))}
         </div>
-        <Button onClick={save} disabled={pending}>
+        <Button onClick={save} pending={pending}>
           {pending ? "Saving…" : "Save content"}
         </Button>
       </div>
@@ -347,7 +347,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
       </Card>
 
       <div className="flex justify-end">
-        <Button onClick={save} disabled={pending}>
+        <Button onClick={save} pending={pending}>
           {pending ? "Saving…" : "Save content"}
         </Button>
       </div>

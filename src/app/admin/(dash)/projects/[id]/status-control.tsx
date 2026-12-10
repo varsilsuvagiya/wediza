@@ -21,7 +21,7 @@ export function StatusControl({ current, action }: { current: WeddingStatus; act
             </option>
           ))}
         </select>
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" pending={pending}>
           {pending ? "Updating…" : "Update status"}
         </Button>
       </div>

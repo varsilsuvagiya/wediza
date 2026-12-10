@@ -35,10 +35,10 @@ export function InquiryActions({ formId, status, revoked, weddingId }: { formId:
     <div className="space-y-3 p-5">
       {status === "submitted" && (
         <>
-          <Button className="w-full" disabled={pending} onClick={() => run(() => convertToProject(formId), "Project created.")}>
+          <Button className="w-full" pending={pending} onClick={() => run(() => convertToProject(formId), "Project created.")}>
             {weddingId ? "Update project from answers" : "Convert to project"}
           </Button>
-          <Button variant="secondary" className="w-full" disabled={pending} onClick={() => run(() => reopenForm(formId), "Form reopened. The customer can edit and resubmit using the same link.")}>
+          <Button variant="secondary" className="w-full" pending={pending} onClick={() => run(() => reopenForm(formId), "Form reopened. The customer can edit and resubmit using the same link.")}>
             Reopen for edits
           </Button>
         </>
@@ -50,12 +50,12 @@ export function InquiryActions({ formId, status, revoked, weddingId }: { formId:
         </Link>
       )}
       {(open || revoked) && status !== "locked" && (
-        <Button variant="secondary" className="w-full" disabled={pending} onClick={() => run(() => regenerateFormLink(formId), "New link created. The old link no longer works.")}>
+        <Button variant="secondary" className="w-full" pending={pending} onClick={() => run(() => regenerateFormLink(formId), "New link created. The old link no longer works.")}>
           Generate new link
         </Button>
       )}
       {open && !revoked && (
-        <Button variant="danger" className="w-full" disabled={pending} onClick={() => run(() => revokeForm(formId), "Link revoked.")}>
+        <Button variant="danger" className="w-full" pending={pending} onClick={() => run(() => revokeForm(formId), "Link revoked.")}>
           Revoke link
         </Button>
       )}

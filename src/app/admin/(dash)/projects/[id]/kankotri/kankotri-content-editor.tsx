@@ -77,7 +77,7 @@ export function KankotriContentEditor({
         </div>
         <div className="flex items-center gap-3">
           {msg && <span className={cn("text-sm", msg.tone === "error" ? "text-red-700" : "text-emerald-700")}>{msg.text}</span>}
-          <Button onClick={save} disabled={pending}>{pending ? "Saving…" : "Save kankotri texts"}</Button>
+          <Button onClick={save} pending={pending}>{pending ? "Saving…" : "Save kankotri texts"}</Button>
         </div>
       </div>
       <Notice>Every text is per language. Leave a field empty to print the grey suggestion (written from the project&apos;s names, parents, functions and venue).</Notice>

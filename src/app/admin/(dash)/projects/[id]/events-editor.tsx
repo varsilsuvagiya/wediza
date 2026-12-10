@@ -245,7 +245,7 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
         <Button type="button" variant="ghost" onClick={onDone}>
           Cancel
         </Button>
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" pending={pending}>
           {pending ? "Saving…" : event ? "Save function" : "Add function"}
         </Button>
       </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Page wrapper. `reveal` fades the page in when it replaces a loading skeleton (off for skeletons themselves). */
@@ -72,8 +72,14 @@ const variants: Record<Variant, string> = {
 };
 const base = "inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
 
-export function Button({ variant = "primary", className, ...props }: ComponentProps<"button"> & { variant?: Variant }) {
-  return <button className={cn(base, variants[variant], className)} {...props} />;
+/** `pending` disables the button and shows a spinner (for server actions / transitions). */
+export function Button({ variant = "primary", className, pending = false, disabled, children, ...props }: ComponentProps<"button"> & { variant?: Variant; pending?: boolean }) {
+  return (
+    <button className={cn(base, variants[variant], className)} disabled={disabled || pending} aria-busy={pending || undefined} {...props}>
+      {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
+      {children}
+    </button>
+  );
 }
 
 export function LinkButton({ variant = "primary", className, ...props }: ComponentProps<typeof Link> & { variant?: Variant }) {

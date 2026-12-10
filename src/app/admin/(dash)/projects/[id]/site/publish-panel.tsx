@@ -78,7 +78,7 @@ export function PublishPanel({
           </Field>
         )}
         <div className="flex flex-wrap gap-2">
-          <Button onClick={publish} disabled={pending || !hasDesign}>
+          <Button onClick={publish} pending={pending} disabled={!hasDesign}>
             {pending ? "Publishing…" : publishedAt ? "Republish changes" : "Publish site"}
           </Button>
           {publishedAt && (

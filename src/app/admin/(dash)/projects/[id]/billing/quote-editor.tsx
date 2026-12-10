@@ -99,7 +99,7 @@ export function QuoteEditor({
 
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       <div className="flex flex-wrap gap-2">
-        <Button disabled={pending || q.items.length === 0} onClick={() => start(async () => {
+        <Button pending={pending} disabled={q.items.length === 0} onClick={() => start(async () => {
           const r = await saveQuote(weddingId, { ...q, package_id: q.package_id || null });
           setMsg(r.error ? { tone: "error", text: r.error } : { tone: "success", text: "Quote saved." });
           if (r.ok) router.refresh();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { addDeliverable, setDelivered } from "@/features/payments/actions";
 import { inputClass } from "@/components/admin/ui";
@@ -19,7 +19,8 @@ export function DeliveryRow({ weddingId, kind, owed, item }: { weddingId: string
   const [pending, start] = useTransition();
   const [url, setUrl] = useState("");
   const [err, setErr] = useState<string | null>(null);
-  const delivered = item?.status === "delivered";
+  // Optimistic: the tick flips immediately; it reverts on its own if the server refresh disagrees.
+  const [delivered, setOptimisticDelivered] = useOptimistic(item?.status === "delivered");
   const href = item ? (kind === "pdf" ? `/api/admin/deliverables/${item.id}/download` : item.url) : null;
 
   return (
@@ -27,8 +28,16 @@ export function DeliveryRow({ weddingId, kind, owed, item }: { weddingId: string
       <input
         type="checkbox"
         checked={delivered}
-        disabled={!item || pending}
-        onChange={(e) => start(async () => { await setDelivered(item!.id, e.target.checked); router.refresh(); })}
+        disabled={!item}
+        aria-busy={pending || undefined}
+        onChange={(e) => {
+          const next = e.target.checked;
+          start(async () => {
+            setOptimisticDelivered(next);
+            await setDelivered(item!.id, next);
+            router.refresh();
+          });
+        }}
         className="size-4 accent-emerald-600"
         aria-label={`${labels[kind] ?? kind} delivered`}
         title={item ? "Delivered to the family" : "Not ready yet"}
@@ -47,7 +56,7 @@ export function DeliveryRow({ weddingId, kind, owed, item }: { weddingId: string
           )
         ) : (
           <>
-            {delivered ? `Delivered ${new Date(item.delivered_at!).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}` : "Ready"}
+            {delivered ? (item.delivered_at ? `Delivered ${new Date(item.delivered_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}` : "Delivered") : "Ready"}
             {href && <a href={href} target="_blank" rel="noopener noreferrer" className="ml-2 text-kumkum hover:underline">Open</a>}
           </>
         )}

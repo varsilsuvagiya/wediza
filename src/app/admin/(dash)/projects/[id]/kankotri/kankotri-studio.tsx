@@ -70,7 +70,7 @@ export function KankotriStudio({ weddingId, defaultLocale }: { weddingId: string
             </select>
           </label>
           <p className="text-xs text-black/50">Uses the project&apos;s saved design, website content (names, invitation wording, families, contacts) and functions. The QR code appears once the website is published.</p>
-          <Button onClick={generate} disabled={pending} className="w-full">
+          <Button onClick={generate} pending={pending} className="w-full">
             <FileText className="size-4" /> {pending ? "Generating… (up to 30s)" : "Generate PDF"}
           </Button>
           {result && <Notice tone={result.tone}>{result.text}</Notice>}

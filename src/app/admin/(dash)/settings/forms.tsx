@@ -31,7 +31,7 @@ export function StudioForm({ initial }: { initial: { monthly_slots: number; what
         </Field>
       </div>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
-      <Button type="submit" disabled={pending}>{pending ? "Saving…" : "Save"}</Button>
+      <Button type="submit" pending={pending}>{pending ? "Saving…" : "Save"}</Button>
     </form>
   );
 }
@@ -59,7 +59,7 @@ export function PasswordForm() {
         <Field label="Repeat new password" name="confirm"><input id="confirm" name="confirm" type="password" autoComplete="new-password" required className={inputClass} /></Field>
       </div>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
-      <Button type="submit" disabled={pending}>{pending ? "Changing…" : "Change password"}</Button>
+      <Button type="submit" pending={pending}>{pending ? "Changing…" : "Change password"}</Button>
     </form>
   );
 }

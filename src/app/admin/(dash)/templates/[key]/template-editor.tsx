@@ -38,7 +38,7 @@ export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeK
           <TokenSectionEditor value={config} onChange={setConfig} />
           <div className="flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-5">
             <input value={changelog} onChange={(e) => setChangelog(e.target.value)} maxLength={300} placeholder="What changed? (optional)" className={`${inputClass} max-w-sm flex-1`} aria-label="Change note" />
-            <Button onClick={save} disabled={pending || !dirty}>
+            <Button onClick={save} pending={pending} disabled={!dirty}>
               {pending ? "Saving…" : "Save new version"}
             </Button>
             <Button variant="ghost" onClick={() => setConfig(builtInThemes[themeKey])} title="Reset editor to the built-in design">

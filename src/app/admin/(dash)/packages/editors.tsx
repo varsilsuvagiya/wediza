@@ -85,7 +85,7 @@ export function PackageEditor({ initial }: { initial: Pkg | null }) {
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="active" defaultChecked={initial?.active ?? true} className="accent-kumkum" /> Active
           </label>
-          <Button type="submit" disabled={pending}>{pending ? "Saving…" : "Save package"}</Button>
+          <Button type="submit" pending={pending}>{pending ? "Saving…" : "Save package"}</Button>
         </div>
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       </form>
@@ -123,7 +123,7 @@ export function AddonEditor({ initial }: { initial: Addon | null }) {
       <L label=""><input name="price" type="number" min={0} required placeholder="₹" defaultValue={initial ? rupees(initial.price_paise) : ""} className={inputClass} /></L>
       <label className="flex h-10 items-center gap-1.5 text-sm"><input type="checkbox" name="active" defaultChecked={initial?.active ?? true} className="accent-kumkum" /> Active</label>
       <div className="flex items-center gap-2">
-        <Button type="submit" variant="secondary" disabled={pending}>{initial ? "Save" : "Add"}</Button>
+        <Button type="submit" variant="secondary" pending={pending}>{initial ? "Save" : "Add"}</Button>
         {msg && <span className="text-xs text-black/50">{msg}</span>}
       </div>
     </form>

@@ -101,7 +101,7 @@ export function DesignStudio({
         <Card>
           <div className="flex flex-wrap items-center gap-2 p-5">
             <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Revision note (optional)" className={`${inputClass} max-w-sm flex-1`} aria-label="Revision note" />
-            <Button onClick={save} disabled={pending}>
+            <Button onClick={save} pending={pending}>
               {pending ? "Saving…" : hasSaved ? "Save new revision" : "Save design"}
             </Button>
           </div>

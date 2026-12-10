@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { revokePreview, sendPreview, setFeedbackResolved } from "@/features/previews/admin-actions";
 import { Button, inputClass, Notice, textareaClass } from "@/components/admin/ui";
@@ -93,17 +93,20 @@ export function RevisionActions({ weddingId, revisionId }: { weddingId: string; 
 export function FeedbackToggle({ weddingId, feedbackId, resolved }: { weddingId: string; feedbackId: string; resolved: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const [checked, setOptimisticChecked] = useOptimistic(resolved);
   return (
     <input
       type="checkbox"
-      checked={resolved}
-      disabled={pending}
-      onChange={(e) =>
+      checked={checked}
+      aria-busy={pending || undefined}
+      onChange={(e) => {
+        const next = e.target.checked;
         start(async () => {
-          await setFeedbackResolved(weddingId, feedbackId, e.target.checked);
+          setOptimisticChecked(next);
+          await setFeedbackResolved(weddingId, feedbackId, next);
           router.refresh();
-        })
-      }
+        });
+      }}
       className="mt-1 size-4 accent-emerald-600"
       aria-label={resolved ? "Mark as not done" : "Mark as done"}
       title="Done"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SubmitButton } from "@/components/admin/submit-button";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -12,7 +13,7 @@ import { daysUntil, formatDate } from "@/lib/format";
 import { statusMeta } from "@/lib/workflow";
 import { waDigits } from "@/lib/phone";
 import { StatusBadge } from "@/components/admin/status-badge";
-import { AdminPage, Button, Card, LinkButton, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card, LinkButton, PageTitle } from "@/components/admin/ui";
 import { ProjectForm } from "../project-form";
 import { StatusControl } from "./status-control";
 import { EventsEditor } from "./events-editor";
@@ -177,9 +178,9 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
           <EntityHistory targets={[{ type: "weddings", ids: [id] }]} />
 
           <form action={archive} className="flex justify-end">
-            <Button variant="danger" type="submit">
+            <SubmitButton variant="danger">
               Archive project
-            </Button>
+            </SubmitButton>
           </form>
         </aside>
       </div>
