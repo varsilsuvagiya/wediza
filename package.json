@@ -60,6 +60,7 @@
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "s3rver": "^3.7.1",
     "supabase": "^3.4.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
