@@ -1,7 +1,7 @@
 import "server-only";
 import { log } from "@/lib/log";
 import { markLogged } from "@/lib/log/core";
-import { DeleteObjectsCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectsCommand, GetObjectCommand, HeadObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 /**
@@ -68,6 +68,29 @@ export async function downloadObject(bucket: string, path: string): Promise<Buff
     if (!res.Body) throw new Error(`Empty object ${bucket}/${path}`);
     return Buffer.from(await res.Body.transformToByteArray());
   });
+}
+
+/** True when the object exists. Errors other than "not found" are thrown. */
+export async function objectExists(bucket: string, path: string): Promise<boolean> {
+  try {
+    await s3().send(new HeadObjectCommand({ Bucket: bucket, Key: path }));
+    return true;
+  } catch (e) {
+    if ((e as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode === 404) return false;
+    throw e;
+  }
+}
+
+/** Object keys under a prefix (server-side only; buckets are not listable by the public). */
+export async function listObjects(bucket: string, prefix: string): Promise<string[]> {
+  const keys: string[] = [];
+  let token: string | undefined;
+  do {
+    const res = await s3().send(new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, ContinuationToken: token }));
+    keys.push(...(res.Contents ?? []).flatMap((o) => (o.Key ? [o.Key] : [])));
+    token = res.IsTruncated ? res.NextContinuationToken : undefined;
+  } while (token);
+  return keys;
 }
 
 /** Delete objects. Missing objects are ignored. */

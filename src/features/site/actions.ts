@@ -1,5 +1,6 @@
 "use server";
 
+import { retractPublicMedia } from "./media";
 import { log, withLogging } from "@/lib/log";
 import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
@@ -133,9 +134,17 @@ export const unpublishSite = withLogging("action.site.unpublishSite", async func
   }
   if (!data) return { error: "Project not found." };
   if (data.slug) updateTag(siteTag(data.slug));
-  await audit({ actorId: admin.userId, actorType: "admin", action: "site.unpublish", entity: "weddings", entityId: weddingId });
+  let removed = 0;
+  let failed = false;
+  try {
+    removed = await retractPublicMedia(weddingId);
+  } catch (e) {
+    failed = true;
+    log.error("site.media_retract_failed", { entity: { type: "weddings", id: weddingId }, error: e });
+  }
+  await audit({ actorId: admin.userId, actorType: "admin", action: "site.unpublish", entity: "weddings", entityId: weddingId, diff: { publicFilesRemoved: removed, failed } });
   revalidatePath(`/admin/projects/${weddingId}/site`);
-  return { ok: true };
+  return failed ? { error: "The site is offline, but some photos or music could not be removed from public storage. Check Logs." } : { ok: true };
 });
 
 export const setExpiry = withLogging("action.site.setExpiry", async function setExpiry(weddingId: string, date: string | null): Promise<Result> {

@@ -129,7 +129,7 @@ export const sampleAndaaz: WeddingData = {
   ],
   gallery: [],
   contacts: [],
-  music: { url: "/templates/andaaz/music.mp3", title: "Invitation music" },
+  music: null,
   closing: { en: "" },
   storyMilestones: [],
   rituals: [],

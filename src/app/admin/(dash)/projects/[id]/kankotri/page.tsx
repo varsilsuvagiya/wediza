@@ -6,7 +6,6 @@ import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
 import { kankotriSizes } from "@/templates/kankotri/strings";
-import { publicUrl } from "@/lib/storage";
 import { previewWeddingData } from "@/templates/data.server";
 import { mainVenue, resolveTexts } from "@/templates/kankotri/traditional/resolve";
 import { kankotriContentOf } from "@/templates/kankotri/traditional/content";
@@ -31,7 +30,7 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
   const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   // Placeholders: what prints for each empty field, written from the project's own data.
-  const data = await previewWeddingData(project, (path) => publicUrl("wedding-public", path));
+  const data = await previewWeddingData(project);
   const bare = { ...data, kankotri: kankotriContentOf(null) };
   const defaults = Object.fromEntries(
     (["gu", "hi", "en"] as const).map((l) => {

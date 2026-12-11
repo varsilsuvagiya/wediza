@@ -1,5 +1,7 @@
 import "server-only";
 import { chromium, type Browser } from "playwright-core";
+import { PDFDocument } from "pdf-lib";
+import { log } from "@/lib/log";
 
 /**
  * Launch headless Chromium.
@@ -39,9 +41,27 @@ export async function renderPdf(url: string, overflowSelector?: string): Promise
       ? await page.evaluate((sel) => [...document.querySelectorAll(sel)].flatMap((el, i) => (el.scrollHeight - el.clientHeight > 2 ? [i + 1] : [])), overflowSelector)
       : [];
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
-    return { pdf: Buffer.from(pdf), overflowingPages };
+    return { pdf: await stampOwnership(Buffer.from(pdf)), overflowingPages };
   } finally {
     await browser.close();
+  }
+}
+
+/**
+ * Record Wediza as the design owner in the PDF's metadata. Nothing visible changes and printing stays open.
+ * A failure returns the original file: a deliverable matters more than its metadata.
+ */
+export async function stampOwnership(pdf: Buffer): Promise<Buffer> {
+  try {
+    const doc = await PDFDocument.load(pdf, { updateMetadata: false });
+    doc.setAuthor("Wediza");
+    doc.setCreator("Wediza");
+    doc.setProducer("Wediza");
+    doc.setSubject(`Design © ${new Date().getFullYear()} Wediza. Licensed for the couple's personal use.`);
+    return Buffer.from(await doc.save());
+  } catch (e) {
+    log.warn("pdf.metadata_failed", { error: e });
+    return pdf;
   }
 }
 

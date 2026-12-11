@@ -27,6 +27,7 @@
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "nodemailer": "^10.6.6",
+    "pdf-lib": "^1.17.1",
     "playwright-core": "^1.65.1",
     "postgres": "^4.2.0",
     "qrcode": "^1.5.4",

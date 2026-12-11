@@ -1,3 +1,4 @@
+import { resolveSnapshotMusic } from "@/features/site/media";
 import "server-only";
 import { sql } from "@/lib/db/sql";
 import { signedUrls } from "@/lib/storage";
@@ -78,6 +79,9 @@ export async function loadPreview(token: string, { markViewed = false } = {}): P
     }
   }
 
+  const music = r.data_snapshot.music;
+  const snapshot = music?.url ? { ...r.data_snapshot, music: { ...music, url: await resolveSnapshotMusic(r.wedding_id, music.url) } } : r.data_snapshot;
+
   if (markViewed) {
     const now = new Date().toISOString();
     await sql`update design_revisions set last_viewed_at = ${now}, first_viewed_at = coalesce(first_viewed_at, ${now}) where id = ${r.id}`.catch(() => undefined);
@@ -95,7 +99,7 @@ export async function loadPreview(token: string, { markViewed = false } = {}): P
     approvedAt: r.approved_at,
     approvedBy: r.approved_by_name,
     config,
-    data: hydratePhotos(r.data_snapshot, (id) => urls.get(id)),
+    data: hydratePhotos(snapshot, (id) => urls.get(id)),
     languages: languages.length ? languages : ["en"],
     primary: (siteLocales as readonly string[]).includes(r.wedding.primary_language) ? (r.wedding.primary_language as SiteLocale) : "en",
     feedback: [...r.feedback].sort((a, b) => a.created_at.localeCompare(b.created_at)),

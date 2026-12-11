@@ -8,6 +8,7 @@ import { resolveConfig } from "@/templates/engine/resolve";
 import { buildWeddingData, photoPlan, siteContentOf } from "@/templates/data.server";
 import { siteLocales, type SiteLocale } from "@/templates/engine/types";
 import type { SiteSnapshot } from "./published";
+import { publishMusic } from "./media";
 
 const PUBLIC = "wedding-public";
 
@@ -29,7 +30,7 @@ async function publishPhotos(p: ProjectDetail, ids: string[]): Promise<Map<strin
       throw new Error(`Could not read photo ${id}: ${e instanceof Error ? e.message : "missing"}`);
     }
     try {
-      await uploadObject(PUBLIC, path, file, { contentType: "image/jpeg", cacheControl: "max-age=31536000" });
+      await uploadObject(PUBLIC, path, file, { contentType: "image/jpeg", cacheControl: "max-age=86400" });
     } catch (e) {
       throw new Error(`Could not publish photo ${id}: ${e instanceof Error ? e.message : "upload failed"}`);
     }
@@ -52,7 +53,7 @@ export async function buildSnapshot(p: ProjectDetail): Promise<SiteSnapshot> {
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);
   const urls = await publishPhotos(p, [plan.hero, plan.bride, plan.groom, ...plan.gallery, ...plan.extra].filter((x): x is string => !!x));
-  const data = buildWeddingData(p, (id) => (id ? (urls.get(id) ?? null) : null), site?.music_path ? publicUrl(PUBLIC, site.music_path) : null);
+  const data = buildWeddingData(p, (id) => (id ? (urls.get(id) ?? null) : null), site?.music_path ? await publishMusic(site.music_path) : null);
 
   const languages = (p.languages.filter((l) => (siteLocales as readonly string[]).includes(l)) as SiteLocale[]) || ["en"];
   const primary = (siteLocales as readonly string[]).includes(p.primary_language) ? (p.primary_language as SiteLocale) : languages[0] ?? "en";

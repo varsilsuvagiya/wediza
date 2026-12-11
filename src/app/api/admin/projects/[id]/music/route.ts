@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
-import { uploadObject } from "@/lib/storage";
+import { signedUrl, uploadObject } from "@/lib/storage";
 import { audit } from "@/lib/audit";
 
 const MAX = 10 * 1024 * 1024;
@@ -14,7 +14,7 @@ function isMp3(b: Uint8Array): boolean {
   return b[0] === 0xff && (b[1] & 0xe0) === 0xe0;
 }
 
-/** Upload background music for a wedding site (admin only). Stored in the public bucket. */
+/** Upload background music for a wedding site (admin only). Kept private; publishing makes the public copy. */
 export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/projects/[id]/music">) {
   const admin = await getAdmin();
   if (!admin) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -33,11 +33,11 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/p
 
   const path = `w/${id}/music-${crypto.randomUUID()}.mp3`;
   try {
-    await uploadObject("wedding-public", path, buf, { contentType: "audio/mpeg", cacheControl: "31536000" });
+    await uploadObject("customer-private", path, buf, { contentType: "audio/mpeg" });
   } catch {
     return NextResponse.json({ error: "server" }, { status: 500 });
   }
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.music", entity: "weddings", entityId: id });
-  return NextResponse.json({ path });
+  return NextResponse.json({ path, url: await signedUrl("customer-private", path, 3600) });
 }

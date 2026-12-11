@@ -11,6 +11,12 @@ import { BrandLockup } from "@/components/brand/lotus-mark";
 
 export const metadata: Metadata = { title: "Invitation preview · Wediza", robots: { index: false, follow: false, nocache: true }, referrer: "no-referrer" };
 
+/** Traceable but anonymous: preview number, short revision id and the day it was viewed. No customer details. */
+function previewMark(number: number, revisionId: string): string {
+  const day = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric" }).format(new Date());
+  return `WEDIZA · PREVIEW\nP${number}-${revisionId.slice(0, 6).toUpperCase()} · ${day}`;
+}
+
 export default function PreviewPage(props: PageProps<"/p/[token]">) {
   return (
     <Suspense fallback={<SiteSkeleton topBar />}>
@@ -59,7 +65,7 @@ async function Preview({ params, searchParams }: PageProps<"/p/[token]">) {
       />
       <div className="pt-14">
         {/* Watermarked until the customer approves the final design. */}
-        <WeddingSite config={p.config} data={p.data} locale={locale} mode="preview" watermark={p.approvedAt ? undefined : "WEDIZA · PREVIEW"} />
+        <WeddingSite config={p.config} data={p.data} locale={locale} mode="preview" watermark={p.approvedAt ? undefined : previewMark(p.number, p.revisionId)} />
       </div>
     </>
   );

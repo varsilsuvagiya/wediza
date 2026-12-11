@@ -1,3 +1,5 @@
+import { rateLimit } from "@/lib/ratelimit";
+import { clientIp } from "@/lib/request";
 import { NextResponse, type NextRequest } from "next/server";
 import { log } from "@/lib/log";
 import { sql } from "@/lib/db/sql";
@@ -8,6 +10,8 @@ import { hashToken, isWellFormedToken } from "@/lib/tokens";
 export async function GET(_req: NextRequest, ctx: RouteContext<"/api/p/[token]/pdf">) {
   const { token } = await ctx.params;
   if (!isWellFormedToken(token)) return NextResponse.json({ error: "invalid" }, { status: 404 });
+  const { success } = await rateLimit("preview-pdf", (await clientIp()) ?? "unknown", 20, "10 m");
+  if (!success) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   const [data] = await sql<{ revoked_at: string | null; expires_at: string | null; status: string; bucket: string | null; path: string | null }[]>`
     select dr.revoked_at, dr.expires_at, dr.status::text as status, u.bucket, u.path
     from design_revisions dr

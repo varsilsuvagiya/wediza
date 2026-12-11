@@ -153,8 +153,8 @@ function sectionFor(key: SectionKey, variant: VariantKey): { Section: ComponentT
  * with pointer-events off, so the page stays usable but screenshots are marked.
  */
 function Watermark({ text }: { text: string }) {
-  const label = text.replace(/[<>&"']/g, "");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(-30 160 100)" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="rgba(0,0,0,0.11)">${label}</text></svg>`;
+  const [label, ref] = text.replace(/[<>&"']/g, "").split("\n");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(-30 160 100)" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="rgba(0,0,0,0.11)">${label}</text>${ref ? `<text x="160" y="126" text-anchor="middle" dominant-baseline="middle" transform="rotate(-30 160 100)" font-family="Georgia, serif" font-size="12" letter-spacing="2" fill="rgba(0,0,0,0.11)">${ref}</text>` : ""}</svg>`;
   return (
     <div
       aria-hidden
@@ -168,9 +168,7 @@ function Watermark({ text }: { text: string }) {
 export function WeddingSite({ config, data, locale, mode, live, watermark, demo }: { config: ResolvedConfig; data: WeddingData; locale: SiteLocale; mode: "preview" | "live"; live?: SectionProps["live"]; watermark?: string; /** The public sample page: templates may show demo-only extras (Royal Palace: the style bar). */ demo?: boolean }) {
   const t = siteStrings(locale);
   const pattern = config.background.pattern !== "none" ? `w-pattern-${config.background.pattern}` : undefined;
-  const music = config.base === "andaaz" && data.music?.url === "/templates/andaaz/music.mp3"
-    ? data.music.url
-    : safeUrl(data.music?.url);
+  const music = safeUrl(data.music?.url);
 
   return (
     <div lang={locale} className={cn("w-site relative min-h-dvh overflow-x-hidden", pattern)} style={siteStyle(config)} data-template={config.base} data-family={extraVariants[config.base as VariantKey]?.family} data-look={config.look} data-label-case={config.typography.labelCase} data-motion={config.motion.preset}>

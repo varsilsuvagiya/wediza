@@ -1,3 +1,4 @@
+import { previewMusicUrl } from "@/features/site/media";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -6,7 +7,7 @@ import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { siteContentOf } from "@/templates/data.server";
 import type { SiteContentInput } from "@/features/site/schema";
-import { publicUrl, signedUrls } from "@/lib/storage";
+import { signedUrls } from "@/lib/storage";
 import { formatDate } from "@/lib/format";
 import { weddingSlug } from "@/lib/slug";
 import { toE164 } from "@/lib/phone";
@@ -73,7 +74,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
           initial={initial}
           languages={project.languages}
           photos={photos.map((u) => ({ id: u.id, kind: u.kind, url: urls.get(u.path) ?? null }))}
-          musicPublicBase={publicUrl("wedding-public", "")}
+          musicUrl={initial.music_path ? await previewMusicUrl(initial.music_path) : null}
         />
         <aside className="space-y-6">
           <PublishPanel

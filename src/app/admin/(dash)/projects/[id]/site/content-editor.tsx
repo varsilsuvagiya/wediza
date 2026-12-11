@@ -17,7 +17,7 @@ const langNames: Record<Lang, string> = { en: "English", gu: "Gujarati", hi: "Hi
 
 
 const treatmentNames: Record<PhotoTreatment, string> = { original: "Original colour", bw: "Black & white", contrast: "High contrast", soft: "Soft monochrome" };
-export function ContentEditor({ weddingId, initial, languages, photos, musicPublicBase }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicPublicBase: string }) {
+export function ContentEditor({ weddingId, initial, languages, photos, musicUrl }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null }) {
   const router = useRouter();
   const [c, setC] = useState<SiteContentInput>(initial);
   const [lang, setLang] = useState<Lang>((languages.includes("gu") ? "gu" : languages[0] ?? "en") as Lang);
@@ -39,6 +39,8 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
       if (r.ok) router.refresh();
     });
 
+  const [playUrl, setPlayUrl] = useState(musicUrl);
+
   const uploadMusic = async (file: File) => {
     setUploading(true);
     setMsg(null);
@@ -48,7 +50,10 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
     const json = await res.json().catch(() => ({}));
     setUploading(false);
     if (!res.ok) setMsg({ tone: "error", text: json.error === "unsupported_type" ? "Please upload an MP3 file." : json.error === "too_large" ? "Max 10 MB." : "Upload failed." });
-    else setC((x) => ({ ...x, music_path: json.path, music_title: x.music_title || file.name.replace(/\.mp3$/i, "") }));
+    else {
+      setPlayUrl(json.url);
+      setC((x) => ({ ...x, music_path: json.path, music_title: x.music_title || file.name.replace(/\.mp3$/i, "") }));
+    }
   };
 
   return (
@@ -319,7 +324,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicPubl
             <p className="text-xs text-black/50">Guests start it with a button. It never autoplays. MP3, max 10 MB.</p>
             {c.music_path ? (
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <audio controls src={`${musicPublicBase}${c.music_path}`} className="h-9" preload="none" />
+                <audio controls src={playUrl ?? undefined} className="h-9" preload="none" />
                 <input value={c.music_title ?? ""} onChange={(e) => set("music_title", e.target.value)} placeholder="Song title" className={`${inputClass} max-w-xs`} aria-label="Song title" />
                 <Button variant="ghost" onClick={() => setC((x) => ({ ...x, music_path: null, music_title: "" }))}>
                   Remove

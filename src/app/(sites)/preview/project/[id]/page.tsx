@@ -8,7 +8,6 @@ import { getCustomization, resolveCustomization } from "@/features/templates/ser
 import { themeLookup } from "@/templates/registry.server";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { previewWeddingData } from "@/templates/data.server";
-import { publicUrl } from "@/lib/storage";
 import { WeddingSite } from "@/templates/engine/render";
 import { siteLocales, type SiteLocale } from "@/templates/engine/types";
 
@@ -36,7 +35,7 @@ async function Preview({ params, searchParams }: PageProps<"/preview/project/[id
   const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
   const requested = String(sp.lang);
   const locale = (siteLocales as readonly string[]).includes(requested) ? (requested as SiteLocale) : ((project.primary_language as SiteLocale) ?? "en");
-  const data = await previewWeddingData(project, (path) => publicUrl("wedding-public", path));
+  const data = await previewWeddingData(project);
 
   return <WeddingSite config={config} data={data} locale={locale} mode="preview" />;
 }
