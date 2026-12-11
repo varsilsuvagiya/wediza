@@ -1,0 +1,132 @@
+/**
+ * Browser-side photo preparation and upload with progress. No imports: this file is loaded as-is by the tests.
+ *
+ * Why: Vercel rejects request bodies over 4.5 MB before the app sees them (FUNCTION_PAYLOAD_TOO_LARGE), and phone
+ * photos are usually 3-8 MB. Photos are shrunk in the browser to about 3-4 MB (aspect ratio kept, orientation applied,
+ * location data dropped by the re-draw). The server still validates the real file type and size and re-encodes it.
+ * Temporary: direct-to-R2 upload will replace this flow.
+ */
+
+/** Largest file we send. The request also carries form fields, so this leaves headroom under 4.5 MB. */
+export const TARGET_BYTES = 3_800_000;
+/** Largest original we are willing to decode in the browser (a 30 MB JPEG is roughly a 50 megapixel photo). */
+export const MAX_INPUT_BYTES = 30 * 1024 * 1024;
+
+/** Longest side and JPEG quality to try, best first. Each step is smaller than the one before. */
+export const COMPRESSION_STEPS: readonly { edge: number; quality: number }[] = [
+  { edge: 2800, quality: 0.88 },
+  { edge: 2400, quality: 0.82 },
+  { edge: 2000, quality: 0.78 },
+  { edge: 1600, quality: 0.72 },
+  { edge: 1280, quality: 0.68 },
+];
+
+export type PrepareErrorCode = "too_large" | "unreadable" | "heic" | "unsupported_type";
+export class PrepareError extends Error {
+  constructor(readonly code: PrepareErrorCode) {
+    super(code);
+    this.name = "PrepareError";
+  }
+}
+
+/** Dimensions that fit inside `edge` on the longest side, same aspect ratio, never enlarged. */
+export function scaleToFit(width: number, height: number, edge: number): { width: number; height: number } {
+  const longest = Math.max(width, height);
+  if (longest <= edge) return { width, height };
+  const k = edge / longest;
+  return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)) };
+}
+
+const isHeic = (f: File) => /^image\/hei[cf]$/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
+const SENDABLE = /^image\/(jpeg|png|webp)$/i;
+
+async function decode(file: File): Promise<{ source: CanvasImageSource; width: number; height: number; release: () => void }> {
+  try {
+    // "from-image" applies the EXIF rotation, so a portrait phone photo is not sent sideways.
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    return { source: bmp, width: bmp.width, height: bmp.height, release: () => bmp.close() };
+  } catch {
+    // Older browsers: an <img> applies the rotation by itself.
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+      await img.decode();
+      return { source: img, width: img.naturalWidth, height: img.naturalHeight, release: () => URL.revokeObjectURL(url) };
+    } catch {
+      URL.revokeObjectURL(url);
+      throw new PrepareError(isHeic(file) ? "heic" : "unreadable");
+    }
+  }
+}
+
+const toBlob = (canvas: HTMLCanvasElement, quality: number) =>
+  new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+
+/**
+ * Returns a file that is safe to send: the original when it is already small enough, otherwise a JPEG of about
+ * 3-4 MB. Throws PrepareError with a code the form turns into a translated message.
+ */
+export async function prepareImage(file: File): Promise<File> {
+  if (file.size > MAX_INPUT_BYTES) throw new PrepareError("too_large");
+  if (file.size > 0 && file.size <= TARGET_BYTES && SENDABLE.test(file.type)) return file;
+
+  const img = await decode(file);
+  try {
+    if (!img.width || !img.height) throw new PrepareError("unreadable");
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new PrepareError("unreadable");
+    for (const step of COMPRESSION_STEPS) {
+      const { width, height } = scaleToFit(img.width, img.height, step.edge);
+      canvas.width = width;
+      canvas.height = height;
+      ctx.fillStyle = "#ffffff"; // transparent PNGs would otherwise turn black in a JPEG
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img.source, 0, 0, width, height);
+      const blob = await toBlob(canvas, step.quality);
+      if (blob && blob.size <= TARGET_BYTES) {
+        const name = (file.name.replace(/\.[^.]+$/, "") || "photo") + ".jpg";
+        return new File([blob], name, { type: "image/jpeg", lastModified: Date.now() });
+      }
+    }
+    throw new PrepareError("too_large");
+  } finally {
+    img.release();
+  }
+}
+
+export type UploadOutcome = { ok: true; json: Record<string, unknown> } | { ok: false; code: string };
+
+/**
+ * POST a form with upload progress (fetch cannot report it). The result is never thrown: a failed upload is
+ * { ok: false, code } with one of the server's codes, or "network" / "timeout" when no answer arrived.
+ * A platform rejection that is not JSON (Vercel's 413) maps to "too_large".
+ */
+export function postWithProgress(url: string, body: FormData, onProgress: (percent: number) => void, timeoutMs = 120_000): Promise<UploadOutcome> {
+  return new Promise((resolve) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", url);
+    xhr.timeout = timeoutMs;
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && e.total > 0) onProgress(Math.min(100, Math.round((e.loaded / e.total) * 100)));
+    };
+    xhr.onerror = () => resolve({ ok: false, code: "network" });
+    xhr.ontimeout = () => resolve({ ok: false, code: "timeout" });
+    xhr.onload = () => {
+      let json: Record<string, unknown> | null = null;
+      try {
+        json = JSON.parse(xhr.responseText) as Record<string, unknown>;
+      } catch {
+        json = null;
+      }
+      if (xhr.status >= 200 && xhr.status < 300 && json) return resolve({ ok: true, json });
+      if (typeof json?.error === "string") return resolve({ ok: false, code: json.error });
+      if (xhr.status === 413) return resolve({ ok: false, code: "too_large" });
+      if (xhr.status === 429) return resolve({ ok: false, code: "rate_limited" });
+      resolve({ ok: false, code: "server" });
+    };
+    xhr.send(body);
+  });
+}

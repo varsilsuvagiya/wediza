@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node scripts/test.mjs run",
+    "test:browser": "node tests/browser/image-upload.mjs",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "db:link": "supabase link",
