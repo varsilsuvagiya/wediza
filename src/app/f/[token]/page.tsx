@@ -7,6 +7,7 @@ import { formLocales, type FormLocale } from "@/features/inquiries/form-schema";
 import { uiStrings } from "@/features/inquiries/ui-strings";
 import { signedUrls } from "@/lib/storage";
 import { InquiryForm } from "./inquiry-form";
+import { BrandLockup } from "@/components/brand/lotus-mark";
 
 export default function FormPage(props: PageProps<"/f/[token]">) {
   return (
@@ -57,7 +58,7 @@ async function FormLoader({ params, searchParams }: PageProps<"/f/[token]">) {
 function Shell({ children, lang }: { children: React.ReactNode; lang?: string }) {
   return (
     <div lang={lang} className="mx-auto max-w-2xl px-4 py-8 sm:py-14">
-      <p className="font-display text-center text-2xl">Wediza</p>
+      <p className="text-center text-2xl"><BrandLockup /></p>
       <div className="mt-8">{children}</div>
     </div>
   );

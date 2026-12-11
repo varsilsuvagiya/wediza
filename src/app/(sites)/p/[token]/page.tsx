@@ -7,6 +7,7 @@ import { loadPreview } from "@/features/previews/public";
 import { WeddingSite } from "@/templates/engine/render";
 import { siteLocales, type SiteLocale } from "@/templates/engine/types";
 import { ReviewBar } from "./review-bar";
+import { BrandLockup } from "@/components/brand/lotus-mark";
 
 export const metadata: Metadata = { title: "Invitation preview · Wediza", robots: { index: false, follow: false, nocache: true }, referrer: "no-referrer" };
 
@@ -29,7 +30,7 @@ async function Preview({ params, searchParams }: PageProps<"/p/[token]">) {
     return (
       <main className="grid min-h-dvh place-items-center bg-[#f8f3ea] px-6 text-center">
         <div>
-          <p className="font-display text-2xl">Wediza</p>
+          <p className="text-2xl"><BrandLockup /></p>
           <h1 className="mt-6 text-2xl font-medium">{p.state === "expired" ? "This preview link has expired" : "This preview link isn't valid"}</h1>
           <p className="mt-2 text-black/60">Please ask us on WhatsApp for a fresh link.</p>
         </div>

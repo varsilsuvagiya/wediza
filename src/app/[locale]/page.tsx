@@ -250,7 +250,7 @@ function homeJsonLd(locale: string) {
     "@id": `${site.url}/#organization`,
     name: site.name,
     url: site.url,
-    logo: new URL("/icon.svg", site.url).toString(),
+    logo: new URL("/brand/icon-512.png", site.url).toString(),
     ...(site.email ? { email: site.email } : {}),
     ...(site.whatsapp ? { contactPoint: { "@type": "ContactPoint", telephone: `+${site.whatsapp.replace(/\D/g, "")}`, contactType: "customer service", availableLanguage: ["English", "Gujarati", "Hindi"] } } : {}),
   };

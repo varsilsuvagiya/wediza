@@ -8,6 +8,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BrandLockup } from "@/components/brand/lotus-mark";
 
 type Item = { href: string; label: string; icon: LucideIcon; phase?: number };
 
@@ -107,7 +108,7 @@ export function Sidebar({ footer }: { footer: React.ReactNode }) {
     <>
       {/* Mobile top bar */}
       <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-black/[0.06] bg-[#f6f4f0]/90 px-4 backdrop-blur lg:hidden">
-        <span className="font-display text-xl">Wediza</span>
+        <BrandLockup className="text-xl" />
         <button type="button" onClick={() => setOpen(true)} className="grid size-9 place-items-center" aria-label="Open menu">
           <Menu className="size-5" />
         </button>
@@ -119,7 +120,7 @@ export function Sidebar({ footer }: { footer: React.ReactNode }) {
           <button type="button" className="absolute inset-0 bg-black/30" aria-label="Close menu" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-[#fbfaf8] shadow-xl">
             <div className="flex h-14 items-center justify-between px-6">
-              <span className="font-display text-xl">Wediza</span>
+              <BrandLockup className="text-xl" />
               <button type="button" onClick={() => setOpen(false)} className="grid size-9 place-items-center" aria-label="Close menu">
                 <X className="size-5" />
               </button>
@@ -133,7 +134,7 @@ export function Sidebar({ footer }: { footer: React.ReactNode }) {
       {/* Desktop */}
       <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-black/[0.06] bg-[#fbfaf8] lg:flex">
         <div className="flex h-16 items-center px-6">
-          <span className="font-display text-[1.4rem]">Wediza</span>
+          <BrandLockup className="text-[1.4rem]" />
           <span className="ml-2 rounded bg-black/[0.05] px-1.5 py-0.5 text-[0.65rem] text-black/50">Studio</span>
         </div>
         {nav}
