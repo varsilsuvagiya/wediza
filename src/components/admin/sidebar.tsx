@@ -4,7 +4,7 @@ import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  CalendarDays, CreditCard, FileText, Inbox, ScrollText, LayoutDashboard, Menu, Package, Palette, Settings, Truck, Users, X,
+  Archive, CalendarDays, CreditCard, FileText, Inbox, ScrollText, LayoutDashboard, Menu, Package, Palette, Settings, Truck, Users, X,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -33,7 +33,7 @@ const groups: { label?: string; items: Item[] }[] = [
       { href: "/admin/deliveries", label: "Deliveries", icon: Truck },
     ],
   },
-  { items: [{ href: "/admin/logs", label: "Logs", icon: ScrollText }, { href: "/admin/settings", label: "Settings", icon: Settings }] },
+  { items: [{ href: "/admin/retention", label: "Retention", icon: Archive }, { href: "/admin/logs", label: "Logs", icon: ScrollText }, { href: "/admin/settings", label: "Settings", icon: Settings }] },
 ];
 
 /**

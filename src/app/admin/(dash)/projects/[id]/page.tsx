@@ -1,3 +1,5 @@
+import { SignedLinkRefresher } from "@/components/signed-link-refresher";
+import { isR2 } from "@/lib/storage-layout";
 import type { Metadata } from "next";
 import { SubmitButton } from "@/components/admin/submit-button";
 import Link from "next/link";
@@ -64,6 +66,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
 
   return (
     <AdminPage>
+      {isR2() && <SignedLinkRefresher endpoint={`/api/admin/links?wedding=${id}`} />}
       <PageTitle
         title={title}
         back={{ href: "/admin/projects", label: "Projects" }}

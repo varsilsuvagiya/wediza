@@ -2,12 +2,9 @@
  * Direct customer photo upload on the R2 layout, against a real S3-compatible server and real image processing.
  * The browser's part (the PUT) is played here by fetch with the exact link and headers the server handed out.
  */
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import S3rver from "s3rver";
 import sharp from "sharp";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { startStore } from "../helpers/s3";
 
 const inserted: unknown[][] = [];
 vi.mock("@/lib/db/sql", () => ({
@@ -19,8 +16,7 @@ vi.mock("@/lib/db/sql", () => ({
 vi.mock("@/lib/log", () => ({ log: { info() {}, warn() {}, error() {} }, withLogging: (_n: string, f: unknown) => f }));
 
 const FORM = "f0f0f0f0-f0f0-40f0-80f0-f0f0f0f0f0f0";
-let server: S3rver;
-let dir: string;
+let store: Awaited<ReturnType<typeof startStore>>;
 let st: typeof import("@/lib/storage");
 let du: typeof import("@/features/inquiries/direct-upload");
 let tokens: typeof import("@/lib/tokens");
@@ -33,12 +29,10 @@ const form = (over: Record<string, unknown> = {}) => ({
 }) as never;
 
 beforeAll(async () => {
-  dir = mkdtempSync(join(tmpdir(), "wz-direct-"));
-  server = new S3rver({ port: 0, address: "127.0.0.1", silent: true, directory: dir, configureBuckets: [{ name: "wediza-private-t", configs: [] }, { name: "wediza-published-t", configs: [] }] });
-  const addr = await server.run();
+  store = await startStore();
   Object.assign(process.env, {
-    S3_ENDPOINT: `http://127.0.0.1:${addr.port}`, S3_REGION: "us-east-1", S3_ACCESS_KEY_ID: "S3RVER", S3_SECRET_ACCESS_KEY: "S3RVER",
-    STORAGE_LAYOUT: "r2", R2_PRIVATE_BUCKET: "wediza-private-t", R2_PUBLISHED_BUCKET: "wediza-published-t", TOKEN_SECRET: "direct-upload-test-secret-0123456789",
+    ...store.env,
+    STORAGE_LAYOUT: "r2", TOKEN_SECRET: "direct-upload-test-secret-0123456789",
   });
   st = await import("@/lib/storage");
   du = await import("@/features/inquiries/direct-upload");
@@ -48,8 +42,7 @@ beforeAll(async () => {
   jpeg = await sharp(noise, { raw: { width: 2400, height: 1800, channels: 3 } }).jpeg({ quality: 80 }).withMetadata({ exif: { IFD0: { Copyright: "private-camera-owner" } } }).toBuffer();
 }, 60_000);
 afterAll(async () => {
-  await server.close();
-  rmSync(dir, { recursive: true, force: true });
+  await store.stop();
 });
 beforeEach(async () => {
   inserted.length = 0;

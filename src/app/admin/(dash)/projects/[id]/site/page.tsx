@@ -1,3 +1,5 @@
+import { SignedLinkRefresher } from "@/components/signed-link-refresher";
+import { isR2 } from "@/lib/storage-layout";
 import { previewMusicUrl } from "@/features/site/media";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -70,6 +72,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
 
   return (
     <AdminPage>
+      {isR2() && <SignedLinkRefresher endpoint={`/api/admin/links?wedding=${id}`} />}
       <PageTitle title="Website" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <ContentEditor

@@ -1,3 +1,5 @@
+import { purgeStaging } from "@/features/media/retention";
+import { isR2 } from "@/lib/storage-layout";
 import { reconcilePublishedMedia } from "@/features/site/media";
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidateTag } from "next/cache";
@@ -109,7 +111,9 @@ export async function GET(req: NextRequest) {
     log.error("media.reconcile_failed", { error: e, actor: { type: "system" } });
     return null;
   });
-  log.info("cron.daily", { actor: { type: "system" }, meta: { emailed, pruned, securityPruned, media, items: plan.lines.length } });
+  // Abandoned direct uploads (R2 layout only; the bucket also has a lifecycle rule).
+  const stagingPurged = isR2() ? await purgeStaging().catch(() => null) : 0;
+  log.info("cron.daily", { actor: { type: "system" }, meta: { emailed, pruned, securityPruned, media, stagingPurged, items: plan.lines.length } });
 
   return NextResponse.json({ ok: true, today, pruned, securityPruned, media, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
 }

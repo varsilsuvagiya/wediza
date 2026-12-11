@@ -8,6 +8,7 @@ import ts from "typescript";
 import { chromium } from "playwright-core";
 
 const src = readFileSync("src/lib/image-upload.ts", "utf8");
+const linksJs = ts.transpileModule(readFileSync("src/lib/signed-links.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } }).outputText;
 const moduleJs = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } }).outputText;
 
 const noise = (w, h, ch) => { const b = Buffer.alloc(w * h * ch); for (let i = 0; i < b.length; i += 4) b.writeUInt32LE((Math.random() * 2 ** 32) >>> 0, Math.min(i, b.length - 4)); return b; };
@@ -32,6 +33,8 @@ const calls = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (req.method === "GET" && url.pathname === "/") return res.end('<!doctype html><meta charset="utf-8"><title>t</title>');
+  if (req.method === "GET" && url.pathname === "/signed-links.js") { res.setHeader("content-type", "text/javascript"); return res.end(linksJs); }
+  if (req.method === "GET" && url.pathname.startsWith("/px/")) { res.setHeader("content-type", "image/png"); return res.end(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64")); }
   if (req.method === "GET" && url.pathname === "/image-upload.js") { res.setHeader("content-type", "text/javascript"); return res.end(moduleJs); }
   if (req.method === "GET" && url.pathname.startsWith("/img/")) { const f = files[url.pathname.slice(5)]; if (f) { res.setHeader("content-type", "application/octet-stream"); return res.end(f); } }
   if (req.method === "POST" && url.pathname.startsWith("/up/")) {
@@ -202,7 +205,30 @@ mres = await media("noetag", "video", 2_500_000);
 check("22. a store that hides the ETag is reported instead of sending a broken completion", !mres.res.ok && mres.res.code === "upload_failed", mres.res.code);
 mres = await media("unavailable", "music", 1000);
 check("23. 'direct upload unavailable' is passed back so the editor can use the old route", !mres.res.ok && mres.res.code === "direct_upload_unavailable", mres.res.code);
-check("24. no JavaScript errors in the page", pageErrors.length === 0, pageErrors.join("; "));
+// ---- refreshing short-lived links on a page that stays open
+const refresh = await page.evaluate(`(async () => {
+  const L = await import("/signed-links.js");
+  const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\\.\\d{3}/, "");
+  const old = new Date(Date.now() - 600_000), now = new Date();
+  const mk = (name, when) => location.origin + "/px/" + name + ".png?X-Amz-Date=" + stamp(when) + "&X-Amz-Expires=300&X-Amz-Signature=s";
+  document.body.innerHTML = "";
+  const shown = new Image(); shown.src = mk("shown", old); document.body.append(shown);          // loads fine although its link is "old"
+  await shown.decode();
+  const broken = document.createElement("img"); broken.src = location.origin + "/nope/lazy.png?X-Amz-Date=" + stamp(old) + "&X-Amz-Expires=300"; document.body.append(broken); // never loads
+  const freshImg = new Image(); freshImg.src = mk("fresh", now); document.body.append(freshImg);
+  const bg = document.createElement("div"); bg.setAttribute("style", "background-image: url('" + mk("bg", old) + "')"); document.body.append(bg);
+  const unknown = document.createElement("img"); unknown.setAttribute("src", mk("unknown", old)); document.body.append(unknown);
+  const map = L.toFreshMap([mk("shown", now), location.origin + "/nope/lazy.png?X-Amz-Date=" + stamp(now) + "&X-Amz-Expires=300", mk("fresh", new Date(now.getTime() + 1000)), mk("bg", now)]);
+  const before = { shown: shown.src, broken: broken.src, fresh: freshImg.src, bg: bg.getAttribute("style") };
+  const swapped = L.applyFreshLinks(document, map);
+  await new Promise((r) => setTimeout(r, 400));
+  return { swapped, shownKept: shown.src === before.shown, brokenSwapped: broken.src !== before.broken && broken.src.includes(stamp(now).slice(0, 8)), freshKept: freshImg.src === before.fresh, bgSwapped: bg.getAttribute("style") !== before.bg && bg.getAttribute("style").includes(stamp(now).slice(0, 8)), unknownKept: unknown.src.includes(stamp(old).slice(0, 13)) };
+})()`);
+check("25. an expired link on an image that has not loaded is replaced", refresh.brokenSwapped, JSON.stringify(refresh));
+check("26. an image that is already showing is left alone (no flicker)", refresh.shownKept);
+check("27. a background image is swapped after the new one has loaded", refresh.bgSwapped);
+check("28. fresh links and links the server did not renew are untouched", refresh.freshKept && refresh.unknownKept);
+check("29. no JavaScript errors in the page", pageErrors.length === 0, pageErrors.join("; "));
 
 await browser.close();
 server.close();

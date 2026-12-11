@@ -1,3 +1,5 @@
+import { SignedLinkRefresher } from "@/components/signed-link-refresher";
+import { isR2 } from "@/lib/storage-layout";
 import type { Metadata } from "next";
 import { log } from "@/lib/log";
 import { Suspense } from "react";
@@ -65,6 +67,7 @@ async function Preview({ params, searchParams }: PageProps<"/p/[token]">) {
       />
       <div className="pt-14">
         {/* Watermarked until the customer approves the final design. */}
+        {isR2() && <SignedLinkRefresher endpoint={`/api/p/${token}/links`} />}
         <WeddingSite config={p.config} data={p.data} locale={locale} mode="preview" watermark={p.approvedAt ? undefined : previewMark(p.number, p.revisionId)} />
       </div>
     </>

@@ -138,6 +138,23 @@ export async function listObjects(bucket: string, prefix: string): Promise<strin
   return keys;
 }
 
+/** Like listObjects, with each object's age and size (for cleanup jobs). */
+export async function listObjectsDetailed(bucket: string, prefix: string): Promise<{ path: string; lastModified: Date; size: number }[]> {
+  const t = resolvePrefix(bucket, prefix);
+  if (!t) return [];
+  const out: { path: string; lastModified: Date; size: number }[] = [];
+  let token: string | undefined;
+  do {
+    const res = await s3().send(new ListObjectsV2Command({ Bucket: t.Bucket, Prefix: t.Key, ContinuationToken: token }));
+    for (const o of res.Contents ?? []) {
+      const p = o.Key ? logicalPath(bucket, o.Key) : null;
+      if (p && o.LastModified) out.push({ path: p, lastModified: o.LastModified, size: Number(o.Size ?? 0) });
+    }
+    token = res.IsTruncated ? res.NextContinuationToken : undefined;
+  } while (token);
+  return out;
+}
+
 /** Delete objects. Missing objects are ignored. */
 export async function removeObjects(bucket: string, paths: string[]): Promise<void> {
   if (paths.length === 0) return;

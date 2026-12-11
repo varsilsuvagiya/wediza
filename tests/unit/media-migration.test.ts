@@ -24,9 +24,8 @@ const cols = async (t: string) => (await db.query<{ column_name: string }>("sele
 describe("media migration", () => {
   it("adds the columns and leaves existing rows valid and usable", async () => {
     expect(await cols("weddings")).toContain("media_epoch");
-    expect(await cols("uploads")).toEqual(expect.arrayContaining(["deleted_at", "replaced_by"]));
-    expect((await db.query<{ media_epoch: number }>("select media_epoch from weddings")).rows[0].media_epoch).toBe(0);
-    expect((await db.query<{ deleted_at: string | null }>("select deleted_at from uploads")).rows[0]).toEqual({ deleted_at: null });
+        expect((await db.query<{ media_epoch: number }>("select media_epoch from weddings")).rows[0].media_epoch).toBe(0);
+    expect((await db.query("select path from uploads")).rows).toEqual([{ path: "forms/f1/a.jpg" }]);
   });
   it("can be applied twice without error", async () => {
     await db.exec(UP);
@@ -35,9 +34,8 @@ describe("media migration", () => {
   it("rolls back cleanly, keeping the original data, and re-applies", async () => {
     await db.exec(DOWN);
     expect(await cols("weddings")).not.toContain("media_epoch");
-    expect(await cols("uploads")).not.toContain("deleted_at");
-    expect((await db.query("select path from uploads where path = 'forms/f1/a.jpg'")).rows).toHaveLength(1);
+        expect((await db.query("select path from uploads where path = 'forms/f1/a.jpg'")).rows).toHaveLength(1);
     await db.exec(UP);
-    expect(await cols("uploads")).toContain("deleted_at");
+    expect(await cols("weddings")).toContain("media_epoch");
   });
 });

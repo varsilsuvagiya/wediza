@@ -3,29 +3,22 @@
  * two private buckets, prefixes, presigned direct upload, multipart, copy, ranges, listing, deletion.
  * R2 itself is checked later on staging (this proves our code and the S3 protocol, not Cloudflare).
  */
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import S3rver from "s3rver";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { REAL_STORE, startStore } from "../helpers/s3";
 
-let server: S3rver;
-let dir: string;
+let store: Awaited<ReturnType<typeof startStore>>;
 let st: typeof import("@/lib/storage");
 
 beforeAll(async () => {
-  dir = mkdtempSync(join(tmpdir(), "wz-s3-"));
-  server = new S3rver({ port: 0, address: "127.0.0.1", silent: true, directory: dir, configureBuckets: [{ name: "wediza-private-t", configs: [] }, { name: "wediza-published-t", configs: [] }] });
-  const addr = await server.run();
+  store = await startStore();
   Object.assign(process.env, {
-    S3_ENDPOINT: `http://127.0.0.1:${addr.port}`, S3_REGION: "us-east-1", S3_ACCESS_KEY_ID: "S3RVER", S3_SECRET_ACCESS_KEY: "S3RVER",
-    STORAGE_LAYOUT: "r2", R2_PRIVATE_BUCKET: "wediza-private-t", R2_PUBLISHED_BUCKET: "wediza-published-t",
+    ...store.env,
+    STORAGE_LAYOUT: "r2",
   });
   st = await import("@/lib/storage");
 }, 60_000);
 afterAll(async () => {
-  await server.close();
-  rmSync(dir, { recursive: true, force: true });
+  await store.stop();
 });
 
 const put = (url: string, body: Uint8Array | Buffer, headers: Record<string, string> = {}) => fetch(url, { method: "PUT", body: new Uint8Array(body), headers });
@@ -123,4 +116,40 @@ describe("signed read links", () => {
 
 describe("no public URLs in the r2 layout", () => {
   it("refuses to build one", () => expect(() => st.publicUrl("wedding-public", "w1/a.jpg")).toThrow(/disabled/));
+});
+
+/**
+ * What only the real store can prove: that Cloudflare R2 enforces the bindings we ask for and keeps the buckets private.
+ * Run with `npm run test:staging` (see tests/helpers/s3.ts). Skipped against the local stand-in, which does not verify signatures.
+ */
+describe.skipIf(!REAL_STORE)("real store: privacy and presigned bindings", () => {
+  const origin = (b: string) => `${process.env.S3_ENDPOINT}/${b}`;
+  it("answers an unauthenticated read of either bucket with a refusal, never data", async () => {
+    await st.uploadObject("customer-private", "probe/secret.txt", Buffer.from("private"));
+    await st.uploadObject("wedding-public", "probe/published.txt", Buffer.from("published"));
+    for (const [bucket, key] of [[process.env.R2_PRIVATE_BUCKET!, "originals/probe/secret.txt"], [process.env.R2_PUBLISHED_BUCKET!, "published/probe/published.txt"]]) {
+      const r = await fetch(`${origin(bucket)}/${key}`);
+      expect(r.status, `${bucket}/${key}`).toBeGreaterThanOrEqual(400);
+      expect((await r.text()).includes("private") || (await r.text()).includes("published")).toBe(false);
+      expect((await fetch(`${origin(bucket)}?list-type=2`)).status, `list ${bucket}`).toBeGreaterThanOrEqual(400); // no public listing either
+    }
+  });
+  it("refuses a PUT to another key, with another content type, or with another length", async () => {
+    const url = await st.presignPut("staging", "bind-1", { contentType: "image/jpeg", contentLength: 5 });
+    const other = new URL(url);
+    other.pathname = other.pathname.replace("bind-1", "bind-2");
+    expect((await put(other.toString(), Buffer.from("12345"), { "content-type": "image/jpeg" })).status).toBeGreaterThanOrEqual(400);
+    expect((await put(url, Buffer.from("12345"), { "content-type": "text/html" })).status).toBeGreaterThanOrEqual(400);
+    expect((await put(url, Buffer.from("1234567890"), { "content-type": "image/jpeg" })).status).toBeGreaterThanOrEqual(400);
+    expect((await put(url, Buffer.from("12345"), { "content-type": "image/jpeg" })).status).toBe(200); // the one allowed request works
+  });
+  it("answers a browser preflight only for the site's own origin", async () => {
+    const site = process.env.TEST_CORS_ORIGIN;
+    if (!site) return; // set TEST_CORS_ORIGIN=https://wediza.vercel.app once the bucket CORS rule is in place
+    const url = await st.presignPut("staging", "cors-1", { contentType: "image/jpeg" });
+    const ask = (o: string) => fetch(url, { method: "OPTIONS", headers: { Origin: o, "Access-Control-Request-Method": "PUT", "Access-Control-Request-Headers": "content-type" } });
+    const ok = await ask(site);
+    expect(ok.headers.get("access-control-allow-origin")).toBe(site);
+    expect((await ask("https://evil.example")).headers.get("access-control-allow-origin")).toBeNull();
+  });
 });

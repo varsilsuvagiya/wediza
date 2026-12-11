@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node scripts/test.mjs run",
     "test:browser": "node tests/browser/image-upload.mjs",
+    "test:staging": "node --env-file=.env.staging scripts/test.mjs run tests/unit/storage-r2-layout.test.ts tests/unit/direct-upload.test.ts tests/unit/direct-media.test.ts tests/unit/media-lifecycle.test.ts tests/unit/retention.test.ts",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "db:link": "supabase link",

@@ -1,35 +1,28 @@
 /** Admin music and video direct upload on the R2 layout, including multipart, against a real S3-compatible server. */
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import S3rver from "s3rver";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { startStore } from "../helpers/s3";
 
 vi.mock("@/lib/log", () => ({ log: { info() {}, warn() {}, error() {} }, withLogging: (_n: string, f: unknown) => f }));
 
 const W = "11111111-1111-4111-8111-111111111111";
 const OTHER = "22222222-2222-4222-8222-222222222222";
-let server: S3rver;
-let dir: string;
+let store: Awaited<ReturnType<typeof startStore>>;
 let st: typeof import("@/lib/storage");
 let dm: typeof import("@/features/site/direct-media");
 let tokens: typeof import("@/lib/tokens");
 
 beforeAll(async () => {
-  dir = mkdtempSync(join(tmpdir(), "wz-dmedia-"));
-  server = new S3rver({ port: 0, address: "127.0.0.1", silent: true, directory: dir, configureBuckets: [{ name: "wediza-private-t", configs: [] }, { name: "wediza-published-t", configs: [] }] });
-  const addr = await server.run();
+  store = await startStore();
   Object.assign(process.env, {
-    S3_ENDPOINT: `http://127.0.0.1:${addr.port}`, S3_REGION: "us-east-1", S3_ACCESS_KEY_ID: "S3RVER", S3_SECRET_ACCESS_KEY: "S3RVER",
-    STORAGE_LAYOUT: "r2", R2_PRIVATE_BUCKET: "wediza-private-t", R2_PUBLISHED_BUCKET: "wediza-published-t", TOKEN_SECRET: "direct-media-test-secret-0123456789",
+    ...store.env,
+    STORAGE_LAYOUT: "r2", TOKEN_SECRET: "direct-media-test-secret-0123456789",
   });
   st = await import("@/lib/storage");
   dm = await import("@/features/site/direct-media");
   tokens = await import("@/lib/tokens");
 }, 60_000);
 afterAll(async () => {
-  await server.close();
-  rmSync(dir, { recursive: true, force: true });
+  await store.stop();
 });
 beforeEach(async () => {
   for (const b of ["staging", "customer-private"] as const) await st.removeObjects(b, await st.listObjects(b, ""));

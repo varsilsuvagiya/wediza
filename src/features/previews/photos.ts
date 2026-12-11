@@ -35,3 +35,9 @@ export function hydratePhotos(d: WeddingData, urlFor: (uploadId: string) => stri
     music: d.music ? (map(d.music.url) ? { ...d.music, url: map(d.music.url)! } : null) : d.music,
   };
 }
+
+/** Every URL a hydrated snapshot points at (for refreshing short-lived links without re-rendering the page). */
+export function collectUrls(d: WeddingData): string[] {
+  const all = [d.heroImage, d.bride.photo, d.groom.photo, ...d.gallery.map((g) => g.url), ...d.events.map((e) => e.image), ...(d.storyMilestones ?? []).flatMap((m) => m.photos), d.music?.url];
+  return [...new Set(all.filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))];
+}

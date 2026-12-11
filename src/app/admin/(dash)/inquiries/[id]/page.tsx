@@ -1,3 +1,5 @@
+import { SignedLinkRefresher } from "@/components/signed-link-refresher";
+import { isR2 } from "@/lib/storage-layout";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,6 +28,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
 
   return (
     <AdminPage>
+      {isR2() && <SignedLinkRefresher endpoint={`/api/admin/links?form=${inquiry.id}`} />}
       <PageTitle
         title={inquiry.customer?.full_name ?? "Inquiry"}
         description={
