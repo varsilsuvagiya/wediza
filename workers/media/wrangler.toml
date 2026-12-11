@@ -1,0 +1,18 @@
+# Published-media Worker. Free: runs on a *.workers.dev address (no DNS change, no paid plan).
+# Production:  npx wrangler deploy                 (bucket wediza-published)
+# Staging:     npx wrangler deploy --env staging   (bucket wediza-published-staging)
+name = "wediza-media"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "PUBLISHED"
+bucket_name = "wediza-published"
+
+[env.staging]
+name = "wediza-media-staging"
+
+[[env.staging.r2_buckets]]
+binding = "PUBLISHED"
+bucket_name = "wediza-published-staging"
