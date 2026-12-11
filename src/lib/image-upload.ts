@@ -130,3 +130,69 @@ export function postWithProgress(url: string, body: FormData, onProgress: (perce
     xhr.send(body);
   });
 }
+
+/** PUT a file straight to the store with a presigned link, reporting progress. Never throws. */
+export function putWithProgress(url: string, file: Blob, headers: Record<string, string>, onProgress: (percent: number) => void, timeoutMs = 300_000): Promise<{ ok: true } | { ok: false; code: string }> {
+  return new Promise((resolve) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url);
+    xhr.timeout = timeoutMs;
+    for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v); // must match what the link was signed for
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && e.total > 0) onProgress(Math.min(100, Math.round((e.loaded / e.total) * 100)));
+    };
+    xhr.onerror = () => resolve({ ok: false, code: "network" });
+    xhr.ontimeout = () => resolve({ ok: false, code: "timeout" });
+    xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300 ? { ok: true } : { ok: false, code: "upload_failed" });
+    xhr.send(file);
+  });
+}
+
+async function postJson(url: string, body: unknown): Promise<UploadOutcome> {
+  try {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    let json: Record<string, unknown> | null = null;
+    try {
+      json = (await res.json()) as Record<string, unknown>;
+    } catch {
+      json = null;
+    }
+    if (res.ok && json) return { ok: true, json };
+    if (typeof json?.error === "string") return { ok: false, code: json.error };
+    return { ok: false, code: res.status === 413 ? "too_large" : res.status === 429 ? "rate_limited" : "server" };
+  } catch {
+    return { ok: false, code: "network" };
+  }
+}
+
+/** Whether the server accepts direct-to-storage uploads; learned from the first answer and kept for the page's life. */
+let directAvailable: boolean | null = null;
+export function resetDirectUploadProbe(): void {
+  directAvailable = null;
+}
+
+/**
+ * Upload one prepared photo for a form. Direct to storage when the server offers it (no 4.5 MB request limit; the server then
+ * verifies what arrived), otherwise through the server as before. Progress is 0-100 across all steps.
+ */
+export async function uploadPhoto(token: string, field: string, file: File, onProgress: (percent: number) => void): Promise<UploadOutcome> {
+  const base = `/api/f/${encodeURIComponent(token)}/upload`;
+  if (directAvailable !== false) {
+    const init = await postJson(`${base}/init`, { field, size: file.size, type: file.type });
+    if (!init.ok && init.code === "direct_upload_unavailable") directAvailable = false;
+    else {
+      directAvailable = true;
+      if (!init.ok) return init;
+      const put = await putWithProgress(String(init.json.url), file, init.json.headers as Record<string, string>, (p) => onProgress(Math.round(p * 0.9)));
+      if (!put.ok) return put;
+      onProgress(95);
+      const done = await postJson(`${base}/complete`, { claim: init.json.claim });
+      if (done.ok) onProgress(100);
+      return done;
+    }
+  }
+  const body = new FormData();
+  body.set("field", field);
+  body.set("file", file);
+  return postWithProgress(base, body, onProgress);
+}

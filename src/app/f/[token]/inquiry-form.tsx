@@ -8,7 +8,7 @@ import { eventKindLabels, eventKinds, formLocales, type EventInput, type FieldDe
 import { uiStrings, type UiStrings } from "@/features/inquiries/ui-strings";
 import { cn } from "@/lib/utils";
 import { mapsSearchUrl, safeHttpsUrl } from "@/templates/kankotri/traditional/maps";
-import { PrepareError, postWithProgress, prepareImage } from "@/lib/image-upload";
+import { PrepareError, prepareImage, uploadPhoto } from "@/lib/image-upload";
 
 type Upload = { id: string; field: string; url: string | null };
 type Data = Record<string, unknown>;
@@ -428,11 +428,8 @@ function FilesInput({ field, t, token, uploads, onChange }: { field: FieldDef; t
           setError(errorText(e instanceof PrepareError ? e.code : "unreadable"));
           continue;
         }
-        const body = new FormData();
-        body.set("field", field.key);
-        body.set("file", file);
         setStage({ phase: "uploading", pct: 0, index: i + 1, total: list.length });
-        const result = await postWithProgress(`/api/f/${token}/upload`, body, (pct) => setStage((s) => (s ? { ...s, pct } : s)));
+        const result = await uploadPhoto(token, field.key, file, (pct) => setStage((s) => (s ? { ...s, pct } : s)));
         if (!result.ok) setError(errorText(result.code));
         else {
           const json = result.json as { id: string; url: string };

@@ -25,6 +25,8 @@ const files = {
 };
 console.log(`generated test photos in ${((Date.now() - t0) / 1000).toFixed(1)}s:`, Object.entries(files).map(([k, v]) => `${k} ${(v.length / 1048576).toFixed(1)} MB`).join(", "));
 
+const puts = [];
+const calls = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (req.method === "GET" && url.pathname === "/") return res.end('<!doctype html><meta charset="utf-8"><title>t</title>');
@@ -45,6 +47,27 @@ const server = http.createServer((req, res) => {
         case "/up/slow": return; // never answers
       }
       res.statusCode = 404; res.end();
+    });
+    return;
+  }
+  if (req.method === "PUT" && url.pathname.startsWith("/put/")) {
+    let size = 0;
+    req.on("data", (c) => (size += c.length));
+    req.on("end", () => { puts.push({ type: req.headers["content-type"], length: size, declared: req.headers["content-length"] }); res.statusCode = url.pathname === "/put/403" ? 403 : 200; res.end(url.pathname === "/put/403" ? "<Error><Code>SignatureDoesNotMatch</Code></Error>" : ""); });
+    return;
+  }
+  const direct = /^\/api\/f\/(direct|legacy|limit|badput)\/upload(\/init|\/complete)?$/.exec(url.pathname);
+  if (req.method === "POST" && direct) {
+    calls.push(url.pathname);
+    let size = 0;
+    req.on("data", (c) => (size += c.length));
+    req.on("end", () => {
+      const json = (s, o) => { res.statusCode = s; res.setHeader("content-type", "application/json"); res.end(JSON.stringify(o)); };
+      const [, which, step] = direct;
+      if (which === "legacy") return step === "/init" ? json(404, { error: "direct_upload_unavailable" }) : json(200, { id: "legacyrow", url: "u" });
+      if (which === "limit") return json(400, { error: "too_many" });
+      if (step === "/init") return json(200, { id: "i1", url: `${base}/put/${which === "badput" ? "403" : "ok"}`, headers: { "Content-Type": "image/jpeg" }, claim: "c.l.m" });
+      return json(200, { id: "row1", url: "https://signed" });
     });
     return;
   }
@@ -112,7 +135,27 @@ u = await post("/up/drop");
 check("12. a dropped connection is reported as a network problem", !u.res.ok && u.res.code === "network", u.res.code);
 u = await post("/up/slow", 1000, 600);
 check("13. an unanswered upload times out cleanly", !u.res.ok && u.res.code === "timeout", u.res.code);
-check("14. no JavaScript errors in the page", pageErrors.length === 0, pageErrors.join("; "));
+// ---- direct-to-storage upload
+const photo = (token, bytes = 1_500_000) => run(async (m, load, a) => {
+  const seen = [];
+  const res = await m.uploadPhoto(a.token, "couple_photos", new File([new Uint8Array(a.bytes)], "p.jpg", { type: "image/jpeg" }), (p) => seen.push(p));
+  return { res, seen };
+}, { token, bytes });
+const reset = () => page.evaluate(`import("/image-upload.js").then((m) => m.resetDirectUploadProbe())`);
+await reset();
+let d = await photo("direct");
+check("14. direct upload: init, PUT with the signed headers, complete; progress reaches 100%", d.res.ok && d.res.json.id === "row1" && d.seen.at(-1) === 100 && puts.at(-1)?.type === "image/jpeg" && puts.at(-1)?.length === 1_500_000, `PUT carried ${puts.at(-1)?.type}, ${puts.at(-1)?.length} bytes; progress ${d.seen.join(",")}`);
+await reset(); calls.length = 0;
+d = await photo("legacy");
+const d2 = await photo("legacy");
+check("15. when the server has no direct upload, the old route is used, and the probe is asked only once", d.res.ok && d.res.json.id === "legacyrow" && d2.res.ok && calls.filter((c) => c.endsWith("/init")).length === 1, calls.join(" "));
+await reset(); puts.length = 0;
+d = await photo("limit");
+check("16. a refusal at init is reported and nothing is uploaded", !d.res.ok && d.res.code === "too_many" && puts.length === 0, d.res.code);
+await reset(); calls.length = 0;
+d = await photo("badput");
+check("17. a rejected PUT is reported and the upload is not completed", !d.res.ok && d.res.code === "upload_failed" && !calls.some((c) => c.endsWith("/complete")), d.res.code);
+check("18. no JavaScript errors in the page", pageErrors.length === 0, pageErrors.join("; "));
 
 await browser.close();
 server.close();
