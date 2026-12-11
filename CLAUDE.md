@@ -94,6 +94,15 @@ Statuses live in `src/lib/workflow.ts` (mirrors the `wedding_status` DB enum).
 - Tests: `npm test` (includes real-SQL tests on in-process Postgres). Scraper scenarios: `node tests/security/pg-host.mjs`, start the app against it, then `node tests/security/scenarios.mjs`. PDF before/after: `tests/pdf/`, `scripts/compare-pdfs.py`.
 - Migration `20261211000001_security_step3.sql` is NOT applied to production yet; staging first. Never run `npm run db:push` against production without approval.
 
+## Media on Cloudflare R2 (branch `security/protection`; see `docs/MEDIA_R2_ARCHITECTURE.md`)
+
+- `STORAGE_LAYOUT=r2` switches to two PRIVATE R2 buckets (`wediza-private`, `wediza-published`); no public URLs exist in that mode (`publicUrl()` throws). Logical bucket names in the database never change (`src/lib/storage-layout.ts` maps them). Default layout is still Supabase.
+- Published media is served only through the Worker (`workers/media`) or the `/media` fallback: both run `workers/media/src/core.ts`, which needs the wedding's manifest `state/<slug>.json`. Publish writes the manifest LAST, unpublish deletes it FIRST; a daily job reconciles.
+- Customer photos and admin music/video upload direct to R2 (presigned PUT / multipart) with a signed claim; the server verifies size and real file type before keeping a file. Signed read links last 5 minutes and are refreshed in the browser (`SignedLinkRefresher`).
+- Retention: originals are listed 12 months after the wedding date at `/admin/retention`; an admin deletes by typing the project code. Nothing is deleted on a timer.
+- Storage tests run locally on s3rver and against real R2 staging with `npm run test:staging` (needs `.env.staging`; refuses buckets not named `-staging`/`-test`). Browser checks: `npm run test:browser`.
+- Migrations `20261211000001_security_step3.sql` and `20261212000001_media_r2.sql` are NOT applied to production.
+
 ## Environment variables (names only)
 
 `NEXT_PUBLIC_SITE_URL` `NEXT_PUBLIC_SUPABASE_URL` `SUPABASE_SERVICE_ROLE_KEY` `DATABASE_URL` `DIRECT_URL` `STORAGE_PUBLIC_URL` `TOKEN_SECRET` `RAZORPAY_KEY_ID` `RAZORPAY_KEY_SECRET` `RAZORPAY_WEBHOOK_SECRET` `GMAIL_USER` `GMAIL_APP_PASSWORD` `EMAIL_FROM_NAME` `ADMIN_NOTIFY_EMAIL` `NEXT_PUBLIC_WHATSAPP_NUMBER` `NEXT_PUBLIC_CONTACT_EMAIL` `BUSINESS_NAME` `BUSINESS_ADDRESS` `CRON_SECRET`.

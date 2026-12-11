@@ -1,6 +1,6 @@
 # Media on Cloudflare R2: architecture and migration plan
 
-Status: **proposal, awaiting approval**. Nothing in this document has been built, applied or configured. No Supabase Storage object has been touched or deleted. Supabase stays the database (and any future auth); it stops being the media store.
+Status: **approved and implemented on branch `security/protection`, not deployed**. The code, tests and runbooks below exist; nothing has been applied to production, no Cloudflare resource has been created, and no Supabase Storage object has been touched or deleted. Supabase stays the database; it stops being the media store at cutover. Section 10 records what was built and how it differs from the first proposal.
 
 ## 1. What exists today (read-only inspection, 2026-12-11)
 
@@ -157,3 +157,67 @@ Three items cannot be proven without real R2 and are explicit test targets: pres
 3. One R2 API token per environment, scoped to those buckets (Object Read and Write), put in `.env.staging` (and later in Vercel production). **Never in chat.**
 4. Wrangler access to deploy the Worker to `workers.dev` (you run `wrangler login`, or give me a scoped API token in `.env.staging`).
 5. Decisions: retention of private originals (section 5), video limits (100 MB, admin-only first), and presigned versus proxied links for admin and customer previews (section 4).
+
+## 10. Implementation status (what was built, and what changed from the proposal)
+
+**Built and tested locally** (storage tests run against a real S3-compatible server, the Worker against a fake R2 binding, retention against a real SQL engine, the browser code in headless Chromium; 629 unit tests plus 28 browser checks)
+
+| Piece | Where |
+|---|---|
+| Two private buckets, logical-to-physical mapping, 5-minute signed links, presigned PUT and multipart, no public URLs in R2 mode | `src/lib/storage-layout.ts`, `src/lib/storage.ts` |
+| Shared serving rules (manifest, assets, tokens, ranges, ETag/304, expiry) | `workers/media/src/core.ts` |
+| Cloudflare Worker (R2 binding) and the Next.js `/media` fallback (same rules) | `workers/media/`, `src/app/media/w/[slug]/[asset]/route.ts` |
+| Publish writes display copies then the manifest last; unpublish deletes the manifest first; daily reconciliation | `src/features/site/{publish,media,manifest,actions}.ts` |
+| Published pages store asset ids; URLs built at render, password sites get short tokens, fail closed | `src/features/site/render-data.ts`, `src/lib/media-url.ts` |
+| Direct photo upload with server verification | `src/features/inquiries/direct-upload.ts` |
+| Admin music and video, multipart | `src/features/site/direct-media.ts` |
+| Retention queue, confirmed deletion, customer-request deletion, staging cleanup | `src/features/media/`, `/admin/retention` |
+| 5-minute link refresh on previews and admin pages | `src/lib/signed-links.ts`, `src/components/signed-link-refresher.tsx` |
+| Browser compression and upload with progress | `src/lib/image-upload.ts` |
+| Additive migration (`weddings.media_epoch`) and rollback | `supabase/migrations/20261212000001_media_r2.sql` |
+
+**Differences from the first proposal**
+- **No pending rows.** Direct uploads use a signed claim instead of a `pending` database row (the `uploads` table only allows four bucket names). A row exists only after the bytes are verified. The migration therefore adds a single column.
+- **Retention deletes immediately on approval**, with the admin typing the project code, instead of a 30-day soft delete (which every upload query would have had to filter). Nothing is deleted without that approval.
+- **Manifest carries the hosting-term end** (`expiresAt`): a site past its term stops serving media without a cron, and extending the term restores it.
+- **Password-protected sites** get media only with a 12-hour token minted after unlock (`MEDIA_SIGNING_SECRET`, shared with the Worker); without the secret they show no media.
+- **Display copies are one size** (2000 px long edge). Templates use one URL per photo today, so a 640 px thumbnail would be unused until they support responsive images.
+- **Video** has the full upload pipeline (MP4, 100 MB, admin API) but no template shows it and there is no admin screen for it yet.
+- **Replacing music** uploads a new file; the old private file is kept until the project's originals are deleted by retention.
+
+**Not verified until staging** (these need real Cloudflare resources; the local stand-in cannot prove them)
+1. R2 enforces the signed key, content type and exact length of a presigned PUT (`npm run test:staging` tests this; if R2 rejects a signed `content-length`, drop `contentLength` in `presignPut`, the server's size check still applies).
+2. Multipart part uploads through presigned links, and that the CORS rule exposes `ETag` to the browser (checked in a real browser on staging).
+3. Bucket CORS (site origin only), lifecycle rules (staging 1 day, abort incomplete multipart), and that neither bucket is reachable without credentials.
+4. The Worker on `workers.dev`: manifest check on every request, ranges, 304, unpublish taking effect at once, password tokens.
+5. Cross-bucket copy on R2, and listing performance.
+6. Vercel: PDF generation for every design, the heavy `sage` / `peony` "full" PDFs and Chromium memory, a realistic customer PDF.
+7. The whole customer workflow and publish / unpublish with asset cleanup, on the staging deployment.
+
+## 11. Staging test runbook (needs your Cloudflare and staging Supabase access)
+
+1. Create the four buckets, API tokens, CORS and lifecycle rules, and deploy the Worker with `--env staging` (`workers/media/README.md`).
+2. Put the credentials in `.env.staging` (never committed): `STORAGE_LAYOUT=r2`, `S3_ENDPOINT`, `S3_REGION=auto`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `R2_PRIVATE_BUCKET=wediza-private-staging`, `R2_PUBLISHED_BUCKET=wediza-published-staging`, `MEDIA_BASE_URL`, `MEDIA_SIGNING_SECRET`, plus the staging database and the usual app variables. For the test suite also `TEST_S3_ENDPOINT`, `TEST_S3_ACCESS_KEY_ID`, `TEST_S3_SECRET_ACCESS_KEY`, `TEST_R2_PRIVATE`, `TEST_R2_PUBLISHED`, `TEST_CORS_ORIGIN`.
+3. Apply to the **staging** database only: `supabase/migrations/20261211000001_security_step3.sql` and `20261212000001_media_r2.sql`.
+4. `npm run test:staging` (storage, direct upload, multipart, publish / unpublish / reconcile, retention against the real buckets; refuses any bucket not named `-staging` or `-test`).
+5. Deploy the branch to a Vercel preview with the staging variables; click through: customer form with a 6 MB phone photo, admin music and a 60 MB video, publish, open the Worker URLs on a phone, unpublish and reload, republish, generate PDFs for all designs, approve a preview and leave it open for 10 minutes while scrolling.
+6. `node tests/browser/image-upload.mjs` and `node tests/security/scenarios.mjs` as before.
+
+## 12. Production cutover and rollback (draft, for approval; nothing here has been run)
+
+**Preconditions:** staging tests above all pass; you approve in writing; a Supabase backup exists; a quiet period.
+
+**Cutover order**
+1. Apply `20261211000001_security_step3.sql` and `20261212000001_media_r2.sql` to production (additive; the old code ignores them).
+2. Create the production buckets and token, CORS and lifecycle rules; deploy the Worker (`npx wrangler deploy`) and set `MEDIA_SIGNING_SECRET` on it.
+3. Set on Vercel: `STORAGE_LAYOUT=r2`, the R2 `S3_*` values, `R2_PRIVATE_BUCKET`, `R2_PUBLISHED_BUCKET`, `MEDIA_BASE_URL`, `MEDIA_SIGNING_SECRET`.
+4. Deploy the branch. Existing Supabase Storage objects stay where they are. The two existing objects are test data; the one published test site must be republished (it will store its photos on R2).
+5. Smoke test: upload a photo, publish, view on a phone, unpublish, reload, republish; generate a PDF.
+
+**Rollback**
+- Fast (minutes): set `STORAGE_LAYOUT` back to `supabase` and the old `S3_*` values, redeploy the previous build. Sites published on R2 (snapshot v2) need a republish on the old layout; the legacy code publishes as before.
+- Data written to R2 after cutover can be copied back with `scripts/migrate-storage.mjs` (dry run by default, never deletes).
+- Database: `supabase/rollback/20261212000001_media_r2.down.sql` and `20261211000001_security_step3.down.sql` (drop only what they added; back up first as described in each file).
+- The Worker can stay deployed; it serves only what a manifest lists.
+
+**After cutover** keep the Supabase Storage buckets untouched for a quiet period you choose, take a final inventory, and only then (with your explicit approval) retire them.
