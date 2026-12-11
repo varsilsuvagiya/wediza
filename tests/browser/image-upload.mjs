@@ -26,6 +26,8 @@ const files = {
 console.log(`generated test photos in ${((Date.now() - t0) / 1000).toFixed(1)}s:`, Object.entries(files).map(([k, v]) => `${k} ${(v.length / 1048576).toFixed(1)} MB`).join(", "));
 
 const puts = [];
+const partHits = {};
+let lastComplete = null;
 const calls = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
@@ -54,6 +56,34 @@ const server = http.createServer((req, res) => {
     let size = 0;
     req.on("data", (c) => (size += c.length));
     req.on("end", () => { puts.push({ type: req.headers["content-type"], length: size, declared: req.headers["content-length"] }); res.statusCode = url.pathname === "/put/403" ? 403 : 200; res.end(url.pathname === "/put/403" ? "<Error><Code>SignatureDoesNotMatch</Code></Error>" : ""); });
+    return;
+  }
+  const part = /^\/part\/(ok|flaky|noetag)\/(\d+)$/.exec(url.pathname);
+  if (req.method === "PUT" && part) {
+    let size = 0;
+    req.on("data", (c) => (size += c.length));
+    req.on("end", () => {
+      const key = `${part[1]}/${part[2]}`;
+      partHits[key] = (partHits[key] ?? 0) + 1;
+      if (part[1] === "flaky" && part[2] === "2" && partHits[key] === 1) return req.socket.destroy();
+      if (part[1] !== "noetag") res.setHeader("ETag", `"etag-${part[2]}-${size}"`);
+      res.end();
+    });
+    return;
+  }
+  const admin = /^\/api\/admin\/projects\/(single|multi|flaky|noetag|unavailable)\/media\/(init|complete)$/.exec(url.pathname);
+  if (req.method === "POST" && admin) {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => {
+      const json = (s, o) => { res.statusCode = s; res.setHeader("content-type", "application/json"); res.end(JSON.stringify(o)); };
+      const [, which, step] = admin;
+      if (which === "unavailable") return json(404, { error: "direct_upload_unavailable" });
+      if (step === "complete") { lastComplete = JSON.parse(raw); return json(200, { path: "w/x/music-1.mp3", url: "https://signed", size: 1 }); }
+      if (which === "single") return json(200, { id: "i", kind: "music", claim: "c.l.m", single: { url: `${base}/put/ok`, headers: { "Content-Type": "audio/mpeg" } }, multipart: null });
+      const sub = which === "multi" ? "ok" : which;
+      return json(200, { id: "i", kind: "video", claim: "c.l.m", single: null, multipart: { partBytes: 1_000_000, urls: [1, 2, 3].map((n) => `${base}/part/${sub}/${n}`) } });
+    });
     return;
   }
   const direct = /^\/api\/f\/(direct|legacy|limit|badput)\/upload(\/init|\/complete)?$/.exec(url.pathname);
@@ -155,7 +185,24 @@ check("16. a refusal at init is reported and nothing is uploaded", !d.res.ok && 
 await reset(); calls.length = 0;
 d = await photo("badput");
 check("17. a rejected PUT is reported and the upload is not completed", !d.res.ok && d.res.code === "upload_failed" && !calls.some((c) => c.endsWith("/complete")), d.res.code);
-check("18. no JavaScript errors in the page", pageErrors.length === 0, pageErrors.join("; "));
+// ---- admin music and video
+const media = (which, kind, bytes) => run(async (m, load, a) => {
+  const seen = [];
+  const res = await m.uploadAdminMedia(a.which, a.kind, new File([new Uint8Array(a.bytes)], "song.mp3", { type: a.kind === "music" ? "audio/mpeg" : "video/mp4" }), (p) => seen.push(p));
+  return { res, seen };
+}, { which, kind, bytes });
+puts.length = 0;
+let mres = await media("single", "music", 2_000_000);
+check("19. admin music, one PUT: completes with the stored path", mres.res.ok && mres.res.json.path === "w/x/music-1.mp3" && puts.at(-1)?.type === "audio/mpeg" && puts.at(-1)?.length === 2_000_000 && mres.seen.at(-1) === 100, `progress ${mres.seen.join(",")}`);
+mres = await media("multi", "video", 2_500_000);
+check("20. admin video, multipart: three parts of the right sizes, ETags returned in order", mres.res.ok && lastComplete.parts.length === 3 && lastComplete.parts.map((p) => p.partNumber).join() === "1,2,3" && lastComplete.parts.map((p) => p.etag).join() === "etag-1-1000000,etag-2-1000000,etag-3-500000" && mres.seen.at(-1) === 100, JSON.stringify(lastComplete.parts.map((p) => p.etag)));
+mres = await media("flaky", "video", 2_500_000);
+check("21. a part whose connection drops is retried and the upload still completes", mres.res.ok && partHits["flaky/2"] === 2 && lastComplete.parts.length === 3, `part 2 sent ${partHits["flaky/2"]} times`);
+mres = await media("noetag", "video", 2_500_000);
+check("22. a store that hides the ETag is reported instead of sending a broken completion", !mres.res.ok && mres.res.code === "upload_failed", mres.res.code);
+mres = await media("unavailable", "music", 1000);
+check("23. 'direct upload unavailable' is passed back so the editor can use the old route", !mres.res.ok && mres.res.code === "direct_upload_unavailable", mres.res.code);
+check("24. no JavaScript errors in the page", pageErrors.length === 0, pageErrors.join("; "));
 
 await browser.close();
 server.close();

@@ -132,7 +132,7 @@ export function postWithProgress(url: string, body: FormData, onProgress: (perce
 }
 
 /** PUT a file straight to the store with a presigned link, reporting progress. Never throws. */
-export function putWithProgress(url: string, file: Blob, headers: Record<string, string>, onProgress: (percent: number) => void, timeoutMs = 300_000): Promise<{ ok: true } | { ok: false; code: string }> {
+export function putWithProgress(url: string, file: Blob, headers: Record<string, string>, onProgress: (percent: number) => void, timeoutMs = 300_000): Promise<{ ok: true; etag: string | null } | { ok: false; code: string }> {
   return new Promise((resolve) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
@@ -143,7 +143,7 @@ export function putWithProgress(url: string, file: Blob, headers: Record<string,
     };
     xhr.onerror = () => resolve({ ok: false, code: "network" });
     xhr.ontimeout = () => resolve({ ok: false, code: "timeout" });
-    xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300 ? { ok: true } : { ok: false, code: "upload_failed" });
+    xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300 ? { ok: true, etag: xhr.getResponseHeader("ETag") } : { ok: false, code: "upload_failed" });
     xhr.send(file);
   });
 }
@@ -195,4 +195,39 @@ export async function uploadPhoto(token: string, field: string, file: File, onPr
   body.set("field", field);
   body.set("file", file);
   return postWithProgress(base, body, onProgress);
+}
+
+/**
+ * Upload music or video for a wedding straight to storage (admin only). Small files are one PUT; large ones go in parts, each part
+ * retried twice on a dropped connection. The server verifies the real file type and size before keeping it. When the server has no
+ * direct upload the code is "direct_upload_unavailable" and the caller uses the old route.
+ */
+export async function uploadAdminMedia(weddingId: string, kind: "music" | "video", file: File, onProgress: (percent: number) => void): Promise<UploadOutcome> {
+  const base = `/api/admin/projects/${encodeURIComponent(weddingId)}/media`;
+  const init = await postJson(`${base}/init`, { kind, size: file.size, type: file.type });
+  if (!init.ok) return init;
+  const parts: { partNumber: number; etag: string }[] = [];
+  const single = init.json.single as { url: string; headers: Record<string, string> } | null;
+  const multi = init.json.multipart as { partBytes: number; urls: string[] } | null;
+  if (single) {
+    const put = await putWithProgress(single.url, file, single.headers, (p) => onProgress(Math.round(p * 0.95)));
+    if (!put.ok) return put;
+  } else if (multi) {
+    for (let i = 0; i < multi.urls.length; i++) {
+      const slice = file.slice(i * multi.partBytes, Math.min((i + 1) * multi.partBytes, file.size));
+      let put: Awaited<ReturnType<typeof putWithProgress>> = { ok: false, code: "network" };
+      for (let attempt = 0; attempt < 3 && !put.ok && (put.code === "network" || put.code === "timeout"); attempt++) {
+        put = await putWithProgress(multi.urls[i], slice, {}, (p) => onProgress(Math.round(((i * multi.partBytes + (p / 100) * slice.size) / file.size) * 95)));
+      }
+      if (!put.ok) return put;
+      if (!put.etag) return { ok: false, code: "upload_failed" }; // the store's CORS must expose ETag (see workers/media/README.md)
+      parts.push({ partNumber: i + 1, etag: put.etag.replace(/"/g, "") });
+    }
+  } else {
+    return { ok: false, code: "server" };
+  }
+  onProgress(97);
+  const done = await postJson(`${base}/complete`, { claim: init.json.claim, ...(parts.length ? { parts } : {}) });
+  if (done.ok) onProgress(100);
+  return done;
 }

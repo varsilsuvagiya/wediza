@@ -3,16 +3,10 @@ import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
 import { signedUrl, uploadObject } from "@/lib/storage";
+import { isMp3 } from "@/lib/files";
 import { audit } from "@/lib/audit";
 
 const MAX = 10 * 1024 * 1024;
-
-/** MP3: ID3 tag or an MPEG audio frame sync. */
-function isMp3(b: Uint8Array): boolean {
-  if (b.length < 3) return false;
-  if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) return true; // "ID3"
-  return b[0] === 0xff && (b[1] & 0xe0) === 0xe0;
-}
 
 /** Upload background music for a wedding site (admin only). Kept private; publishing makes the public copy. */
 export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/projects/[id]/music">) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadAdminMedia } from "@/lib/image-upload";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Music, Trash2 } from "lucide-react";
@@ -41,16 +42,27 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
 
   const [playUrl, setPlayUrl] = useState(musicUrl);
 
+  const [musicPct, setMusicPct] = useState(0);
+
   const uploadMusic = async (file: File) => {
     setUploading(true);
     setMsg(null);
-    const body = new FormData();
-    body.set("file", file);
-    const res = await fetch(`/api/admin/projects/${weddingId}/music`, { method: "POST", body });
-    const json = await res.json().catch(() => ({}));
+    setMusicPct(0);
+    // Straight to storage when the server offers it (no 4.5 MB request limit); otherwise through the server as before.
+    let result = await uploadAdminMedia(weddingId, "music", file, setMusicPct);
+    if (!result.ok && result.code === "direct_upload_unavailable") {
+      const body = new FormData();
+      body.set("file", file);
+      const res = await fetch(`/api/admin/projects/${weddingId}/music`, { method: "POST", body });
+      const json = await res.json().catch(() => ({}));
+      result = res.ok ? { ok: true, json } : { ok: false, code: json.error ?? "server" };
+    }
     setUploading(false);
-    if (!res.ok) setMsg({ tone: "error", text: json.error === "unsupported_type" ? "Please upload an MP3 file." : json.error === "too_large" ? "Max 10 MB." : "Upload failed." });
-    else {
+    if (!result.ok) {
+      const code = result.code;
+      setMsg({ tone: "error", text: code === "unsupported_type" ? "Please upload an MP3 file." : code === "too_large" ? "That file is too large (music up to 20 MB)." : code === "network" || code === "timeout" ? "The connection dropped. Please try again." : "Upload failed." });
+    } else {
+      const json = result.json as { path: string; url: string };
       setPlayUrl(json.url);
       setC((x) => ({ ...x, music_path: json.path, music_title: x.music_title || file.name.replace(/\.mp3$/i, "") }));
     }
@@ -332,7 +344,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
               </div>
             ) : (
               <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-sm hover:bg-black/[0.03]">
-                <Music className="size-4" /> {uploading ? "Uploading…" : "Upload MP3"}
+                <Music className="size-4" /> {uploading ? `Uploading… ${musicPct}%` : "Upload MP3"}
                 <input type="file" accept="audio/mpeg,.mp3" className="sr-only" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadMusic(e.target.files[0])} />
               </label>
             )}

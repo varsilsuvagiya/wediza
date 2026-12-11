@@ -18,3 +18,17 @@ export function detectImage(buf: Uint8Array): DetectedImage | null {
   if (ascii(4, 8) === "ftyp" && ["heic", "heix", "hevc", "heif", "mif1", "msf1"].includes(ascii(8, 12))) return "image/heic";
   return null;
 }
+
+/** MP3: an ID3 tag or an MPEG audio frame sync. */
+export function isMp3(b: Uint8Array): boolean {
+  if (b.length < 3) return false;
+  if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) return true; // "ID3"
+  return b[0] === 0xff && (b[1] & 0xe0) === 0xe0;
+}
+
+/** MP4: an "ftyp" box right after the 4-byte size, with a brand that real MP4 files use. */
+export function isMp4(b: Uint8Array): boolean {
+  if (b.length < 12) return false;
+  const ascii = (from: number, to: number) => String.fromCharCode(...b.slice(from, to));
+  return ascii(4, 8) === "ftyp" && ["isom", "iso2", "mp41", "mp42", "avc1", "dash", "M4V "].includes(ascii(8, 12));
+}
