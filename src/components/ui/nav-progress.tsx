@@ -22,6 +22,12 @@ export function NavProgress() {
     timers.current = [];
   };
 
+  // The clicked link stays dimmed and ignores repeat clicks until the navigation ends (see globals.css).
+  const unmark = () => {
+    document.documentElement.removeAttribute("data-navigating");
+    document.querySelectorAll("a[data-nav-pending]").forEach((el) => el.removeAttribute("data-nav-pending"));
+  };
+
   // Finish when the rendered URL changes.
   const url = `${pathname}?${search}`;
   const lastUrl = useRef(url);
@@ -31,14 +37,18 @@ export function NavProgress() {
     if (!active.current) return;
     active.current = false;
     clear();
+    unmark();
     setProgress(1);
     timers.current.push(window.setTimeout(() => setProgress(null), 350));
   }, [url]);
 
   useEffect(() => {
-    const start = () => {
+    const start = (link?: HTMLAnchorElement) => {
       clear();
+      unmark();
       active.current = true;
+      document.documentElement.setAttribute("data-navigating", "");
+      link?.setAttribute("data-nav-pending", "");
       setProgress(0.08);
       // Trickle towards 90% so a slow page never looks finished.
       const steps = [[50, 0.3], [400, 0.5], [1200, 0.7], [3000, 0.85], [6000, 0.92]] as const;
@@ -46,6 +56,7 @@ export function NavProgress() {
       timers.current.push(
         window.setTimeout(() => {
           active.current = false;
+          unmark();
           setProgress(1);
           timers.current.push(window.setTimeout(() => setProgress(null), 350));
         }, 15000),
@@ -59,16 +70,27 @@ export function NavProgress() {
       const to = new URL(a.href, location.href);
       if (to.origin !== location.origin) return;
       if (to.pathname === location.pathname && to.search === location.search) return; // hash or same page
-      start();
+      start(a);
     };
     const onPop = () => start();
+    // Back/forward cache restores the page exactly as it was left, pending link included.
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      active.current = false;
+      clear();
+      unmark();
+      setProgress(null);
+    };
 
     document.addEventListener("click", onClick); // bubble phase: runs after Link's handler decides
     window.addEventListener("popstate", onPop);
+    window.addEventListener("pageshow", onShow);
     return () => {
       document.removeEventListener("click", onClick);
       window.removeEventListener("popstate", onPop);
+      window.removeEventListener("pageshow", onShow);
       clear();
+      unmark();
     };
   }, []);
 

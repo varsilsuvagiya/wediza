@@ -365,8 +365,11 @@ html[data-intro-seen] .w-intro { display: none !important; }
 @keyframes wz-skeleton-pulse { 50% { opacity: 0.55; } }
 .wz-skeleton { background: color-mix(in oklch, var(--ink) 7%, transparent); animation: wz-skeleton-pulse 1.6s ease-in-out infinite; }
 /* Top navigation progress bar (components/ui/nav-progress.tsx). */
-.wz-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 100; pointer-events: none; }
+.wz-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; pointer-events: none; }
 .wz-progress > div { height: 100%; background: var(--kumkum); box-shadow: 0 0 6px color-mix(in oklch, var(--kumkum) 50%, transparent); transform-origin: left; transition: transform 200ms ease-out, opacity 250ms ease 150ms; }
+/* While a clicked link's page loads: dim it and ignore repeat clicks (set by NavProgress). */
+a[data-nav-pending] { opacity: 0.55; pointer-events: none; transition: opacity 150ms; }
+html[data-navigating] { cursor: progress; }
 @media (prefers-reduced-motion: reduce) {
   .wz-fade-in, .wz-skeleton { animation: none !important; }
 }
