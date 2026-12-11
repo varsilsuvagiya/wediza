@@ -1,3 +1,6 @@
+import { dbCall } from "./security/db";
+import { hashKey } from "./security/ip";
+
 type Window = `${number} ${"s" | "m" | "h"}`;
 export type LimitResult = { success: boolean; reset: number };
 
@@ -10,11 +13,22 @@ function windowMs(window: Window): number {
 }
 
 /**
- * Fixed-window rate limit kept in this server process's memory.
- * Counts are per instance: on a single server that is exact; on serverless with many instances
- * each one counts separately, so pair it with edge rate limiting (Cloudflare / Vercel Firewall).
+ * Fixed-window rate limit counted in the shared database, so every server instance sees the same number
+ * (the security boundary). Keys are hashed before they are stored. If the shared store is unavailable the limit
+ * falls back to this instance's memory (see localRateLimit), so an outage degrades protection but never the site.
  */
 export async function rateLimit(name: string, key: string, limit: number, window: Window): Promise<LimitResult> {
+  const row = await dbCall((sql) => sql`select hits, reset_at from rate_hit(${`rl:${name}:${hashKey(key)}`}, ${windowMs(window) / 1000})`);
+  const r = (row as unknown as { hits: number; reset_at: string | Date }[] | null)?.[0];
+  if (r) return { success: Number(r.hits) <= limit, reset: new Date(r.reset_at).getTime() };
+  return localRateLimit(name, key, limit, window);
+}
+
+/**
+ * Fixed-window rate limit kept in this server process's memory.
+ * Counts are per instance: exact on one server, only a fallback on serverless (see rateLimit).
+ */
+export async function localRateLimit(name: string, key: string, limit: number, window: Window): Promise<LimitResult> {
   const now = Date.now();
   // Drop expired entries once a minute so the map can't grow without bound.
   if (now - lastSweep > 60_000) {

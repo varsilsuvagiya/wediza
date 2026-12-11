@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAdmin } from "@/lib/auth";
 import { log } from "@/lib/log";
 import { ART_HEADER, demoOpen, resolveArtPath, validArtToken } from "@/lib/print-art";
+import { artBlocked, recordArtDenied } from "@/lib/security/guard";
 
 const hidden = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" };
 const notFound = () => new NextResponse("Not found", { status: 404, headers: hidden });
@@ -17,7 +18,11 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/art/[des
   const allowed = demoOpen() || validArtToken(request.headers.get(ART_HEADER)) || !!(await getAdmin());
   const full = resolveArtPath(design, file);
   if (!allowed || !full) {
-    if (!allowed) log.warn("art.denied", { meta: { design, file: file.slice(0, 60) } });
+    if (!allowed) {
+      log.warn("art.denied", { meta: { design, file: file.slice(0, 60) } });
+      // Repeated refusals (file-name probing) get the address blocked; a blocked address just sees the same 404.
+      if (!(await artBlocked(request))) await recordArtDenied(request, design, file, request.headers.get("x-request-id") ?? undefined);
+    }
     return notFound();
   }
   try {

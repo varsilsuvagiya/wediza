@@ -1,6 +1,6 @@
 # Wediza anti-theft protection: audit and proposal
 
-Status: **approved**. Step 1 and Step 2 built on branch `security/protection` (local, not deployed). Steps 3–5 pending.
+Status: **approved**. Steps 1–3 built on branch `security/protection` (local, not pushed, not deployed). Steps 4–5 pending.
 
 ## 1. Audit (Phase 1)
 
@@ -133,3 +133,47 @@ Artwork-only copy guard, media removed on unpublish/archive, private music until
 **Rollback**: `git revert` the Step 2 commit. The files return to `public/`, the rewrite and route disappear, nothing else depends on them. No database change. Already-downloaded copies of art cannot be recalled.
 
 **Remaining risks**: art that was public until now may already have been copied (the repository was public); browsers that cached files for up to a week keep them; PDF generation on Vercel and the real-project workflow still need the staging test.
+
+### Step 3: detection, shared limits, block and allow lists (commit after df03671)
+
+**Database (additive, `supabase/migrations/20261211000001_security_step3.sql`)**
+New tables `security_settings`, `rate_counters`, `scrape_seen`, `ip_blocks`, `ip_allow`, `security_events`; functions `rate_hit`, `guard_hit`, `signal_once`, `block_ip`, `security_sweep`, `security_prune`. No existing table or function is changed. Every table has RLS on with no policies and no privileges for `anon` / `authenticated`; every function is revoked from them, so only the server's direct connection can touch any of it. Verified by tests (privilege checks for all roles, tables and functions).
+
+**How a protected request is decided** (`src/lib/security/guard.ts`, called from `src/proxy.ts`)
+1. Allow-listed address: always through.
+2. Block-listed address: 403 on `/demo`, `/w`, `/p`, `/f`, `/api/art`, `/api/p`, `/api/f`. Never on marketing pages, `/admin`, the payment webhook or the cron.
+3. On `/demo`, `/w`, `/p` and wedding subdomains one database call counts the request and scores the address (10-minute score): +40 over the per-minute limit (60), +60 more at 3x, +40 for more than 15 different designs/weddings/previews in a minute, +60 for more than 40 in ten minutes, +50 per request from a scripted or empty User-Agent, and weak hints (missing browser headers +10, unverified "Googlebot" +30) once per ten minutes only.
+4. Score 60: 429. Score 100: the address is blocked for 60 minutes (all numbers editable in `security_settings`). Allow-listed addresses are never auto-blocked, also inside the database function.
+5. IPv6 is counted and blocked per /64, not per address.
+6. Verified crawlers: a "Googlebot" or "bingbot" User-Agent is trusted only after reverse-DNS verification. WhatsApp, Facebook, Twitter/X, Telegram, LinkedIn, Slack and Discord previews are never treated as scrapers (they still obey the rate limit).
+7. Every refusal is a row in `security_events` (id, time, type, severity, request id, address, address hash, endpoint, user agent, design, reason, action, score, meta). Identical repeats from one address are written once per 30 s with a count of suppressed repeats; owner actions are never suppressed.
+
+**Shared limits**: `rateLimit()` (login, forms, uploads, RSVP, unlock, preview PDF: 12 call sites) now counts in the database, keys hashed. If the database is slow or down, a circuit breaker switches to per-instance memory for 30 s; visitors are never blocked because the store is down. The artwork route, which the proxy never sees (file extension), counts refused requests itself: 15 in 10 minutes blocks the address.
+
+**Owner-only administration** (`src/features/security/actions.ts`): block (minutes or until lifted), unblock, allow, remove allow, review an event as a false positive (optionally lifting the block and allow-listing the address), save settings. Each call checks `role = owner` on the server, validates input, refuses to block the caller's own address or an allow-listed one, and writes `security_events` (`admin_action`) plus the activity log. The UI for these is Step 4.
+
+**Retention**: the daily cron calls `security_prune()` (events 90 days, counters 3 hours, released blocks 30 days).
+
+**Verification**
+- 455 unit tests pass in total (`npm test`); 90 of them cover step 3: 18 database tests on a real Postgres engine (counting, scoring windows, blocking, retention, access rights, rollback and re-apply), 22 guard and limiter tests (normal browsing, scripts, bursts, enumeration, verified and fake crawlers, previews, allow/block lists, outage, IPv6, artwork probing), 37 building-block tests (agent classification, IPv6 /64 keys, crawler DNS verification, hashing) and 13 owner-action tests (non-owners refused, nothing written).
+- 17 end-to-end scraping scenarios (`tests/security/scenarios.mjs`) over HTTP against the production build, with a throwaway PostgreSQL 17.12 (`tests/security/pg-host.mjs`): normal visitor, curl/python/empty/AI clients, 70-request burst, sustained hammering, walking through all 37 designs, fake Googlebot, WhatsApp/Facebook/Twitter/Telegram previews, allow-listed and block-listed addresses, artwork probing, database outage. 17/17 pass.
+- Cost: guard on vs off on `/demo/*`: no measurable difference (p50 29.0 vs 30.7 ms locally; production adds one database round trip per guarded page view).
+- Not verified: behaviour with Supabase's pooler and region latency, real Googlebot DNS verification, Vercel header handling. All three need staging.
+
+**Applying it to staging** (never to production before approval)
+```
+psql "$STAGING_DIRECT_URL" -f supabase/migrations/20261211000001_security_step3.sql
+```
+(or `npx supabase db push --db-url "$STAGING_DIRECT_URL"` against the staging project only). Then run `tests/security/scenarios.mjs` against the staging deployment (`BASE=https://<staging url>`; read results back in the Supabase SQL editor, or set `CONTROL` to a small helper). Deploying the code before the migration is safe: every store call fails fast and falls back to in-memory limits.
+
+**Rollback**
+- Code: `git revert` the Step 3 commit.
+- Database: `supabase/rollback/20261211000001_security_step3.down.sql` (drops only the objects above). Before running it on a database with real data, keep the evidence: `pg_dump "$DIRECT_URL" --data-only --table=public.security_events --table=public.ip_blocks --table=public.ip_allow --table=public.security_settings > security-step3-backup.sql`. Take a Supabase backup before applying the migration anywhere that holds customer data.
+- Emergency switches without a deploy: `SCRAPE_GUARD=off` (env) disables the guard; `update security_settings set guard_enabled = false` does the same.
+
+**Limits and residual risks**
+- Static files with a file extension (website template art, fonts) never reach the proxy, so the app cannot rate-limit them. A Vercel Firewall rate-limit rule on `/templates/*` would (Hobby: 1 rate-limit rule among 3 custom rules; not configured, your decision).
+- A block or allow change reaches other server instances within 60 seconds (cached), and a counter window is fixed (a scraper can time requests around a window edge).
+- Rotating addresses defeat per-address limits; the scoring and the design-count signals slow, not stop, a patient scraper.
+- Events store the full address for 90 days (needed to block it); this departs from the truncated form the activity log uses. Say if you prefer truncation.
+- Vercel Hobby is for non-commercial use under Vercel's terms.

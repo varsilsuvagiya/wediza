@@ -99,7 +99,11 @@ export async function GET(req: NextRequest) {
       log.error("logs.prune_failed", { error: e, actor: { type: "system" } });
       return null;
     });
-  log.info("cron.daily", { actor: { type: "system" }, meta: { emailed, pruned, items: plan.lines.length } });
+  // Security counters, old events and expired blocks. Skipped quietly until the step 3 migration is applied.
+  const securityPruned = await sql<{ n: number }[]>`select public.security_prune()::int as n`
+    .then((r) => r[0]?.n ?? 0)
+    .catch(() => null);
+  log.info("cron.daily", { actor: { type: "system" }, meta: { emailed, pruned, securityPruned, items: plan.lines.length } });
 
-  return NextResponse.json({ ok: true, today, pruned, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
+  return NextResponse.json({ ok: true, today, pruned, securityPruned, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
 }

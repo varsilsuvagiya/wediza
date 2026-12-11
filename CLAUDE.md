@@ -85,10 +85,19 @@ Statuses live in `src/lib/workflow.ts` (mirrors the `wedding_status` DB enum).
 - Brand: kumkum `oklch(0.45 0.15 25)`, kumkum-deep, gold, ivory, ink (CSS vars in `src/app/globals.css`); display font Cormorant Garamond, UI font Instrument Sans.
 - Templates must look exactly like their source design; port natively into the engine and pixel-check.
 
+## Protection layer (branch `security/protection`)
+
+- `src/proxy.ts` calls `guard()` (`src/lib/security/guard.ts`): allow/block lists, shared rate counters, scoring, events. Details, scores and runbook: `docs/SECURITY_PROTECTION_PLAN.md`.
+- `rateLimit()` counts in Postgres (`rate_hit`), keys hashed, with an in-memory fallback when the store is down. Security tables are server-only: RLS on, no policies, nothing for `anon`/`authenticated`.
+- Print-grade Kankotri art is in `private-assets/kankotri/`, served by `/api/art` to an admin or the PDF renderer only (legacy `/templates/<design>/kankotri/<file>` URLs are rewritten to it). Never move it back to `public/`.
+- Security actions (`src/features/security/actions.ts`) are owner-only via `ownerOrError()`.
+- Tests: `npm test` (includes real-SQL tests on in-process Postgres). Scraper scenarios: `node tests/security/pg-host.mjs`, start the app against it, then `node tests/security/scenarios.mjs`. PDF before/after: `tests/pdf/`, `scripts/compare-pdfs.py`.
+- Migration `20261211000001_security_step3.sql` is NOT applied to production yet; staging first. Never run `npm run db:push` against production without approval.
+
 ## Environment variables (names only)
 
 `NEXT_PUBLIC_SITE_URL` `NEXT_PUBLIC_SUPABASE_URL` `SUPABASE_SERVICE_ROLE_KEY` `DATABASE_URL` `DIRECT_URL` `STORAGE_PUBLIC_URL` `TOKEN_SECRET` `RAZORPAY_KEY_ID` `RAZORPAY_KEY_SECRET` `RAZORPAY_WEBHOOK_SECRET` `GMAIL_USER` `GMAIL_APP_PASSWORD` `EMAIL_FROM_NAME` `ADMIN_NOTIFY_EMAIL` `NEXT_PUBLIC_WHATSAPP_NUMBER` `NEXT_PUBLIC_CONTACT_EMAIL` `BUSINESS_NAME` `BUSINESS_ADDRESS` `CRON_SECRET`.
-Optional: `NEXT_PUBLIC_ROOT_DOMAIN` (wedding subdomains), `BUSINESS_GSTIN`, `S3_ENDPOINT`, `SCRAPE_GUARD=off`, `PDF_RENDER_ORIGIN`, `CHROMIUM_EXECUTABLE_PATH` (local PDFs), `NEXT_DIST_DIR`.
+Optional: `SECURITY_DB_POOL_MAX` (default 2), `SECURITY_DEBUG=1` (log every protection-store call and its time), `KANKOTRI_DEMO_OPEN=1` (local only), `NEXT_PUBLIC_ROOT_DOMAIN` (wedding subdomains), `BUSINESS_GSTIN`, `S3_ENDPOINT`, `SCRAPE_GUARD=off`, `PDF_RENDER_ORIGIN`, `CHROMIUM_EXECUTABLE_PATH` (local PDFs), `NEXT_DIST_DIR`.
 Never print secret values; `.env` is local only, production values live in Vercel.
 
 ## Known gaps (from the 2026-12-10 production test)

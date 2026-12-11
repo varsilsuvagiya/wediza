@@ -1,7 +1,7 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "@/i18n/routing";
-import { rateLimit } from "@/lib/ratelimit-core";
+import { guard } from "@/lib/security/guard";
 
 const intl = createIntlMiddleware(routing);
 
@@ -13,12 +13,12 @@ const intl = createIntlMiddleware(routing);
  *   This is NOT the authorization boundary: every admin page/action calls requireAdmin(), which checks the session in the database.
  * Marketing pages: locale routing. Everything else (API, wedding sites, customer links, print): passed through.
  */
-export async function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const requestId = crypto.randomUUID(); // never trust an incoming x-request-id
   const fwd = new Headers(request.headers);
   fwd.set("x-request-id", requestId);
   fwd.set("x-wz-path", request.nextUrl.pathname);
-  const res = await route(request, fwd);
+  const res = await route(request, fwd, requestId, event);
   res.headers.set("x-request-id", requestId);
   return res;
 }
@@ -26,9 +26,10 @@ export async function proxy(request: NextRequest) {
 /** Paths that never go through locale routing. */
 const NON_INTL = /^\/(api(\/|$)|(w|f|p|pay|print|demo|preview)\/)/;
 
-async function route(request: NextRequest, fwd: Headers): Promise<NextResponse> {
-  const guard = await scrapeGuard(request);
-  if (guard) return guard;
+async function route(request: NextRequest, fwd: Headers, requestId: string, event: NextFetchEvent): Promise<NextResponse> {
+  // Scraper guard (src/lib/security/guard.ts): block list, shared rate limits, scoring. Fails open if its store is down.
+  const refused = await guard(request, { requestId, waitUntil: (p) => event.waitUntil(p), subdomain: weddingSubdomain(request.headers.get("host")) });
+  if (refused) return refused;
   // Guarded and non-localized routes (API, wedding sites, customer links, print) never go through i18n or subdomain rewrites.
   if (NON_INTL.test(request.nextUrl.pathname)) return NextResponse.next({ request: { headers: fwd } });
   const sub = weddingSubdomain(request.headers.get("host"));
@@ -64,40 +65,6 @@ export function weddingSubdomain(host: string | null): string | null {
   const sub = h.slice(0, -(root.length + 1));
   if (!sub || sub.includes(".") || ["www", "admin", "app", "api"].includes(sub)) return null;
   return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(sub) && sub.length <= 60 ? sub : null;
-}
-
-/**
- * Scripted HTTP clients and AI/SEO crawlers that have no business on wedding pages or samples.
- * Real browsers, search engines and link-preview bots (WhatsApp, Facebook) are not on this list.
- */
-const SCRAPER_UA =
-  /\b(curl|wget|python-requests|python-urllib|aiohttp|httpx|scrapy|go-http-client|java\/|okhttp|libwww-perl|axios|node-fetch|undici|httpclient|php\/|colly|gptbot|ccbot|claudebot|claude-web|anthropic-ai|bytespider|perplexitybot|amazonbot|diffbot|ahrefsbot|semrushbot|mj12bot|dotbot|petalbot|dataforseobot|imagesiftbot|omgili|meta-externalagent|cohere-ai)\b/i;
-
-/** Pages worth scraping: template samples, wedding sites, customer proofs. */
-const GUARDED = /^\/(demo|w|p)\//;
-
-/**
- * Blocks known scraper user agents and caps requests per IP on guarded pages.
- * Edge protection (Cloudflare / Vercel Firewall) is the real wall; this is the in-app backstop.
- * Set SCRAPE_GUARD=off to disable (e.g. local load tests).
- */
-async function scrapeGuard(request: NextRequest): Promise<NextResponse | null> {
-  if (process.env.SCRAPE_GUARD === "off") return null;
-  const guarded = GUARDED.test(request.nextUrl.pathname) || weddingSubdomain(request.headers.get("host")) !== null;
-  if (!guarded) return null;
-
-  const ua = request.headers.get("user-agent") ?? "";
-  if (!ua || SCRAPER_UA.test(ua)) return new NextResponse("Forbidden", { status: 403 });
-
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
-  const { success, reset } = await rateLimit("pages", ip, 60, "1 m");
-  if (!success) {
-    return new NextResponse("Too many requests", {
-      status: 429,
-      headers: { "Retry-After": String(Math.max(1, Math.ceil((reset - Date.now()) / 1000))) },
-    });
-  }
-  return null;
 }
 
 /** Session cookie name; must match ADMIN_COOKIE in src/lib/admin-session.ts (not imported: server-only). */
