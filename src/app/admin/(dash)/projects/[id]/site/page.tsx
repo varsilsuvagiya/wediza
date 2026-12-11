@@ -18,6 +18,9 @@ import { PublishPanel } from "./publish-panel";
 
 export const metadata: Metadata = { title: "Website" };
 
+/** Publishing builds a display copy of every photo; allow the longest a function may run. */
+export const maxDuration = 60;
+
 export default async function SitePage({ params }: PageProps<"/admin/projects/[id]/site">) {
   await requireAdmin();
   const { id } = await params;

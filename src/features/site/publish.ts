@@ -2,13 +2,15 @@ import "server-only";
 import type { ProjectDetail } from "@/features/projects/queries";
 import { sql } from "@/lib/db/sql";
 import { downloadObject, publicUrl, uploadObject } from "@/lib/storage";
+import { photoRef } from "@/features/previews/photos";
+import type { ManifestAsset } from "../../../workers/media/src/core";
 import { getCustomization, resolveCustomization } from "@/features/templates/server";
 import { themeLookup } from "@/templates/registry.server";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { buildWeddingData, photoPlan, siteContentOf } from "@/templates/data.server";
 import { siteLocales, type SiteLocale } from "@/templates/engine/types";
 import type { SiteSnapshot } from "./published";
-import { publishMusic } from "./media";
+import { musicAssetId, publishAssets, publishMusic } from "./media";
 
 const PUBLIC = "wedding-public";
 
@@ -44,18 +46,37 @@ async function publishPhotos(p: ProjectDetail, ids: string[]): Promise<Map<strin
   return out;
 }
 
-/** Build the frozen snapshot a published site renders from. */
-export async function buildSnapshot(p: ProjectDetail): Promise<SiteSnapshot> {
+/**
+ * Build the frozen snapshot a published site renders from.
+ * Legacy layout: photos are copied to the public bucket and their URLs stored (v1).
+ * R2 layout (`gateway` given): display derivatives are written to the private published bucket and the snapshot stores only
+ * references (v2); the returned `assets` are what the caller must put in the manifest, which is the switch that makes them reachable.
+ */
+export async function buildSnapshot(p: ProjectDetail, gateway?: { epoch: number }): Promise<{ snapshot: SiteSnapshot; assets: Record<string, ManifestAsset> | null }> {
   const [custom, lookup] = await Promise.all([getCustomization(p.id), themeLookup()]);
   if (!custom) throw new Error("Save a design for this project before publishing.");
   const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
 
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);
-  const urls = await publishPhotos(p, [plan.hero, plan.bride, plan.groom, ...plan.gallery, ...plan.extra].filter((x): x is string => !!x));
-  const data = buildWeddingData(p, (id) => (id ? (urls.get(id) ?? null) : null), site?.music_path ? await publishMusic(site.music_path) : null);
+  const ids = [plan.hero, plan.bride, plan.groom, ...plan.gallery, ...plan.extra].filter((x): x is string => !!x);
 
   const languages = (p.languages.filter((l) => (siteLocales as readonly string[]).includes(l)) as SiteLocale[]) || ["en"];
   const primary = (siteLocales as readonly string[]).includes(p.primary_language) ? (p.primary_language as SiteLocale) : languages[0] ?? "en";
-  return { v: 1, config, data, languages: languages.length ? languages : ["en"], primary };
+  const common = { config, languages: (languages.length ? languages : ["en"]) as SiteLocale[], primary };
+
+  if (gateway) {
+    const photos = [...new Set(ids)].flatMap((id) => {
+      const u = p.uploads.find((x) => x.id === id && x.bucket === "customer-private");
+      return u ? [{ id, path: u.path }] : [];
+    });
+    const assets = await publishAssets({ weddingId: p.id, epoch: gateway.epoch, photos, musicPath: site?.music_path ?? null });
+    const musicId = site?.music_path ? musicAssetId(site.music_path) : null;
+    const data = buildWeddingData(p, (id) => (id && assets[id] ? photoRef(id) : null), musicId && assets[musicId] ? `upload:${musicId}` : null);
+    return { snapshot: { v: 2, ...common, data, assets: Object.keys(assets) }, assets };
+  }
+
+  const urls = await publishPhotos(p, ids);
+  const data = buildWeddingData(p, (id) => (id ? (urls.get(id) ?? null) : null), site?.music_path ? await publishMusic(site.music_path) : null);
+  return { snapshot: { v: 1, ...common, data }, assets: null };
 }

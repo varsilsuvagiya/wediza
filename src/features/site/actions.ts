@@ -1,6 +1,9 @@
 "use server";
 
-import { retractPublicMedia } from "./media";
+import { pruneOldEpochs, retractPublicMedia } from "./media";
+import { deleteManifest, setManifestExpiry, writeManifest } from "./manifest";
+import { isR2 } from "@/lib/storage-layout";
+import type { Manifest } from "../../../workers/media/src/core";
 import { log, withLogging } from "@/lib/log";
 import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
@@ -70,8 +73,8 @@ export const publishSite = withLogging("action.site.publishSite", async function
 
   const project = await getProject(weddingId);
   if (!project) return { error: "Project not found." };
-  const [current] = await sql<{ slug: string | null; password_hash: string | null; expires_at: string | null; package: { hosting_days: number | null } | null }[]>`
-    select w.slug, w.password_hash, w.expires_at,
+  const [current] = await sql<{ slug: string | null; password_hash: string | null; expires_at: string | null; visibility: string; published_at: string | null; published_snapshot: unknown; package: { hosting_days: number | null } | null }[]>`
+    select w.slug, w.password_hash, w.expires_at, w.visibility::text as visibility, w.published_at, w.published_snapshot,
       (select json_build_object('hosting_days', p.hosting_days) from packages p where p.id = w.package_id) as package
     from weddings w where w.id = ${weddingId}`;
 
@@ -83,12 +86,25 @@ export const publishSite = withLogging("action.site.publishSite", async function
     passwordHash = null;
   }
 
-  let snapshot;
+  // R2 layout: reserve a new media epoch (it is part of every published file's name, so a republish can never be served from an old cache).
+  const r2 = isR2();
+  let epoch = 0;
+  if (r2) {
+    try {
+      const [e] = await sql<{ media_epoch: number }[]>`update weddings set media_epoch = media_epoch + 1 where id = ${weddingId} returning media_epoch`;
+      epoch = e?.media_epoch ?? 1;
+    } catch (e) {
+      return { error: dbError(e) };
+    }
+  }
+
+  let built;
   try {
-    snapshot = await buildSnapshot(project);
+    built = await buildSnapshot(project, r2 ? { epoch } : undefined);
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Could not build the site." };
   }
+  const snapshot = built.snapshot;
 
   const hostingDays = current?.package?.hosting_days ?? null;
   const expiresAt = current?.expires_at ?? (hostingDays ? new Date(Date.now() + hostingDays * 86_400_000).toISOString() : null);
@@ -101,6 +117,28 @@ export const publishSite = withLogging("action.site.publishSite", async function
       where id = ${weddingId}`;
   } catch (e) {
     return { error: dbError(e) };
+  }
+
+  if (built.assets) {
+    // The manifest is written LAST: it is what makes the files reachable. If it fails, put the previous state back so the
+    // page and its media never disagree (a first publish goes back to unpublished).
+    const manifest: Manifest = {
+      v: 1, weddingId, slug, epoch, visibility,
+      ...(expiresAt ? { expiresAt: Math.floor(new Date(expiresAt).getTime() / 1000) } : {}),
+      assets: built.assets,
+    };
+    try {
+      await writeManifest(manifest);
+    } catch (e) {
+      log.error("site.manifest_write_failed", { entity: { type: "weddings", id: weddingId }, error: e });
+      await sql`
+        update weddings set slug = ${current?.slug ?? null}, visibility = ${current?.visibility ?? "unlisted"}, password_hash = ${current?.password_hash ?? null},
+          published_snapshot = ${current?.published_snapshot ? sql.json(current.published_snapshot as never) : null}, published_at = ${current?.published_at ?? null}, expires_at = ${current?.expires_at ?? null}
+        where id = ${weddingId}`.catch(() => {});
+      return { error: "The photos could not be switched on, so the site was left as it was. Please try again." };
+    }
+    if (current?.slug && current.slug !== slug) await deleteManifest(current.slug).catch((e) => log.error("site.old_manifest_delete_failed", { entity: { type: "weddings", id: weddingId }, error: e }));
+    await pruneOldEpochs(weddingId, built.assets).catch((e) => log.error("site.prune_failed", { entity: { type: "weddings", id: weddingId }, error: e }));
   }
 
   const url = `${siteConfig.url}/w/${slug}`;
@@ -126,6 +164,19 @@ export const publishSite = withLogging("action.site.publishSite", async function
 export const unpublishSite = withLogging("action.site.unpublishSite", async function unpublishSite(weddingId: string): Promise<Result> {
   const admin = await requireAdmin();
   if (!uuid.safeParse(weddingId).success) return { error: "Invalid project." };
+
+  // R2 layout: take the media offline FIRST. Deleting the manifest ends public access at once; if that fails nothing else changes.
+  let removed = 0;
+  let leftovers = false;
+  if (isR2()) {
+    try {
+      ({ removed, leftovers } = await retractPublicMedia(weddingId));
+    } catch (e) {
+      log.error("site.media_retract_failed", { entity: { type: "weddings", id: weddingId }, error: e });
+      return { error: "The site's media could not be switched off, so nothing was changed. Please try again." };
+    }
+  }
+
   let data: { slug: string | null } | undefined;
   try {
     [data] = await sql<{ slug: string | null }[]>`update weddings set published_at = null, published_snapshot = null where id = ${weddingId} returning slug`;
@@ -134,17 +185,19 @@ export const unpublishSite = withLogging("action.site.unpublishSite", async func
   }
   if (!data) return { error: "Project not found." };
   if (data.slug) updateTag(siteTag(data.slug));
-  let removed = 0;
-  let failed = false;
-  try {
-    removed = await retractPublicMedia(weddingId);
-  } catch (e) {
-    failed = true;
-    log.error("site.media_retract_failed", { entity: { type: "weddings", id: weddingId }, error: e });
+
+  let failed = leftovers;
+  if (!isR2()) {
+    try {
+      ({ removed } = await retractPublicMedia(weddingId));
+    } catch (e) {
+      failed = true;
+      log.error("site.media_retract_failed", { entity: { type: "weddings", id: weddingId }, error: e });
+    }
   }
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.unpublish", entity: "weddings", entityId: weddingId, diff: { publicFilesRemoved: removed, failed } });
   revalidatePath(`/admin/projects/${weddingId}/site`);
-  return failed ? { error: "The site is offline, but some photos or music could not be removed from public storage. Check Logs." } : { ok: true };
+  return failed ? { error: "The site is offline, but some published files could not be removed yet. They are not reachable and will be cleaned up automatically." } : { ok: true };
 });
 
 export const setExpiry = withLogging("action.site.setExpiry", async function setExpiry(weddingId: string, date: string | null): Promise<Result> {
@@ -159,6 +212,10 @@ export const setExpiry = withLogging("action.site.setExpiry", async function set
   }
   if (!data) return { error: "Project not found." };
   if (data.slug) updateTag(siteTag(data.slug));
+  if (isR2() && data.slug) {
+    // The media gateway enforces the hosting term too, so a site past its term serves nothing (and an extended one serves again).
+    await setManifestExpiry(data.slug, date ? new Date(`${date}T23:59:59+05:30`).getTime() : null).catch((e) => log.error("site.manifest_expiry_failed", { entity: { type: "weddings", id: weddingId }, error: e }));
+  }
   await audit({ actorId: admin.userId, actorType: "admin", action: "site.expiry", entity: "weddings", entityId: weddingId, diff: { date } });
   revalidatePath(`/admin/projects/${weddingId}/site`);
   return { ok: true };

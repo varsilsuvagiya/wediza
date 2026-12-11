@@ -4,6 +4,7 @@ import { SiteSkeleton } from "@/components/ui/skeleton";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getPublishedSite, isExpired, isUnlocked, type PublishedSite } from "@/features/site/published";
+import { siteDataForRender } from "@/features/site/render-data";
 import { WeddingSite } from "@/templates/engine/render";
 import { longDate, siteStyle, tr } from "@/templates/engine/style";
 import { siteStrings } from "@/templates/engine/strings";
@@ -55,7 +56,7 @@ async function Wedding({ params, searchParams }: PageProps<"/w/[slug]">) {
   if (isExpired(site)) return <Notice site={site} locale={locale} kind="expired" />;
   if (!(await isUnlocked(site))) return <Notice site={site} locale={locale} kind="locked" />;
 
-  return <WeddingSite config={snapshot.config} data={snapshot.data} locale={locale} mode="live" live={{ slug: site.slug, url: `${siteConfig.url}/w/${site.slug}`, languages: snapshot.languages }} />;
+  return <WeddingSite config={snapshot.config} data={await siteDataForRender(site)} locale={locale} mode="live" live={{ slug: site.slug, url: `${siteConfig.url}/w/${site.slug}`, languages: snapshot.languages }} />;
 }
 
 /** Expired or password pages, styled with the wedding's own palette. */

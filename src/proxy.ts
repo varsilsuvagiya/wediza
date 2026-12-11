@@ -24,7 +24,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 }
 
 /** Paths that never go through locale routing. */
-const NON_INTL = /^\/(api(\/|$)|(w|f|p|pay|print|demo|preview)\/)/;
+const NON_INTL = /^\/(api(\/|$)|(w|f|p|pay|print|demo|preview|media)\/)/;
 
 async function route(request: NextRequest, fwd: Headers, requestId: string, event: NextFetchEvent): Promise<NextResponse> {
   // Scraper guard (src/lib/security/guard.ts): block list, shared rate limits, scoring. Fails open if its store is down.

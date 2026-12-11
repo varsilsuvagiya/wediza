@@ -11,7 +11,7 @@ import { localRateLimit } from "../ratelimit-core";
 /** Pages worth scraping: template samples, wedding sites, customer proofs. Scored, throttled and blocked. */
 const SCORED = /^\/(demo|w|p)\//;
 /** Everything token-gated or artwork-related: a blocked address is refused here (never on /admin, webhooks or cron). */
-const PROTECTED = /^\/(demo|w|p|f)\/|^\/api\/(art|p|f)\//;
+const PROTECTED = /^\/(demo|w|p|f|media)\/|^\/api\/(art|p|f)\//;
 
 type Ctx = {
   requestId: string;

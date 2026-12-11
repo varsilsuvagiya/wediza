@@ -80,6 +80,19 @@ export async function downloadObject(bucket: string, path: string): Promise<Buff
   });
 }
 
+/** An object as a stream, optionally one byte range. null when it does not exist. Used by the /media gateway so large files are never held in memory. */
+export async function getObjectStream(bucket: string, path: string, range?: { offset: number; length: number }): Promise<{ body: ReadableStream<Uint8Array> } | null> {
+  const t = resolveTarget(bucket, path);
+  try {
+    const res = await s3().send(new GetObjectCommand({ Bucket: t.Bucket, Key: t.Key, ...(range ? { Range: `bytes=${range.offset}-${range.offset + range.length - 1}` } : {}) }));
+    return res.Body ? { body: res.Body.transformToWebStream() as ReadableStream<Uint8Array> } : null;
+  } catch (e) {
+    const code = (e as { $metadata?: { httpStatusCode?: number }; name?: string });
+    if (code.$metadata?.httpStatusCode === 404 || code.name === "NoSuchKey") return null;
+    throw e;
+  }
+}
+
 /** The first bytes of an object (to check what a file really is without downloading it). */
 export async function downloadRange(bucket: string, path: string, start: number, end: number): Promise<Buffer> {
   const t = resolveTarget(bucket, path);

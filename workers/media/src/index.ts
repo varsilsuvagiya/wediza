@@ -22,7 +22,7 @@ export interface Env {
 
 const gone = () => new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 
-export default {
+const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const m = /^\/w\/([^/]+)\/([^/]+)$/.exec(url.pathname);
@@ -57,3 +57,5 @@ export default {
     return new Response(result.body, { status: result.status, headers: result.headers });
   },
 };
+
+export default worker;

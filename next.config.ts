@@ -13,7 +13,7 @@ const origin = (u?: string) => {
   }
 };
 const publicBases = Object.entries(process.env).filter(([k]) => k === "STORAGE_PUBLIC_URL" || k.startsWith("STORAGE_PUBLIC_URL_")).map(([, v]) => origin(v));
-const storage = [...new Set([...publicBases, origin(process.env.S3_ENDPOINT)].filter(Boolean))].join(" ");
+const storage = [...new Set([...publicBases, origin(process.env.S3_ENDPOINT), origin(process.env.MEDIA_BASE_URL)].filter(Boolean))].join(" ");
 
 /**
  * Content-Security-Policy. Next.js injects inline bootstrap scripts, so script-src needs

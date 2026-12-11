@@ -1,5 +1,7 @@
 "use server";
 
+import { privateMusicRef } from "@/features/site/media";
+import { isR2 } from "@/lib/storage-layout";
 import { withLogging } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -34,7 +36,7 @@ export const sendPreview = withLogging("action.previews.sendPreview", async func
   if (!design) return { error: "Save a design first (Design page)." };
 
   const site_ = siteContentOf(project);
-  const musicUrl = site_?.music_path ? publicUrl("wedding-public", site_.music_path) : null;
+  const musicUrl = site_?.music_path ? (isR2() ? privateMusicRef(site_.music_path) : publicUrl("wedding-public", site_.music_path)) : null;
   const data = buildWeddingData(project, photoRef, musicUrl);
 
   let pdfId: string | null = null;

@@ -34,13 +34,13 @@ beforeEach(() => {
 describe("retractPublicMedia", () => {
   it("removes public copies and keeps a private original of older music", async () => {
     buckets["wedding-public"] = new Set([photo, music]);
-    await expect(retractPublicMedia(W)).resolves.toBe(2);
+    await expect(retractPublicMedia(W)).resolves.toEqual({ removed: 2, leftovers: false });
     expect(buckets["wedding-public"].size).toBe(0);
     expect(buckets["customer-private"].has(music)).toBe(true);
   });
   it("does not touch other weddings", async () => {
     buckets["wedding-public"] = new Set(["w/other/a.jpg"]);
-    await expect(retractPublicMedia(W)).resolves.toBe(0);
+    await expect(retractPublicMedia(W)).resolves.toEqual({ removed: 0, leftovers: false });
     expect(buckets["wedding-public"].has("w/other/a.jpg")).toBe(true);
   });
 });

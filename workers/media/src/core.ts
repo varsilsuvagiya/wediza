@@ -15,7 +15,12 @@ const MAX_ASSETS = 500;
 
 export type Visibility = "public" | "unlisted" | "password";
 export type ManifestAsset = { key: string; type: string; size: number };
-export type Manifest = { v: 1; weddingId: string; slug: string; epoch: number; visibility: Visibility; assets: Record<string, ManifestAsset> };
+export type Manifest = {
+  v: 1; weddingId: string; slug: string; epoch: number; visibility: Visibility;
+  /** Seconds since 1970. After this the site's hosting term is over and nothing is served (the page itself shows "unavailable"). */
+  expiresAt?: number;
+  assets: Record<string, ManifestAsset>;
+};
 
 /** The manifest, validated to the letter; null if it is missing, for another slug, or malformed. */
 export function parseManifest(raw: unknown, slug: string): Manifest | null {
@@ -24,6 +29,7 @@ export function parseManifest(raw: unknown, slug: string): Manifest | null {
   if (m.v !== 1 || m.slug !== slug || typeof m.weddingId !== "string" || !UUID.test(m.weddingId)) return null;
   if (!Number.isInteger(m.epoch) || (m.epoch as number) < 0) return null;
   if (m.visibility !== "public" && m.visibility !== "unlisted" && m.visibility !== "password") return null;
+  if (m.expiresAt !== undefined && (!Number.isInteger(m.expiresAt) || (m.expiresAt as number) < 0)) return null;
   if (!m.assets || typeof m.assets !== "object" || Array.isArray(m.assets)) return null;
   const entries = Object.entries(m.assets as Record<string, unknown>);
   if (entries.length > MAX_ASSETS) return null;
@@ -37,7 +43,7 @@ export function parseManifest(raw: unknown, slug: string): Manifest | null {
     if (!Number.isInteger(size) || (size as number) < 1 || (size as number) > MAX_ASSET_BYTES) return null;
     assets[id] = { key, type, size: size as number };
   }
-  return { v: 1, weddingId: m.weddingId, slug, epoch: m.epoch as number, visibility: m.visibility, assets };
+  return { v: 1, weddingId: m.weddingId, slug, epoch: m.epoch as number, visibility: m.visibility, ...(m.expiresAt !== undefined ? { expiresAt: m.expiresAt as number } : {}), assets };
 }
 
 // ───────────── access token for password-protected sites ─────────────
@@ -122,6 +128,7 @@ export async function handleMedia(req: MediaRequest, deps: MediaDeps): Promise<M
     return { status: 502, headers: { ...base, "Cache-Control": "no-store" }, body: null };
   }
   if (!manifest) return notFound(); // not published (or unpublished a moment ago)
+  if (manifest.expiresAt !== undefined && Math.floor((req.now ?? Date.now()) / 1000) > manifest.expiresAt) return notFound(); // hosting term is over
   const asset = Object.hasOwn(manifest.assets, req.assetId) ? manifest.assets[req.assetId] : undefined;
   if (!asset) return notFound(); // not this wedding's asset, however the id was obtained
 
