@@ -2,6 +2,7 @@ import "server-only";
 import { chromium, type Browser } from "playwright-core";
 import { PDFDocument } from "pdf-lib";
 import { log } from "@/lib/log";
+import { ART_HEADER } from "@/lib/print-art";
 
 /**
  * Launch headless Chromium.
@@ -20,10 +21,19 @@ async function launch(): Promise<Browser> {
  * Render a URL to a vector PDF (real text, embedded subset fonts) using the page's CSS @page size.
  * Waits for web fonts and images so Gujarati/Devanagari never fall back to a system font.
  */
-export async function renderPdf(url: string, overflowSelector?: string): Promise<{ pdf: Buffer; overflowingPages: number[] }> {
+export async function renderPdf(url: string, overflowSelector?: string, opts: { artToken?: string } = {}): Promise<{ pdf: Buffer; overflowingPages: number[] }> {
   const browser = await launch();
   try {
     const page = await browser.newPage();
+    if (opts.artToken) {
+      // Only requests for this site's protected artwork carry the token; other origins never see it.
+      const origin = new URL(url).origin;
+      const token = opts.artToken;
+      await page.route(
+        (u) => u.origin === origin && /^\/(templates\/[a-z]+\/kankotri|api\/art)\//.test(u.pathname),
+        (route) => route.continue({ headers: { ...route.request().headers(), [ART_HEADER]: token } }),
+      );
+    }
     const res = await page.goto(url, { waitUntil: "networkidle", timeout: 45_000 });
     if (!res || !res.ok()) throw new Error(`Print page returned ${res?.status() ?? "no response"}`);
     await page.evaluate(async () => {

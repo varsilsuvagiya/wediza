@@ -12,6 +12,8 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
  *   S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY
  *   STORAGE_PUBLIC_URL   base URL for public buckets, joined as <base>/<bucket>/<path>
  *                        (Supabase: https://<ref>.supabase.co/storage/v1/object/public)
+ *   STORAGE_PUBLIC_URL_<BUCKET>  address of one public bucket (Cloudflare R2), e.g. STORAGE_PUBLIC_URL_WEDDING_PUBLIC
+ * Cloudflare R2: S3_ENDPOINT=https://<account id>.r2.cloudflarestorage.com, S3_REGION=auto.
  * Bucket names are the same as before: customer-private, wedding-public, deliverables, studio-assets.
  */
 
@@ -127,9 +129,16 @@ export async function signedUrls(bucket: string, paths: string[], expiresIn = 60
   return out;
 }
 
-/** Permanent URL of an object in a public bucket (wedding-public). */
+/**
+ * Permanent URL of an object in a public bucket (wedding-public).
+ * A bucket with its own address (Cloudflare R2: one domain per public bucket) uses STORAGE_PUBLIC_URL_<BUCKET>,
+ * e.g. STORAGE_PUBLIC_URL_WEDDING_PUBLIC=https://media.example.com ; otherwise <STORAGE_PUBLIC_URL>/<bucket>/<path>.
+ */
 export function publicUrl(bucket: string, path: string): string {
+  const encoded = path.split("/").map(encodeURIComponent).join("/");
+  const own = process.env[`STORAGE_PUBLIC_URL_${bucket.toUpperCase().replace(/-/g, "_")}`]?.replace(/\/+$/, "");
+  if (own) return `${own}/${encoded}`;
   const base = process.env.STORAGE_PUBLIC_URL?.replace(/\/+$/, "");
-  if (!base) throw new Error("STORAGE_PUBLIC_URL is not set");
-  return `${base}/${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`;
+  if (!base) throw new Error(`No public URL configured for bucket ${bucket} (STORAGE_PUBLIC_URL or STORAGE_PUBLIC_URL_${bucket.toUpperCase().replace(/-/g, "_")})`);
+  return `${base}/${bucket}/${encoded}`;
 }

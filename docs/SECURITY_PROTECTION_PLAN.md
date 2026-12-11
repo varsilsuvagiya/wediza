@@ -1,6 +1,6 @@
 # Wediza anti-theft protection: audit and proposal
 
-Status: **awaiting approval**. No application code has been changed for this plan.
+Status: **approved**. Step 1 and Step 2 built on branch `security/protection` (local, not deployed). Steps 3–5 pending.
 
 ## 1. Audit (Phase 1)
 
@@ -106,3 +106,30 @@ Testing runs locally and on a Vercel preview deployment, never as an attack on p
 3. Separate staging Supabase project, or local testing only?
 4. Do you hold a licence for the andaaz music?
 5. All five build steps, or start with 1 and 2?
+
+## 8. Progress
+
+### Step 1: quick fixes (commit d32c22d)
+Artwork-only copy guard, media removed on unpublish/archive, private music until publish, traceable preview watermark, PDF download limit, footer year, PDF ownership metadata, Andaaz music removed.
+
+### Step 2: artwork lockdown
+**What changed**
+- 37 print-grade files moved from `public/templates/<design>/kankotri/` to `private-assets/kankotri/<design>/` (12 designs; the `minimal` design reuses `sage` art; the `mandapam` and `minimal` folders were empty).
+- `next.config.ts` rewrites the old URLs `/templates/<design>/kankotri/<file>` to `/api/art/<design>/<file>`, so no template code changed. The route returns the file to a signed-in admin or to the PDF renderer (signed 10-minute token in header `x-wediza-print`); everyone else gets 404, identical to a missing file. Responses are `private, no-store`.
+- `renderPdf` attaches the token only to requests for this site's artwork.
+- The sample print page `/print/kankotri/demo` now needs an admin session or a signed token (it renders the same art). Local/e2e only: `KANKOTRI_DEMO_OPEN=1` opens it.
+- The art route is included in the serverless bundle through `outputFileTracingIncludes`.
+
+**Still public on purpose / not in scope**: website template art under `public/templates/*` (browsers need it), 8 public-domain deity illustrations and `ART-CREDITS.md` in `public/kankotri/`, `public/templates/vrindavan/kankotri-frame.jpg`.
+
+**R2 groundwork (inactive until configured)**: per-bucket public address (`STORAGE_PUBLIC_URL_<BUCKET>`), matching CSP origins, `scripts/migrate-storage.mjs` (dry run by default, never deletes).
+
+**Verification**
+- 157 PDFs (every design in gu/hi/en as a traditional A5 card, plus A4, card, two-page and full formats for the 12 art designs) rendered before and after; `scripts/compare-pdfs.py`: 157 identical (page count and size, text, image count, pixels). Negative control (art withheld): 26–46% of pixels differ, so the check detects missing art.
+- Not compared: `sage` and `peony` in the `full` format crash Chromium for lack of memory on the development machine, before and after the change.
+- Access rules (production build): no credentials, bad token, traversal and missing files give 404; a renderer token returns byte-identical files; admin session works on the dev server; logout returns to 404; the sample print page shows "not found" without a token.
+- 365 unit tests pass; type check, lint and production build pass.
+
+**Rollback**: `git revert` the Step 2 commit. The files return to `public/`, the rewrite and route disappear, nothing else depends on them. No database change. Already-downloaded copies of art cannot be recalled.
+
+**Remaining risks**: art that was public until now may already have been copied (the repository was public); browsers that cached files for up to a week keep them; PDF generation on Vercel and the real-project workflow still need the staging test.
