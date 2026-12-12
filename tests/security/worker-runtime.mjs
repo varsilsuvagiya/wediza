@@ -73,8 +73,11 @@ try {
   seed("state/broken.json", "{ not json", "application/json");
   check("11. a damaged manifest is treated as unpublished", (await get(`/w/broken/${A}`)).status === 404);
 } finally {
-  // wrangler restarts the runtime when it dies: stop wrangler's whole process tree first, then whatever still listens
-  try { execSync(`taskkill /PID ${worker.pid} /T /F`, { stdio: "ignore" }); } catch {}
+  // wrangler restarts the runtime whenever it dies, so stop wrangler itself first (found by its command line), then anything still listening
+  try {
+    const rows = execSync(`wmic process where "name='node.exe'" get ProcessId,CommandLine`, { encoding: "utf8" }).split("\n").filter((l) => /wrangler/i.test(l) && l.includes(`--port ${PORT}`));
+    for (const l of rows) { try { execSync(`taskkill /PID ${l.trim().split(/\s+/).pop()} /T /F`, { stdio: "ignore" }); } catch {} }
+  } catch {}
   killPort(PORT);
   try { rmSync(dir, { recursive: true, force: true }); } catch {}
 }
