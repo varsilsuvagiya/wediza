@@ -8,7 +8,7 @@ import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { audit } from "@/lib/audit";
 import { sendEmail } from "@/lib/email";
-import { site } from "@/lib/site";
+import { buildPreviewResponse, type PreviewResponseData } from "@/lib/email-templates";
 import { sectionKeys } from "@/templates/engine/types";
 import { loadPreview } from "./public";
 
@@ -21,10 +21,10 @@ const feedbackSchema = z.object({
 });
 const approveSchema = z.object({ name: z.string().trim().min(2).max(120), confirm: z.literal(true) });
 
-async function notifyAdmin(subject: string, lines: string[], weddingId: string) {
+async function notifyAdmin(data: PreviewResponseData) {
   const to = process.env.ADMIN_NOTIFY_EMAIL;
   if (!to) return;
-  await sendEmail({ to, subject, template: "preview_response", weddingId, text: [...lines, "", `Open: ${site.url}/admin/projects/${weddingId}/previews`].join("\n") });
+  await sendEmail({ to, template: "preview_response", weddingId: data.weddingId, ...buildPreviewResponse(data) });
 }
 
 export const submitPreviewFeedback = withLogging("action.previews.submitPreviewFeedback", async function submitPreviewFeedback(token: string, input: unknown): Promise<PreviewResult> {
@@ -47,7 +47,7 @@ export const submitPreviewFeedback = withLogging("action.previews.submitPreviewF
     await setWeddingStatus(p.weddingId, "revision_in_progress", `Changes requested on preview ${p.number}`, null).catch(() => undefined);
   }
   await audit({ actorType: "customer_token", action: "preview.feedback", entity: "weddings", entityId: p.weddingId, diff: { revision: p.number } });
-  await notifyAdmin(`Changes requested (preview ${p.number})`, [parsed.data.name ? `From: ${parsed.data.name}` : "", parsed.data.section ? `Section: ${parsed.data.section}` : "", "", parsed.data.message].filter(Boolean), p.weddingId);
+  await notifyAdmin({ kind: "changes_requested", weddingId: p.weddingId, number: p.number, name: parsed.data.name, section: parsed.data.section, message: parsed.data.message });
   return { ok: true };
 });
 
@@ -76,6 +76,6 @@ export const approvePreview = withLogging("action.previews.approvePreview", asyn
   // No actor: the customer approved via the token link (history shows no admin).
   await setWeddingStatus(p.weddingId, "final_approval", `Approved by ${parsed.data.name} (preview ${p.number})`, null).catch(() => undefined);
   await audit({ actorType: "customer_token", action: "preview.approve", entity: "weddings", entityId: p.weddingId, diff: { revision: p.number, name: parsed.data.name } });
-  await notifyAdmin(`Design approved (preview ${p.number})`, [`Approved by ${parsed.data.name} on ${new Date(now).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}.`], p.weddingId);
+  await notifyAdmin({ kind: "approved", weddingId: p.weddingId, number: p.number, name: parsed.data.name, approvedAt: new Date(now).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) });
   return { ok: true };
 });

@@ -6,7 +6,7 @@ import { revalidateTag } from "next/cache";
 import { timingSafeEqual } from "node:crypto";
 import { sql } from "@/lib/db/sql";
 import { sendEmail } from "@/lib/email";
-import { site } from "@/lib/site";
+import { buildDailyDigest } from "@/lib/email-templates";
 import { siteTag } from "@/features/site/published";
 import { planDigest } from "@/features/ops/digest";
 import { log } from "@/lib/log";
@@ -86,7 +86,7 @@ export async function GET(req: NextRequest) {
   let emailed = false;
   const to = process.env.ADMIN_NOTIFY_EMAIL;
   if (!plan.isEmpty && to) {
-    const r = await sendEmail({ to, template: "daily_digest", subject: `Wediza daily: ${today}`, text: [...plan.lines, `Dashboard: ${site.url}/admin`].join("\n") });
+    const r = await sendEmail({ to, template: "daily_digest", ...buildDailyDigest({ today, lines: plan.lines }) });
     emailed = r.ok;
   }
   // Record one-time reminders only once the email actually went out (otherwise retry tomorrow).

@@ -47,3 +47,6 @@ next-env.d.ts
 /supabase/.temp/
 
 kankotri-sample/
+
+# email template previews (scripts/preview-emails.ts)
+/.email-preview/

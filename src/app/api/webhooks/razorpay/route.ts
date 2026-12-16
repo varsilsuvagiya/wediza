@@ -5,6 +5,7 @@ import { applyWebhook, type WebhookFacts } from "@/features/payments/logic";
 import { syncOrder } from "@/features/payments/server";
 import { audit } from "@/lib/audit";
 import { sendEmail } from "@/lib/email";
+import { buildPaymentReceived } from "@/lib/email-templates";
 import { formatPaise } from "@/lib/format";
 
 type PaymentRow = Parameters<typeof applyWebhook>[0];
@@ -85,8 +86,10 @@ async function process_(body: Payload): Promise<string> {
     return "ignored";
   }
 
-  const [pay] = await sql<(PaymentRow & { order_id: string })[]>`
-    select id, order_id, status::text as status, amount_paise, purpose::text as purpose, refunded_paise from payments
+  const [pay] = await sql<(PaymentRow & { order_id: string; wedding_id: string | null })[]>`
+    select id, order_id, status::text as status, amount_paise, purpose::text as purpose, refunded_paise,
+      (select o.wedding_id from orders o where o.id = payments.order_id) as wedding_id
+    from payments
     where ${sql(lookup.column)} = ${lookup.value}`;
   if (!pay) return "unknown_payment";
 
@@ -102,7 +105,7 @@ async function process_(body: Payload): Promise<string> {
 
   const to = process.env.ADMIN_NOTIFY_EMAIL;
   if (to && update.status === "captured") {
-    await sendEmail({ to, template: "payment_received", subject: `Payment received: ${formatPaise(pay.amount_paise)}`, text: `A ${pay.purpose} payment of ${formatPaise(pay.amount_paise)} was received via Razorpay.` });
+    await sendEmail({ to, template: "payment_received", ...buildPaymentReceived({ amount: formatPaise(pay.amount_paise), purpose: pay.purpose, weddingId: pay.wedding_id }) });
   }
   return "ok";
 }

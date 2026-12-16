@@ -8,7 +8,7 @@ import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { audit } from "@/lib/audit";
 import { sendEmail } from "@/lib/email";
-import { site } from "@/lib/site";
+import { buildInquirySubmitted } from "@/lib/email-templates";
 import { buildSubmissionSchema, enabledFields, type FormSchema } from "./form-schema";
 import { loadFormByToken } from "./public";
 
@@ -92,19 +92,8 @@ async function persist(token: string, raw: unknown, mode: "draft" | "submit"): P
     if (to) {
       const d = parsed.data as Record<string, string | undefined>;
       const couple = [d.groom_name, d.bride_name].filter(Boolean).join(" & ") || form.customerName;
-      await sendEmail({
-        to,
-        template: "inquiry_submitted",
-        subject: `New wedding details: ${couple}`,
-        text: [
-          `${form.customerName} submitted their wedding details.`,
-          d.wedding_date ? `Wedding date: ${d.wedding_date}` : null,
-          d.city ? `City: ${d.city}` : null,
-          "",
-          `Review: ${site.url}/admin/inquiries/${form.id}`,
-        ].filter((l) => l !== null).join("\n"),
-        payload: { formId: form.id },
-      });
+      const email = buildInquirySubmitted({ formId: form.id, customerName: form.customerName, couple, weddingDate: d.wedding_date, city: d.city });
+      await sendEmail({ to, template: "inquiry_submitted", ...email, payload: { formId: form.id } });
     } else {
       log.warn("email.not_configured", { message: "ADMIN_NOTIFY_EMAIL not set; no submission email sent.", entity: { type: "inquiry_forms", id: form.id } });
     }

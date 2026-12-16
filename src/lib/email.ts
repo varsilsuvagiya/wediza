@@ -2,8 +2,9 @@ import "server-only";
 import { log } from "@/lib/log";
 import nodemailer, { type Transporter } from "nodemailer";
 import { sql } from "@/lib/db/sql";
+import { LOGO_CID, logoAttachment } from "@/lib/email-templates/logo";
 
-type Mail = { to: string; subject: string; text: string; template: string; weddingId?: string | null; payload?: Record<string, unknown> };
+type Mail = { to: string; subject: string; text: string; html?: string; template: string; weddingId?: string | null; payload?: Record<string, unknown> };
 
 /** True when Gmail SMTP credentials are set. */
 export function emailConfigured(): boolean {
@@ -36,7 +37,15 @@ export async function sendEmail(mail: Mail): Promise<{ ok: boolean; error?: stri
     result = { ok: false, error: "GMAIL_USER / GMAIL_APP_PASSWORD not configured" };
   } else {
     try {
-      await mailer().sendMail({ from, to: mail.to, subject: mail.subject, text: mail.text });
+      await mailer().sendMail({
+        from,
+        to: mail.to,
+        subject: mail.subject,
+        text: mail.text,
+        ...(mail.html ? { html: mail.html } : {}),
+        // The branded layout references the logo as cid:, so attach it inline.
+        ...(mail.html?.includes(`cid:${LOGO_CID}`) ? { attachments: [logoAttachment()] } : {}),
+      });
       result = { ok: true };
     } catch (e) {
       result = { ok: false, error: e instanceof Error ? e.message : "send failed" };

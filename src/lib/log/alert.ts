@@ -29,13 +29,8 @@ export async function maybeAlertOnErrors(): Promise<void> {
       select event, count(*)::int as n from activity_logs where level = 'error' and created_at >= ${since}
       group by event order by n desc limit 5`;
     const { sendEmail } = await import("@/lib/email");
-    const { site } = await import("@/lib/site");
-    await sendEmail({
-      to,
-      template: "log_error_spike",
-      subject: `Wediza: ${errors} errors in the last 15 minutes`,
-      text: [`${errors} errors were logged in the last 15 minutes (threshold ${threshold}).`, "", "Top events:", ...top.map((t) => `• ${t.event} × ${t.n}`), "", `Logs: ${site.url}/admin/logs?level=error`].join("\n"),
-    });
+    const { buildErrorSpike } = await import("@/lib/email-templates");
+    await sendEmail({ to, template: "log_error_spike", ...buildErrorSpike({ errors, threshold, top }) });
   } catch (e) {
     console.error("[log] alert check failed:", e instanceof Error ? e.message : e);
   } finally {
