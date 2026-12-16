@@ -1,3 +1,4 @@
+import { CopyrightYear } from "./copyright-year";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/lib/site";
@@ -67,7 +68,7 @@ export async function SiteFooter() {
         </div>
         <div className="rule-gold mt-14" />
         <p className="mt-6 text-xs text-muted-foreground">
-          © {site.name}. {t("rights")}
+          © <CopyrightYear /> {site.name}. {t("rights")}
         </p>
       </Container>
     </footer>

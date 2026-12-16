@@ -43,5 +43,9 @@ async function Demo({ params, searchParams }: PageProps<"/demo/[key]">) {
   const config = resolveConfig(key as ThemeKey, look ? { look } : {}, await themeLookup());
   const data = sampleForTheme(key);
   const watermark = key === "andaaz" ? undefined : "WEDIZA · SAMPLE";
-  return <WeddingSite config={config} data={data} locale={locale} mode="preview" watermark={watermark} demo />;
+  return (
+    <div data-artwork>
+      <WeddingSite config={config} data={data} locale={locale} mode="preview" watermark={watermark} demo />
+    </div>
+  );
 }

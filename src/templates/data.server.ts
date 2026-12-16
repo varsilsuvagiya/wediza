@@ -1,3 +1,4 @@
+import { previewMusicUrl } from "@/features/site/media";
 import "server-only";
 import type { ProjectDetail } from "@/features/projects/queries";
 import { blessingText, siteContentSchema, type SiteContent } from "@/features/site/schema";
@@ -117,13 +118,13 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
 }
 
 /** Preview data: private photos via short-lived signed URLs. */
-export async function previewWeddingData(p: ProjectDetail, publicUrl: (path: string) => string): Promise<WeddingData> {
+export async function previewWeddingData(p: ProjectDetail): Promise<WeddingData> {
   const byId = new Map(p.uploads.map((u) => [u.id, u]));
   const urls = await signedUrls("customer-private", p.uploads.filter((u) => u.bucket === "customer-private").map((u) => u.path), 3600);
   const site = siteContentOf(p);
   return buildWeddingData(
     p,
     (id) => (id ? (urls.get(byId.get(id)?.path ?? "") ?? null) : null),
-    site?.music_path ? publicUrl(site.music_path) : null,
+    site?.music_path ? await previewMusicUrl(site.music_path) : null,
   );
 }

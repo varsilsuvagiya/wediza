@@ -1,5 +1,6 @@
 "use server";
 
+import { retractPublicMedia } from "@/features/site/media";
 import { log, withLogging, diffRecords } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -145,6 +146,7 @@ export const archiveProject = withLogging("action.projects.archiveProject", asyn
   const admin = await requireAdmin();
   if (!uuid.safeParse(id).success) return;
   await sql`update weddings set deleted_at = ${new Date().toISOString()} where id = ${id}`.catch((e) => log.error("project.archive_failed", { entity: { type: "weddings", id }, error: e }));
+  await retractPublicMedia(id).catch((e) => log.error("site.media_retract_failed", { entity: { type: "weddings", id }, error: e }));
   await audit({ actorId: admin.userId, actorType: "admin", action: "project.archive", entity: "weddings", entityId: id });
   revalidatePath("/admin/projects");
   revalidatePath("/admin");

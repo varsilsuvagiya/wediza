@@ -6,6 +6,7 @@ import { sql } from "@/lib/db/sql";
 import { signedUrl, uploadObject } from "@/lib/storage";
 import { audit } from "@/lib/audit";
 import { renderPdf } from "@/lib/pdf";
+import { artToken } from "@/lib/print-art";
 import { optionsSchema, printToken } from "@/features/kankotri/data";
 
 export const maxDuration = 60;
@@ -34,7 +35,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/admin/k
   let renderMs = 0;
   try {
     const t0 = performance.now();
-    ({ pdf, overflowingPages } = await renderPdf(url, ".k-inner"));
+    ({ pdf, overflowingPages } = await renderPdf(url, ".k-inner", { artToken: artToken() }));
     renderMs = performance.now() - t0;
   } catch (e) {
     log.error("pdf.render_failed", { entity: { type: "weddings", id }, error: e, meta: { kind: "kankotri", ...opts } });

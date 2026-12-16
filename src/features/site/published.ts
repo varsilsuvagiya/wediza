@@ -6,7 +6,12 @@ import { sql } from "@/lib/db/sql";
 import { sign, verify } from "@/lib/tokens";
 import type { ResolvedConfig, SiteLocale, WeddingData } from "@/templates/engine/types";
 
-export type SiteSnapshot = { v: 1; config: ResolvedConfig; data: WeddingData; languages: SiteLocale[]; primary: SiteLocale };
+/**
+ * v1 (legacy layout): photo and music URLs are stored in `data`.
+ * v2 (R2 layout): `data` holds `upload:<id>` references and `assets` lists the ids that were published; the page turns them into
+ * media URLs when it renders, so the media address can change without republishing.
+ */
+export type SiteSnapshot = { v: 1 | 2; config: ResolvedConfig; data: WeddingData; languages: SiteLocale[]; primary: SiteLocale; assets?: string[] };
 
 export type PublishedSite = {
   id: string;

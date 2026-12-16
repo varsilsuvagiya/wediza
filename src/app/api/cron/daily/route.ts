@@ -1,3 +1,6 @@
+import { purgeStaging } from "@/features/media/retention";
+import { isR2 } from "@/lib/storage-layout";
+import { reconcilePublishedMedia } from "@/features/site/media";
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidateTag } from "next/cache";
 import { timingSafeEqual } from "node:crypto";
@@ -99,7 +102,18 @@ export async function GET(req: NextRequest) {
       log.error("logs.prune_failed", { error: e, actor: { type: "system" } });
       return null;
     });
-  log.info("cron.daily", { actor: { type: "system" }, meta: { emailed, pruned, items: plan.lines.length } });
+  // Security counters, old events and expired blocks. Skipped quietly until the step 3 migration is applied.
+  const securityPruned = await sql<{ n: number }[]>`select public.security_prune()::int as n`
+    .then((r) => r[0]?.n ?? 0)
+    .catch(() => null);
+  // Published media (R2 layout): remove manifests and files of weddings that are no longer published. A no-op in the legacy layout.
+  const media = await reconcilePublishedMedia().catch((e) => {
+    log.error("media.reconcile_failed", { error: e, actor: { type: "system" } });
+    return null;
+  });
+  // Abandoned direct uploads (R2 layout only; the bucket also has a lifecycle rule).
+  const stagingPurged = isR2() ? await purgeStaging().catch(() => null) : 0;
+  log.info("cron.daily", { actor: { type: "system" }, meta: { emailed, pruned, securityPruned, media, stagingPurged, items: plan.lines.length } });
 
-  return NextResponse.json({ ok: true, today, pruned, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
+  return NextResponse.json({ ok: true, today, pruned, securityPruned, media, items: plan.lines.filter((l) => l.startsWith("•")).length, reminders: plan.reminderKeys.length, emailed, refreshedExpired: justExpired.length });
 }

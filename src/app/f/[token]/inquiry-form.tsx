@@ -8,6 +8,7 @@ import { eventKindLabels, eventKinds, formLocales, type EventInput, type FieldDe
 import { uiStrings, type UiStrings } from "@/features/inquiries/ui-strings";
 import { cn } from "@/lib/utils";
 import { mapsSearchUrl, safeHttpsUrl } from "@/templates/kankotri/traditional/maps";
+import { PrepareError, prepareImage, uploadPhoto } from "@/lib/image-upload";
 
 type Upload = { id: string; field: string; url: string | null };
 type Data = Record<string, unknown>;
@@ -397,6 +398,8 @@ function Mini({ label, value, onChange, type = "text", className, invalid }: { l
 function FilesInput({ field, t, token, uploads, onChange }: { field: FieldDef; t: UiStrings; token: string; uploads: Upload[]; onChange: (u: Upload[]) => void }) {
   const [busy, setBusy] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  /** What the batch is doing right now: shrinking the photo in the browser, or sending it. */
+  const [stage, setStage] = useState<{ phase: "preparing" | "uploading"; pct: number; index: number; total: number } | null>(null);
   const ref = useRef<HTMLInputElement>(null);
   const max = field.maxFiles ?? 10;
   // Tracks uploads across sequential async uploads in one batch, synced with props after render.
@@ -406,27 +409,30 @@ function FilesInput({ field, t, token, uploads, onChange }: { field: FieldDef; t
   }, [uploads]);
 
   const errorText = (code: string) =>
-    ({ unsupported_type: t.errFileType, unreadable: t.errFileType, heic: t.errHeic, too_large: t.errFileSize, too_many: t.errTooMany, rate_limited: t.errRate })[code] ?? t.errServer;
+    ({ unsupported_type: t.errFileType, unreadable: t.errFileType, heic: t.errHeic, too_large: t.errFileSize, too_many: t.errTooMany, rate_limited: t.errRate, network: t.errNetwork, timeout: t.errNetwork })[code] ?? t.errServer;
 
   async function handle(files: FileList) {
     setError(null);
     const room = max - latest.current.length;
     const list = Array.from(files).slice(0, Math.max(0, room));
     if (files.length > room) setError(t.errTooMany);
-    for (const file of list) {
-      if (file.size > 10 * 1024 * 1024) {
-        setError(t.errFileSize);
-        continue;
-      }
+    for (const [i, original] of list.entries()) {
       setBusy((b) => b + 1);
       try {
-        const body = new FormData();
-        body.set("field", field.key);
-        body.set("file", file);
-        const res = await fetch(`/api/f/${token}/upload`, { method: "POST", body });
-        const json = await res.json();
-        if (!res.ok) setError(errorText(json.error));
+        // Phone photos are often over Vercel's 4.5 MB request limit: shrink them here first (the server still validates).
+        setStage({ phase: "preparing", pct: 0, index: i + 1, total: list.length });
+        let file: File;
+        try {
+          file = await prepareImage(original);
+        } catch (e) {
+          setError(errorText(e instanceof PrepareError ? e.code : "unreadable"));
+          continue;
+        }
+        setStage({ phase: "uploading", pct: 0, index: i + 1, total: list.length });
+        const result = await uploadPhoto(token, field.key, file, (pct) => setStage((s) => (s ? { ...s, pct } : s)));
+        if (!result.ok) setError(errorText(result.code));
         else {
+          const json = result.json as { id: string; url: string };
           latest.current = [...latest.current, { id: json.id, field: field.key, url: json.url }];
           onChange(latest.current);
         }
@@ -436,6 +442,7 @@ function FilesInput({ field, t, token, uploads, onChange }: { field: FieldDef; t
         setBusy((b) => b - 1);
       }
     }
+    setStage(null);
   }
 
   async function remove(id: string) {
@@ -466,7 +473,15 @@ function FilesInput({ field, t, token, uploads, onChange }: { field: FieldDef; t
             className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-ink/25 text-xs text-muted-foreground hover:border-kumkum hover:text-kumkum disabled:opacity-60"
           >
             {busy > 0 ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <ImagePlus className="size-5" aria-hidden />}
-            {busy > 0 ? t.uploading : t.addPhotos}
+            <span role="status" aria-live="polite">
+              {stage?.phase === "preparing" ? t.preparing : busy > 0 ? `${t.uploading} ${stage?.pct ?? 0}%` : t.addPhotos}
+              {stage && stage.total > 1 ? ` (${stage.index}/${stage.total})` : ""}
+            </span>
+            {stage?.phase === "uploading" && (
+              <span aria-hidden className="h-1 w-3/4 overflow-hidden rounded-full bg-ink/10">
+                <span className="block h-full bg-kumkum transition-[width] duration-150" style={{ width: `${stage.pct}%` }} />
+              </span>
+            )}
           </button>
         )}
       </div>

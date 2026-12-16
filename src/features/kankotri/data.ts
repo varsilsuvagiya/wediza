@@ -2,8 +2,8 @@ import "server-only";
 import QRCode from "qrcode";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
-import { publicUrl } from "@/lib/storage";
 import { sign, verify } from "@/lib/tokens";
+import { demoOpen } from "@/lib/print-art";
 import { site } from "@/lib/site";
 import { getProject } from "@/features/projects/queries";
 import { getCustomization, resolveCustomization } from "@/features/templates/server";
@@ -45,6 +45,8 @@ export async function loadKankotri(
   sajode = false,
 ): Promise<{ config: ResolvedConfig; data: WeddingData; qrSvg: string | null; mapQrSvg: string | null } | null> {
   if (id === "demo") {
+    // The sample page renders the same print-grade art, so it needs the same access as a real project.
+    if (!demoOpen() && !(await canPrint("demo", token))) return null;
     const key = (themeKeys as readonly string[]).includes(theme ?? "") ? (theme as ThemeKey) : "kesariya";
     const sample = sampleForTheme(key);
     // Hindu traditional-card texts for the demo; the Muslim designs keep the generated (data-only) texts.
@@ -58,7 +60,7 @@ export async function loadKankotri(
   if (!project) return null;
   const [custom, lookup] = await Promise.all([getCustomization(id), themeLookup()]);
   const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
-  const data = await previewWeddingData(project, (path) => publicUrl("wedding-public", path));
+  const data = await previewWeddingData(project);
   return { config, data, qrSvg: project.slug ? await qr(`${site.url}/w/${project.slug}`) : null, mapQrSvg: await mapQr(data) };
 }
 

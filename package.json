@@ -9,6 +9,10 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node scripts/test.mjs run",
+    "test:browser": "node tests/browser/image-upload.mjs",
+    "test:worker": "node tests/security/worker-runtime.mjs",
+    "test:gateway": "node tests/security/media-gateway.mjs",
+    "test:staging": "node --env-file=.env.staging scripts/test.mjs run tests/unit/storage-r2-layout.test.ts tests/unit/direct-upload.test.ts tests/unit/direct-media.test.ts tests/unit/media-lifecycle.test.ts tests/unit/retention.test.ts",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "db:link": "supabase link",
@@ -27,6 +31,7 @@
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "nodemailer": "^10.6.6",
+    "pdf-lib": "^1.17.1",
     "playwright-core": "^1.65.1",
     "postgres": "^4.2.0",
     "qrcode": "^1.5.4",
@@ -42,6 +47,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.3",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/react": "^16.3.3",
@@ -51,14 +57,17 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
+    "embedded-postgres": "^17.12.0-beta.19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "s3rver": "^3.7.1",
     "supabase": "^3.4.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   }
 }

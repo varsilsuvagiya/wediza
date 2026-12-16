@@ -8,7 +8,8 @@ const serverSchema = z.object({
   S3_REGION: z.string().optional(),
   S3_ACCESS_KEY_ID: z.string().min(1),
   S3_SECRET_ACCESS_KEY: z.string().min(1),
-  STORAGE_PUBLIC_URL: z.string().url(),
+  // Optional when every public bucket has its own STORAGE_PUBLIC_URL_<BUCKET> (R2); publicUrl() reports what is missing.
+  STORAGE_PUBLIC_URL: z.string().url().optional(),
   TOKEN_SECRET: z.string().min(32),
   RAZORPAY_KEY_ID: z.string().optional(),
   RAZORPAY_KEY_SECRET: z.string().optional(),

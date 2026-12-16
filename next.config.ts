@@ -12,7 +12,8 @@ const origin = (u?: string) => {
     return "";
   }
 };
-const storage = [...new Set([origin(process.env.STORAGE_PUBLIC_URL), origin(process.env.S3_ENDPOINT)].filter(Boolean))].join(" ");
+const publicBases = Object.entries(process.env).filter(([k]) => k === "STORAGE_PUBLIC_URL" || k.startsWith("STORAGE_PUBLIC_URL_")).map(([, v]) => origin(v));
+const storage = [...new Set([...publicBases, origin(process.env.S3_ENDPOINT), origin(process.env.MEDIA_BASE_URL)].filter(Boolean))].join(" ");
 
 /**
  * Content-Security-Policy. Next.js injects inline bootstrap scripts, so script-src needs
@@ -63,6 +64,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/admin/kankotri/\\[id\\]": ["node_modules/playwright-core/**/*", "node_modules/@sparticuz/chromium/**/*"],
     "/api/admin/payments/\\[id\\]/receipt": ["node_modules/playwright-core/**/*", "node_modules/@sparticuz/chromium/**/*"],
+    // Print-grade artwork is read from disk at request time (private-assets/, not public/).
+    "/api/art/\\[design\\]/\\[file\\]": ["private-assets/kankotri/**/*"],
+  },
+  async rewrites() {
+    // Existing artwork URLs keep working in the template code; they now go through the access check.
+    return { beforeFiles: [{ source: "/templates/:design/kankotri/:file", destination: "/api/art/:design/:file" }], afterFiles: [], fallback: [] };
   },
   partialPrefetching: true,
   turbopack: {
@@ -79,6 +86,8 @@ const nextConfig: NextConfig = {
       // Font files have content-hashed names: cache forever. Template art changes rarely: cache a week.
       { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/templates/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
+      // Print artwork is never cached by shared caches (listed after the rule above so it wins).
+      { source: "/templates/:design/kankotri/:file", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       // Customer token links: never leak the token via Referer, never cache.
       ...["/f/:path*", "/p/:path*"].map((source) => ({
         source,
