@@ -42,6 +42,15 @@ export function SectionHeading({
   );
 }
 
+/** Analytics data attributes read by components/analytics/ga.tsx: data-track="<event>", data-track-<param>="<value>". */
+export type Track = { event?: string; params?: Record<string, string> };
+export function trackAttrs(track?: Track): Record<string, string> {
+  if (!track) return {};
+  const attrs: Record<string, string> = track.event ? { "data-track": track.event } : {};
+  for (const [k, v] of Object.entries(track.params ?? {})) attrs[`data-track-${k.replace(/_/g, "-")}`] = v;
+  return attrs;
+}
+
 type ButtonVariant = "primary" | "secondary" | "ghost";
 const buttonStyles: Record<ButtonVariant, string> = {
   primary: "bg-kumkum text-primary-foreground hover:bg-kumkum-deep shadow-[0_1px_0_rgba(255,255,255,0.15)_inset,0_8px_20px_-10px_var(--kumkum)]",
@@ -56,14 +65,16 @@ export function ButtonLink({
   variant = "primary",
   className,
   children,
+  track,
 }: {
   href: ComponentProps<typeof Link>["href"];
   variant?: ButtonVariant;
   className?: string;
   children: ReactNode;
+  track?: Track;
 }) {
   return (
-    <Link href={href} className={cn(buttonBase, buttonStyles[variant], className)}>
+    <Link href={href} className={cn(buttonBase, buttonStyles[variant], className)} {...trackAttrs(track)}>
       {children}
     </Link>
   );
@@ -74,14 +85,16 @@ export function ExternalButton({
   variant = "primary",
   className,
   children,
+  track,
 }: {
   href: string;
   variant?: ButtonVariant;
   className?: string;
   children: ReactNode;
+  track?: Track;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cn(buttonBase, buttonStyles[variant], className)}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cn(buttonBase, buttonStyles[variant], className)} {...trackAttrs(track)}>
       {children}
     </a>
   );

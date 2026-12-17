@@ -42,8 +42,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <div>
               <div className="mt-9 flex flex-wrap gap-3">
-                <PrimaryCta label={t("hero.primary")} />
-                <ButtonLink href="/designs" variant="secondary">
+                <PrimaryCta label={t("hero.primary")} location="hero" />
+                <ButtonLink href="/designs" variant="secondary" track={{ event: "cta_click", params: { location: "hero", target: "designs" } }}>
                   {t("hero.secondary")}
                 </ButtonLink>
               </div>

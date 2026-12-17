@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import { Logo } from "./logo";
 
 const localeLabels: Record<Locale, string> = { en: "English", gu: "ગુજરાતી", hi: "हिंदी" };
@@ -70,6 +71,9 @@ export function SiteHeader() {
           <LocaleSwitcher />
           <Link
             href="/contact"
+            data-track="cta_click"
+            data-track-location="header"
+            data-track-target="contact"
             className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[0.88rem] font-medium text-ivory transition-colors hover:bg-kumkum-deep"
           >
             {t("cta")}
@@ -124,6 +128,7 @@ function LocaleSwitcher({ onChange }: { onChange?: () => void }) {
           lang={l}
           aria-pressed={l === locale}
           onClick={() => {
+            if (l !== locale) track("language_switch", { to: l });
             router.replace(pathname, { locale: l });
             onChange?.();
           }}

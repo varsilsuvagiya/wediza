@@ -49,8 +49,13 @@ One Next.js app on **Vercel** + one **Supabase** project, used only as a plain P
 | `BUSINESS_NAME`, `BUSINESS_ADDRESS`, `BUSINESS_GSTIN` | optional | printed on receipts |
 | `NEXT_PUBLIC_ROOT_DOMAIN` | optional | enables `<slug>.<root>` wedding subdomains |
 | `PDF_RENDER_ORIGIN` | optional | only if the app is behind a proxy that changes the origin |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | optional | GA4 Measurement ID `G-XXXXXXXXXX`. Unset or invalid → no GA code at all. Set for **Production and Preview**. See `docs/SEO_ANALYTICS.md` |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | optional | Search Console meta-tag token (only for a URL-prefix property; a Domain property uses DNS TXT instead) |
+| `NEXT_PUBLIC_GA_DEBUG` | optional | `1` turns on GA `debug_mode` (events show in GA DebugView). Preview only; leave unset in Production |
 
 Do **not** set `DIRECT_URL` on Vercel; it is only for running migrations.
+
+`NEXT_PUBLIC_*` values are baked in at build time: after adding or changing the GA / Search Console variables, **redeploy** (Deployments → ⋯ → Redeploy) for them to take effect. The CSP in `next.config.ts` adds Google's origins to marketing pages only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is valid.
 
 4. Deploy. The admin login password must be **8+ characters** in production.
 
@@ -96,6 +101,7 @@ Kankotri and receipt PDFs use headless Chromium (`@sparticuz/chromium` on Vercel
 - [ ] Sample testimonials remain hidden in production (they are, by design) until real ones exist
 - [ ] Supabase backups enabled (Pro); test a restore once
 - [ ] `npm run typecheck && npm run lint && npm test` pass on the release commit
+- [ ] Search Console verified, sitemap submitted; GA4 Realtime shows a visit after accepting the cookie banner (`docs/SEO_ANALYTICS.md`)
 
 ## 10. Operations
 

@@ -27,7 +27,7 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
         <Container className="space-y-20 sm:space-y-28">
           {designKeys.map((key, i) => (
             <Reveal key={key}>
-              <article id={key} className={cn("grid scroll-mt-24 items-center gap-10 md:gap-16", i % 2 ? "md:grid-cols-[1fr_280px]" : "md:grid-cols-[280px_1fr]")}>
+              <article id={key} data-design-key={key} className={cn("grid scroll-mt-24 items-center gap-10 md:gap-16", i % 2 ? "md:grid-cols-[1fr_280px]" : "md:grid-cols-[280px_1fr]")}>
                 {/* Same phone size for every design; odd rows only swap sides. */}
                 <PhoneFrame className={cn("mx-auto w-[240px] md:w-[280px]", i % 2 && "md:order-2")}>
                   <InvitationMock design={key} />

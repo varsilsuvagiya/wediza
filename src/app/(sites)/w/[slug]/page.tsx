@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/w/[slug]">): Prom
     title,
     description,
     alternates: { canonical: `/w/${slug}` },
-    robots: site.visibility === "public" ? { index: true, follow: true } : { index: false, follow: false },
+    // Guest sites are never indexed, whatever their visibility: they carry family names, dates and venues.
+    robots: { index: false, follow: false },
     openGraph: { title, description, url: `${siteConfig.url}/w/${slug}`, type: "website", siteName: "Wediza" },
   };
 }

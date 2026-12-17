@@ -30,7 +30,12 @@ export async function PricingCards({ className }: { className?: string }) {
           <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
           <p className={cn("font-display mt-6 leading-none text-ink", /\d/.test(p.price) ? "text-[2.6rem]" : "text-[1.9rem]")}>{p.price}</p>
           <CheckList items={p.features} className="mt-7 flex-1 [&_li]:text-[0.9rem]" />
-          <ButtonLink href="/contact" variant={p.featured ? "primary" : "secondary"} className="mt-8 w-full">
+          <ButtonLink
+            href="/contact"
+            variant={p.featured ? "primary" : "secondary"}
+            className="mt-8 w-full"
+            track={{ event: "pricing_view_plan", params: { plan: p.name, location: "pricing_cards" } }}
+          >
             {t("choose")}
           </ButtonLink>
         </div>

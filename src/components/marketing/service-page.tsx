@@ -26,7 +26,7 @@ export async function ServicePage({
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} lede={t("lede")}>
         <div className="mt-8">
-          <PrimaryCta />
+          <PrimaryCta location="service_page" />
         </div>
       </PageHeader>
 

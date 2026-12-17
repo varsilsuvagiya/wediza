@@ -10,6 +10,9 @@ import { ContentGuard } from "@/components/content-guard";
 import { Suspense } from "react";
 import { NavProgress } from "@/components/ui/nav-progress";
 import { appFontPreloads } from "@/fonts/preload";
+import { analyticsConfig } from "@/lib/analytics-config";
+import { GoogleAnalytics } from "@/components/analytics/ga";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
 import "@/fonts/app.css";
 import "../globals.css";
 
@@ -25,6 +28,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(site.url),
     title: { default: t("title"), template: `%s · ${site.name}` },
     description: t("description"),
+    // Search Console URL-prefix verification (marketing root layout only; off when the env var is unset).
+    ...(analyticsConfig.gscToken ? { verification: { google: analyticsConfig.gscToken } } : {}),
   };
 }
 
@@ -46,8 +51,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
         ))}
         <ContentGuard />
-        {/* Only namespaces used by client components (site-header: "nav"). Sending everything adds ~200KB to every page. */}
-        <NextIntlClientProvider messages={{ nav: messages.nav }}>
+        {/* Only namespaces used by client components (site-header: "nav", consent banner: "consent"). Sending everything adds ~200KB to every page. */}
+        <NextIntlClientProvider messages={{ nav: messages.nav, ...(analyticsConfig.gaId ? { consent: messages.consent } : {}) }}>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">
             Skip to content
           </a>
@@ -56,6 +61,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             {children}
           </main>
           <SiteFooter />
+          {/* GA4 runs on the marketing site only; (sites), admin, print and API layouts never render it. */}
+          {analyticsConfig.gaId && (
+            <>
+              <GoogleAnalytics gaId={analyticsConfig.gaId} debug={analyticsConfig.debug} />
+              <ConsentBanner />
+            </>
+          )}
         </NextIntlClientProvider>
       </body>
     </html>
