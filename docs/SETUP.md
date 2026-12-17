@@ -48,3 +48,11 @@ PDFs are rendered server-side by headless Chromium from `/print/kankotri/[id]` (
 - The renderer fetches the print page from the request origin. Behind a proxy or custom domain, set `PDF_RENDER_ORIGIN`.
 - Print pages require a signed 5-minute token (or an admin session for previews); without one they return 404.
 - Sample: `/print/kankotri/demo?lang=gu&format=two&size=a5&theme=kesariya` (sample data only).
+
+## 7. Analytics and Search Console (optional)
+Google Analytics 4 and Search Console verification are off unless these are set in `.env.local`:
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX`: loads GA4 on the marketing site only (never on `/admin`, `/f`, `/p`, `/w`, `/demo`, `/print`, `/pay`, `/api`), behind a cookie banner. An invalid value logs one warning and stays off.
+- `NEXT_PUBLIC_GSC_VERIFICATION=<token>`: adds `<meta name="google-site-verification">` to marketing pages.
+- `NEXT_PUBLIC_GA_DEBUG=1`: GA `debug_mode`, so your events show in GA → Admin → DebugView.
+
+These are build-time values: restart `npm run dev` after changing them. Details, event list and GA settings: `docs/SEO_ANALYTICS.md`.

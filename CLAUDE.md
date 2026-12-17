@@ -6,7 +6,7 @@ Done-for-you Indian (mainly Gujarati) wedding invitation studio. The admin build
 
 - Production: https://wediza.vercel.app (Vercel, region bom1, deploys from `main`)
 - Stack: Next.js 16 (App Router, Turbopack, `cacheComponents`, `partialPrefetching`), React 19, TypeScript, Tailwind 4, next-intl, zod, postgres.js, Supabase (Postgres + S3 storage), Razorpay, Gmail SMTP (nodemailer), playwright-core + @sparticuz/chromium for PDFs.
-- Deeper docs: `docs/ARCHITECTURE.md` (design + DB schema), `docs/SETUP.md`, `docs/DEPLOYMENT.md`, `docs/logging.md`, `docs/TEMPLATE_INTEGRATION_PLAN.md`.
+- Deeper docs: `docs/ARCHITECTURE.md` (design + DB schema), `docs/SETUP.md`, `docs/DEPLOYMENT.md`, `docs/logging.md`, `docs/TEMPLATE_INTEGRATION_PLAN.md`, `docs/SEO_ANALYTICS.md`.
 
 ## Commands
 
@@ -81,7 +81,8 @@ Statuses live in `src/lib/workflow.ts` (mirrors the `wedding_status` DB enum).
 - Email goes only to `ADMIN_NOTIFY_EMAIL` (no customer emails). Every send is recorded in `notifications`.
 - Schema changes = new file in `supabase/migrations/`. Never edit applied migrations.
 - PDFs: `src/lib/pdf.ts` uses playwright-core + @sparticuz/chromium on Vercel. Both are `serverExternalPackages` and must stay in `outputFileTracingIncludes` for the PDF routes in `next.config.ts` (route keys need escaped brackets `\\[id\\]`), or production fails with "Cannot find module …/browsers.json".
-- Security headers + CSP in `next.config.ts`. CSP `img-src` allows only self + the Supabase storage origin.
+- Security headers + CSP in `next.config.ts`. CSP `img-src` allows only self + the Supabase storage origin. Google Analytics origins are added only on marketing paths and only when GA is configured.
+- Analytics (`src/lib/analytics.ts`, `src/components/analytics/`): GA4 only in `app/[locale]` layout, Consent Mode v2 default denied, cookie `wz_consent`, manual page_view with no query string. Never add it to `(sites)`, admin, `/f`, `/p` or print; never send PII to `track()`.
 - Brand: kumkum `oklch(0.45 0.15 25)`, kumkum-deep, gold, ivory, ink (CSS vars in `src/app/globals.css`); display font Cormorant Garamond, UI font Instrument Sans.
 - Templates must look exactly like their source design; port natively into the engine and pixel-check.
 
@@ -106,7 +107,8 @@ Statuses live in `src/lib/workflow.ts` (mirrors the `wedding_status` DB enum).
 ## Environment variables (names only)
 
 `NEXT_PUBLIC_SITE_URL` `NEXT_PUBLIC_SUPABASE_URL` `SUPABASE_SERVICE_ROLE_KEY` `DATABASE_URL` `DIRECT_URL` `STORAGE_PUBLIC_URL` `TOKEN_SECRET` `RAZORPAY_KEY_ID` `RAZORPAY_KEY_SECRET` `RAZORPAY_WEBHOOK_SECRET` `GMAIL_USER` `GMAIL_APP_PASSWORD` `EMAIL_FROM_NAME` `ADMIN_NOTIFY_EMAIL` `NEXT_PUBLIC_WHATSAPP_NUMBER` `NEXT_PUBLIC_CONTACT_EMAIL` `BUSINESS_NAME` `BUSINESS_ADDRESS` `CRON_SECRET`.
-Optional: `SECURITY_DB_POOL_MAX` (default 2), `SECURITY_DEBUG=1` (log every protection-store call and its time), `KANKOTRI_DEMO_OPEN=1` (local only), `NEXT_PUBLIC_ROOT_DOMAIN` (wedding subdomains), `BUSINESS_GSTIN`, `S3_ENDPOINT`, `SCRAPE_GUARD=off`, `PDF_RENDER_ORIGIN`, `CHROMIUM_EXECUTABLE_PATH` (local PDFs), `NEXT_DIST_DIR`.
+Optional: `SECURITY_DB_POOL_MAX` (default 2), `SECURITY_DEBUG=1` (log every protection-store call and its time), `KANKOTRI_DEMO_OPEN=1` (local only), `NEXT_PUBLIC_ROOT_DOMAIN` (wedding subdomains), `BUSINESS_GSTIN`, `S3_ENDPOINT`, `SCRAPE_GUARD=off`, `PDF_RENDER_ORIGIN`, `CHROMIUM_EXECUTABLE_PATH` (local PDFs), `NEXT_DIST_DIR`,
+`NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4, marketing site only, consent banner), `NEXT_PUBLIC_GSC_VERIFICATION` (Search Console meta tag), `NEXT_PUBLIC_GA_DEBUG=1` (GA DebugView). See `docs/SEO_ANALYTICS.md`.
 Never print secret values; `.env` is local only, production values live in Vercel.
 
 ## Known gaps (from the 2026-12-10 production test)
