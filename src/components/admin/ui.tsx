@@ -28,7 +28,7 @@ export function PageTitle({ title, description, actions, back }: { title: ReactN
           </Link>
         ) : (
           // Skeletons: same line, not yet a link (the target needs data that is still loading).
-          <span className="inline-flex items-center gap-0.5 text-[0.82rem] text-fg-subtle">
+          <span className="-ml-1 inline-flex items-center gap-0.5 text-[0.82rem] text-fg-subtle">
             <ChevronLeft className="size-3.5" aria-hidden />
             {back.label}
           </span>

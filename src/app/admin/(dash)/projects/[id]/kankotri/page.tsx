@@ -12,9 +12,10 @@ import { mainVenue, resolveTexts } from "@/templates/kankotri/traditional/resolv
 import { kankotriContentOf } from "@/templates/kankotri/traditional/content";
 import { tr } from "@/templates/engine/style";
 import { eventIconFor } from "@/templates/kankotri/traditional/icons";
-import { AdminPage, Card } from "@/components/admin/ui";
-import { KankotriStudio } from "./kankotri-studio";
-import { KankotriContentEditor, type KankotriDefaults } from "./kankotri-content-editor";
+import { FileText } from "lucide-react";
+import { AdminPage, Badge, Card, EmptyState, Table, TBody, Td, Th, THead, Tr } from "@/components/admin/ui";
+import { KankotriWorkspace } from "./kankotri-workspace";
+import type { KankotriDefaults } from "./kankotri-content-editor";
 
 export const metadata: Metadata = { title: "Kankotri" };
 
@@ -77,33 +78,60 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
   return (
     <AdminPage>
       <ProjectHeader project={project} active="kankotri" />
-      <KankotriStudio weddingId={id} defaultLocale={(project.primary_language as "gu" | "hi" | "en") ?? "gu"} />
-      <div className="mt-6">
-        <KankotriContentEditor weddingId={id} initial={data.kankotri ?? kankotriContentOf(null)} defaults={defaults} events={events} days={days} photos={photos} venue={mainVenue(data)} />
-      </div>
-      <Card title="Generated PDFs" className="mt-6">
+      <KankotriWorkspace
+        weddingId={id}
+        defaultLocale={(project.primary_language as "gu" | "hi" | "en") ?? "gu"}
+        initial={data.kankotri ?? kankotriContentOf(null)}
+        defaults={defaults}
+        events={events}
+        days={days}
+        photos={photos}
+        venue={mainVenue(data)}
+      />
+      <Card title={`Generated PDFs${pdfs?.length ? ` (${pdfs.length})` : ""}`} icon={<FileText />} className="mt-6">
         {!pdfs?.length ? (
-          <p className="px-5 py-8 text-center text-sm text-fg-subtle">No PDFs generated yet.</p>
+          <EmptyState compact icon={<FileText />} title="No PDFs generated yet" description="Choose a format and size in the panel above and press Generate PDF." />
         ) : (
-          <ul className="divide-y divide-line">
-            {pdfs.map((d) => {
-              const m = (d.meta ?? {}) as { locale?: string; format?: string; size?: keyof typeof kankotriSizes; bytes?: number; overflowingPages?: number[] };
-              return (
-                <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
-                  <span>
-                    {formatName[m.format ?? ""] ?? m.format} · {langName[m.locale ?? ""] ?? m.locale} · {m.size ? kankotriSizes[m.size]?.label : ""}
-                    {m.overflowingPages?.length ? <span className="ml-2 text-warning">⚠ content cut off on page {m.overflowingPages.join(", ")}</span> : null}
-                  </span>
-                  <span className="flex items-center gap-4 text-xs text-fg-subtle">
-                    {m.bytes ? `${Math.round(m.bytes / 1024)} KB` : ""} · {formatDate(d.created_at)}
-                    <a href={`/api/admin/deliverables/${d.id}/download`} className="text-sm font-medium text-kumkum hover:underline">
-                      Download
-                    </a>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <Table minWidth="min-w-[640px]">
+            <THead>
+              <Th>Format</Th>
+              <Th>Language</Th>
+              <Th>Size</Th>
+              <Th align="right">File</Th>
+              <Th>Created</Th>
+              <Th align="right">
+                <span className="sr-only">Download</span>
+              </Th>
+            </THead>
+            <TBody>
+              {pdfs.map((d) => {
+                const m = (d.meta ?? {}) as { locale?: string; format?: string; size?: keyof typeof kankotriSizes; bytes?: number; overflowingPages?: number[] };
+                return (
+                  <Tr key={d.id}>
+                    <Td className="font-medium">
+                      {formatName[m.format ?? ""] ?? m.format}
+                      {m.overflowingPages?.length ? (
+                        <Badge tone="warning" className="ml-2">
+                          Cut off on page {m.overflowingPages.join(", ")}
+                        </Badge>
+                      ) : null}
+                    </Td>
+                    <Td className="text-fg-muted">{langName[m.locale ?? ""] ?? m.locale}</Td>
+                    <Td className="text-fg-muted">{m.size ? kankotriSizes[m.size]?.label : "—"}</Td>
+                    <Td align="right" className="text-fg-muted">
+                      {m.bytes ? `${Math.round(m.bytes / 1024)} KB` : "—"}
+                    </Td>
+                    <Td className="whitespace-nowrap text-fg-muted tabular-nums">{formatDate(d.created_at)}</Td>
+                    <Td align="right">
+                      <a href={`/api/admin/deliverables/${d.id}/download`} className="text-sm font-medium text-primary hover:underline">
+                        Download
+                      </a>
+                    </Td>
+                  </Tr>
+                );
+              })}
+            </TBody>
+          </Table>
         )}
       </Card>
     </AdminPage>

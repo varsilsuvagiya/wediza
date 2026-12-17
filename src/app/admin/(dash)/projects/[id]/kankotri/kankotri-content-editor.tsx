@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, useTransition, type ChangeEvent, type ReactNode } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState, useTransition, type ChangeEvent, type ReactNode } from "react";
+import { CheckCircle2, Eye, Plus, Trash2, Undo2 } from "lucide-react";
 import { saveKankotriContent } from "@/features/kankotri/actions";
 import { DEITIES, EVENT_ICONS, type KankotriContent } from "@/templates/kankotri/traditional/content";
 import { DEITY_LABELS, EVENT_ICON_LABELS } from "@/templates/kankotri/traditional/icons";
 import { mapUrlFor, safeHttpsUrl, samePlace, type Place } from "@/templates/kankotri/traditional/maps";
-import { Button, Card, inputClass, Notice, textareaClass } from "@/components/admin/ui";
+import { Badge, Button, Card, inputClass, labelClass, Notice, selectClass, textareaClass } from "@/components/admin/ui";
+import { Tip, toast, useConfirm } from "@/components/admin/overlays";
+import { useUnsavedChanges } from "@/components/admin/unsaved-guard";
+import { JumpLink } from "@/components/admin/jump-link";
 import { cn } from "@/lib/utils";
 
-type Lang = "en" | "gu" | "hi";
+export type Lang = "en" | "gu" | "hi";
 type L10n = Partial<Record<Lang, string>>;
 const LANGS: Lang[] = ["gu", "hi", "en"];
 const langNames: Record<Lang, string> = { gu: "Gujarati", hi: "Hindi", en: "English" };
@@ -20,15 +23,7 @@ export type KankotriDefaults = Record<
   { invocation: string; coverTitle: string; coupleLine: string; invitationTitle: string; lead: string; connector: string; after: string; inviterTitle: string; inviterText: string; eventsTitle: string; venueTitle: string; venueText: string; tithis: Record<string, string>; closingTitle: string; closingText: string }
 >;
 
-export function KankotriContentEditor({
-  weddingId,
-  initial,
-  defaults,
-  events,
-  days,
-  photos,
-  venue,
-}: {
+export type KankotriContentEditorProps = {
   weddingId: string;
   initial: KankotriContent;
   defaults: KankotriDefaults;
@@ -38,12 +33,50 @@ export function KankotriContentEditor({
   days: string[];
   /** The project's photos (hero, gallery, family portraits) to pick from. */
   photos: { url: string; label: string }[];
-}) {
+};
+
+const jumps = [
+  { id: "k-card", label: "Card" },
+  { id: "k-deity", label: "Deity" },
+  { id: "k-photos", label: "Photos" },
+  { id: "k-gallery", label: "Photo page" },
+  { id: "k-sajode", label: "Sajode" },
+  { id: "k-cover", label: "Cover" },
+  { id: "k-invitation", label: "Invitation" },
+  { id: "k-functions", label: "Functions" },
+  { id: "k-family", label: "Family" },
+  { id: "k-closing", label: "Closing" },
+  { id: "k-map", label: "Map" },
+  { id: "k-extra", label: "Extra pages" },
+] as const;
+
+/** Controlled by the workspace: it owns the language (shared with the preview) and is told about saves and unsaved state. */
+export function KankotriContentEditor({
+  weddingId,
+  initial,
+  defaults,
+  events,
+  days,
+  photos,
+  venue,
+  lang,
+  onLangChange,
+  onSaved,
+  onDirtyChange,
+  onOpenPreview,
+}: KankotriContentEditorProps & { lang: Lang; onLangChange: (l: Lang) => void; onSaved: () => void; onDirtyChange: (dirty: boolean) => void; onOpenPreview: () => void }) {
+  const confirm = useConfirm();
   const [c, setC] = useState<KankotriContent>(initial);
-  const [lang, setLang] = useState<Lang>("gu");
-  const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  // The last saved state. Discard restores exactly this; it moves forward only after a successful save.
+  const [saved, setSaved] = useState<KankotriContent>(() => structuredClone(initial));
+  const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const d = defaults[lang];
+  const dirty = useMemo(() => JSON.stringify(c) !== JSON.stringify(saved), [c, saved]);
+  useUnsavedChanges(dirty, "Your Kankotri text changes have not been saved and will be lost.");
+  useEffect(() => {
+    onDirtyChange(dirty);
+  }, [dirty, onDirtyChange]);
 
   const text = (value: L10n | undefined, onChange: (v: L10n) => void, opts: { rows?: number; placeholder?: string } = {}) => {
     const props = {
@@ -56,50 +89,93 @@ export function KankotriContentEditor({
   };
   const patch = (fn: (x: KankotriContent) => KankotriContent) => setC((x) => fn(structuredClone(x)));
 
-  const save = () =>
+  const save = () => {
+    if (pending || !dirty) return;
     start(async () => {
-      const r = await saveKankotriContent(weddingId, c);
-      setMsg(r.error ? { tone: "error", text: r.error } : { tone: "success", text: "Saved. The preview shows the new texts." });
+      let r: Awaited<ReturnType<typeof saveKankotriContent>>;
+      try {
+        r = await saveKankotriContent(weddingId, c);
+      } catch {
+        // Network failure or server crash: same as a refused save, edits stay.
+        r = { error: "The server could not be reached. Check your connection and try again." };
+      }
+      if (r.error) {
+        // Edits stay exactly as they are; nothing is reset on failure.
+        setError(r.error);
+        toast("Texts not saved", { type: "error", description: r.error });
+        return;
+      }
+      setError(null);
+      setSaved(structuredClone(c));
+      toast("Kankotri texts saved", { description: "The preview is refreshing." });
+      onSaved();
     });
+  };
+
+  const discard = async () => {
+    if (!(await confirm({ title: "Discard unsaved changes?", description: "The texts go back to the last saved version.", confirmLabel: "Discard changes" }))) return;
+    setC(structuredClone(saved));
+    setError(null);
+  };
 
   return (
-    <div className="space-y-6">
-      <div className="sticky top-14 z-10 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface/95 px-4 py-2.5 backdrop-blur lg:top-2">
-        <div className="flex gap-1" role="tablist" aria-label="Kankotri language">
-          {LANGS.map((l) => (
-            <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => setLang(l)} className={cn("rounded-md px-3 py-1.5 text-sm", l === lang ? "bg-primary-soft font-medium text-primary" : "text-fg-muted hover:bg-surface-3")}>
-              {langNames[l]}
-            </button>
+    <div className="min-w-0">
+      {/* Language (shared with the preview) and jump links. Same-page anchors never trigger the unsaved-changes guard. */}
+      <div className="sticky top-14 z-10 -mx-1 mb-4 space-y-1 bg-canvas/90 px-1 py-2 backdrop-blur-md">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 gap-0.5 rounded-lg border border-line-strong bg-surface p-0.5" role="tablist" aria-label="Editing and preview language">
+            {LANGS.map((l) => (
+              <button
+                key={l}
+                type="button"
+                role="tab"
+                aria-selected={l === lang}
+                onClick={() => onLangChange(l)}
+                className={cn("h-7.5 rounded-md px-2.5 text-sm transition-colors sm:px-3", l === lang ? "bg-primary-soft font-medium text-primary" : "text-fg-muted hover:text-fg")}
+              >
+                {langNames[l]}
+              </button>
+            ))}
+          </div>
+          <Button variant="secondary" size="sm" className="lg:hidden" onClick={onOpenPreview} aria-label="Preview and PDF">
+            <Eye aria-hidden /> Preview
+          </Button>
+        </div>
+        <nav aria-label="Kankotri sections" className="-mx-1 flex items-center gap-0.5 overflow-x-auto px-1">
+          {jumps.map((g) => (
+            <JumpLink key={g.id} id={g.id} className="inline-flex h-7 shrink-0 items-center rounded-md px-2 text-[0.8rem] text-fg-muted transition-colors hover:bg-surface-3/70 hover:text-fg">
+              {g.label}
+            </JumpLink>
           ))}
-        </div>
-        <div className="flex items-center gap-3">
-          {msg && <span className={cn("text-sm", msg.tone === "error" ? "text-danger" : "text-success")}>{msg.text}</span>}
-          <Button onClick={save} pending={pending}>{pending ? "Saving…" : "Save kankotri texts"}</Button>
-        </div>
+        </nav>
       </div>
-      <Notice>Every text is per language. Leave a field empty to print the grey suggestion (written from the project&apos;s names, parents, functions and venue).</Notice>
+      <div className="mb-5">
+        <Notice>Every text is per language. Leave a field empty to print the grey suggestion (written from the project&apos;s names, parents, functions and venue).</Notice>
+      </div>
 
-      <Card title="Card">
+      <div className="space-y-5">
+
+      <Card id="k-card" className="scroll-mt-44" title="Card">
         <div className="grid gap-4 p-5 sm:grid-cols-2">
           <Row label="Sent by the family of">
-            <select value={c.side} onChange={(e) => patch((x) => ({ ...x, side: e.target.value as "bride" | "groom" }))} className={inputClass}>
+            <select value={c.side} onChange={(e) => patch((x) => ({ ...x, side: e.target.value as "bride" | "groom" }))} className={selectClass}>
               <option value="bride">The bride (bride named first)</option>
               <option value="groom">The groom (groom named first)</option>
             </select>
           </Row>
           <Row label="Guest name line">
             <label className="flex h-10 items-center gap-2 text-sm">
-              <input type="checkbox" checked={c.guest_line} onChange={(e) => patch((x) => ({ ...x, guest_line: e.target.checked }))} className="accent-kumkum" />
+              <input type="checkbox" checked={c.guest_line} onChange={(e) => patch((x) => ({ ...x, guest_line: e.target.checked }))} className="size-4 accent-primary" />
               Print “વ્હાલા સ્નેહીશ્રી, ______” for writing the guest&apos;s name
             </label>
           </Row>
         </div>
       </Card>
 
-      <Card title="Deity and title style">
+      <Card id="k-deity" className="scroll-mt-44" title="Deity and title style">
         <div className="grid gap-4 p-5 sm:grid-cols-2">
           <Row label="Deity at the head of the pages" hint="Painted medallion, symbol, or your own image (kuldevi, Shrinathji …).">
-            <select value={c.deity.kind} onChange={(e) => patch((x) => ((x.deity.kind = e.target.value as KankotriContent["deity"]["kind"]), x))} className={inputClass}>
+            <select value={c.deity.kind} onChange={(e) => patch((x) => ((x.deity.kind = e.target.value as KankotriContent["deity"]["kind"]), x))} className={selectClass}>
               {DEITIES.map((k) => (
                 <option key={k} value={k}>
                   {DEITY_LABELS[k]}
@@ -109,7 +185,7 @@ export function KankotriContentEditor({
           </Row>
           <Row label="Show it on">
             <label className="flex h-10 items-center gap-2 text-sm">
-              <input type="checkbox" checked={c.deity.every_page} onChange={(e) => patch((x) => ((x.deity.every_page = e.target.checked), x))} className="accent-kumkum" />
+              <input type="checkbox" checked={c.deity.every_page} onChange={(e) => patch((x) => ((x.deity.every_page = e.target.checked), x))} className="size-4 accent-primary" />
               Every page (unchecked: the cover only)
             </label>
           </Row>
@@ -119,7 +195,7 @@ export function KankotriContentEditor({
             </Row>
           )}
           <Row label="Title lettering" hint="Calligraphy: brush lettering for Gujarati and Hindi titles (English keeps the template's face).">
-            <select value={c.title_style} onChange={(e) => patch((x) => ((x.title_style = e.target.value as "calligraphy" | "plain"), x))} className={inputClass}>
+            <select value={c.title_style} onChange={(e) => patch((x) => ((x.title_style = e.target.value as "calligraphy" | "plain"), x))} className={selectClass}>
               <option value="calligraphy">Calligraphy (શુભ વિવાહ in brush lettering)</option>
               <option value="plain">The template&apos;s title font</option>
             </select>
@@ -127,7 +203,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Photos">
+      <Card id="k-photos" className="scroll-mt-44" title="Photos">
         <div className="grid gap-4 p-5 sm:grid-cols-2">
           <Row label="Couple photo on the cover" hint="Automatic: the project's main photo.">
             <PhotoPicker value={c.photos.cover} photos={photos} onChange={(v) => patch((x) => ((x.photos.cover = v), x))} />
@@ -138,7 +214,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Photo page (અમારી યાદગાર પળો)">
+      <Card id="k-gallery" className="scroll-mt-44" title="Photo page (અમારી યાદગાર પળો)">
         <div className="space-y-4 p-5">
           <p className="text-xs text-fg-subtle">Pick 1 to 6 photos of the couple, in the order they should print (click again to remove). No photos: the page is left out.</p>
           <GalleryPicker value={c.gallery.photos} photos={photos} onChange={(v) => patch((x) => ((x.gallery.photos = v), x))} />
@@ -146,10 +222,10 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Sajode (two couples in one card)">
+      <Card id="k-sajode" className="scroll-mt-44" title="Sajode (two couples in one card)">
         <div className="space-y-4 p-5">
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={c.sajode.enabled} onChange={(e) => patch((x) => ((x.sajode.enabled = e.target.checked), x))} className="accent-kumkum" />
+            <input type="checkbox" checked={c.sajode.enabled} onChange={(e) => patch((x) => ((x.sajode.enabled = e.target.checked), x))} className="size-4 accent-primary" />
             This card invites to two weddings at the same ceremony
           </label>
           {c.sajode.enabled && (
@@ -169,7 +245,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Cover">
+      <Card id="k-cover" className="scroll-mt-44" title="Cover">
         <div className="space-y-4 p-5">
           <Row label="Invocation lines (top of the cover)" hint="e.g. ॥ શ્રી ગણેશાય નમઃ ॥, ॥ શ્રીનાથજી બાવા સત્ય છે ॥, the kuldevi">
             <div className="space-y-2">
@@ -190,7 +266,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Invitation (વિવાહ સંસ્કાર)">
+      <Card id="k-invitation" className="scroll-mt-44" title="Invitation (વિવાહ સંસ્કાર)">
         <div className="space-y-4 p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <Row label="Invocation">{text(c.invitation.invocation, (v) => patch((x) => ((x.invitation.invocation = v), x)), { placeholder: "Second cover line, or the first" })}</Row>
@@ -214,7 +290,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Functions (અનેરા ઉત્સવો)">
+      <Card id="k-functions" className="scroll-mt-44" title="Functions (અનેરા ઉત્સવો)">
         <div className="space-y-4 p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <Row label="Invocation">{text(c.events.invocation, (v) => patch((x) => ((x.events.invocation = v), x)), { placeholder: d.invocation })}</Row>
@@ -260,7 +336,7 @@ export function KankotriContentEditor({
                           return x;
                         })
                       }
-                      className={inputClass}
+                      className={selectClass}
                     >
                       <option value="">Automatic ({EVENT_ICON_LABELS[e.autoIcon as keyof typeof EVENT_ICON_LABELS] ?? e.autoIcon})</option>
                       {EVENT_ICONS.map((k) => (
@@ -281,7 +357,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Family lists">
+      <Card id="k-family" className="scroll-mt-44" title="Family lists">
         <div className="space-y-4 p-5">
           <Row label="Invocation (kuldevi)">{text(c.family.invocation, (v) => patch((x) => ((x.family.invocation = v), x)), { placeholder: "e.g. આઈશ્રી ખોડિયાર માં" })}</Row>
           <p className="text-xs text-fg-subtle">One name per line. Put “ | ” between two names to print them side by side (husband | wife). No sections: the website&apos;s family groups are printed.</p>
@@ -298,10 +374,10 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Closing page (આપની પ્રતિક્ષામાં)">
+      <Card id="k-closing" className="scroll-mt-44" title="Closing page (આપની પ્રતિક્ષામાં)">
         <div className="space-y-4 p-5">
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={c.closing.enabled} onChange={(e) => patch((x) => ((x.closing.enabled = e.target.checked), x))} className="accent-kumkum" />
+            <input type="checkbox" checked={c.closing.enabled} onChange={(e) => patch((x) => ((x.closing.enabled = e.target.checked), x))} className="size-4 accent-primary" />
             Print the closing page (family photo, the family&apos;s name and the OK-reply request)
           </label>
           {c.closing.enabled && (
@@ -315,7 +391,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Map and location">
+      <Card id="k-map" className="scroll-mt-44" title="Map and location">
         <div className="space-y-4 p-5">
           {(() => {
             const override = c.maps.venue_url.trim();
@@ -337,7 +413,7 @@ export function KankotriContentEditor({
                 ) : link ? (
                   <p className="text-sm text-fg-muted">
                     The card links to {source}.{" "}
-                    <a href={link} target="_blank" rel="noopener noreferrer" className="font-medium text-kumkum hover:underline">
+                    <a href={link} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
                       Test the link ↗
                     </a>
                   </p>
@@ -356,7 +432,7 @@ export function KankotriContentEditor({
                           <p key={e.id} className="text-fg-muted">
                             {e.name} · {e.place.name || e.place.address}{" "}
                             {u && (
-                              <a href={u} target="_blank" rel="noopener noreferrer" className="text-kumkum hover:underline">
+                              <a href={u} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                                 test ↗
                               </a>
                             )}
@@ -373,7 +449,7 @@ export function KankotriContentEditor({
         </div>
       </Card>
 
-      <Card title="Extra pages">
+      <Card id="k-extra" className="scroll-mt-44" title="Extra pages">
         <div className="space-y-4 p-5">
           <p className="text-xs text-fg-subtle">For છોટીસી અભિલાષા, ફર્મ, અવસરનું આંગણું (address and phones), ક્ષમા યાચના, a poem… A page with one block prints its title large.</p>
           {c.pages.map((pg, i) => (
@@ -398,6 +474,38 @@ export function KankotriContentEditor({
           {c.pages.length < 5 && <AddButton onClick={() => patch((x) => ((x.pages = [...x.pages, { invocation: {}, blocks: [{ title: {}, text: {} }] }]), x))}>Add page</AddButton>}
         </div>
       </Card>
+      </div>
+
+      {/* Sticky save bar: state, discard, save. */}
+      <div className="sticky bottom-3 z-10 mt-5 rounded-xl border border-line bg-surface/95 shadow-[0_8px_24px_-12px_rgb(40_20_10/0.25)] backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 p-3">
+          <div className="flex items-center gap-2 text-[0.82rem]" role="status" aria-live="polite">
+            {dirty ? (
+              <Badge tone="warning" dot>
+                Unsaved changes
+              </Badge>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 text-fg-subtle">
+                <CheckCircle2 className="size-4 text-success" aria-hidden />
+                All texts saved
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" onClick={discard} disabled={!dirty || pending}>
+              <Undo2 aria-hidden /> Discard
+            </Button>
+            <Button onClick={save} pending={pending} disabled={!dirty}>
+              {pending ? "Saving…" : "Save kankotri texts"}
+            </Button>
+          </div>
+        </div>
+        {error && (
+          <div className="border-t border-line px-3 py-2.5">
+            <Notice tone="error">Not saved: {error} Your changes are still here.</Notice>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -414,10 +522,10 @@ function GalleryPicker({ value, photos, onChange }: { value: string[]; photos: {
         {[...photos, ...extra.map((u) => ({ url: u, label: u }))].map((p) => {
           const n = value.indexOf(p.url);
           return (
-            <button key={p.url} type="button" title={p.label} onClick={() => toggle(p.url)} className={cn("relative size-16 overflow-hidden rounded-md border-2", n >= 0 ? "border-kumkum" : "border-transparent opacity-80")}>
+            <button key={p.url} type="button" title={p.label} onClick={() => toggle(p.url)} className={cn("relative size-16 overflow-hidden rounded-md border-2", n >= 0 ? "border-primary" : "border-transparent opacity-80")}>
               {/* eslint-disable-next-line @next/next/no-img-element -- admin thumbnail */}
               <img src={p.url} alt={p.label} className="size-full object-cover" />
-              {n >= 0 && <span className="absolute right-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-kumkum text-[11px] font-semibold text-white">{n + 1}</span>}
+              {n >= 0 && <span className="absolute right-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">{n + 1}</span>}
             </button>
           );
         })}
@@ -446,7 +554,7 @@ function GalleryPicker({ value, photos, onChange }: { value: string[]; photos: {
 function Toggle({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
   return (
     <label className="flex items-start gap-2 text-sm">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 accent-kumkum" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-4 accent-primary" />
       <span>{children}</span>
     </label>
   );
@@ -454,7 +562,7 @@ function Toggle({ checked, onChange, children }: { checked: boolean; onChange: (
 
 /** Choose a project photo (thumbnails), automatic, none, or paste a link. */
 function PhotoPicker({ value, photos, onChange, allowAuto = true }: { value: string; photos: { url: string; label: string }[]; onChange: (v: string) => void; allowAuto?: boolean }) {
-  const chip = (active: boolean) => cn("rounded-md border px-2.5 py-1 text-xs", active ? "border-kumkum bg-kumkum/10 text-kumkum" : "border-line-strong text-fg-muted hover:bg-surface-2");
+  const chip = (active: boolean) => cn("rounded-md border px-2.5 py-1 text-xs", active ? "border-primary bg-primary-soft text-primary" : "border-line-strong text-fg-muted hover:bg-surface-2");
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap gap-2">
@@ -470,7 +578,7 @@ function PhotoPicker({ value, photos, onChange, allowAuto = true }: { value: str
       {photos.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {photos.map((p) => (
-            <button key={p.url} type="button" title={p.label} onClick={() => onChange(p.url)} className={cn("size-14 overflow-hidden rounded-md border-2", value === p.url ? "border-kumkum" : "border-transparent")}>
+            <button key={p.url} type="button" title={p.label} onClick={() => onChange(p.url)} className={cn("size-14 overflow-hidden rounded-md border-2", value === p.url ? "border-primary" : "border-transparent")}>
               {/* eslint-disable-next-line @next/next/no-img-element -- admin thumbnail */}
               <img src={p.url} alt={p.label} className="size-full object-cover" />
             </button>
@@ -485,7 +593,7 @@ function PhotoPicker({ value, photos, onChange, allowAuto = true }: { value: str
 function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <div className="block text-sm">
-      <span className="font-medium">{label}</span>
+      <span className={labelClass}>{label}</span>
       {hint && <span className="mt-0.5 block text-xs text-fg-subtle">{hint}</span>}
       <div className="mt-1.5">{children}</div>
     </div>
@@ -494,16 +602,18 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
 
 function AddButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 text-sm font-medium text-kumkum hover:underline">
-      <Plus className="size-4" /> {children}
-    </button>
+    <Button type="button" variant="ghost" size="sm" onClick={onClick} className="-ml-2 text-primary hover:text-primary-hover">
+      <Plus aria-hidden /> {children}
+    </Button>
   );
 }
 
 function IconButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className="grid size-10 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-surface-3 hover:text-danger">
-      <Trash2 className="size-4" />
-    </button>
+    <Tip label={label}>
+      <Button type="button" variant="ghost" size="icon" onClick={onClick} aria-label={label} className="shrink-0 text-fg-subtle hover:text-danger">
+        <Trash2 />
+      </Button>
+    </Tip>
   );
 }

@@ -224,3 +224,74 @@ function CardLines({ lines }: { lines: number }) {
     </SkeletonCard>
   );
 }
+
+const projectTabs = [
+  { key: "overview", label: "Overview" },
+  { key: "design", label: "Design" },
+  { key: "previews", label: "Previews" },
+  { key: "kankotri", label: "Kankotri" },
+  { key: "site", label: "Website" },
+  { key: "billing", label: "Billing" },
+] as const;
+type ProjectTabKey = (typeof projectTabs)[number]["key"];
+
+/**
+ * Stand-in for <ProjectHeader>: same back link, title height, meta line and tab bar (real labels,
+ * active tab highlighted), so the header doesn't change shape when the page arrives.
+ */
+export function ProjectHeaderSkeleton({ active }: { active: ProjectTabKey }) {
+  return (
+    <div className="mb-6" aria-hidden>
+      <PageTitle
+        back={{ label: "Projects" }}
+        title={<span className="wz-skeleton block h-7 w-64 rounded-md" />}
+        description={
+          <span className="inline-flex items-center gap-2 align-middle">
+            <span className="wz-skeleton inline-block h-3.5 w-20 rounded" />
+            <span className="wz-skeleton inline-block h-5.5 w-24 rounded-full" />
+            <span className="wz-skeleton inline-block h-3.5 w-28 rounded" />
+          </span>
+        }
+      />
+      <div className="-mt-2 border-b border-line pb-2">
+        <div className="-mx-1 flex gap-1 overflow-x-hidden px-1 pb-px">
+          {projectTabs.map((t) => (
+            <span key={t.key} className={cn("inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-[0.85rem]", t.key === active ? "bg-primary-soft font-medium text-primary" : "text-fg-muted")}>
+              {t.label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Heavy project editors (design, kankotri, website): project header, editor cards, optional side preview. */
+export function ProjectEditorSkeleton({ active, cards = [3, 4, 4], preview = true }: { active: ProjectTabKey; cards?: number[]; preview?: boolean }) {
+  return (
+    <AdminPage reveal={false}>
+      <LoadingLabel />
+      <ProjectHeaderSkeleton active={active} />
+      <div className={cn("grid gap-6", preview && "lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px]")}>
+        <div className="space-y-5">
+          <Skeleton className="h-9 w-80 rounded-lg" />
+          {cards.map((lines, i) => (
+            <SkeletonCard key={i}>
+              <div className="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-3">
+                {Array.from({ length: lines }).map((_, j) => (
+                  <SkeletonField key={j} />
+                ))}
+              </div>
+            </SkeletonCard>
+          ))}
+        </div>
+        {preview && (
+          <div className="hidden lg:block">
+            <SkeletonText width="w-20" size="base" />
+            <Skeleton className="mx-auto mt-4 aspect-[9/19] w-full max-w-[360px] rounded-[2rem]" />
+          </div>
+        )}
+      </div>
+    </AdminPage>
+  );
+}
