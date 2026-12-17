@@ -12,6 +12,7 @@ import { Tip } from "@/components/admin/overlays";
 import { crumbsFor } from "@/components/admin/nav";
 import { useShell } from "@/components/admin/sidebar";
 import { CommandPalette } from "@/components/admin/command-palette";
+import { confirmLeave } from "@/components/admin/unsaved-guard";
 
 export type TopbarAdmin = { displayName: string; email: string | undefined };
 
@@ -111,7 +112,10 @@ export function Topbar({ admin, attention }: { admin: TopbarAdmin | null; attent
                 Settings
               </Menu.Item>
               <Menu.Item
-                onClick={() => startSignOut(() => logout())}
+                onClick={async () => {
+                  if (!(await confirmLeave())) return;
+                  startSignOut(() => logout());
+                }}
                 disabled={signingOut}
                 className="flex h-8.5 cursor-default items-center gap-2.5 rounded-lg px-2.5 text-sm text-fg-muted outline-none data-highlighted:bg-surface-2 data-highlighted:text-fg data-disabled:opacity-50"
               >

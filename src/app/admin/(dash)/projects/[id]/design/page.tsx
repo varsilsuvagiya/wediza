@@ -10,7 +10,8 @@ import { latestTemplateVersions } from "@/templates/registry.server";
 import { builtInThemes } from "@/templates/themes";
 import { themeKeys, type TemplateConfig, type ThemeKey } from "@/templates/engine/types";
 import { formatDate } from "@/lib/format";
-import { AdminPage, Card } from "@/components/admin/ui";
+import { ExternalLink, History } from "lucide-react";
+import { AdminPage, Badge, Card } from "@/components/admin/ui";
 import { DesignStudio } from "./design-studio";
 
 export const metadata: Metadata = { title: "Design" };
@@ -38,22 +39,25 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   return (
     <AdminPage>
       <ProjectHeader project={project} active="design" note={current ? `design revision ${current.revision}` : "no design saved yet"} />
-      <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} hasSaved={!!current} primaryLanguage={project.primary_language} />
+      <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} savedRevision={current?.revision ?? null} primaryLanguage={project.primary_language} />
       {revisions && revisions.length > 0 && (
-        <Card title="Revisions" className="mt-6">
+        <Card title={`Revisions (${revisions.length})`} icon={<History />} className="mt-6">
           <ul className="divide-y divide-line">
-            {revisions.map((r) => (
-              <li key={r.revision} className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm">
-                <span>
-                  Revision {r.revision}
-                  {r.note && <span className="text-fg-muted"> · {r.note}</span>}
-                </span>
-                <span className="flex items-center gap-3 text-xs text-fg-subtle">
-                  {formatDate(r.created_at)}
-                  <a href={`/preview/project/${id}?rev=${r.revision}`} target="_blank" rel="noopener noreferrer" className="text-kumkum hover:underline">
-                    View
-                  </a>
-                </span>
+            {revisions.map((r, i) => (
+              <li key={r.revision} className="flex items-center gap-3 px-5 py-2.5 text-sm">
+                <span className="w-24 shrink-0 font-medium tabular-nums">Revision {r.revision}</span>
+                {i === 0 && <Badge tone="success">Current</Badge>}
+                <span className="min-w-0 flex-1 truncate text-fg-muted">{r.note}</span>
+                <span className="shrink-0 text-xs text-fg-subtle tabular-nums">{formatDate(r.created_at)}</span>
+                <a
+                  href={`/preview/project/${id}?rev=${r.revision}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 rounded text-[0.82rem] text-primary hover:underline"
+                  aria-label={`Open revision ${r.revision} in a new tab`}
+                >
+                  View <ExternalLink className="size-3.5" aria-hidden />
+                </a>
               </li>
             ))}
           </ul>

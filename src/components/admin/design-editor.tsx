@@ -3,8 +3,15 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { fontAlsoScripts, fontLabels, fontScripts } from "@/templates/engine/fonts-meta";
 import { fontKeys, themeKeys, variantKeys, type FontKey, type Palette, type SectionKey, type TemplateConfig, type ThemeKey, type VariantKey } from "@/templates/engine/types";
-import { inputClass } from "./ui";
+import { Badge, Button, labelClass, selectClass } from "./ui";
+import { Tip } from "./overlays";
 import { cn } from "@/lib/utils";
+
+/*
+ * Design token and section controls. Shared by the project Design Studio (each group in its own card)
+ * and the Template editor (TokenSectionEditor, all groups stacked). Controls only: the config shape,
+ * values and option keys are unchanged.
+ */
 
 const themeNames: Record<ThemeKey, string> = { rajwada: "Rajwada", kesariya: "Kesariya", gulbahar: "Gulbahar", shwet: "Shwet", noor: "Noor", mahal: "Mahal", toran: "Toran", patola: "Patola", emerald: "Emerald Mahal", midnight: "Midnight Royale", ivory: "Ivory Dynasty", velvet: "Velvet Maharaja", rose: "Rose Garden", orchid: "Orchid Elegance", peony: "Blush Bloom", glasshouse: "Garden Romance", lavender: "Lavender Dreams", minimal: "The Minimal Edit", terra: "Terra Modern", mono: "Monochrome Love", sage: "Sage & Silk", andaaz: "Andaaz", bellissimo: "Bellissimo", cathedral: "Cathedral", dakshin: "Dakshin", vrindavan: "Vrindavan", kesar: "Kesar", palace: "Royal Palace", filmy: "Filmy Forever", safedrann: "Safed Rann · White Desert of Kutch", sheeshmahal: "Sheesh Mahal · Palace of Mirrors", velvetbox: "The Velvet Box", ayodhya: "Ayodhya · Siya Ram", jannatbagh: "Jannat Bagh", haveli: "Haveli Gramophone", times: "The Shaadi Times", garba: "Garba Nights" };
 const sectionNames: Record<SectionKey, string> = {
@@ -14,11 +21,27 @@ const sectionNames: Record<SectionKey, string> = {
 };
 const paletteLabels: Record<keyof Palette, string> = { bg: "Background", surface: "Cards", text: "Text", muted: "Secondary text", accent: "Accent", accent2: "Second accent", line: "Lines" };
 
+type IntroKey = TemplateConfig["motion"]["intro"];
+/** Opening animations, grouped for the picker. Keys and labels are the same as before; only the grouping is new. */
+const introGeneral: Partial<Record<IntroKey, string>> = { none: "None", title: "Title card", curtain: "Curtain", envelope: "Envelope", doors: "Palace doors", seal: "Wax seal", invite: "Invite + wax seal" };
+const introDesign: Partial<Record<IntroKey, string>> = {
+  celestial: "Celestial (midnight)", card: "Folding card (ivory)", velvetbox: "Velvet box", roseenvelope: "Rose envelope", orchidenvelope: "Orchid envelope", bloom: "Blooming peony (3D)",
+  glassdoors: "Glasshouse doors", nightfall: "Lavender nightfall", typeset: "Typographic reveal (minimal)", sunarch: "Sunlit arch (terra)", weddingfilm: "Wedding film (monochrome)",
+  silkribbon: "Silk ribbon (sage)", waxenvelope: "Wax-sealed envelope (bellissimo)", noirenvelope: "Black envelope, gold seal (cathedral)", maroonenvelope: "Maroon envelope (dakshin)",
+  pichwaienvelope: "Pichwai envelope (vrindavan)", sageenvelope: "Sage rose envelope (kesar)", palacedoors: "Palace doors with monogram (royal palace)", dandiya: "Dandiya strike game (garba nights)",
+  newsflash: "Spinning newspaper (shaadi times)", needledrop: "Drop the needle (haveli gramophone)", wheelturn: "Turn the fountain wheel (jannat bagh)", aartithali: "Circle the aarti thali (ayodhya)",
+  unboxing: "Untie the ribbon, lift the lid (the velvet box)", candlehold: "Press and hold the candle (sheesh mahal)", moonrise: "Raise the moon, open the bhunga's door (safed rann)",
+  filmleader: "Film leader countdown, curtains part (filmy forever)", arch: "Mughal arch (emerald)", loom: "Loom (woven)",
+};
+
+type EditorProps = { value: TemplateConfig; onChange: (v: TemplateConfig) => void };
+const setter = ({ value, onChange }: EditorProps) => <K extends keyof TemplateConfig>(k: K, v: TemplateConfig[K]) => onChange({ ...value, [k]: v });
+
 export function ThemeSelect({ value, onChange, allowEmpty, label, id }: { value: ThemeKey | undefined; onChange: (v: ThemeKey | undefined) => void; allowEmpty?: string; label: string; id: string }) {
   return (
-    <label htmlFor={id} className="block text-sm">
-      <span className="font-medium">{label}</span>
-      <select id={id} value={value ?? ""} onChange={(e) => onChange((e.target.value || undefined) as ThemeKey | undefined)} className={cn(inputClass, "mt-1.5")}>
+    <label htmlFor={id} className="block">
+      <span className={labelClass}>{label}</span>
+      <select id={id} value={value ?? ""} onChange={(e) => onChange((e.target.value || undefined) as ThemeKey | undefined)} className={cn(selectClass, "mt-1.5")}>
         {allowEmpty && <option value="">{allowEmpty}</option>}
         {themeKeys.map((k) => (
           <option key={k} value={k}>
@@ -30,14 +53,63 @@ export function ThemeSelect({ value, onChange, allowEmpty, label, id }: { value:
   );
 }
 
-/** Edits tokens and sections of a full TemplateConfig. Used for templates and per-project designs. */
-export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig; onChange: (v: TemplateConfig) => void }) {
-  const set = <K extends keyof TemplateConfig>(k: K, v: TemplateConfig[K]) => onChange({ ...value, [k]: v });
+function Select({ label, value, options, onChange, groups }: { label: string; value: string; options?: Record<string, string>; groups?: { label: string; options: Record<string, string> }[]; onChange: (v: string) => void }) {
+  return (
+    <label className="block">
+      <span className={labelClass}>{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className={cn(selectClass, "mt-1.5")}>
+        {options &&
+          Object.entries(options).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v}
+            </option>
+          ))}
+        {groups?.map((g) => (
+          <optgroup key={g.label} label={g.label}>
+            {Object.entries(g.options).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+  );
+}
 
+/** Colour tokens: a swatch that opens the colour picker, the token name and its hex value. */
+export function ColoursEditor(props: EditorProps) {
+  const set = setter(props);
+  const { value } = props;
+  return (
+    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 2xl:grid-cols-4">
+      {(Object.keys(paletteLabels) as (keyof Palette)[]).map((k) => (
+        <label key={k} className="group flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface p-2 pr-3 transition-colors hover:border-line-strong has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+          <input
+            type="color"
+            value={value.palette[k]}
+            onChange={(e) => set("palette", { ...value.palette, [k]: e.target.value })}
+            className="size-9 shrink-0 cursor-pointer appearance-none rounded-md border border-line-strong bg-transparent p-0 [&::-moz-color-swatch]:rounded-[5px] [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded-[5px] [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
+            aria-label={paletteLabels[k]}
+          />
+          <span className="min-w-0">
+            <span className="block truncate text-[0.82rem] font-medium">{paletteLabels[k]}</span>
+            <span className="block font-mono text-xs text-fg-subtle uppercase">{value.palette[k]}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+export function TypographyEditor(props: EditorProps) {
+  const set = setter(props);
+  const { value } = props;
   const fontSelect = (k: "display" | "body" | "script" | "gu" | "hi", script: "latin" | "gu" | "hi", label: string) => (
-    <label className="block text-sm" key={k}>
-      <span className="text-fg-muted">{label}</span>
-      <select value={value.typography[k]} onChange={(e) => set("typography", { ...value.typography, [k]: e.target.value as FontKey })} className={cn(inputClass, "mt-1")}>
+    <label className="block" key={k}>
+      <span className={labelClass}>{label}</span>
+      <select value={value.typography[k]} onChange={(e) => set("typography", { ...value.typography, [k]: e.target.value as FontKey })} className={cn(selectClass, "mt-1.5")}>
         {fontKeys
           .filter((f) => fontScripts[f] === script || fontAlsoScripts[f]?.includes(script))
           .map((f) => (
@@ -48,7 +120,68 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
       </select>
     </label>
   );
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {fontSelect("display", "latin", "Headings")}
+        {fontSelect("body", "latin", "Body")}
+        {fontSelect("script", "latin", "Script / names")}
+        {fontSelect("gu", "gu", "Gujarati")}
+        {fontSelect("hi", "hi", "Hindi / Sanskrit")}
+        <label className="block">
+          <span className="flex items-center justify-between">
+            <span className={labelClass}>Heading size</span>
+            <output className="text-xs font-medium text-fg-muted tabular-nums">{value.typography.scale.toFixed(2)}×</output>
+          </span>
+          <input
+            type="range"
+            min={0.8}
+            max={1.3}
+            step={0.05}
+            value={value.typography.scale}
+            onChange={(e) => set("typography", { ...value.typography, scale: Number(e.target.value) })}
+            className="mt-3.5 w-full accent-primary"
+            aria-valuetext={`${value.typography.scale.toFixed(2)} times`}
+          />
+        </label>
+      </div>
+      <label className="flex w-fit cursor-pointer items-center gap-2 text-sm text-fg-muted">
+        <input type="checkbox" checked={value.typography.labelCase === "upper"} onChange={(e) => set("typography", { ...value.typography, labelCase: e.target.checked ? "upper" : "normal" })} className="size-4 accent-primary" />
+        Uppercase small labels (English only)
+      </label>
+    </div>
+  );
+}
 
+export function StyleEditor(props: EditorProps) {
+  const set = setter(props);
+  const { value } = props;
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Select label="Layout" value={value.layout ?? "scroll"} options={{ scroll: "Scrolling page", storybook: "Storybook (turn pages)" }} onChange={(v) => set("layout", v as TemplateConfig["layout"])} />
+      <Select label="Header menu" value={value.nav ? "on" : "off"} options={{ off: "No header", on: "Sticky header with menu" }} onChange={(v) => set("nav", v === "on")} />
+      <Select label="Corners" value={value.radius} options={{ none: "Sharp", soft: "Soft", round: "Round" }} onChange={(v) => set("radius", v as TemplateConfig["radius"])} />
+      {value.look !== undefined && <Select label="Look" value={value.look} options={{ royal: "Royal", minimal: "Minimal", romantic: "Romantic", destination: "Destination" }} onChange={(v) => set("look", v as TemplateConfig["look"])} />}
+      <Select label="Pattern" value={value.background.pattern} options={{ none: "None", dots: "Dots", bandhani: "Bandhani", jaali: "Jaali", grain: "Film grain", petals: "Petals" }} onChange={(v) => set("background", { ...value.background, pattern: v as TemplateConfig["background"]["pattern"] })} />
+      <Select label="Frame" value={value.background.frame} options={{ none: "None", arch: "Arch", border: "Border", double: "Double border" }} onChange={(v) => set("background", { ...value.background, frame: v as TemplateConfig["background"]["frame"] })} />
+      <Select label="Motion" value={value.motion.preset} options={{ none: "None", gentle: "Gentle", royal: "Royal", cinematic: "Cinematic", petals: "Petals", weave: "Weave (thread wipe)" }} onChange={(v) => set("motion", { ...value.motion, preset: v as TemplateConfig["motion"]["preset"] })} />
+      <Select
+        label="Opening animation"
+        value={value.motion.intro}
+        groups={[
+          { label: "General", options: introGeneral as Record<string, string> },
+          { label: "From a design", options: introDesign as Record<string, string> },
+        ]}
+        onChange={(v) => set("motion", { ...value.motion, intro: v as IntroKey })}
+      />
+    </div>
+  );
+}
+
+/** Section order, visibility and which design each section uses. */
+export function SectionsEditor(props: EditorProps) {
+  const set = setter(props);
+  const { value } = props;
   const move = (i: number, d: -1 | 1) => {
     const next = [...value.sections];
     const j = i + d;
@@ -56,64 +189,28 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
     [next[i], next[j]] = [next[j], next[i]];
     set("sections", next);
   };
-
+  const shown = value.sections.filter((s) => s.enabled).length;
   return (
-    <div className="space-y-6">
-      <fieldset>
-        <legend className="text-sm font-medium">Colours</legend>
-        <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {(Object.keys(paletteLabels) as (keyof Palette)[]).map((k) => (
-            <label key={k} className="flex items-center gap-2 text-sm">
-              <input type="color" value={value.palette[k]} onChange={(e) => set("palette", { ...value.palette, [k]: e.target.value })} className="h-9 w-10 cursor-pointer rounded border border-line-strong bg-surface p-0.5" aria-label={paletteLabels[k]} />
-              <span className="text-fg-muted">{paletteLabels[k]}</span>
+    <div>
+      <p className="mb-3 text-xs text-fg-subtle">
+        {shown} of {value.sections.length} sections shown. Order, visibility and the design each section uses.
+      </p>
+      <ol className="divide-y divide-line overflow-hidden rounded-lg border border-line">
+        {value.sections.map((s, i) => (
+          <li key={s.key} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 transition-colors sm:flex-nowrap", !s.enabled && "bg-surface-2")}>
+            <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5">
+              <input type="checkbox" checked={s.enabled} onChange={(e) => set("sections", value.sections.map((x) => (x.key === s.key ? { ...x, enabled: e.target.checked } : x)))} className="size-4 shrink-0 accent-primary" aria-label={`Show ${sectionNames[s.key]}`} />
+              <span className="w-5 shrink-0 text-right text-xs text-fg-subtle tabular-nums" aria-hidden>
+                {i + 1}
+              </span>
+              <span className={cn("truncate text-sm", s.enabled ? "font-medium" : "text-fg-subtle")}>{sectionNames[s.key]}</span>
+              {!s.enabled && <Badge tone="muted">Hidden</Badge>}
             </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend className="text-sm font-medium">Typography</legend>
-        <div className="mt-2 grid gap-3 sm:grid-cols-3">
-          {fontSelect("display", "latin", "Headings")}
-          {fontSelect("body", "latin", "Body")}
-          {fontSelect("script", "latin", "Script / names")}
-          {fontSelect("gu", "gu", "Gujarati")}
-          {fontSelect("hi", "hi", "Hindi / Sanskrit")}
-          <label className="block text-sm">
-            <span className="text-fg-muted">Heading size</span>
-            <input type="range" min={0.8} max={1.3} step={0.05} value={value.typography.scale} onChange={(e) => set("typography", { ...value.typography, scale: Number(e.target.value) })} className="mt-3 w-full accent-kumkum" />
-          </label>
-        </div>
-        <label className="mt-3 flex items-center gap-2 text-sm text-fg-muted">
-          <input type="checkbox" checked={value.typography.labelCase === "upper"} onChange={(e) => set("typography", { ...value.typography, labelCase: e.target.checked ? "upper" : "normal" })} className="accent-kumkum" />
-          Uppercase small labels (English only)
-        </label>
-      </fieldset>
-
-      <fieldset className="grid gap-3 sm:grid-cols-4">
-        <legend className="mb-2 text-sm font-medium">Style</legend>
-        <Select label="Corners" value={value.radius} options={{ none: "Sharp", soft: "Soft", round: "Round" }} onChange={(v) => set("radius", v as TemplateConfig["radius"])} />
-        <Select label="Pattern" value={value.background.pattern} options={{ none: "None", dots: "Dots", bandhani: "Bandhani", jaali: "Jaali", grain: "Film grain", petals: "Petals" }} onChange={(v) => set("background", { ...value.background, pattern: v as TemplateConfig["background"]["pattern"] })} />
-        <Select label="Frame" value={value.background.frame} options={{ none: "None", arch: "Arch", border: "Border", double: "Double border" }} onChange={(v) => set("background", { ...value.background, frame: v as TemplateConfig["background"]["frame"] })} />
-        <Select label="Motion" value={value.motion.preset} options={{ none: "None", gentle: "Gentle", royal: "Royal", cinematic: "Cinematic", petals: "Petals", weave: "Weave (thread wipe)" }} onChange={(v) => set("motion", { ...value.motion, preset: v as TemplateConfig["motion"]["preset"] })} />
-        <Select label="Layout" value={value.layout ?? "scroll"} options={{ scroll: "Scrolling page", storybook: "Storybook (turn pages)" }} onChange={(v) => set("layout", v as TemplateConfig["layout"])} />
-        <Select label="Header menu" value={value.nav ? "on" : "off"} options={{ off: "No header", on: "Sticky header with menu" }} onChange={(v) => set("nav", v === "on")} />
-        {value.look !== undefined && <Select label="Look" value={value.look} options={{ royal: "Royal", minimal: "Minimal", romantic: "Romantic", destination: "Destination" }} onChange={(v) => set("look", v as TemplateConfig["look"])} />}
-        <Select label="Opening animation" value={value.motion.intro} options={{ none: "None", celestial: "Celestial (midnight)", card: "Folding card (ivory)", velvetbox: "Velvet box", roseenvelope: "Rose envelope", orchidenvelope: "Orchid envelope", bloom: "Blooming peony (3D)", glassdoors: "Glasshouse doors", nightfall: "Lavender nightfall", typeset: "Typographic reveal (minimal)", sunarch: "Sunlit arch (terra)", weddingfilm: "Wedding film (monochrome)", silkribbon: "Silk ribbon (sage)", waxenvelope: "Wax-sealed envelope (bellissimo)", noirenvelope: "Black envelope, gold seal (cathedral)", maroonenvelope: "Maroon envelope (dakshin)", pichwaienvelope: "Pichwai envelope (vrindavan)", sageenvelope: "Sage rose envelope (kesar)", palacedoors: "Palace doors with monogram (royal palace)", dandiya: "Dandiya strike game (garba nights)", newsflash: "Spinning newspaper (shaadi times)", needledrop: "Drop the needle (haveli gramophone)", wheelturn: "Turn the fountain wheel (jannat bagh)", aartithali: "Circle the aarti thali (ayodhya)", unboxing: "Untie the ribbon, lift the lid (the velvet box)", candlehold: "Press and hold the candle (sheesh mahal)", moonrise: "Raise the moon, open the bhunga's door (safed rann)", filmleader: "Film leader countdown, curtains part (filmy forever)",arch: "Mughal arch (emerald)", loom: "Loom (woven)", invite: "Invite + wax seal", seal: "Wax seal", doors: "Palace doors", envelope: "Envelope", curtain: "Curtain", title: "Title card" }} onChange={(v) => set("motion", { ...value.motion, intro: v as TemplateConfig["motion"]["intro"] })} />
-      </fieldset>
-
-      <fieldset>
-        <legend className="text-sm font-medium">Sections</legend>
-        <p className="text-xs text-fg-subtle">Order, visibility, and which design each section uses.</p>
-        <ol className="mt-2 divide-y divide-line rounded-lg border border-line">
-          {value.sections.map((s, i) => (
-            <li key={s.key} className="flex items-center gap-2 px-3 py-2">
-              <input type="checkbox" checked={s.enabled} onChange={(e) => set("sections", value.sections.map((x) => (x.key === s.key ? { ...x, enabled: e.target.checked } : x)))} className="accent-kumkum" aria-label={`Show ${sectionNames[s.key]}`} />
-              <span className={cn("flex-1 text-sm", !s.enabled && "text-fg-subtle")}>{sectionNames[s.key]}</span>
+            <div className="flex w-full items-center gap-1 sm:w-auto">
               <select
                 value={s.variant}
                 onChange={(e) => set("sections", value.sections.map((x) => (x.key === s.key ? { ...x, variant: e.target.value as VariantKey } : x)))}
-                className="h-8 rounded-md border border-line-strong bg-surface px-2 text-xs"
+                className={cn(selectClass, "h-8 flex-1 text-[0.82rem] sm:w-48 sm:flex-none")}
                 aria-label={`${sectionNames[s.key]} design`}
               >
                 {variantKeys.map((k) => (
@@ -122,31 +219,38 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
                   </option>
                 ))}
               </select>
-              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="grid size-7 place-items-center rounded text-fg-subtle hover:bg-surface-3 disabled:opacity-30" aria-label="Move up">
-                <ArrowUp className="size-3.5" />
-              </button>
-              <button type="button" onClick={() => move(i, 1)} disabled={i === value.sections.length - 1} className="grid size-7 place-items-center rounded text-fg-subtle hover:bg-surface-3 disabled:opacity-30" aria-label="Move down">
-                <ArrowDown className="size-3.5" />
-              </button>
-            </li>
-          ))}
-        </ol>
-      </fieldset>
+              <Tip label="Move up">
+                <Button type="button" variant="ghost" size="icon-sm" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${sectionNames[s.key]} up`}>
+                  <ArrowUp />
+                </Button>
+              </Tip>
+              <Tip label="Move down">
+                <Button type="button" variant="ghost" size="icon-sm" onClick={() => move(i, 1)} disabled={i === value.sections.length - 1} aria-label={`Move ${sectionNames[s.key]} down`}>
+                  <ArrowDown />
+                </Button>
+              </Tip>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
-function Select({ label, value, options, onChange }: { label: string; value: string; options: Record<string, string>; onChange: (v: string) => void }) {
+/** All groups stacked: used by the Template editor. */
+export function TokenSectionEditor(props: EditorProps) {
+  const group = (title: string, children: React.ReactNode) => (
+    <fieldset className="space-y-3">
+      <legend className="mb-3 text-[0.9rem] font-semibold">{title}</legend>
+      {children}
+    </fieldset>
+  );
   return (
-    <label className="block text-sm">
-      <span className="text-fg-muted">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className={cn(inputClass, "mt-1")}>
-        {Object.entries(options).map(([k, v]) => (
-          <option key={k} value={k}>
-            {v}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="space-y-8">
+      {group("Colours", <ColoursEditor {...props} />)}
+      {group("Typography", <TypographyEditor {...props} />)}
+      {group("Style", <StyleEditor {...props} />)}
+      {group("Sections", <SectionsEditor {...props} />)}
+    </div>
   );
 }

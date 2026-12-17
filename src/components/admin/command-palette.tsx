@@ -6,6 +6,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { CornerDownLeft, FileText, Loader2, Search, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navItems } from "@/components/admin/nav";
+import { confirmLeave } from "@/components/admin/unsaved-guard";
 import { statusMeta, type WeddingStatus } from "@/lib/workflow";
 
 type Result = { key: string; href: string; label: string; hint?: string; group: string; icon: React.ComponentType<{ className?: string }> };
@@ -78,9 +79,10 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
     listRef.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });
   }, [active]);
 
-  const go = (r: Result | undefined) => {
+  const go = async (r: Result | undefined) => {
     if (!r) return;
     onOpenChange(false);
+    if (!(await confirmLeave())) return; // an editor with unsaved changes asks first
     router.push(r.href);
   };
 
