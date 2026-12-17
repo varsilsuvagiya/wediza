@@ -692,7 +692,8 @@
     "privacy": "Privacy policy",
     "terms": "Terms and conditions",
     "refund": "Refund policy",
-    "rights": "All rights reserved. Designs, templates and content are protected by copyright; copying or scraping is prohibited."
+    "rights": "All rights reserved. Designs, templates and content are protected by copyright; copying or scraping is prohibited.",
+    "cookieSettings": "Cookie settings"
   },
   "legal": {
     "translationNotice": "",
@@ -705,5 +706,12 @@
     "title": "This page isn't here",
     "body": "The link may be old or mistyped.",
     "home": "Back to home"
+  },
+  "consent": {
+    "label": "Cookie consent",
+    "text": "We use Google Analytics cookies on this site, only if you allow them, to see which pages help couples. No ads, and nothing from your invitation is shared.",
+    "accept": "Accept analytics",
+    "decline": "Decline",
+    "learnMore": "Privacy policy"
   }
 }

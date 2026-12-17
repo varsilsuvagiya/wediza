@@ -2,6 +2,8 @@ import { CopyrightYear } from "./copyright-year";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/lib/site";
+import { analyticsConfig } from "@/lib/analytics-config";
+import { CookieSettingsButton } from "@/components/analytics/consent-banner";
 import { Container } from "./ui";
 import { Logo } from "./logo";
 
@@ -62,6 +64,11 @@ export async function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                {col.title === t("legal") && analyticsConfig.gaId && (
+                  <li>
+                    <CookieSettingsButton label={t("cookieSettings")} />
+                  </li>
+                )}
               </ul>
             </div>
           ))}

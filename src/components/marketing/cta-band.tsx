@@ -16,7 +16,7 @@ export async function CtaBand() {
           <h2 className="font-display mx-auto max-w-2xl text-balance text-4xl leading-tight sm:text-5xl">{t("title")}</h2>
           <p className="mx-auto mt-5 max-w-xl text-pretty text-[#f6ead6]/75">{t("lede")}</p>
           <div className="mt-9 flex justify-center">
-            <PrimaryCta className="bg-[#f6ead6] text-kumkum-deep shadow-none hover:bg-white" />
+            <PrimaryCta location="cta_band" className="bg-[#f6ead6] text-kumkum-deep shadow-none hover:bg-white" />
           </div>
         </Container>
       </div>

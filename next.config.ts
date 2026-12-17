@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { analyticsConfig, gaCspOrigins, NO_ANALYTICS_PREFIXES } from "./src/lib/analytics-config";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -20,22 +21,46 @@ const storage = [...new Set([...publicBases, origin(process.env.S3_ENDPOINT), or
  * 'unsafe-inline' (nonces would force every page to render dynamically). Everything else is
  * restricted: images/audio only from this site and file storage, no plugins, no framing by others.
  */
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${storage}`,
-  `media-src 'self' ${storage}`,
-  "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}`,
-  // Google Maps embed (Royal Palace loads it only when a guest taps the map)
-  "frame-src 'self' https://maps.google.com https://www.google.com",
-  "frame-ancestors 'self'",
-  "form-action 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
-].join("; ");
+const cspFor = (ga: boolean) => {
+  const extra = (list: readonly string[]) => (ga ? ` ${list.join(" ")}` : "");
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${extra(gaCspOrigins.script)}`,
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: ${storage}${extra(gaCspOrigins.img)}`,
+    `media-src 'self' ${storage}`,
+    "font-src 'self' data:",
+    `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}${extra(gaCspOrigins.connect)}`,
+    // Google Maps embed (Royal Palace loads it only when a guest taps the map)
+    "frame-src 'self' https://maps.google.com https://www.google.com",
+    "frame-ancestors 'self'",
+    "form-action 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ].join("; ");
+};
+const csp = cspFor(false);
+
+/**
+ * GA4 origins are allowed only on the marketing site, and only when GA is configured. Admin, API, token links
+ * (/f /p), print, payment callback, demos and guest sites (/w and wedding subdomains) keep the strict policy.
+ * Headers are matched on the incoming URL (before the proxy's subdomain rewrite), hence the host condition.
+ */
+const marketingCspRules = (() => {
+  if (!analyticsConfig.gaId) return [];
+  const value = cspFor(true);
+  const root = process.env.NEXT_PUBLIC_ROOT_DOMAIN?.toLowerCase().trim();
+  const missing = root
+    ? [{ type: "host" as const, value: `(?!(?:www|admin|app|api)\\.)[a-z0-9-]+\\.${root.replace(/\./g, "\\.")}` }]
+    : undefined;
+  const excluded = [...NO_ANALYTICS_PREFIXES, "_next", "_vercel"].join("|");
+  return ["/", `/:path((?!(?:${excluded})(?:/|$)).*)`].map((source) => ({
+    source,
+    ...(missing ? { missing } : {}),
+    headers: [{ key: "Content-Security-Policy", value }],
+  }));
+})();
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
@@ -83,11 +108,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Listed after the rule above so its Content-Security-Policy wins on marketing pages.
+      ...marketingCspRules,
       // Font files have content-hashed names: cache forever. Template art changes rarely: cache a week.
       { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/templates/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
       // Print artwork is never cached by shared caches (listed after the rule above so it wins).
       { source: "/templates/:design/kankotri/:file", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      // Guest sites are never indexed (the page also sends a noindex meta tag, which covers wedding subdomains).
+      { source: "/w/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noai, noimageai" }] },
       // Customer token links: never leak the token via Referer, never cache.
       ...["/f/:path*", "/p/:path*"].map((source) => ({
         source,

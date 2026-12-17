@@ -31,7 +31,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           {wa || site.email ? (
             <div className="grid gap-5 md:grid-cols-2">
               {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="group rounded-3xl bg-kumkum-deep p-8 text-[#f6ead6] transition-colors hover:bg-kumkum">
+                <a href={wa} target="_blank" rel="noopener noreferrer" data-track-location="contact_page" className="group rounded-3xl bg-kumkum-deep p-8 text-[#f6ead6] transition-colors hover:bg-kumkum">
                   <MessageCircle className="size-6" aria-hidden />
                   <h2 className="font-display mt-10 text-4xl">{t("whatsappTitle")}</h2>
                   <p className="mt-2 text-[#f6ead6]/75">{tc("whatsapp")} →</p>
