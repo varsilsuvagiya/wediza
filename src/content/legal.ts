@@ -6,7 +6,7 @@
 export type LegalDoc = { updated: string; sections: { heading: string; body: string[] }[] };
 
 export const privacy: LegalDoc = {
-  updated: "30 November 2026",
+  updated: "16 December 2026",
   sections: [
     {
       heading: "Who we are",
@@ -21,6 +21,16 @@ export const privacy: LegalDoc = {
         "Guest responses submitted through your invitation website (RSVP), such as name, phone number, number of guests and attendance.",
         "Payment information is processed by Razorpay. We receive confirmation of payment and a reference ID; we do not store card or bank details.",
         "Basic technical data needed to run the service securely, such as IP address and browser type, for rate-limiting and fraud prevention.",
+      ],
+    },
+    {
+      heading: "Analytics and cookies",
+      body: [
+        "On our marketing website (pages such as Home, Designs, Pricing and Contact) we use Google Analytics 4, a service of Google, to understand which pages are useful. It runs only after you choose \"Accept analytics\" in the cookie banner. Until then, and if you choose \"Decline\", no analytics cookies are set and no analytics data is sent.",
+        "If you accept, Google Analytics collects: the page address without any query string, the page title, the referring site, approximate location (country/city, derived from your IP address, which Google does not store), device, browser and screen type, and clicks on buttons such as \"Chat on WhatsApp\", plan buttons and design demos. We never send names, phone numbers, email addresses or anything you type. Google signals and ad personalisation are turned off, and advertising cookies are always refused.",
+        "Analytics never runs on customer pages: the details form, invitation previews, payment pages, print pages, the admin area, template demos or wedding websites that guests visit.",
+        "Cookies: wz_consent (our own; remembers your choice for 1 year), and, only if you accept, _ga and _ga_<id> (Google Analytics; up to 2 years). Analytics data is kept by Google for 14 months, then deleted.",
+        "To change your mind, use \"Cookie settings\" at the bottom of any page; choosing Decline removes the Google Analytics cookies. You can also block cookies in your browser or install Google's opt-out add-on (tools.google.com/dlpage/gaoptout).",
       ],
     },
     {
