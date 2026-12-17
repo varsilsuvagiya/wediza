@@ -117,7 +117,8 @@ test("Toran: invite then seal opens, header menu jumps to sections, scratch card
   await page.locator("#w-menu").getByRole("link", { name: "Rituals of our wedding" }).click();
   await expect(page).toHaveURL(/#rituals$/);
   await page.locator("#countdown").getByRole("button", { name: "Scratch here" }).click();
-  await expect(page.locator("#countdown canvas")).toHaveCSS("opacity", "0");
+  // The scratch layer (the fixed confetti canvas that appears on reveal also sits inside #countdown).
+  await expect(page.locator("#countdown canvas.touch-none")).toHaveCSS("opacity", "0");
 });
 
 test("Patola: the loom unfolds into the woven site; Kankotri uses the Patola style", async ({ page }) => {
