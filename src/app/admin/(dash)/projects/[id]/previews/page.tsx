@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProjectSummary } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
-import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { SendPreview, RevisionActions, FeedbackToggle } from "./preview-controls";
 
 export const metadata: Metadata = { title: "Previews" };
@@ -53,16 +54,11 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
   }[];
   const pack = pkg?.package as unknown as { name: string; revisions_included: number } | null;
   const rounds = rows.filter((r) => r.changes_requested_at).length;
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
   const customerPhone = project.customer?.whatsapp ?? project.customer?.phone ?? null;
 
   return (
     <AdminPage>
-      <PageTitle
-        title="Customer previews"
-        description={`${title} · ${rounds} change round${rounds === 1 ? "" : "s"}${pack ? ` of ${pack.revisions_included} included (${pack.name})` : ""}`}
-        back={{ href: `/admin/projects/${id}`, label: "Project" }}
-      />
+      <ProjectHeader project={project} active="previews" note={`${rounds} change round${rounds === 1 ? "" : "s"}${pack ? ` of ${pack.revisions_included} included (${pack.name})` : ""}`} />
       {pack && rounds > pack.revisions_included && (
         <p className="mb-4 rounded-lg bg-warning-soft px-4 py-2 text-sm text-warning">This project has used more change rounds than its package includes. Consider quoting the extra-revisions add-on.</p>
       )}

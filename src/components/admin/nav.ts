@@ -1,5 +1,5 @@
 import {
-  Archive, CalendarDays, CreditCard, FileText, Inbox, LayoutDashboard, Package, Palette, ScrollText, Settings, Truck, Users,
+  Archive, CalendarDays, ShieldCheck, CreditCard, FileText, Inbox, LayoutDashboard, Package, Palette, ScrollText, Settings, Truck, Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -30,6 +30,7 @@ export const navGroups: NavGroup[] = [
   {
     label: "System",
     items: [
+      { href: "/admin/security", label: "Security", icon: ShieldCheck, keywords: "block ip scraper protection allow" },
       { href: "/admin/retention", label: "Retention", icon: Archive, keywords: "media originals delete storage" },
       { href: "/admin/logs", label: "Logs", icon: ScrollText, keywords: "errors audit activity" },
       { href: "/admin/settings", label: "Settings", icon: Settings, keywords: "studio integrations password" },

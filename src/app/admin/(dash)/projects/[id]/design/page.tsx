@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProjectSummary } from "@/features/projects/queries";
 import { getCustomization } from "@/features/templates/server";
@@ -9,7 +10,7 @@ import { latestTemplateVersions } from "@/templates/registry.server";
 import { builtInThemes } from "@/templates/themes";
 import { themeKeys, type TemplateConfig, type ThemeKey } from "@/templates/engine/types";
 import { formatDate } from "@/lib/format";
-import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { DesignStudio } from "./design-studio";
 
 export const metadata: Metadata = { title: "Design" };
@@ -33,11 +34,10 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   // Latest config of every template, for "take X from template Y" in the editor.
   const configs = Object.fromEntries(themeKeys.map((k) => [k, versions[k]?.config ?? builtInThemes[k]])) as Record<ThemeKey, TemplateConfig>;
   if (current) configs[current.base] = current.baseConfig; // base stays pinned to the saved version
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   return (
     <AdminPage>
-      <PageTitle title="Design" description={`${title} · ${current ? `revision ${current.revision}` : "no design saved yet"}`} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <ProjectHeader project={project} active="design" note={current ? `design revision ${current.revision}` : "no design saved yet"} />
       <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} hasSaved={!!current} primaryLanguage={project.primary_language} />
       {revisions && revisions.length > 0 && (
         <Card title="Revisions" className="mt-6">

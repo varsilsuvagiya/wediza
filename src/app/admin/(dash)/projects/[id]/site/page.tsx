@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { siteContentOf } from "@/templates/data.server";
@@ -14,7 +15,7 @@ import { formatDate } from "@/lib/format";
 import { weddingSlug } from "@/lib/slug";
 import { toE164 } from "@/lib/phone";
 import { site as siteConfig } from "@/lib/site";
-import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { ContentEditor } from "./content-editor";
 import { PublishPanel } from "./publish-panel";
 
@@ -68,12 +69,11 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
   const attending = (rsvps ?? []).filter((r) => r.status === "attending");
   const headcount = attending.reduce((n, r) => n + r.guests_count, 0);
   const eventName = new Map(project.events.map((e) => [e.id, e.name.en]));
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   return (
     <AdminPage>
       {isR2() && <SignedLinkRefresher endpoint={`/api/admin/links?wedding=${id}`} />}
-      <PageTitle title="Website" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <ProjectHeader project={project} active="site" />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <ContentEditor
           weddingId={id}

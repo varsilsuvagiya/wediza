@@ -1,7 +1,6 @@
 import { SignedLinkRefresher } from "@/components/signed-link-refresher";
 import { isR2 } from "@/lib/storage-layout";
 import type { Metadata } from "next";
-import { SubmitButton } from "@/components/admin/submit-button";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -11,12 +10,12 @@ import { EntityHistory } from "@/components/admin/entity-history";
 import { getActivity, getProject, projectFormOptions } from "@/features/projects/queries";
 import { archiveProject, changeStatus, updateProject } from "@/features/projects/actions";
 import { signedUrls } from "@/lib/storage";
-import { daysUntil, formatDate } from "@/lib/format";
 import { statusMeta } from "@/lib/workflow";
 import { waDigits } from "@/lib/phone";
-import { StatusBadge } from "@/components/admin/status-badge";
-import { AdminPage, Card, LinkButton, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { ProjectForm } from "../project-form";
+import { ArchiveProjectForm } from "./archive-button";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { StatusControl } from "./status-control";
 import { EventsEditor } from "./events-editor";
 
@@ -48,12 +47,9 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
   const [project, activity, options] = await Promise.all([getProject(id), getActivity(id).catch(() => []), projectFormOptions({ customers: false })]);
   if (!project) notFound();
 
-  const today = new Date().toISOString().slice(0, 10);
   const privateUploads = project.uploads.filter((u) => u.bucket === "customer-private");
   const urls = await signedUrls("customer-private", privateUploads.map((u) => u.path), 900);
   const content = project.content as Content;
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.customer?.full_name ?? project.code;
-  const days = project.wedding_date ? daysUntil(project.wedding_date, today) : null;
   const archive = archiveProject.bind(null, id);
 
   // Merge status history and other activity into one timeline.
@@ -67,21 +63,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
   return (
     <AdminPage>
       {isR2() && <SignedLinkRefresher endpoint={`/api/admin/links?wedding=${id}`} />}
-      <PageTitle
-        title={title}
-        back={{ href: "/admin/projects", label: "Projects" }}
-        actions={<><LinkButton variant="secondary" href={`/admin/projects/${id}/site`}>Website</LinkButton><LinkButton variant="secondary" href={`/admin/projects/${id}/kankotri`}>Kankotri</LinkButton><LinkButton variant="secondary" href={`/admin/projects/${id}/previews`}>Previews</LinkButton><LinkButton variant="secondary" href={`/admin/projects/${id}/billing`}>Billing</LinkButton><LinkButton href={`/admin/projects/${id}/design`}>Design</LinkButton></>}
-        description={
-          <span className="inline-flex flex-wrap items-center gap-2">
-            {project.code} · <StatusBadge status={project.status} />
-            {project.wedding_date && (
-              <span>
-                · {formatDate(project.wedding_date)} {days !== null && days >= 0 ? `(in ${days} days)` : ""}
-              </span>
-            )}
-          </span>
-        }
-      />
+      <ProjectHeader project={project} active="overview" />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
@@ -158,7 +140,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
                   </a>
                 )}
                 {project.forms.map((f) => (
-                  <Link key={f.id} href={`/admin/inquiries/${f.id}`} className="block text-kumkum hover:underline">
+                  <Link key={f.id} href={`/admin/inquiries/${f.id}`} className="block text-primary hover:underline">
                     View details form →
                   </Link>
                 ))}
@@ -180,11 +162,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
 
           <EntityHistory targets={[{ type: "weddings", ids: [id] }]} />
 
-          <form action={archive} className="flex justify-end">
-            <SubmitButton variant="danger">
-              Archive project
-            </SubmitButton>
-          </form>
+          <ArchiveProjectForm action={archive} code={project.code} />
         </aside>
       </div>
     </AdminPage>

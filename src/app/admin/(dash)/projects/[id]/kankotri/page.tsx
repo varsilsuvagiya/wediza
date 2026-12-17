@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
@@ -11,7 +12,7 @@ import { mainVenue, resolveTexts } from "@/templates/kankotri/traditional/resolv
 import { kankotriContentOf } from "@/templates/kankotri/traditional/content";
 import { tr } from "@/templates/engine/style";
 import { eventIconFor } from "@/templates/kankotri/traditional/icons";
-import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { KankotriStudio } from "./kankotri-studio";
 import { KankotriContentEditor, type KankotriDefaults } from "./kankotri-content-editor";
 
@@ -27,7 +28,6 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
       select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`,
   ]);
   if (!project) notFound();
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   // Placeholders: what prints for each empty field, written from the project's own data.
   const data = await previewWeddingData(project);
@@ -76,7 +76,7 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
 
   return (
     <AdminPage>
-      <PageTitle title="Kankotri PDF" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <ProjectHeader project={project} active="kankotri" />
       <KankotriStudio weddingId={id} defaultLocale={(project.primary_language as "gu" | "hi" | "en") ?? "gu"} />
       <div className="mt-6">
         <KankotriContentEditor weddingId={id} initial={data.kankotri ?? kankotriContentOf(null)} defaults={defaults} events={events} days={days} photos={photos} venue={mainVenue(data)} />

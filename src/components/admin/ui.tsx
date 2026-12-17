@@ -196,7 +196,8 @@ export function LinkTabs({ items, label, className }: { items: { href: string; l
 
 export function Table({ children, className, minWidth = "min-w-[640px]" }: { children: ReactNode; className?: string; minWidth?: string }) {
   return (
-    <div className={cn("overflow-x-auto", className)}>
+    // relative: absolutely positioned children (sr-only labels) stay inside the scroll box instead of widening the page.
+    <div className={cn("relative overflow-x-auto", className)}>
       <table className={cn("w-full text-left text-sm", minWidth)}>{children}</table>
     </div>
   );
