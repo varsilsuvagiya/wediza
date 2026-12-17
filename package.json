@@ -12,7 +12,7 @@
     "test:browser": "node tests/browser/image-upload.mjs",
     "test:worker": "node tests/security/worker-runtime.mjs",
     "test:gateway": "node tests/security/media-gateway.mjs",
-    "test:staging": "node --env-file=.env.staging scripts/test.mjs run tests/unit/storage-r2-layout.test.ts tests/unit/direct-upload.test.ts tests/unit/direct-media.test.ts tests/unit/media-lifecycle.test.ts tests/unit/retention.test.ts",
+    "test:staging": "node --env-file=.env.staging scripts/test.mjs run --no-file-parallelism tests/unit/storage-r2-layout.test.ts tests/unit/direct-upload.test.ts tests/unit/direct-media.test.ts tests/unit/media-lifecycle.test.ts tests/unit/retention.test.ts",
     "test:e2e": "playwright test",
     "email:preview": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/preview-emails.ts",
     "format": "prettier --write .",

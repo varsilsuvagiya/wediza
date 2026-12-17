@@ -6,7 +6,11 @@ let db: PGlite;
 beforeAll(async () => void (db = await freshDb()), 120_000);
 afterAll(async () => void (await db.close()));
 
-const T0 = "2026-12-11T10:00:10Z"; // fixed clock so windows never straddle a boundary
+// Times are fixed relative to the start of an hour that is 1-2 hours ago: windows never straddle a boundary, and the database's
+// housekeeping (which deletes counters older than 3 hours by the REAL clock) can never remove them mid-test.
+const H = Math.floor((Date.now() - 3_600_000) / 3_600_000) * 3_600_000;
+const at = (min: number, sec: number) => new Date(H + min * 60_000 + sec * 1000).toISOString();
+const T0 = at(0, 10);
 const one = async <T>(text: string, params: unknown[] = []) => (await db.query<T>(text, params)).rows[0];
 const guard = (ip: string, item: string | null, extra = 0, at = T0, weak = 0, limits = [60, 15, 40]) =>
   one<{ pages: number; distinct_min: number; distinct_10m: number; score: number }>(
@@ -17,7 +21,7 @@ describe("rate_hit", () => {
   it("counts inside a window and starts over in the next one", async () => {
     const a = await one<{ hits: number }>("select * from rate_hit('t:a', 60, 1, $1::timestamptz)", [T0]);
     const b = await one<{ hits: number }>("select * from rate_hit('t:a', 60, 1, $1::timestamptz)", [T0]);
-    const c = await one<{ hits: number }>("select * from rate_hit('t:a', 60, 1, $1::timestamptz)", ["2026-12-11T10:01:05Z"]);
+    const c = await one<{ hits: number }>("select * from rate_hit('t:a', 60, 1, $1::timestamptz)", [at(1, 5)]);
     expect([a!.hits, b!.hits, c!.hits]).toEqual([1, 2, 1]);
   });
   it("keeps keys apart and rejects absurd windows", async () => {
@@ -52,7 +56,7 @@ describe("guard_hit scoring", () => {
   });
   it("flags many distinct items over 10 minutes even when spread out", async () => {
     let r;
-    for (let i = 0; i < 41; i++) r = await guard("slow", `w:s${i}`, 0, `2026-12-11T10:0${Math.floor(i / 10)}:${10 + (i % 10)}Z`);
+    for (let i = 0; i < 41; i++) r = await guard("slow", `w:s${i}`, 0, at(Math.floor(i / 10), 10 + (i % 10)));
     expect(r!.distinct_10m).toBe(41);
     expect(r!.score).toBe(60); // never more than 15 in one minute, but 41 in ten
   });
@@ -66,14 +70,14 @@ describe("guard_hit scoring", () => {
     let r;
     for (let i = 0; i < 30; i++) r = await guard("weak", `demo:d${i % 2}`, 0, T0, 10);
     expect(r!.score).toBe(10);
-    r = await guard("weak", "demo:a", 0, "2026-12-11T10:05:00Z", 10);
+    r = await guard("weak", "demo:a", 0, at(5, 0), 10);
     expect(r!.score).toBe(10); // same 10-minute window: still once
-    r = await guard("weak", "demo:a", 0, "2026-12-11T10:11:00Z", 10);
+    r = await guard("weak", "demo:a", 0, at(11, 0), 10);
     expect(r!.score).toBe(10); // a new window starts from zero and trips once again
   });
   it("forgets the per-minute counts in the next minute but keeps the score for 10 minutes", async () => {
-    for (let i = 0; i < 61; i++) await guard("later", "demo:a", 0, "2026-12-11T11:00:10Z");
-    const r = await guard("later", "demo:a", 0, "2026-12-11T11:01:10Z");
+    for (let i = 0; i < 61; i++) await guard("later", "demo:a", 0, at(60, 10));
+    const r = await guard("later", "demo:a", 0, at(61, 10));
     expect(r!.pages).toBe(1);
     expect(r!.score).toBe(40);
   });
