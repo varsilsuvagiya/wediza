@@ -130,7 +130,8 @@ describe.skipIf(!REAL_STORE)("real store: privacy and presigned bindings", () =>
     for (const [bucket, key] of [[process.env.R2_PRIVATE_BUCKET!, "originals/probe/secret.txt"], [process.env.R2_PUBLISHED_BUCKET!, "published/probe/published.txt"]]) {
       const r = await fetch(`${origin(bucket)}/${key}`);
       expect(r.status, `${bucket}/${key}`).toBeGreaterThanOrEqual(400);
-      expect((await r.text()).includes("private") || (await r.text()).includes("published")).toBe(false);
+      const body = await r.text();
+      expect(body.includes("private") || body.includes("published")).toBe(false);
       expect((await fetch(`${origin(bucket)}?list-type=2`)).status, `list ${bucket}`).toBeGreaterThanOrEqual(400); // no public listing either
     }
   });

@@ -1,6 +1,6 @@
 import { type NextRequest } from "next/server";
 import { getObjectStream } from "@/lib/storage";
-import { logicalPath } from "@/lib/storage-layout";
+import { isR2, logicalPath } from "@/lib/storage-layout";
 import { handleMedia } from "../../../../../../workers/media/src/core";
 
 /**
@@ -9,6 +9,8 @@ import { handleMedia } from "../../../../../../workers/media/src/core";
  *   GET|HEAD /media/w/<slug>/<assetId>[?t=<token>]
  */
 async function serve(request: NextRequest, ctx: RouteContext<"/media/w/[slug]/[asset]">) {
+  // Published media only lives here in the R2 layout. In the legacy layout there is nothing to serve: say so plainly (404), not 502.
+  if (!isR2()) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
   const { slug, asset } = await ctx.params;
   const result = await handleMedia(
     {
