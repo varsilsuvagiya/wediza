@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { disallowedPaths } from "@/lib/seo";
 
 /** AI crawlers and bulk scrapers that are refused everywhere. */
 const blockedBots = [
@@ -12,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: blockedBots, disallow: "/" },
-      { userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/f/", "/p/", "/print/"] },
+      { userAgent: "*", allow: "/", disallow: disallowedPaths },
     ],
     sitemap: new URL("/sitemap.xml", site.url).toString(),
   };

@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import { locales, routing, type Locale } from "@/i18n/routing";
 import { site } from "@/lib/site";
 
+/** Every marketing page (app/[locale]/**), without locale prefix. The sitemap lists each for en, gu and hi. */
+export const marketingPaths = [
+  "/", "/designs", "/invitations", "/websites", "/kankotri", "/animated", "/how-it-works",
+  "/pricing", "/about", "/contact", "/faq", "/privacy", "/terms", "/refund-policy",
+];
+
+/** Never crawled: admin, API, token links, print pages, payment callback, guest sites, template demos, media. */
+export const disallowedPaths = ["/admin", "/api", "/f/", "/p/", "/print/", "/pay/", "/w/", "/demo/", "/preview/", "/media/"];
+
 /** Localized path with "as-needed" prefix: /about (en), /gu/about. */
 export function localizedPath(locale: Locale, path: string): string {
   const clean = path === "/" ? "" : path;
