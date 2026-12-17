@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
-import { getProject } from "@/features/projects/queries";
+import { getProjectSummary } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
 import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
 import { SendPreview, RevisionActions, FeedbackToggle } from "./preview-controls";
@@ -11,11 +11,11 @@ import { SendPreview, RevisionActions, FeedbackToggle } from "./preview-controls
 export const metadata: Metadata = { title: "Previews" };
 
 const statusStyle: Record<string, [string, string]> = {
-  sent: ["Waiting for customer", "bg-amber-50 text-amber-800"],
-  changes_requested: ["Changes requested", "bg-red-50 text-red-700"],
-  approved: ["Approved", "bg-emerald-50 text-emerald-800"],
-  superseded: ["Superseded", "bg-black/[0.05] text-black/50"],
-  draft: ["Draft", "bg-black/[0.05] text-black/50"],
+  sent: ["Waiting for customer", "bg-warning-soft text-warning"],
+  changes_requested: ["Changes requested", "bg-danger-soft text-danger"],
+  approved: ["Approved", "bg-success-soft text-success"],
+  superseded: ["Superseded", "bg-surface-3 text-fg-subtle"],
+  draft: ["Draft", "bg-surface-3 text-fg-subtle"],
 };
 
 const dt = (iso: string) => new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
@@ -27,7 +27,7 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
 
   // getProject runs in parallel with the queries that only need the id.
   const [project, [revisions, [pkg], [{ designs }], [{ pdfs }]]] = await Promise.all([
-    getProject(id),
+    getProjectSummary(id),
     Promise.all([
       sql`
         select dr.id, dr.number, dr.status::text as status, dr.sent_at, dr.expires_at, dr.revoked_at, dr.first_viewed_at, dr.last_viewed_at, dr.approved_at,
@@ -64,24 +64,24 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
         back={{ href: `/admin/projects/${id}`, label: "Project" }}
       />
       {pack && rounds > pack.revisions_included && (
-        <p className="mb-4 rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-900">This project has used more change rounds than its package includes. Consider quoting the extra-revisions add-on.</p>
+        <p className="mb-4 rounded-lg bg-warning-soft px-4 py-2 text-sm text-warning">This project has used more change rounds than its package includes. Consider quoting the extra-revisions add-on.</p>
       )}
       <Card title="Send a new preview">
         <SendPreview weddingId={id} hasDesign={(designs ?? 0) > 0} hasPdf={(pdfs ?? 0) > 0} customerPhone={customerPhone} />
       </Card>
 
       <div className="mt-6 space-y-4">
-        {rows.length === 0 && <p className="text-center text-sm text-black/45">No previews sent yet.</p>}
+        {rows.length === 0 && <p className="text-center text-sm text-fg-subtle">No previews sent yet.</p>}
         {rows.map((r) => {
-          const [label, cls] = r.revoked_at ? ["Link revoked", "bg-black/[0.05] text-black/50"] : (statusStyle[r.status] ?? [r.status, ""]);
+          const [label, cls] = r.revoked_at ? ["Link revoked", "bg-surface-3 text-fg-subtle"] : (statusStyle[r.status] ?? [r.status, ""]);
           return (
             <Card key={r.id}>
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] px-5 py-3.5">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-3.5">
                 <div>
                   <p className="font-medium">
-                    Preview {r.number} <span className="text-sm font-normal text-black/45">· design revision {r.customization?.revision ?? "?"}</span>
+                    Preview {r.number} <span className="text-sm font-normal text-fg-subtle">· design revision {r.customization?.revision ?? "?"}</span>
                   </p>
-                  <p className="text-xs text-black/50">
+                  <p className="text-xs text-fg-subtle">
                     {r.sent_at ? `Sent ${dt(r.sent_at)}` : ""}
                     {r.first_viewed_at ? ` · first viewed ${dt(r.first_viewed_at)}` : " · not viewed yet"}
                     {r.last_viewed_at && r.last_viewed_at !== r.first_viewed_at ? ` · last viewed ${dt(r.last_viewed_at)}` : ""}
@@ -94,14 +94,14 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
                 </div>
               </div>
               {r.status === "approved" && r.approved_at && (
-                <p className="border-b border-black/[0.06] bg-emerald-50/60 px-5 py-2.5 text-sm text-emerald-900">
+                <p className="border-b border-line bg-success-soft/60 px-5 py-2.5 text-sm text-success">
                   Approved by <strong>{r.approved_by_name}</strong> on {dt(r.approved_at)}
-                  {r.approved_ip ? <span className="text-emerald-900/60"> · IP {r.approved_ip}</span> : null}
+                  {r.approved_ip ? <span className="text-success/60"> · IP {r.approved_ip}</span> : null}
                 </p>
               )}
-              {r.message && <p className="border-b border-black/[0.06] px-5 py-2.5 text-sm whitespace-pre-line text-black/70">Your note: {r.message}</p>}
+              {r.message && <p className="border-b border-line px-5 py-2.5 text-sm whitespace-pre-line text-fg-muted">Your note: {r.message}</p>}
               {r.feedback.length > 0 ? (
-                <ul className="divide-y divide-black/[0.05]">
+                <ul className="divide-y divide-line">
                   {r.feedback
                     .sort((a, b) => a.created_at.localeCompare(b.created_at))
                     .map((f) => (
@@ -109,7 +109,7 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
                         <FeedbackToggle weddingId={id} feedbackId={f.id} resolved={!!f.resolved_at} />
                         <div className="min-w-0 flex-1">
                           <p className="whitespace-pre-line">{f.message}</p>
-                          <p className="mt-0.5 text-xs text-black/45">
+                          <p className="mt-0.5 text-xs text-fg-subtle">
                             {[f.author_name, f.section_key && `section: ${f.section_key}`, dt(f.created_at)].filter(Boolean).join(" · ")}
                           </p>
                         </div>
@@ -117,7 +117,7 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
                     ))}
                 </ul>
               ) : (
-                <p className="px-5 py-3 text-sm text-black/40">No feedback on this preview.</p>
+                <p className="px-5 py-3 text-sm text-fg-subtle">No feedback on this preview.</p>
               )}
             </Card>
           );
@@ -126,3 +126,6 @@ export default async function PreviewsPage({ params }: PageProps<"/admin/project
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

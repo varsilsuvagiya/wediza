@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
-import { getProject } from "@/features/projects/queries";
+import { getProjectSummary } from "@/features/projects/queries";
 import { getCustomization } from "@/features/templates/server";
 import { latestTemplateVersions } from "@/templates/registry.server";
 import { builtInThemes } from "@/templates/themes";
@@ -21,7 +21,7 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
 
   // getProject runs in parallel with the queries that only need the id.
   const [project, [current, versions, revisions]] = await Promise.all([
-    getProject(id),
+    getProjectSummary(id),
     Promise.all([
       getCustomization(id),
       latestTemplateVersions(),
@@ -41,14 +41,14 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
       <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} hasSaved={!!current} primaryLanguage={project.primary_language} />
       {revisions && revisions.length > 0 && (
         <Card title="Revisions" className="mt-6">
-          <ul className="divide-y divide-black/[0.05]">
+          <ul className="divide-y divide-line">
             {revisions.map((r) => (
               <li key={r.revision} className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm">
                 <span>
                   Revision {r.revision}
-                  {r.note && <span className="text-black/55"> · {r.note}</span>}
+                  {r.note && <span className="text-fg-muted"> · {r.note}</span>}
                 </span>
-                <span className="flex items-center gap-3 text-xs text-black/45">
+                <span className="flex items-center gap-3 text-xs text-fg-subtle">
                   {formatDate(r.created_at)}
                   <a href={`/preview/project/${id}?rev=${r.revision}`} target="_blank" rel="noopener noreferrer" className="text-kumkum hover:underline">
                     View
@@ -62,3 +62,6 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

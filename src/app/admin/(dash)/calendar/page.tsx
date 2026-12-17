@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Calendar" };
 const kindStyle: Record<CalendarItem["kind"], string> = {
   wedding: "bg-kumkum text-white",
   event: "bg-kumkum/[0.09] text-kumkum",
-  deadline: "bg-amber-100 text-amber-900",
+  deadline: "bg-warning-soft text-warning",
 };
 
 export default async function CalendarPage({ searchParams }: PageProps<"/admin/calendar">) {
@@ -53,7 +53,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/admin/c
           </div>
         }
       />
-      <div className="mb-3 flex gap-4 text-xs text-black/55">
+      <div className="mb-3 flex gap-4 text-xs text-fg-muted">
         {(["wedding", "event", "deadline"] as const).map((k) => (
           <span key={k} className="flex items-center gap-1.5">
             <span className={cn("size-2.5 rounded-sm", kindStyle[k])} /> {{ wedding: "Wedding day", event: "Function", deadline: "Delivery deadline" }[k]}
@@ -65,7 +65,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/admin/c
 
       {/* Month grid (tablet and up) */}
       <Card className="hidden overflow-hidden md:block">
-        <div className="grid grid-cols-7 border-b border-black/[0.06] text-xs text-black/50">
+        <div className="grid grid-cols-7 border-b border-line text-xs text-fg-subtle">
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
             <div key={d} className="px-2 py-2">
               {d}
@@ -76,8 +76,8 @@ export default async function CalendarPage({ searchParams }: PageProps<"/admin/c
           {grid.days.map((d) => {
             const items = byDate.get(d.date) ?? [];
             return (
-              <div key={d.date} className={cn("min-h-28 border-r border-b border-black/[0.05] p-1.5 [&:nth-child(7n)]:border-r-0", !d.inMonth && "bg-black/[0.015]")}>
-                <p className={cn("mb-1 text-xs", d.date === today ? "inline-grid size-6 place-items-center rounded-full bg-ink text-white" : d.inMonth ? "text-black/70" : "text-black/30")}>{Number(d.date.slice(8))}</p>
+              <div key={d.date} className={cn("min-h-28 border-r border-b border-line p-1.5 [&:nth-child(7n)]:border-r-0", !d.inMonth && "bg-surface-2")}>
+                <p className={cn("mb-1 text-xs", d.date === today ? "inline-grid size-6 place-items-center rounded-full bg-primary-soft font-medium text-primary" : d.inMonth ? "text-fg-muted" : "text-fg-subtle")}>{Number(d.date.slice(8))}</p>
                 <ul className="space-y-1">
                   {items.slice(0, 4).map((i) => (
                     <li key={i.id}>
@@ -87,7 +87,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/admin/c
                       </Link>
                     </li>
                   ))}
-                  {items.length > 4 && <li className="px-1.5 text-[0.7rem] text-black/45">+{items.length - 4} more</li>}
+                  {items.length > 4 && <li className="px-1.5 text-[0.7rem] text-fg-subtle">+{items.length - 4} more</li>}
                 </ul>
               </div>
             );
@@ -98,12 +98,12 @@ export default async function CalendarPage({ searchParams }: PageProps<"/admin/c
       {/* Agenda (mobile) */}
       <Card className="md:hidden">
         {monthItems.length === 0 ? (
-          <p className="px-5 py-10 text-center text-sm text-black/45">Nothing scheduled this month.</p>
+          <p className="px-5 py-10 text-center text-sm text-fg-subtle">Nothing scheduled this month.</p>
         ) : (
-          <ul className="divide-y divide-black/[0.05]">
+          <ul className="divide-y divide-line">
             {monthItems.map((d) => (
               <li key={d.date} className="px-5 py-3">
-                <p className="text-xs font-medium text-black/55">{formatDate(d.date)}</p>
+                <p className="text-xs font-medium text-fg-muted">{formatDate(d.date)}</p>
                 <ul className="mt-1.5 space-y-1">
                   {byDate.get(d.date)!.map((i) => (
                     <li key={i.id}>
@@ -122,3 +122,6 @@ export default async function CalendarPage({ searchParams }: PageProps<"/admin/c
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

@@ -50,9 +50,9 @@ export function SkeletonPageTitle({ back = false, description = false, actions =
 /** Card stand-in with the same border, radius and header as <Card>. */
 export function SkeletonCard({ title = true, className, children }: { title?: boolean; className?: string; children?: React.ReactNode }) {
   return (
-    <section aria-hidden className={cn("rounded-xl border border-black/[0.06] bg-white", className)}>
+    <section aria-hidden className={cn("rounded-xl border border-line bg-surface", className)}>
       {title && (
-        <div className="flex items-center border-b border-black/[0.06] px-5 py-3.5">
+        <div className="flex items-center border-b border-line px-5 py-3.5">
           <SkeletonText width="w-32" />
         </div>
       )}
@@ -70,13 +70,13 @@ export function SkeletonCard({ title = true, className, children }: { title?: bo
 /** Table rows inside a card: header row + `rows` body rows (row height = px-5 py-3 text-sm with a 2-line cell). */
 export function SkeletonTable({ rows = 8, cols = 5, twoLine = false, className }: { rows?: number; cols?: number; twoLine?: boolean; className?: string }) {
   return (
-    <div aria-hidden className={cn("overflow-hidden rounded-xl border border-black/[0.06] bg-white", className)}>
-      <div className="flex gap-6 border-b border-black/[0.06] px-5 py-2.5">
+    <div aria-hidden className={cn("overflow-hidden rounded-xl border border-line bg-surface", className)}>
+      <div className="flex gap-6 border-b border-line px-5 py-2.5">
         {Array.from({ length: cols }).map((_, i) => (
           <SkeletonText key={i} size="xs" width={i === 0 ? "w-24" : "w-16"} className="flex-1" />
         ))}
       </div>
-      <div className="divide-y divide-black/[0.05]">
+      <div className="divide-y divide-line">
         {Array.from({ length: rows }).map((_, r) => (
           <div key={r} className="flex items-center gap-6 px-5 py-3">
             {Array.from({ length: cols }).map((_, c) => (
@@ -95,7 +95,7 @@ export function SkeletonTable({ rows = 8, cols = 5, twoLine = false, className }
 /** Stat tile: label + value (matches the bordered <dl> tiles on dashboard and payments). */
 export function SkeletonStat({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("bg-white p-4", className)}>
+    <div aria-hidden className={cn("bg-surface p-4", className)}>
       <SkeletonText size="xs" width="w-20" />
       <SkeletonText size="lg" width="w-24" className="mt-1" />
     </div>
@@ -104,7 +104,7 @@ export function SkeletonStat({ className }: { className?: string }) {
 
 export function SkeletonStatRow({ count = 4, className }: { count?: number; className?: string }) {
   return (
-    <div aria-hidden className={cn("grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-black/[0.06] bg-black/[0.06]", count >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-3", className)}>
+    <div aria-hidden className={cn("grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-surface-3", count >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-3", className)}>
       {Array.from({ length: count }).map((_, i) => (
         <SkeletonStat key={i} />
       ))}
@@ -151,7 +151,7 @@ export function SiteSkeleton({ topBar = false }: { topBar?: boolean }) {
     <div aria-hidden className="min-h-dvh bg-[#f8f3ea]">
       <LoadingLabel />
       {topBar && (
-        <div className="flex h-14 items-center justify-between border-b border-black/[0.06] bg-white/80 px-4">
+        <div className="flex h-14 items-center justify-between border-b border-line bg-surface/80 px-4">
           <SkeletonText width="w-28" />
           <div className="flex gap-2"><Skeleton className="h-9 w-20 rounded-lg" /><Skeleton className="h-9 w-32 rounded-lg" /></div>
         </div>

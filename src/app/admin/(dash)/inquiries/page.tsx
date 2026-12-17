@@ -3,8 +3,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { inquiryFilters, listInquiries, type InquiryFilter } from "@/features/inquiries/queries";
 import { formatDate } from "@/lib/format";
-import { AdminPage, Card, EmptyState, ErrorBox, LinkButton, PageTitle } from "@/components/admin/ui";
-import { cn } from "@/lib/utils";
+import { AdminPage, Card, EmptyState, ErrorBox, LinkButton, LinkTabs, PageTitle } from "@/components/admin/ui";
+import { Inbox } from "lucide-react";
 import { FormStatusBadge } from "./form-status";
 
 export const metadata: Metadata = { title: "Inquiries" };
@@ -21,36 +21,25 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/admin/
   return (
     <AdminPage>
       <PageTitle title="Inquiries" description="Details forms sent to customers" actions={<LinkButton href="/admin/customers" variant="secondary">Send a form from a customer</LinkButton>} />
-      <nav className="mb-4 flex gap-1 overflow-x-auto" aria-label="Filter">
-        {inquiryFilters.map((f) => (
-          <Link
-            key={f}
-            href={`/admin/inquiries?filter=${f}`}
-            aria-current={f === filter ? "page" : undefined}
-            className={cn("rounded-lg px-3 py-1.5 text-sm whitespace-nowrap", f === filter ? "bg-ink text-white" : "text-black/60 hover:bg-black/[0.04]")}
-          >
-            {filterLabels[f]}
-          </Link>
-        ))}
-      </nav>
+      <LinkTabs label="Filter inquiries" className="mb-3" items={inquiryFilters.map((f) => ({ href: `/admin/inquiries?filter=${f}`, label: filterLabels[f], active: f === filter }))} />
 
       {!result.ok ? (
         <ErrorBox title="Couldn't load inquiries" message={result.error} />
       ) : result.rows.length === 0 ? (
         <Card>
-          <EmptyState title="Nothing here" description={filter === "submitted" ? "No submitted forms waiting for review." : undefined} />
+          <EmptyState icon={<Inbox />} title={filter === "submitted" ? "Nothing to review" : "Nothing here"} description={filter === "submitted" ? "No submitted forms waiting for review." : "No inquiry forms match this filter."} />
         </Card>
       ) : (
         <Card>
-          <ul className="divide-y divide-black/[0.05]">
+          <ul className="divide-y divide-line">
             {result.rows.map((r) => {
               const expired = !r.submitted_at && new Date(r.expires_at) < now;
               return (
                 <li key={r.id}>
-                  <Link href={`/admin/inquiries/${r.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-black/[0.015]">
+                  <Link href={`/admin/inquiries/${r.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-surface-2">
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{r.customer?.full_name ?? "Unknown customer"}</p>
-                      <p className="truncate text-xs text-black/50">
+                      <p className="truncate text-xs text-fg-subtle">
                         {r.label ?? "Details form"} · sent {formatDate(r.created_at)}
                         {r.submitted_at
                           ? ` · submitted ${formatDate(r.submitted_at)}`
@@ -72,3 +61,6 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/admin/
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

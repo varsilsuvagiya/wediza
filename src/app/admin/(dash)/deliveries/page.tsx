@@ -47,20 +47,20 @@ export default async function DeliveriesPage() {
             const done = kinds.filter((k) => latestOf(k)?.status === "delivered").length;
             return (
               <Card key={w.id}>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] px-5 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
                   <div>
                     <Link href={`/admin/projects/${w.id}`} className="font-medium hover:underline">{w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code}</Link>
-                    <p className="text-xs text-black/50">
+                    <p className="text-xs text-fg-subtle">
                       {w.code}{w.wedding_date ? ` · ${formatDate(w.wedding_date)}` : ""}{w.package ? ` · ${w.package.name}` : ""}
                       {approval?.approved_at ? ` · approved by ${approval.approved_by_name} ${formatDate(approval.approved_at)}` : " · not approved yet"}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs text-black/50 tabular-nums">{done}/{kinds.length} delivered</span>
+                    <span className="text-xs text-fg-subtle tabular-nums">{done}/{kinds.length} delivered</span>
                     <StatusBadge status={w.status} />
                   </div>
                 </div>
-                <ul className="divide-y divide-black/[0.05]">
+                <ul className="divide-y divide-line">
                   {kinds.map((k) => (
                     <DeliveryRow key={k} weddingId={w.id} kind={k} owed={owed.includes(k)} item={latestOf(k) ?? null} />
                   ))}
@@ -73,3 +73,6 @@ export default async function DeliveriesPage() {
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

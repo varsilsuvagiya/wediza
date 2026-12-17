@@ -124,7 +124,7 @@ export function AddonEditor({ initial }: { initial: Addon | null }) {
       <label className="flex h-10 items-center gap-1.5 text-sm"><input type="checkbox" name="active" defaultChecked={initial?.active ?? true} className="accent-kumkum" /> Active</label>
       <div className="flex items-center gap-2">
         <Button type="submit" variant="secondary" pending={pending}>{initial ? "Save" : "Add"}</Button>
-        {msg && <span className="text-xs text-black/50">{msg}</span>}
+        {msg && <span className="text-xs text-fg-subtle">{msg}</span>}
       </div>
     </form>
   );
@@ -133,7 +133,7 @@ export function AddonEditor({ initial }: { initial: Addon | null }) {
 function L({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block text-sm">
-      {label && <span className="text-black/60">{label}</span>}
+      {label && <span className="text-fg-muted">{label}</span>}
       <div className={label ? "mt-1" : ""}>{children}</div>
     </label>
   );

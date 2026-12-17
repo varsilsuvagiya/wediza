@@ -26,7 +26,7 @@ export default async function PackagesPage() {
         <PackageEditor initial={null} />
       </div>
       <Card title="Add-ons" className="mt-8">
-        <div className="divide-y divide-black/[0.05]">
+        <div className="divide-y divide-line">
           {(addons ?? []).map((a) => (
             <AddonEditor key={a.id} initial={a} />
           ))}
@@ -36,3 +36,6 @@ export default async function PackagesPage() {
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

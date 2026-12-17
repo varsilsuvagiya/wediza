@@ -1,5 +1,6 @@
 "use client";
 
+import { useConfirm } from "@/components/admin/overlays";
 import { useState, useTransition } from "react";
 import { deleteCustomerMediaAction } from "@/features/media/actions";
 
@@ -9,12 +10,13 @@ export function DeleteMediaForm({ weddingId, reason, files }: { weddingId: strin
   const [note, setNote] = useState("");
   const [msg, setMsg] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [pending, start] = useTransition();
+  const confirm = useConfirm();
   return (
     <form
       className="flex flex-wrap items-end gap-2"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (!window.confirm(`Delete ${files ?? "all"} private original file(s) of this project? This cannot be undone.`)) return;
+        if (!(await confirm({ title: `Delete ${files ?? "all"} private original file(s)?`, description: "This cannot be undone.", confirmLabel: "Delete files" }))) return;
         start(async () => {
           const r = await deleteCustomerMediaAction(weddingId, { code, reason, note: note || undefined });
           setMsg(r.ok ? { tone: "ok", text: `Deleted ${r.files} file(s), ${r.mb} MB.` } : { tone: "error", text: r.error ?? "Failed." });
@@ -22,20 +24,20 @@ export function DeleteMediaForm({ weddingId, reason, files }: { weddingId: strin
         });
       }}
     >
-      <label className="text-xs text-black/60">
+      <label className="text-xs text-fg-muted">
         Type the project code to confirm
-        <input value={code} onChange={(e) => setCode(e.target.value)} required minLength={3} className="mt-1 block h-9 w-40 rounded-lg border border-black/15 bg-white px-3 text-sm" placeholder="WD-2026-0001" />
+        <input value={code} onChange={(e) => setCode(e.target.value)} required minLength={3} className="mt-1 block h-9 w-40 rounded-lg border border-line-strong bg-surface px-3 text-sm" placeholder="WD-2026-0001" />
       </label>
       {reason === "customer_request" && (
-        <label className="text-xs text-black/60">
+        <label className="text-xs text-fg-muted">
           How was the request verified?
-          <input value={note} onChange={(e) => setNote(e.target.value)} required className="mt-1 block h-9 w-64 rounded-lg border border-black/15 bg-white px-3 text-sm" placeholder="e.g. WhatsApp from the registered number" />
+          <input value={note} onChange={(e) => setNote(e.target.value)} required className="mt-1 block h-9 w-64 rounded-lg border border-line-strong bg-surface px-3 text-sm" placeholder="e.g. WhatsApp from the registered number" />
         </label>
       )}
-      <button type="submit" disabled={pending || code.length < 3} className="h-9 rounded-lg bg-red-700 px-3.5 text-sm font-medium text-white disabled:opacity-50">
+      <button type="submit" disabled={pending || code.length < 3} className="h-9 rounded-lg bg-danger px-3.5 text-sm font-medium text-white disabled:opacity-50">
         {pending ? "Deleting…" : "Delete originals"}
       </button>
-      {msg && <p role="status" className={msg.tone === "ok" ? "text-sm text-emerald-700" : "text-sm text-red-600"}>{msg.text}</p>}
+      {msg && <p role="status" className={msg.tone === "ok" ? "text-sm text-success" : "text-sm text-danger"}>{msg.text}</p>}
     </form>
   );
 }

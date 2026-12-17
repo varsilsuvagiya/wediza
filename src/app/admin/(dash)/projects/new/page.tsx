@@ -26,3 +26,6 @@ export default async function NewProjectPage({ searchParams }: PageProps<"/admin
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

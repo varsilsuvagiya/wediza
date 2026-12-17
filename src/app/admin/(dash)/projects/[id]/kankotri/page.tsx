@@ -83,18 +83,18 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
       </div>
       <Card title="Generated PDFs" className="mt-6">
         {!pdfs?.length ? (
-          <p className="px-5 py-8 text-center text-sm text-black/45">No PDFs generated yet.</p>
+          <p className="px-5 py-8 text-center text-sm text-fg-subtle">No PDFs generated yet.</p>
         ) : (
-          <ul className="divide-y divide-black/[0.05]">
+          <ul className="divide-y divide-line">
             {pdfs.map((d) => {
               const m = (d.meta ?? {}) as { locale?: string; format?: string; size?: keyof typeof kankotriSizes; bytes?: number; overflowingPages?: number[] };
               return (
                 <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
                   <span>
                     {formatName[m.format ?? ""] ?? m.format} · {langName[m.locale ?? ""] ?? m.locale} · {m.size ? kankotriSizes[m.size]?.label : ""}
-                    {m.overflowingPages?.length ? <span className="ml-2 text-amber-700">⚠ content cut off on page {m.overflowingPages.join(", ")}</span> : null}
+                    {m.overflowingPages?.length ? <span className="ml-2 text-warning">⚠ content cut off on page {m.overflowingPages.join(", ")}</span> : null}
                   </span>
-                  <span className="flex items-center gap-4 text-xs text-black/50">
+                  <span className="flex items-center gap-4 text-xs text-fg-subtle">
                     {m.bytes ? `${Math.round(m.bytes / 1024)} KB` : ""} · {formatDate(d.created_at)}
                     <a href={`/api/admin/deliverables/${d.id}/download`} className="text-sm font-medium text-kumkum hover:underline">
                       Download
@@ -109,3 +109,6 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

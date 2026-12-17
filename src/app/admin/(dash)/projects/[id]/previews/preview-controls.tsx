@@ -1,13 +1,12 @@
 "use client";
 
+import { useConfirm } from "@/components/admin/overlays";
 import { useState, useOptimistic, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { revokePreview, sendPreview, setFeedbackResolved } from "@/features/previews/admin-actions";
 import { Button, inputClass, Notice, textareaClass } from "@/components/admin/ui";
 import { LinkResult } from "../../../customers/[id]/send-form";
 
 export function SendPreview({ weddingId, hasDesign, hasPdf, customerPhone }: { weddingId: string; hasDesign: boolean; hasPdf: boolean; customerPhone: string | null }) {
-  const router = useRouter();
   const [message, setMessage] = useState("");
   const [attachPdf, setAttachPdf] = useState(false);
   const [days, setDays] = useState(30);
@@ -32,7 +31,7 @@ export function SendPreview({ weddingId, hasDesign, hasPdf, customerPhone }: { w
       {!hasDesign && <Notice tone="error">Save a design first (Design page).</Notice>}
       <textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} rows={3} placeholder="Note to the family (optional), e.g. “Here is the first draft. Please check all spellings.”" className={textareaClass} aria-label="Note to customer" />
       <div className="flex flex-wrap items-center gap-4 text-sm">
-        <label className={`flex items-center gap-2 ${hasPdf ? "" : "text-black/35"}`}>
+        <label className={`flex items-center gap-2 ${hasPdf ? "" : "text-fg-subtle"}`}>
           <input type="checkbox" checked={attachPdf} disabled={!hasPdf} onChange={(e) => setAttachPdf(e.target.checked)} className="accent-kumkum" /> Attach latest Kankotri PDF
         </label>
         <label className="flex items-center gap-2">
@@ -57,33 +56,31 @@ export function SendPreview({ weddingId, hasDesign, hasPdf, customerPhone }: { w
             else {
               setLink(r.link ?? null);
               setMessage("");
-              router.refresh();
             }
           })
         }
       >
         {pending ? "Creating…" : "Create preview link"}
       </Button>
-      <p className="text-xs text-black/45">The preview shows the latest saved design with current content, frozen at this moment. Older open previews become read-only.</p>
+      <p className="text-xs text-fg-subtle">The preview shows the latest saved design with current content, frozen at this moment. Older open previews become read-only.</p>
     </div>
   );
 }
 
 export function RevisionActions({ weddingId, revisionId }: { weddingId: string; revisionId: string }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
+  const confirm = useConfirm();
   return (
     <button
       type="button"
       disabled={pending}
-      onClick={() => {
-        if (!confirm("Revoke this preview link? The family will no longer be able to open it.")) return;
+      onClick={async () => {
+        if (!(await confirm({ title: "Revoke this preview link?", description: "The family will no longer be able to open it.", confirmLabel: "Revoke link" }))) return;
         start(async () => {
           await revokePreview(weddingId, revisionId);
-          router.refresh();
         });
       }}
-      className="text-xs text-red-600 hover:underline"
+      className="text-xs text-danger hover:underline"
     >
       Revoke
     </button>
@@ -91,7 +88,6 @@ export function RevisionActions({ weddingId, revisionId }: { weddingId: string; 
 }
 
 export function FeedbackToggle({ weddingId, feedbackId, resolved }: { weddingId: string; feedbackId: string; resolved: boolean }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [checked, setOptimisticChecked] = useOptimistic(resolved);
   return (
@@ -104,7 +100,6 @@ export function FeedbackToggle({ weddingId, feedbackId, resolved }: { weddingId:
         start(async () => {
           setOptimisticChecked(next);
           await setFeedbackResolved(weddingId, feedbackId, next);
-          router.refresh();
         });
       }}
       className="mt-1 size-4 accent-emerald-600"

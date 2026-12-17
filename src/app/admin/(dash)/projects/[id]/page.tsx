@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
   await requireAdmin();
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const [project, activity, options] = await Promise.all([getProject(id), getActivity(id).catch(() => []), projectFormOptions()]);
+  const [project, activity, options] = await Promise.all([getProject(id), getActivity(id).catch(() => []), projectFormOptions({ customers: false })]);
   if (!project) notFound();
 
   const today = new Date().toISOString().slice(0, 10);
@@ -113,16 +113,16 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
 
           <Card title={`Photos (${privateUploads.length})`}>
             {privateUploads.length === 0 ? (
-              <p className="px-5 py-8 text-center text-sm text-black/45">No photos yet.</p>
+              <p className="px-5 py-8 text-center text-sm text-fg-subtle">No photos yet.</p>
             ) : (
               <div className="grid grid-cols-3 gap-2 p-5 sm:grid-cols-5">
                 {privateUploads.map((u) => {
                   const url = urls.get(u.path);
                   return url ? (
-                    <a key={u.id} href={url} target="_blank" rel="noopener noreferrer" className="group relative block aspect-square overflow-hidden rounded-lg bg-black/[0.04]">
+                    <a key={u.id} href={url} target="_blank" rel="noopener noreferrer" className="group relative block aspect-square overflow-hidden rounded-lg bg-surface-3">
                       {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
                       <img src={url} alt="" className="size-full object-cover" />
-                      <span className="absolute bottom-1 left-1 rounded bg-black/55 px-1.5 text-[0.65rem] text-white">{u.kind}</span>
+                      <span className="absolute bottom-1 left-1 rounded bg-fg/55 px-1.5 text-[0.65rem] text-white">{u.kind}</span>
                     </a>
                   ) : null;
                 })}
@@ -131,7 +131,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
           </Card>
 
           <Card title="Project details">
-            <ProjectForm action={updateProject.bind(null, id)} initial={project} customers={options.customers} packages={options.packages} submitLabel="Save details" lockCustomer />
+            <ProjectForm action={updateProject.bind(null, id)} initial={project} customers={project.customer ? [{ id: project.customer_id, full_name: project.customer.full_name }] : []} packages={options.packages} submitLabel="Save details" lockCustomer />
           </Card>
         </div>
 
@@ -143,17 +143,17 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
                   {project.customer.full_name}
                 </Link>
                 {project.customer.phone && (
-                  <a href={`tel:${project.customer.phone}`} className="flex items-center gap-2 text-black/60 hover:text-ink">
+                  <a href={`tel:${project.customer.phone}`} className="flex items-center gap-2 text-fg-muted hover:text-fg">
                     <Phone className="size-4" aria-hidden /> {project.customer.phone}
                   </a>
                 )}
                 {phone && (
-                  <a href={`https://wa.me/${waDigits(phone)}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-black/60 hover:text-ink">
+                  <a href={`https://wa.me/${waDigits(phone)}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-fg-muted hover:text-fg">
                     <MessageCircle className="size-4" aria-hidden /> WhatsApp
                   </a>
                 )}
                 {content.contact?.email && (
-                  <a href={`mailto:${content.contact.email}`} className="flex items-center gap-2 text-black/60 hover:text-ink">
+                  <a href={`mailto:${content.contact.email}`} className="flex items-center gap-2 text-fg-muted hover:text-fg">
                     <Mail className="size-4" aria-hidden /> {content.contact.email}
                   </a>
                 )}
@@ -169,10 +169,10 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
           <Card title="Activity">
             <ol className="space-y-4 p-5">
               {timeline.map((t) => (
-                <li key={t.id} className="relative pl-5 text-sm before:absolute before:top-1.5 before:left-0 before:size-2 before:rounded-full before:bg-black/15">
+                <li key={t.id} className="relative pl-5 text-sm before:absolute before:top-1.5 before:left-0 before:size-2 before:rounded-full before:bg-fg/15">
                   <p>{t.text}</p>
-                  {t.note && <p className="mt-0.5 text-black/60">“{t.note}”</p>}
-                  <p className="text-xs text-black/40">{new Date(t.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}</p>
+                  {t.note && <p className="mt-0.5 text-fg-muted">“{t.note}”</p>}
+                  <p className="text-xs text-fg-subtle">{new Date(t.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}</p>
                 </li>
               ))}
             </ol>
@@ -199,8 +199,11 @@ function Item({ label, value, wide }: { label: string; value?: string | null; wi
   if (!value) return null;
   return (
     <div className={wide ? "sm:col-span-2" : undefined}>
-      <dt className="text-xs text-black/50">{label}</dt>
+      <dt className="text-xs text-fg-subtle">{label}</dt>
       <dd className="mt-0.5 whitespace-pre-line">{value}</dd>
     </div>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState, useTransition } from "react";
 import { PhoneFrame } from "@/components/marketing/ui";
-import { useRouter } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { saveCustomization } from "@/features/templates/actions";
 import { resolveConfig } from "@/templates/engine/resolve";
@@ -18,7 +17,6 @@ export function DesignStudio({
 }: {
   weddingId: string; configs: Record<ThemeKey, TemplateConfig>; initialBase: ThemeKey; initialOverrides: Overrides; hasSaved: boolean; primaryLanguage: string;
 }) {
-  const router = useRouter();
   const lookup = (k: ThemeKey) => configs[k];
   const [base, setBase] = useState<ThemeKey>(initialBase);
   const [froms, setFroms] = useState<Froms>({
@@ -53,7 +51,6 @@ export function DesignStudio({
         setMsg({ tone: "success", text: `Saved revision ${r.revision}.` });
         setNote("");
         setFrameKey((k) => k + 1);
-        router.refresh();
       }
     });
 
@@ -91,7 +88,7 @@ export function DesignStudio({
             {fromSelect("backgroundFrom", "Background from")}
             {fromSelect("motionFrom", "Animation from")}
           </div>
-          <p className="px-5 pb-5 text-xs text-black/45">Section designs (e.g. a Rajwada hero on a Shwet base) are chosen per section below.</p>
+          <p className="px-5 pb-5 text-xs text-fg-subtle">Section designs (e.g. a Rajwada hero on a Shwet base) are chosen per section below.</p>
         </Card>
         <Card title="Fine-tune">
           <div className="p-5">
@@ -115,9 +112,9 @@ export function DesignStudio({
 
       <div className="xl:sticky xl:top-6 xl:self-start">
         <div className="mb-2 flex items-center justify-between gap-2 text-sm">
-          <span className="text-black/55">Latest saved revision</span>
+          <span className="text-fg-muted">Latest saved revision</span>
           <span className="flex items-center gap-2">
-            <select value={lang} onChange={(e) => setLang(e.target.value)} className="h-8 rounded-md border border-black/10 bg-white px-2 text-xs" aria-label="Preview language">
+            <select value={lang} onChange={(e) => setLang(e.target.value)} className="h-8 rounded-md border border-line-strong bg-surface px-2 text-xs" aria-label="Preview language">
               <option value="en">English</option>
               <option value="gu">Gujarati</option>
               <option value="hi">Hindi</option>
@@ -127,7 +124,7 @@ export function DesignStudio({
             </a>
           </span>
         </div>
-        <PhoneFrame className="mx-auto w-full max-w-[400px]" screenClassName="bg-white">
+        <PhoneFrame className="mx-auto w-full max-w-[400px]" screenClassName="bg-surface">
           <iframe key={`${frameKey}-${lang}`} ref={frame} src={`/preview/project/${weddingId}?lang=${lang}`} title="Design preview" className="h-full w-full" />
         </PhoneFrame>
       </div>

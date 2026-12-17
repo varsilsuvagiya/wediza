@@ -2,7 +2,6 @@
 
 import { uploadAdminMedia } from "@/lib/image-upload";
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Music, Trash2 } from "lucide-react";
 import { saveSiteContent } from "@/features/site/actions";
 import { blessingPresets, type SiteContentInput } from "@/features/site/schema";
@@ -19,7 +18,6 @@ const langNames: Record<Lang, string> = { en: "English", gu: "Gujarati", hi: "Hi
 
 const treatmentNames: Record<PhotoTreatment, string> = { original: "Original colour", bw: "Black & white", contrast: "High contrast", soft: "Soft monochrome" };
 export function ContentEditor({ weddingId, initial, languages, photos, musicUrl }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null }) {
-  const router = useRouter();
   const [c, setC] = useState<SiteContentInput>(initial);
   const [lang, setLang] = useState<Lang>((languages.includes("gu") ? "gu" : languages[0] ?? "en") as Lang);
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -37,7 +35,6 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
     start(async () => {
       const r = await saveSiteContent(weddingId, c);
       setMsg(r.error ? { tone: "error", text: r.error } : { tone: "success", text: "Saved. Republish to update the live site." });
-      if (r.ok) router.refresh();
     });
 
   const [playUrl, setPlayUrl] = useState(musicUrl);
@@ -70,10 +67,10 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
 
   return (
     <div className="space-y-6">
-      <div className="sticky top-14 z-10 flex items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-white/95 px-4 py-2.5 backdrop-blur lg:top-2">
+      <div className="sticky top-14 z-10 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface/95 px-4 py-2.5 backdrop-blur lg:top-2">
         <div className="flex gap-1" role="tablist" aria-label="Content language">
           {tabs.map((l) => (
-            <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => setLang(l)} className={cn("rounded-md px-3 py-1.5 text-sm", l === lang ? "bg-ink text-white" : "text-black/60 hover:bg-black/[0.04]")}>
+            <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => setLang(l)} className={cn("rounded-md px-3 py-1.5 text-sm", l === lang ? "bg-primary-soft font-medium text-primary" : "text-fg-muted hover:bg-surface-3")}>
               {langNames[l]}
             </button>
           ))}
@@ -116,18 +113,18 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
             </select>
           </Labeled>
           {c.blessing === "custom" && <textarea rows={3} maxLength={500} value={c.blessing_custom ?? ""} onChange={(e) => set("blessing_custom", e.target.value)} className={textareaClass} aria-label="Custom blessing" />}
-          {c.blessing !== "custom" && c.blessing !== "none" && <p lang="sa" className="rounded-lg bg-black/[0.03] p-3 text-sm whitespace-pre-line">{blessingPresets[c.blessing].text}</p>}
+          {c.blessing !== "custom" && c.blessing !== "none" && <p lang="sa" className="rounded-lg bg-surface-2 p-3 text-sm whitespace-pre-line">{blessingPresets[c.blessing].text}</p>}
         </div>
       </Card>
 
       <Card title="Family members" actions={c.families.length < 4 && <button type="button" onClick={() => set("families", [...c.families, { title: {}, members: [] }])} className="text-sm text-kumkum hover:underline">Add group</button>}>
         <div className="space-y-4 p-5">
-          {c.families.length === 0 && <p className="text-sm text-black/45">No family groups. Add one to show a “With blessings from” section.</p>}
+          {c.families.length === 0 && <p className="text-sm text-fg-subtle">No family groups. Add one to show a “With blessings from” section.</p>}
           {c.families.map((f, i) => (
-            <div key={i} className="rounded-lg border border-black/[0.06] p-3">
+            <div key={i} className="rounded-lg border border-line p-3">
               <div className="flex gap-2">
                 <div className="flex-1">{l10n(f.title, (v) => set("families", c.families.map((x, j) => (j === i ? { ...x, title: v } : x))), { placeholder: "e.g. Patel family" })}</div>
-                <button type="button" onClick={() => set("families", c.families.filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove group">
+                <button type="button" onClick={() => set("families", c.families.filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-fg-subtle hover:bg-danger-soft hover:text-danger" aria-label="Remove group">
                   <Trash2 className="size-4" />
                 </button>
               </div>
@@ -147,13 +144,13 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
 
       <Card title="Contacts for guests" actions={c.contacts.length < 4 && <button type="button" onClick={() => set("contacts", [...c.contacts, { name: "", phone: "+91", role: {} }])} className="text-sm text-kumkum hover:underline">Add contact</button>}>
         <div className="space-y-3 p-5">
-          {c.contacts.length === 0 && <p className="text-sm text-black/45">No contacts shown.</p>}
+          {c.contacts.length === 0 && <p className="text-sm text-fg-subtle">No contacts shown.</p>}
           {c.contacts.map((ct, i) => (
             <div key={i} className="grid gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
               <input value={ct.name} onChange={(e) => set("contacts", c.contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Name" className={inputClass} aria-label="Contact name" />
               <input value={ct.phone} onChange={(e) => set("contacts", c.contacts.map((x, j) => (j === i ? { ...x, phone: e.target.value.replace(/[^\d+]/g, "") } : x)))} placeholder="+919800000000" className={inputClass} aria-label="Contact phone" />
               {l10n(ct.role, (v) => set("contacts", c.contacts.map((x, j) => (j === i ? { ...x, role: v } : x))), { placeholder: "Role, e.g. Bride's brother" })}
-              <button type="button" onClick={() => set("contacts", c.contacts.filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove contact">
+              <button type="button" onClick={() => set("contacts", c.contacts.filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-fg-subtle hover:bg-danger-soft hover:text-danger" aria-label="Remove contact">
                 <Trash2 className="size-4" />
               </button>
             </div>
@@ -164,10 +161,10 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
       <Card title="Photos">
         <div className="p-5">
           {photos.length === 0 ? (
-            <p className="text-sm text-black/45">No photos uploaded for this project yet.</p>
+            <p className="text-sm text-fg-subtle">No photos uploaded for this project yet.</p>
           ) : (
             <>
-              <p className="mb-3 text-xs text-black/50">Only selected photos are copied to the public site when you publish.</p>
+              <p className="mb-3 text-xs text-fg-subtle">Only selected photos are copied to the public site when you publish.</p>
               <Labeled label="Photo treatment" hint="How photos are shown (originals are never changed). Templates without a treatment style ignore this.">
                 <select value={c.photo_treatment ?? ""} onChange={(e) => set("photo_treatment", (e.target.value || undefined) as SiteContentInput["photo_treatment"])} className={cn(inputClass, "mb-4 max-w-xs")}>
                   <option value="">Template default</option>
@@ -182,9 +179,9 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
                 {photos.map((p) => {
                   const inGallery = c.gallery_upload_ids.includes(p.id);
                   return (
-                    <div key={p.id} className={cn("overflow-hidden rounded-lg border", inGallery || c.hero_upload_id === p.id ? "border-kumkum" : "border-black/[0.06]")}>
+                    <div key={p.id} className={cn("overflow-hidden rounded-lg border", inGallery || c.hero_upload_id === p.id ? "border-kumkum" : "border-line")}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- signed URL */}
-                      {p.url ? <img src={p.url} alt="" className="aspect-square w-full object-cover" /> : <div className="aspect-square bg-black/[0.04]" />}
+                      {p.url ? <img src={p.url} alt="" className="aspect-square w-full object-cover" /> : <div className="aspect-square bg-surface-3" />}
                       <div className="space-y-1 p-2 text-xs">
                         <label className="flex items-center gap-1.5">
                           <input type="checkbox" checked={inGallery} onChange={(e) => set("gallery_upload_ids", e.target.checked ? [...c.gallery_upload_ids, p.id].slice(0, 24) : c.gallery_upload_ids.filter((x) => x !== p.id))} className="accent-kumkum" /> Gallery
@@ -192,7 +189,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
                         <label className="flex items-center gap-1.5">
                           <input type="radio" name="hero" checked={c.hero_upload_id === p.id} onChange={() => set("hero_upload_id", p.id)} className="accent-kumkum" /> Hero
                         </label>
-                        <select value={c.groom_photo_id === p.id ? "groom" : c.bride_photo_id === p.id ? "bride" : ""} onChange={(e) => setC((x) => ({ ...x, groom_photo_id: e.target.value === "groom" ? p.id : x.groom_photo_id === p.id ? null : x.groom_photo_id, bride_photo_id: e.target.value === "bride" ? p.id : x.bride_photo_id === p.id ? null : x.bride_photo_id }))} className="h-7 w-full rounded border border-black/10 bg-white text-xs" aria-label="Portrait">
+                        <select value={c.groom_photo_id === p.id ? "groom" : c.bride_photo_id === p.id ? "bride" : ""} onChange={(e) => setC((x) => ({ ...x, groom_photo_id: e.target.value === "groom" ? p.id : x.groom_photo_id === p.id ? null : x.groom_photo_id, bride_photo_id: e.target.value === "bride" ? p.id : x.bride_photo_id === p.id ? null : x.bride_photo_id }))} className="h-7 w-full rounded border border-line-strong bg-surface text-xs" aria-label="Portrait">
                           <option value="">Portrait…</option>
                           <option value="groom">Groom portrait</option>
                           <option value="bride">Bride portrait</option>
@@ -207,7 +204,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
                               return { ...x, photo_treatments: next };
                             })
                           }
-                          className="h-7 w-full rounded border border-black/10 bg-white text-xs"
+                          className="h-7 w-full rounded border border-line-strong bg-surface text-xs"
                           aria-label="Treatment for this photo"
                         >
                           <option value="">Treatment: site</option>
@@ -231,7 +228,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
                               })
                             }
                             placeholder="Caption"
-                            className="h-7 w-full rounded border border-black/10 bg-white px-1.5 text-xs"
+                            className="h-7 w-full rounded border border-line-strong bg-surface px-1.5 text-xs"
                             aria-label="Caption for this photo"
                           />
                         )}
@@ -241,7 +238,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
                 })}
               </div>
               {c.hero_upload_id && (
-                <button type="button" onClick={() => set("hero_upload_id", null)} className="mt-3 text-xs text-black/50 hover:underline">
+                <button type="button" onClick={() => set("hero_upload_id", null)} className="mt-3 text-xs text-fg-subtle hover:underline">
                   Clear hero photo
                 </button>
               )}
@@ -252,15 +249,15 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
 
       <Card title={`Story milestones (${langNames[lang]})`} actions={(c.story_milestones?.length ?? 0) < 8 && <button type="button" onClick={() => set("story_milestones", [...(c.story_milestones ?? []), { label: {}, title: {}, text: {}, photo_ids: [] }])} className="text-sm text-kumkum hover:underline">Add milestone</button>}>
         <div className="space-y-4 p-5">
-          {!(c.story_milestones?.length) && <p className="text-sm text-black/45">Shown as a timeline in designs that support it (e.g. Toran). Example: “June 2019 · Where we first met”.</p>}
+          {!(c.story_milestones?.length) && <p className="text-sm text-fg-subtle">Shown as a timeline in designs that support it (e.g. Toran). Example: “June 2019 · Where we first met”.</p>}
           {(c.story_milestones ?? []).map((m, i) => {
             const upd = (patch: Partial<typeof m>) => set("story_milestones", (c.story_milestones ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
             return (
-              <div key={i} className="space-y-2 rounded-lg border border-black/[0.06] p-3">
+              <div key={i} className="space-y-2 rounded-lg border border-line p-3">
                 <div className="grid gap-2 sm:grid-cols-[1fr_2fr_auto]">
                   {l10n(m.label, (v) => upd({ label: v }), { placeholder: "June 2019 · the first monsoon" })}
                   {l10n(m.title, (v) => upd({ title: v }), { placeholder: "Where we first met" })}
-                  <button type="button" onClick={() => set("story_milestones", (c.story_milestones ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove milestone"><Trash2 className="size-4" /></button>
+                  <button type="button" onClick={() => set("story_milestones", (c.story_milestones ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-fg-subtle hover:bg-danger-soft hover:text-danger" aria-label="Remove milestone"><Trash2 className="size-4" /></button>
                 </div>
                 {l10n(m.text, (v) => upd({ text: v }), { multiline: true, rows: 2 })}
                 {photos.length > 0 && (
@@ -294,11 +291,11 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
           {(c.rituals ?? []).map((r, i) => {
             const upd = (patch: Partial<typeof r>) => set("rituals", (c.rituals ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
             return (
-              <div key={i} className="space-y-2 rounded-lg border border-black/[0.06] p-3">
+              <div key={i} className="space-y-2 rounded-lg border border-line p-3">
                 <div className="grid gap-2 sm:grid-cols-[2fr_1fr_auto]">
                   {l10n(r.title, (v) => upd({ title: v }), { placeholder: "Ritual name" })}
                   <input value={r.native ?? ""} onChange={(e) => upd({ native: e.target.value })} placeholder="Native script (optional)" className={inputClass} aria-label="Native script name" />
-                  <button type="button" onClick={() => set("rituals", (c.rituals ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove ritual"><Trash2 className="size-4" /></button>
+                  <button type="button" onClick={() => set("rituals", (c.rituals ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-fg-subtle hover:bg-danger-soft hover:text-danger" aria-label="Remove ritual"><Trash2 className="size-4" /></button>
                 </div>
                 {l10n(r.text, (v) => upd({ text: v }), { multiline: true, rows: 2 })}
               </div>
@@ -309,17 +306,17 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
 
       <Card title={`Travel & stay (${langNames[lang]})`} actions={(c.travel?.length ?? 0) < 6 && <button type="button" onClick={() => set("travel", [...(c.travel ?? []), { icon: "plane", title: {}, text: {} }])} className="text-sm text-kumkum hover:underline">Add item</button>}>
         <div className="space-y-3 p-5">
-          {!(c.travel?.length) && <p className="text-sm text-black/45">Flights, trains, where to stay, the weather. Shown in the “Travel & stay” section.</p>}
+          {!(c.travel?.length) && <p className="text-sm text-fg-subtle">Flights, trains, where to stay, the weather. Shown in the “Travel & stay” section.</p>}
           {(c.travel ?? []).map((t, i) => {
             const upd = (patch: Partial<typeof t>) => set("travel", (c.travel ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
             return (
-              <div key={i} className="space-y-2 rounded-lg border border-black/[0.06] p-3">
+              <div key={i} className="space-y-2 rounded-lg border border-line p-3">
                 <div className="grid gap-2 sm:grid-cols-[auto_1fr_auto]">
                   <select value={t.icon} onChange={(e) => upd({ icon: e.target.value as typeof t.icon })} className={`${inputClass} w-32`} aria-label="Icon">
                     {[["plane", "Flight"], ["train", "Train"], ["car", "Road"], ["hotel", "Stay"], ["weather", "Weather"], ["info", "Info"]].map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                   </select>
                   {l10n(t.title, (v) => upd({ title: v }), { placeholder: "Flying in" })}
-                  <button type="button" onClick={() => set("travel", (c.travel ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600" aria-label="Remove item"><Trash2 className="size-4" /></button>
+                  <button type="button" onClick={() => set("travel", (c.travel ?? []).filter((_, j) => j !== i))} className="grid size-10 place-items-center rounded-lg text-fg-subtle hover:bg-danger-soft hover:text-danger" aria-label="Remove item"><Trash2 className="size-4" /></button>
                 </div>
                 {l10n(t.text, (v) => upd({ text: v }), { multiline: true, rows: 2 })}
               </div>
@@ -333,7 +330,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
         <div className="space-y-4 p-5">
           <div>
             <p className="text-sm font-medium">Background music</p>
-            <p className="text-xs text-black/50">Guests start it with a button. It never autoplays. MP3, max 10 MB.</p>
+            <p className="text-xs text-fg-subtle">Guests start it with a button. It never autoplays. MP3, max 10 MB.</p>
             {c.music_path ? (
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <audio controls src={playUrl ?? undefined} className="h-9" preload="none" />
@@ -343,13 +340,13 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
                 </Button>
               </div>
             ) : (
-              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-sm hover:bg-black/[0.03]">
+              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line-strong px-3 py-2 text-sm hover:bg-surface-2">
                 <Music className="size-4" /> {uploading ? `Uploading… ${musicPct}%` : "Upload MP3"}
                 <input type="file" accept="audio/mpeg,.mp3" className="sr-only" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadMusic(e.target.files[0])} />
               </label>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-4 border-t border-black/[0.06] pt-4">
+          <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={c.rsvp_enabled} onChange={(e) => set("rsvp_enabled", e.target.checked)} className="accent-kumkum" /> Collect RSVPs
             </label>
@@ -376,7 +373,7 @@ function Labeled({ label, hint, children }: { label: string; hint?: string; chil
   return (
     <div>
       <p className="text-sm font-medium">{label}</p>
-      {hint && <p className="text-xs text-black/45">{hint}</p>}
+      {hint && <p className="text-xs text-fg-subtle">{hint}</p>}
       <div className="mt-1.5">{children}</div>
     </div>
   );
