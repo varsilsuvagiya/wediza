@@ -1,5 +1,6 @@
 "use client";
 
+import { useConfirm } from "@/components/admin/overlays";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
@@ -22,6 +23,7 @@ export function PublishPanel({
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [pending, start] = useTransition();
+  const confirm = useConfirm();
   const url = `${siteUrl}/w/${initialSlug}`;
 
   const publish = () =>
@@ -43,16 +45,16 @@ export function PublishPanel({
     <Card title="Publish">
       <div className="space-y-4 p-5">
         {publishedAt ? (
-          <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
+          <div className="rounded-lg bg-success-soft p-3 text-sm text-success">
             <p className="font-medium">Live since {formatDate(publishedAt)}</p>
             <div className="mt-2 flex items-center gap-2">
               <a href={url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate font-mono text-xs underline">
                 {url}
               </a>
-              <button type="button" onClick={async () => { await navigator.clipboard.writeText(url); setCopied(true); }} className="grid size-7 place-items-center rounded hover:bg-emerald-100" aria-label="Copy link">
+              <button type="button" onClick={async () => { await navigator.clipboard.writeText(url); setCopied(true); }} className="grid size-7 place-items-center rounded hover:bg-success-soft" aria-label="Copy link">
                 {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
               </button>
-              <a href={url} target="_blank" rel="noopener noreferrer" className="grid size-7 place-items-center rounded hover:bg-emerald-100" aria-label="Open site">
+              <a href={url} target="_blank" rel="noopener noreferrer" className="grid size-7 place-items-center rounded hover:bg-success-soft" aria-label="Open site">
                 <ExternalLink className="size-3.5" />
               </a>
             </div>
@@ -85,12 +87,11 @@ export function PublishPanel({
             <Button
               variant="danger"
               disabled={pending}
-              onClick={() => {
-                if (!confirm("Take the site offline? The link will stop working until you publish again.")) return;
+              onClick={async () => {
+                if (!(await confirm({ title: "Take the site offline?", description: "The link will stop working until you publish again.", confirmLabel: "Unpublish" }))) return;
                 start(async () => {
                   const r = await unpublishSite(weddingId);
                   setMsg(r.error ? { tone: "error", text: r.error } : { tone: "success", text: "Site taken offline." });
-                  router.refresh();
                 });
               }}
             >
@@ -100,7 +101,7 @@ export function PublishPanel({
         </div>
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
 
-        <div className="border-t border-black/[0.06] pt-4">
+        <div className="border-t border-line pt-4">
           <Field label="Hosting expires" name="expiry" hint="Blank = never. Set automatically from the package on first publish.">
             <div className="flex gap-2">
               <input id="expiry" type="date" value={expiry} onChange={(e) => setExpiryValue(e.target.value)} className={inputClass} />
@@ -110,7 +111,6 @@ export function PublishPanel({
                 onClick={() => start(async () => {
                   const r = await setExpiry(weddingId, expiry || null);
                   setMsg(r.error ? { tone: "error", text: r.error } : { tone: "success", text: "Expiry saved." });
-                  router.refresh();
                 })}
               >
                 Save
@@ -120,10 +120,10 @@ export function PublishPanel({
         </div>
 
         {publishedAt && (
-          <div className="border-t border-black/[0.06] pt-4">
+          <div className="border-t border-line pt-4">
             <p className="text-sm font-medium">QR code</p>
             {/* eslint-disable-next-line @next/next/no-img-element -- authenticated route */}
-            <img src={`/api/admin/qr/${weddingId}?format=svg`} alt={`QR code for ${url}`} className="mt-3 size-36 rounded border border-black/[0.06] bg-white p-2" />
+            <img src={`/api/admin/qr/${weddingId}?format=svg`} alt={`QR code for ${url}`} className="mt-3 size-36 rounded border border-line bg-surface p-2" />
             <div className="mt-2 flex gap-3 text-sm">
               <a href={`/api/admin/qr/${weddingId}?format=png&download=1`} className="inline-flex items-center gap-1 text-kumkum hover:underline">
                 <Download className="size-3.5" /> PNG

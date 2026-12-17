@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition, type ChangeEvent, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import { saveKankotriContent } from "@/features/kankotri/actions";
 import { DEITIES, EVENT_ICONS, type KankotriContent } from "@/templates/kankotri/traditional/content";
@@ -40,7 +39,6 @@ export function KankotriContentEditor({
   /** The project's photos (hero, gallery, family portraits) to pick from. */
   photos: { url: string; label: string }[];
 }) {
-  const router = useRouter();
   const [c, setC] = useState<KankotriContent>(initial);
   const [lang, setLang] = useState<Lang>("gu");
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -62,21 +60,20 @@ export function KankotriContentEditor({
     start(async () => {
       const r = await saveKankotriContent(weddingId, c);
       setMsg(r.error ? { tone: "error", text: r.error } : { tone: "success", text: "Saved. The preview shows the new texts." });
-      if (r.ok) router.refresh();
     });
 
   return (
     <div className="space-y-6">
-      <div className="sticky top-14 z-10 flex items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-white/95 px-4 py-2.5 backdrop-blur lg:top-2">
+      <div className="sticky top-14 z-10 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface/95 px-4 py-2.5 backdrop-blur lg:top-2">
         <div className="flex gap-1" role="tablist" aria-label="Kankotri language">
           {LANGS.map((l) => (
-            <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => setLang(l)} className={cn("rounded-md px-3 py-1.5 text-sm", l === lang ? "bg-ink text-white" : "text-black/60 hover:bg-black/[0.04]")}>
+            <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => setLang(l)} className={cn("rounded-md px-3 py-1.5 text-sm", l === lang ? "bg-primary-soft font-medium text-primary" : "text-fg-muted hover:bg-surface-3")}>
               {langNames[l]}
             </button>
           ))}
         </div>
         <div className="flex items-center gap-3">
-          {msg && <span className={cn("text-sm", msg.tone === "error" ? "text-red-700" : "text-emerald-700")}>{msg.text}</span>}
+          {msg && <span className={cn("text-sm", msg.tone === "error" ? "text-danger" : "text-success")}>{msg.text}</span>}
           <Button onClick={save} pending={pending}>{pending ? "Saving…" : "Save kankotri texts"}</Button>
         </div>
       </div>
@@ -143,7 +140,7 @@ export function KankotriContentEditor({
 
       <Card title="Photo page (અમારી યાદગાર પળો)">
         <div className="space-y-4 p-5">
-          <p className="text-xs text-black/50">Pick 1 to 6 photos of the couple, in the order they should print (click again to remove). No photos: the page is left out.</p>
+          <p className="text-xs text-fg-subtle">Pick 1 to 6 photos of the couple, in the order they should print (click again to remove). No photos: the page is left out.</p>
           <GalleryPicker value={c.gallery.photos} photos={photos} onChange={(v) => patch((x) => ((x.gallery.photos = v), x))} />
           <Row label="Heading">{text(c.gallery.title, (v) => patch((x) => ((x.gallery.title = v), x)), { placeholder: lang === "gu" ? "અમારી યાદગાર પળો" : lang === "hi" ? "हमारे यादगार पल" : "Our Moments" })}</Row>
         </div>
@@ -157,7 +154,7 @@ export function KankotriContentEditor({
           </label>
           {c.sajode.enabled && (
             <>
-              <p className="text-xs text-black/50">The second couple. Names typed in one language print in every language until you type them in the others.</p>
+              <p className="text-xs text-fg-subtle">The second couple. Names typed in one language print in every language until you type them in the others.</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Row label="Second groom">{text(c.sajode.groom.name, (v) => patch((x) => ((x.sajode.groom.name = v), x)))}</Row>
                 <Row label="Second bride">{text(c.sajode.bride.name, (v) => patch((x) => ((x.sajode.bride.name = v), x)))}</Row>
@@ -183,7 +180,7 @@ export function KankotriContentEditor({
                 </div>
               ))}
               {c.invocations.length < 4 && <AddButton onClick={() => patch((x) => ((x.invocations = [...x.invocations, {}]), x))}>Add invocation line</AddButton>}
-              {c.invocations.length === 0 && <p className="text-xs text-black/45">None set: prints “{d.invocation}”.</p>}
+              {c.invocations.length === 0 && <p className="text-xs text-fg-subtle">None set: prints “{d.invocation}”.</p>}
             </div>
           </Row>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -228,7 +225,7 @@ export function KankotriContentEditor({
               <div className="space-y-2">
                 {days.map((ymd) => (
                   <div key={ymd} className="grid items-center gap-2 sm:grid-cols-[110px_1fr]">
-                    <span className="text-sm text-black/60">{ymd}</span>
+                    <span className="text-sm text-fg-muted">{ymd}</span>
                     {text(c.tithis[ymd], (v) => patch((x) => ((x.tithis[ymd] = v), x)), { placeholder: d.tithis[ymd] ?? "" })}
                   </div>
                 ))}
@@ -240,7 +237,7 @@ export function KankotriContentEditor({
               <div className="space-y-2">
                 {events.map((e) => (
                   <div key={e.id} className="grid items-center gap-2 sm:grid-cols-[220px_1fr]">
-                    <span className="truncate text-sm text-black/60">{e.name} · {e.when}</span>
+                    <span className="truncate text-sm text-fg-muted">{e.name} · {e.when}</span>
                     {text(c.events.notes[e.id], (v) => patch((x) => ((x.events.notes[e.id] = v), x)))}
                   </div>
                 ))}
@@ -252,7 +249,7 @@ export function KankotriContentEditor({
               <div className="space-y-2">
                 {events.map((e) => (
                   <div key={e.id} className="grid items-center gap-2 sm:grid-cols-[220px_1fr]">
-                    <span className="truncate text-sm text-black/60">{e.name}</span>
+                    <span className="truncate text-sm text-fg-muted">{e.name}</span>
                     <select
                       value={c.events.icons[e.id] ?? ""}
                       onChange={(ev) =>
@@ -287,9 +284,9 @@ export function KankotriContentEditor({
       <Card title="Family lists">
         <div className="space-y-4 p-5">
           <Row label="Invocation (kuldevi)">{text(c.family.invocation, (v) => patch((x) => ((x.family.invocation = v), x)), { placeholder: "e.g. આઈશ્રી ખોડિયાર માં" })}</Row>
-          <p className="text-xs text-black/50">One name per line. Put “ | ” between two names to print them side by side (husband | wife). No sections: the website&apos;s family groups are printed.</p>
+          <p className="text-xs text-fg-subtle">One name per line. Put “ | ” between two names to print them side by side (husband | wife). No sections: the website&apos;s family groups are printed.</p>
           {c.family.sections.map((s, i) => (
-            <div key={i} className="space-y-2 rounded-lg border border-black/[0.06] p-3">
+            <div key={i} className="space-y-2 rounded-lg border border-line p-3">
               <div className="flex gap-2">
                 {text(s.title, (v) => patch((x) => ((x.family.sections[i].title = v), x)), { placeholder: "e.g. સ્વાગતાભિલાષી, મોંઘેરા મહેમાન, લી. સ્નેહાધિન, રૂડુ મોસાળ" })}
                 <IconButton label="Remove section" onClick={() => patch((x) => ((x.family.sections = x.family.sections.filter((_, j) => j !== i)), x))} />
@@ -336,16 +333,16 @@ export function KankotriContentEditor({
                   <input className={inputClass} value={c.maps.venue_url} placeholder={venue?.mapsUrl || "https://maps.app.goo.gl/…"} onChange={(e) => patch((x) => ((x.maps.venue_url = e.target.value), x))} />
                 </Row>
                 {bad ? (
-                  <p className="text-sm text-red-700">This is not an https:// link, so it is ignored. Copy the link from Google Maps → Share.</p>
+                  <p className="text-sm text-danger">This is not an https:// link, so it is ignored. Copy the link from Google Maps → Share.</p>
                 ) : link ? (
-                  <p className="text-sm text-black/60">
+                  <p className="text-sm text-fg-muted">
                     The card links to {source}.{" "}
                     <a href={link} target="_blank" rel="noopener noreferrer" className="font-medium text-kumkum hover:underline">
                       Test the link ↗
                     </a>
                   </p>
                 ) : (
-                  <p className="text-sm text-amber-700">No venue location yet: add the venue&apos;s name and address in the project, or paste a map link above.</p>
+                  <p className="text-sm text-warning">No venue location yet: add the venue&apos;s name and address in the project, or paste a map link above.</p>
                 )}
                 {(() => {
                   const away = events.filter((e) => (e.place.name || e.place.address || e.place.mapsUrl) && !samePlace(e.place, venue));
@@ -356,14 +353,14 @@ export function KankotriContentEditor({
                       {away.map((e) => {
                         const u = mapUrlFor(e.place);
                         return (
-                          <p key={e.id} className="text-black/60">
+                          <p key={e.id} className="text-fg-muted">
                             {e.name} · {e.place.name || e.place.address}{" "}
                             {u && (
                               <a href={u} target="_blank" rel="noopener noreferrer" className="text-kumkum hover:underline">
                                 test ↗
                               </a>
                             )}
-                            {!safeHttpsUrl(e.place.mapsUrl) && <span className="text-xs text-black/40"> (search; add its map link in the project for an exact pin)</span>}
+                            {!safeHttpsUrl(e.place.mapsUrl) && <span className="text-xs text-fg-subtle"> (search; add its map link in the project for an exact pin)</span>}
                           </p>
                         );
                       })}
@@ -378,16 +375,16 @@ export function KankotriContentEditor({
 
       <Card title="Extra pages">
         <div className="space-y-4 p-5">
-          <p className="text-xs text-black/50">For છોટીસી અભિલાષા, ફર્મ, અવસરનું આંગણું (address and phones), ક્ષમા યાચના, a poem… A page with one block prints its title large.</p>
+          <p className="text-xs text-fg-subtle">For છોટીસી અભિલાષા, ફર્મ, અવસરનું આંગણું (address and phones), ક્ષમા યાચના, a poem… A page with one block prints its title large.</p>
           {c.pages.map((pg, i) => (
-            <div key={i} className="space-y-3 rounded-lg border border-black/[0.06] p-3">
+            <div key={i} className="space-y-3 rounded-lg border border-line p-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">Page {i + 1}</span>
                 <IconButton label="Remove page" onClick={() => patch((x) => ((x.pages = x.pages.filter((_, j) => j !== i)), x))} />
               </div>
               <Row label="Invocation">{text(pg.invocation, (v) => patch((x) => ((x.pages[i].invocation = v), x)))}</Row>
               {pg.blocks.map((b, j) => (
-                <div key={j} className="space-y-2 border-l-2 border-black/[0.08] pl-3">
+                <div key={j} className="space-y-2 border-l-2 border-line pl-3">
                   <div className="flex gap-2">
                     {text(b.title, (v) => patch((x) => ((x.pages[i].blocks[j].title = v), x)), { placeholder: "Heading" })}
                     <IconButton label="Remove block" onClick={() => patch((x) => ((x.pages[i].blocks = x.pages[i].blocks.filter((_, k) => k !== j)), x))} />
@@ -412,7 +409,7 @@ function GalleryPicker({ value, photos, onChange }: { value: string[]; photos: {
   const extra = value.filter((u) => !photos.some((p) => p.url === u));
   return (
     <div className="space-y-2">
-      {photos.length === 0 && <p className="text-sm text-black/50">This project has no photos yet. Add some in the gallery, or paste a link below.</p>}
+      {photos.length === 0 && <p className="text-sm text-fg-subtle">This project has no photos yet. Add some in the gallery, or paste a link below.</p>}
       <div className="flex flex-wrap gap-2">
         {[...photos, ...extra.map((u) => ({ url: u, label: u }))].map((p) => {
           const n = value.indexOf(p.url);
@@ -441,7 +438,7 @@ function GalleryPicker({ value, photos, onChange }: { value: string[]; photos: {
           </Button>
         </div>
       )}
-      <p className="text-xs text-black/45">{value.length}/6 chosen</p>
+      <p className="text-xs text-fg-subtle">{value.length}/6 chosen</p>
     </div>
   );
 }
@@ -457,7 +454,7 @@ function Toggle({ checked, onChange, children }: { checked: boolean; onChange: (
 
 /** Choose a project photo (thumbnails), automatic, none, or paste a link. */
 function PhotoPicker({ value, photos, onChange, allowAuto = true }: { value: string; photos: { url: string; label: string }[]; onChange: (v: string) => void; allowAuto?: boolean }) {
-  const chip = (active: boolean) => cn("rounded-md border px-2.5 py-1 text-xs", active ? "border-kumkum bg-kumkum/10 text-kumkum" : "border-black/10 text-black/60 hover:bg-black/[0.03]");
+  const chip = (active: boolean) => cn("rounded-md border px-2.5 py-1 text-xs", active ? "border-kumkum bg-kumkum/10 text-kumkum" : "border-line-strong text-fg-muted hover:bg-surface-2");
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap gap-2">
@@ -489,7 +486,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
   return (
     <div className="block text-sm">
       <span className="font-medium">{label}</span>
-      {hint && <span className="mt-0.5 block text-xs text-black/50">{hint}</span>}
+      {hint && <span className="mt-0.5 block text-xs text-fg-subtle">{hint}</span>}
       <div className="mt-1.5">{children}</div>
     </div>
   );
@@ -505,7 +502,7 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
 
 function IconButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className="grid size-10 shrink-0 place-items-center rounded-md text-black/45 hover:bg-black/[0.04] hover:text-red-700">
+    <button type="button" onClick={onClick} aria-label={label} title={label} className="grid size-10 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-surface-3 hover:text-danger">
       <Trash2 className="size-4" />
     </button>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useOptimistic, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { addDeliverable, setDelivered } from "@/features/payments/actions";
 import { inputClass } from "@/components/admin/ui";
 
@@ -15,7 +14,6 @@ const howTo: Record<string, string> = {
 };
 
 export function DeliveryRow({ weddingId, kind, owed, item }: { weddingId: string; kind: string; owed: boolean; item: { id: string; status: string; url: string | null; delivered_at: string | null } | null }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [url, setUrl] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -35,24 +33,23 @@ export function DeliveryRow({ weddingId, kind, owed, item }: { weddingId: string
           start(async () => {
             setOptimisticDelivered(next);
             await setDelivered(item!.id, next);
-            router.refresh();
           });
         }}
         className="size-4 accent-emerald-600"
         aria-label={`${labels[kind] ?? kind} delivered`}
         title={item ? "Delivered to the family" : "Not ready yet"}
       />
-      <span className="w-36 font-medium">{labels[kind] ?? kind}{!owed && <span className="ml-1 text-xs font-normal text-black/40">(extra)</span>}</span>
-      <span className="min-w-0 flex-1 text-black/55">
+      <span className="w-36 font-medium">{labels[kind] ?? kind}{!owed && <span className="ml-1 text-xs font-normal text-fg-subtle">(extra)</span>}</span>
+      <span className="min-w-0 flex-1 text-fg-muted">
         {!item ? (
           kind === "video" ? (
             <span className="flex gap-2">
               <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://drive.google.com/…" className={`${inputClass} h-8 max-w-xs`} aria-label="Video link" />
-              <button type="button" disabled={pending || !url} onClick={() => start(async () => { const r = await addDeliverable(weddingId, "video", url); setErr(r.error ?? null); router.refresh(); })} className="text-kumkum hover:underline disabled:opacity-40">Add</button>
-              {err && <span className="text-red-600">{err}</span>}
+              <button type="button" disabled={pending || !url} onClick={() => start(async () => { const r = await addDeliverable(weddingId, "video", url); setErr(r.error ?? null); })} className="text-kumkum hover:underline disabled:opacity-40">Add</button>
+              {err && <span className="text-danger">{err}</span>}
             </span>
           ) : (
-            <span className="text-black/40">Not ready · {howTo[kind]}</span>
+            <span className="text-fg-subtle">Not ready · {howTo[kind]}</span>
           )
         ) : (
           <>

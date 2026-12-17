@@ -31,13 +31,13 @@ export default async function TemplatePage({ params }: PageProps<"/admin/templat
       <TemplateEditor themeKey={k} initial={config} status={(tpl?.status as string) ?? null} />
       {versions.length > 0 && (
         <Card title="Version history" className="mt-6">
-          <ul className="divide-y divide-black/[0.05]">
+          <ul className="divide-y divide-line">
             {versions.map((v) => (
               <li key={v.id} className="flex items-center justify-between px-5 py-2.5 text-sm">
                 <span>
-                  v{v.version} {v.changelog && <span className="text-black/55">· {v.changelog}</span>}
+                  v{v.version} {v.changelog && <span className="text-fg-muted">· {v.changelog}</span>}
                 </span>
-                <span className="text-xs text-black/45">{formatDate(v.created_at)}</span>
+                <span className="text-xs text-fg-subtle">{formatDate(v.created_at)}</span>
               </li>
             ))}
           </ul>
@@ -46,3 +46,6 @@ export default async function TemplatePage({ params }: PageProps<"/admin/templat
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

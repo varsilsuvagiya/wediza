@@ -69,7 +69,7 @@ export function KankotriStudio({ weddingId, defaultLocale }: { weddingId: string
               ))}
             </select>
           </label>
-          <p className="text-xs text-black/50">Uses the project&apos;s saved design, website content (names, invitation wording, families, contacts) and functions. The QR code appears once the website is published.</p>
+          <p className="text-xs text-fg-subtle">Uses the project&apos;s saved design, website content (names, invitation wording, families, contacts) and functions. The QR code appears once the website is published.</p>
           <Button onClick={generate} pending={pending} className="w-full">
             <FileText className="size-4" /> {pending ? "Generating… (up to 30s)" : "Generate PDF"}
           </Button>
@@ -83,12 +83,12 @@ export function KankotriStudio({ weddingId, defaultLocale }: { weddingId: string
       </Card>
       <div>
         <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="text-black/55">Live preview (HTML; the PDF matches it page for page)</span>
+          <span className="text-fg-muted">Live preview (HTML; the PDF matches it page for page)</span>
           <a href={previewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-kumkum hover:underline">
             Open <ExternalLink className="size-3.5" />
           </a>
         </div>
-        <iframe key={previewUrl} src={previewUrl} title="Kankotri preview" className="h-[820px] w-full rounded-xl border border-black/[0.06] bg-[#e9e5de]" />
+        <iframe key={previewUrl} src={previewUrl} title="Kankotri preview" className="h-[820px] w-full rounded-xl border border-line bg-surface-3" />
       </div>
     </div>
   );

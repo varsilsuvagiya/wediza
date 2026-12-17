@@ -125,7 +125,7 @@ export function CardGridSkeleton({ count = 6, ...title }: Title & { count?: numb
       <Header {...title} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: count }).map((_, i) => (
-          <div key={i} aria-hidden className="overflow-hidden rounded-xl border border-black/[0.06] bg-white">
+          <div key={i} aria-hidden className="overflow-hidden rounded-xl border border-line bg-surface">
             <Skeleton className="aspect-[4/3] w-full rounded-none" />
             <div className="space-y-1 p-4">
               <SkeletonText width="w-32" size="base" />
@@ -144,15 +144,15 @@ export function CalendarSkeleton({ title }: { title: string }) {
     <AdminPage reveal={false}>
       <LoadingLabel />
       <Header title={title} actions={2} />
-      <div aria-hidden className="overflow-hidden rounded-xl border border-black/[0.06] bg-white">
-        <div className="grid grid-cols-7 border-b border-black/[0.06]">
+      <div aria-hidden className="overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="grid grid-cols-7 border-b border-line">
           {Array.from({ length: 7 }).map((_, i) => (
             <div key={i} className="px-2 py-2"><SkeletonText size="xs" width="w-8" /></div>
           ))}
         </div>
         <div className="grid grid-cols-7">
           {Array.from({ length: 35 }).map((_, i) => (
-            <div key={i} className="min-h-24 border-b border-r border-black/[0.04] p-2"><SkeletonText size="xs" width="w-4" /></div>
+            <div key={i} className="min-h-24 border-b border-r border-line p-2"><SkeletonText size="xs" width="w-4" /></div>
           ))}
         </div>
       </div>
@@ -166,10 +166,10 @@ export function DashboardBodySkeleton() {
     <>
       <LoadingLabel>Loading dashboard…</LoadingLabel>
       <section className="mt-8" aria-hidden>
-        <h2 className="text-sm font-medium text-black/55">Needs attention</h2>
+        <h2 className="text-sm font-medium text-fg-muted">Needs attention</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="rounded-xl border border-black/[0.06] bg-white p-4">
+            <div key={i} className="rounded-xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
                 <Skeleton className="h-5 w-24 rounded-full" />
                 <Skeleton className="h-8 w-6" />
@@ -180,12 +180,12 @@ export function DashboardBodySkeleton() {
         </div>
       </section>
       <section className="mt-8" aria-hidden>
-        <h2 className="text-sm font-medium text-black/55">At a glance</h2>
+        <h2 className="text-sm font-medium text-fg-muted">At a glance</h2>
         <SkeletonStatRow count={8} className="mt-3 lg:grid-cols-4" />
       </section>
       <div aria-hidden className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <SkeletonCard>
-          <div className="divide-y divide-black/[0.05]">
+          <div className="divide-y divide-line">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex items-center gap-4 px-5 py-3">
                 <Skeleton className="h-10 w-14" />

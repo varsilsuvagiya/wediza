@@ -16,12 +16,19 @@ export const metadata: Metadata = {
  */
 export const instant = false;
 
+/** Sets the sidebar width before first paint so a collapsed rail never flashes open. */
+const sidebarScript = `try{document.documentElement.dataset.sidebar=localStorage.getItem("wz-sidebar")==="collapsed"?"collapsed":"expanded"}catch(e){}`;
+
 /** Separate root layout for the admin area: English only, no marketing chrome. */
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="en" className="fonts-site">
+    // suppressHydrationWarning: data-sidebar is set by the inline script before React hydrates.
+    <html lang="en" className="fonts-site" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: sidebarScript }} />
+      </head>
       {/* suppressHydrationWarning: browser extensions inject attributes into <body> before React hydrates. */}
-      <body suppressHydrationWarning className="min-h-dvh bg-[#f6f4f0] text-ink">
+      <body suppressHydrationWarning className="wz-admin min-h-dvh bg-canvas text-fg antialiased">
         <Suspense fallback={null}><NavProgress /></Suspense>
         {children}
       </body>

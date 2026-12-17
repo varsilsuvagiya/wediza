@@ -1,53 +1,44 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { login } from "@/features/auth/actions";
 import type { LoginState } from "@/features/auth/schema";
+import { Button, inputClass, labelClass, Notice } from "@/components/admin/ui";
+import { cn } from "@/lib/utils";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, {});
+  const [show, setShow] = useState(false);
   return (
     <form action={action} className="space-y-4" noValidate>
       <div>
-        <label htmlFor="email" className="text-sm font-medium">
+        <label htmlFor="email" className={labelClass}>
           Email
         </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="username"
-          required
-          defaultValue={state.email}
-          className="mt-1.5 h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-[0.95rem] outline-none focus:border-kumkum focus:ring-2 focus:ring-kumkum/15"
-        />
+        <input id="email" name="email" type="email" autoComplete="username" required autoFocus defaultValue={state.email} aria-invalid={!!state.error || undefined} className={cn(inputClass, "mt-1.5 h-10")} />
       </div>
       <div>
-        <label htmlFor="password" className="text-sm font-medium">
+        <label htmlFor="password" className={labelClass}>
           Password
         </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          minLength={8}
-          className="mt-1.5 h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-[0.95rem] outline-none focus:border-kumkum focus:ring-2 focus:ring-kumkum/15"
-        />
+        <div className="relative mt-1.5">
+          <input id="password" name="password" type={show ? "text" : "password"} autoComplete="current-password" required minLength={8} aria-invalid={!!state.error || undefined} className={cn(inputClass, "h-10 pr-10")} />
+          <button
+            type="button"
+            onClick={() => setShow((s) => !s)}
+            className="absolute top-1/2 right-1 grid size-8 -translate-y-1/2 place-items-center rounded-md text-fg-subtle hover:text-fg"
+            aria-label={show ? "Hide password" : "Show password"}
+            aria-pressed={show}
+          >
+            {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          </button>
+        </div>
       </div>
-      {state.error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-          {state.error}
-        </p>
-      )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="h-11 w-full rounded-lg bg-ink text-[0.95rem] font-medium text-white transition-colors hover:bg-kumkum-deep disabled:opacity-60"
-      >
+      {state.error && <Notice tone="error">{state.error}</Notice>}
+      <Button type="submit" pending={pending} className="h-10 w-full">
         {pending ? "Signing in…" : "Sign in"}
-      </button>
+      </Button>
     </form>
   );
 }

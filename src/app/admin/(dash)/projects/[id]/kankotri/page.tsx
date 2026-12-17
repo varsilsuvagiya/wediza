@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { formatDate } from "@/lib/format";
@@ -11,7 +12,7 @@ import { mainVenue, resolveTexts } from "@/templates/kankotri/traditional/resolv
 import { kankotriContentOf } from "@/templates/kankotri/traditional/content";
 import { tr } from "@/templates/engine/style";
 import { eventIconFor } from "@/templates/kankotri/traditional/icons";
-import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { KankotriStudio } from "./kankotri-studio";
 import { KankotriContentEditor, type KankotriDefaults } from "./kankotri-content-editor";
 
@@ -27,7 +28,6 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
       select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`,
   ]);
   if (!project) notFound();
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   // Placeholders: what prints for each empty field, written from the project's own data.
   const data = await previewWeddingData(project);
@@ -76,25 +76,25 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
 
   return (
     <AdminPage>
-      <PageTitle title="Kankotri PDF" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <ProjectHeader project={project} active="kankotri" />
       <KankotriStudio weddingId={id} defaultLocale={(project.primary_language as "gu" | "hi" | "en") ?? "gu"} />
       <div className="mt-6">
         <KankotriContentEditor weddingId={id} initial={data.kankotri ?? kankotriContentOf(null)} defaults={defaults} events={events} days={days} photos={photos} venue={mainVenue(data)} />
       </div>
       <Card title="Generated PDFs" className="mt-6">
         {!pdfs?.length ? (
-          <p className="px-5 py-8 text-center text-sm text-black/45">No PDFs generated yet.</p>
+          <p className="px-5 py-8 text-center text-sm text-fg-subtle">No PDFs generated yet.</p>
         ) : (
-          <ul className="divide-y divide-black/[0.05]">
+          <ul className="divide-y divide-line">
             {pdfs.map((d) => {
               const m = (d.meta ?? {}) as { locale?: string; format?: string; size?: keyof typeof kankotriSizes; bytes?: number; overflowingPages?: number[] };
               return (
                 <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
                   <span>
                     {formatName[m.format ?? ""] ?? m.format} · {langName[m.locale ?? ""] ?? m.locale} · {m.size ? kankotriSizes[m.size]?.label : ""}
-                    {m.overflowingPages?.length ? <span className="ml-2 text-amber-700">⚠ content cut off on page {m.overflowingPages.join(", ")}</span> : null}
+                    {m.overflowingPages?.length ? <span className="ml-2 text-warning">⚠ content cut off on page {m.overflowingPages.join(", ")}</span> : null}
                   </span>
-                  <span className="flex items-center gap-4 text-xs text-black/50">
+                  <span className="flex items-center gap-4 text-xs text-fg-subtle">
                     {m.bytes ? `${Math.round(m.bytes / 1024)} KB` : ""} · {formatDate(d.created_at)}
                     <a href={`/api/admin/deliverables/${d.id}/download`} className="text-sm font-medium text-kumkum hover:underline">
                       Download
@@ -109,3 +109,6 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

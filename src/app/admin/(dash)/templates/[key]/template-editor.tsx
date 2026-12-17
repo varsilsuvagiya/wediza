@@ -2,7 +2,6 @@
 
 import { useRef, useState, useTransition } from "react";
 import { PhoneFrame } from "@/components/marketing/ui";
-import { useRouter } from "next/navigation";
 import { ExternalLink, RotateCcw } from "lucide-react";
 import { saveTemplateVersion, setTemplateStatus } from "@/features/templates/actions";
 import { builtInThemes } from "@/templates/themes";
@@ -11,7 +10,6 @@ import { TokenSectionEditor } from "@/components/admin/design-editor";
 import { Button, Card, inputClass, Notice } from "@/components/admin/ui";
 
 export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeKey; initial: TemplateConfig; status: string | null }) {
-  const router = useRouter();
   const [config, setConfig] = useState(initial);
   const [changelog, setChangelog] = useState("");
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -27,7 +25,6 @@ export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeK
         setMsg({ tone: "success", text: `Saved as version ${r.version}.` });
         setChangelog("");
         frame.current?.contentWindow?.location.reload();
-        router.refresh();
       }
     });
 
@@ -36,7 +33,7 @@ export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeK
       <Card title="Design">
         <div className="space-y-6 p-5">
           <TokenSectionEditor value={config} onChange={setConfig} />
-          <div className="flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-5">
+          <div className="flex flex-wrap items-center gap-2 border-t border-line pt-5">
             <input value={changelog} onChange={(e) => setChangelog(e.target.value)} maxLength={300} placeholder="What changed? (optional)" className={`${inputClass} max-w-sm flex-1`} aria-label="Change note" />
             <Button onClick={save} pending={pending} disabled={!dirty}>
               {pending ? "Saving…" : "Save new version"}
@@ -48,7 +45,7 @@ export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeK
           {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
           {status && (
             <div className="flex items-center gap-2 text-sm">
-              <span className="text-black/55">Status:</span>
+              <span className="text-fg-muted">Status:</span>
               {(["draft", "active", "archived"] as const).map((s) => (
                 <button
                   key={s}
@@ -57,9 +54,8 @@ export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeK
                   onClick={() => start(async () => {
                     const r = await setTemplateStatus(themeKey, s);
                     if (r.error) setMsg({ tone: "error", text: r.error });
-                    router.refresh();
                   })}
-                  className={s === status ? "rounded-full bg-ink px-2.5 py-0.5 text-xs text-white" : "rounded-full border border-black/10 px-2.5 py-0.5 text-xs hover:bg-black/[0.03]"}
+                  className={s === status ? "rounded-full bg-ink px-2.5 py-0.5 text-xs text-white" : "rounded-full border border-line-strong px-2.5 py-0.5 text-xs hover:bg-surface-2"}
                 >
                   {s}
                 </button>
@@ -71,12 +67,12 @@ export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeK
 
       <div className="xl:sticky xl:top-6 xl:self-start">
         <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="text-black/55">Preview of saved version {dirty && "(save to update)"}</span>
+          <span className="text-fg-muted">Preview of saved version {dirty && "(save to update)"}</span>
           <a href={`/demo/${themeKey}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-kumkum hover:underline">
             Open <ExternalLink className="size-3.5" />
           </a>
         </div>
-        <PhoneFrame className="mx-auto w-full max-w-[400px]" screenClassName="bg-white">
+        <PhoneFrame className="mx-auto w-full max-w-[400px]" screenClassName="bg-surface">
           <iframe ref={frame} src={`/demo/${themeKey}`} title="Template preview" className="h-full w-full" />
         </PhoneFrame>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useConfirm } from "@/components/admin/overlays";
 import { useActionState, useEffect, useState, useTransition } from "react";
 import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 import { deleteEvent, saveEvent } from "@/features/projects/actions";
@@ -15,12 +16,13 @@ type Photo = { id: string; url: string | null };
 export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: string; events: ProjectEvent[]; photos?: Photo[] }) {
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [pending, start] = useTransition();
+  const confirm = useConfirm();
   const [error, setError] = useState<string | null>(null);
 
   return (
     <div>
-      {events.length === 0 && editing !== "new" && <p className="px-5 py-8 text-center text-sm text-black/45">No functions yet.</p>}
-      <ul className="divide-y divide-black/[0.05]">
+      {events.length === 0 && editing !== "new" && <p className="px-5 py-8 text-center text-sm text-fg-subtle">No functions yet.</p>}
+      <ul className="divide-y divide-line">
         {events.map((e) =>
           editing === e.id ? (
             <li key={e.id}>
@@ -28,10 +30,10 @@ export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: st
             </li>
           ) : (
             <li key={e.id} className="flex items-start gap-4 px-5 py-3">
-              <div className="w-20 shrink-0 text-xs text-black/50">
+              <div className="w-20 shrink-0 text-xs text-fg-subtle">
                 {e.starts_at ? (
                   <>
-                    <p className="font-medium text-ink">{formatDate(isoToIst(e.starts_at).date)}</p>
+                    <p className="font-medium text-fg">{formatDate(isoToIst(e.starts_at).date)}</p>
                     <p>
                       {isoToIst(e.starts_at).time}
                       {e.ends_at ? `–${isoToIst(e.ends_at).time}` : ""}
@@ -44,9 +46,9 @@ export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: st
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">
                   {e.name.en}
-                  {e.name.gu && <span lang="gu" className="ml-2 font-normal text-black/50">{e.name.gu}</span>}
+                  {e.name.gu && <span lang="gu" className="ml-2 font-normal text-fg-subtle">{e.name.gu}</span>}
                 </p>
-                <p className="truncate text-xs text-black/55">{[e.venue_name, e.dress_code && `Dress: ${e.dress_code}`].filter(Boolean).join(" · ") || "No venue"}</p>
+                <p className="truncate text-xs text-fg-muted">{[e.venue_name, e.dress_code && `Dress: ${e.dress_code}`].filter(Boolean).join(" · ") || "No venue"}</p>
                 {e.maps_url && (
                   <a href={e.maps_url} target="_blank" rel="noopener noreferrer nofollow" className="mt-0.5 inline-flex items-center gap-1 text-xs text-kumkum hover:underline">
                     <MapPin className="size-3" /> Map
@@ -54,20 +56,20 @@ export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: st
                 )}
               </div>
               <div className="flex gap-1">
-                <button type="button" onClick={() => setEditing(e.id)} className="grid size-8 place-items-center rounded-lg text-black/45 hover:bg-black/[0.05] hover:text-ink" aria-label={`Edit ${e.name.en}`}>
+                <button type="button" onClick={() => setEditing(e.id)} className="grid size-8 place-items-center rounded-lg text-fg-subtle hover:bg-surface-3 hover:text-fg" aria-label={`Edit ${e.name.en}`}>
                   <Pencil className="size-4" />
                 </button>
                 <button
                   type="button"
                   disabled={pending}
-                  onClick={() => {
-                    if (!confirm(`Delete “${e.name.en}”?`)) return;
+                  onClick={async () => {
+                    if (!(await confirm({ title: `Delete “${e.name.en}”?`, description: "The function is removed from the website and the Kankotri.", confirmLabel: "Delete function" }))) return;
                     start(async () => {
                       const r = await deleteEvent(weddingId, e.id);
                       setError(r.error ?? null);
                     });
                   }}
-                  className="grid size-8 place-items-center rounded-lg text-black/45 hover:bg-red-50 hover:text-red-600"
+                  className="grid size-8 place-items-center rounded-lg text-fg-subtle hover:bg-danger-soft hover:text-danger"
                   aria-label={`Delete ${e.name.en}`}
                 >
                   <Trash2 className="size-4" />
@@ -83,11 +85,11 @@ export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: st
         </div>
       )}
       {editing === "new" ? (
-        <div className="border-t border-black/[0.06]">
+        <div className="border-t border-line">
           <EventForm weddingId={weddingId} photos={photos} onDone={() => setEditing(null)} />
         </div>
       ) : (
-        <div className="border-t border-black/[0.06] px-5 py-3">
+        <div className="border-t border-line px-5 py-3">
           <Button variant="secondary" onClick={() => setEditing("new")}>
             <Plus className="size-4" aria-hidden /> Add function
           </Button>
@@ -131,7 +133,7 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
   const [colors, setColors] = useState<{ name: string; hex: string }[]>(() => event?.details?.colors ?? []);
 
   return (
-    <form action={formAction} className="space-y-3 bg-black/[0.015] p-5" noValidate>
+    <form action={formAction} className="space-y-3 bg-surface-2 p-5" noValidate>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Type" name="kind">
           <select
@@ -199,7 +201,7 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
         <fieldset>
           <legend className="text-sm font-medium">Photo for this function (optional)</legend>
           <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
-            <button type="button" onClick={() => setImage("")} className={`grid size-16 shrink-0 place-items-center rounded-lg border text-xs ${!image ? "border-kumkum" : "border-black/10"}`}>None</button>
+            <button type="button" onClick={() => setImage("")} className={`grid size-16 shrink-0 place-items-center rounded-lg border text-xs ${!image ? "border-kumkum" : "border-line-strong"}`}>None</button>
             {photos.map((ph) => (
               <button key={ph.id} type="button" onClick={() => setImage(ph.id)} className={`size-16 shrink-0 overflow-hidden rounded-lg border-2 ${image === ph.id ? "border-kumkum" : "border-transparent"}`} aria-pressed={image === ph.id} aria-label="Use this photo">
                 {/* eslint-disable-next-line @next/next/no-img-element -- signed URL */}
@@ -218,7 +220,7 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
             <div key={i} className="flex gap-2">
               <input value={it.time} onChange={(e) => setProgram((p) => p.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} placeholder="7:00 PM" maxLength={40} className={`${inputClass} w-32`} aria-label="Time" />
               <input value={it.title} onChange={(e) => setProgram((p) => p.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} placeholder="Welcome drinks" maxLength={120} className={inputClass} aria-label="What happens" />
-              <button type="button" onClick={() => setProgram((p) => p.filter((_, j) => j !== i))} className="px-2 text-black/40 hover:text-red-600" aria-label="Remove">×</button>
+              <button type="button" onClick={() => setProgram((p) => p.filter((_, j) => j !== i))} className="px-2 text-fg-subtle hover:text-danger" aria-label="Remove">×</button>
             </div>
           ))}
           {program.length < 12 && <button type="button" onClick={() => setProgram((p) => [...p, { time: "", title: "" }])} className="text-sm text-kumkum hover:underline">+ Add item</button>}
@@ -230,10 +232,10 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
         <legend className="text-sm font-medium">Colours to wear (optional)</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {colors.map((c, i) => (
-            <div key={i} className="flex items-center gap-1 rounded-lg border border-black/10 p-1">
+            <div key={i} className="flex items-center gap-1 rounded-lg border border-line-strong p-1">
               <input type="color" value={c.hex} onChange={(e) => setColors((cs) => cs.map((x, j) => (j === i ? { ...x, hex: e.target.value } : x)))} className="h-8 w-9 cursor-pointer" aria-label="Colour" />
-              <input value={c.name} onChange={(e) => setColors((cs) => cs.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Rani pink" maxLength={30} className="h-8 w-24 rounded border border-black/10 px-2 text-sm" aria-label="Colour name" />
-              <button type="button" onClick={() => setColors((cs) => cs.filter((_, j) => j !== i))} className="px-1 text-black/40 hover:text-red-600" aria-label="Remove colour">×</button>
+              <input value={c.name} onChange={(e) => setColors((cs) => cs.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Rani pink" maxLength={30} className="h-8 w-24 rounded border border-line-strong px-2 text-sm" aria-label="Colour name" />
+              <button type="button" onClick={() => setColors((cs) => cs.filter((_, j) => j !== i))} className="px-1 text-fg-subtle hover:text-danger" aria-label="Remove colour">×</button>
             </div>
           ))}
           {colors.length < 8 && <button type="button" onClick={() => setColors((cs) => [...cs, { name: "", hex: "#c2185b" }])} className="text-sm text-kumkum hover:underline">+ Add colour</button>}

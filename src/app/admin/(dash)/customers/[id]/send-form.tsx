@@ -44,16 +44,16 @@ export function SendForm({ customerId, whatsapp }: { customerId: string; whatsap
         {/* Always rendered so default toggles are submitted even when collapsed. */}
         <div className={showFields ? "mt-3 space-y-4" : "hidden"}>
           {defaultFormSchema.sections.map((s) => (
-            <fieldset key={s.key} className="rounded-lg border border-black/[0.06]">
-              <legend className="ml-3 px-1 text-xs font-medium text-black/55">{s.title.en}</legend>
-              <div className="divide-y divide-black/[0.05]">
+            <fieldset key={s.key} className="rounded-lg border border-line">
+              <legend className="ml-3 px-1 text-xs font-medium text-fg-muted">{s.title.en}</legend>
+              <div className="divide-y divide-line">
                 {s.fields.map((f) => (
                   <div key={f.key} className="flex items-center justify-between gap-4 px-3 py-2 text-sm">
                     <label className="flex items-center gap-2">
                       <input type="checkbox" name={`enabled:${f.key}`} defaultChecked={f.enabled} className="accent-kumkum" />
                       {f.label.en}
                     </label>
-                    <label className="flex items-center gap-1.5 text-xs text-black/55">
+                    <label className="flex items-center gap-1.5 text-xs text-fg-muted">
                       <input type="checkbox" name={`required:${f.key}`} defaultChecked={f.required} className="accent-kumkum" />
                       Required
                     </label>
@@ -96,7 +96,7 @@ export function LinkResult({ link, whatsapp }: { link: string; whatsapp: string 
           {copied ? "Copied" : "Copy"}
         </Button>
       </div>
-      <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#1f7a4d] px-3.5 text-sm font-medium text-white hover:bg-[#186640]">
+      <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg bg-success px-3.5 text-sm font-medium text-white hover:bg-success/90">
         <MessageCircle className="size-4" /> Send on WhatsApp
       </a>
     </div>

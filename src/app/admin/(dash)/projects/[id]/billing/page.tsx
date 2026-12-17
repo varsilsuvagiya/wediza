@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
-import { getProject } from "@/features/projects/queries";
+import { getProjectSummary } from "@/features/projects/queries";
 import { razorpayConfigured } from "@/lib/razorpay";
 import { formatPaise } from "@/lib/format";
-import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { QuoteEditor } from "./quote-editor";
 import { PaymentsPanel } from "./payments-panel";
 import { EntityHistory } from "@/components/admin/entity-history";
@@ -23,7 +24,7 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
   type Payment = { id: string; purpose: string; amount_paise: number; refunded_paise: number; status: string; method: string | null; receipt_no: string | null; paid_at: string | null; short_url: string | null; link_expires_at: string | null; note: string | null; created_at: string };
   // getProject runs in parallel with the queries that only need the id.
   const [project, [[order], packages, addons]] = await Promise.all([
-    getProject(id),
+    getProjectSummary(id),
     Promise.all([
       sql<Order[]>`
         select o.id, o.package_id, o.subtotal_paise, o.discount_paise, o.total_paise, o.advance_paise, o.status::text as status, o.quote_note, o.quote_sent_at,
@@ -36,6 +37,7 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
     ]),
   ]);
   if (!project) notFound();
+  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
   const payments: Payment[] = order
     ? await sql<Payment[]>`
         select id, purpose::text as purpose, amount_paise, refunded_paise, status::text as status, method, receipt_no, paid_at, short_url, link_expires_at, note, created_at
@@ -44,14 +46,13 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
 
   const paid = (payments ?? []).filter((p) => ["captured", "partially_refunded", "refunded"].includes(p.status)).reduce((s, p) => s + p.amount_paise - p.refunded_paise, 0);
   const total = order?.total_paise ?? 0;
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
   const statusLabel: Record<string, string> = { quoted: "Quote drafted", advance_due: "Advance due", advance_paid: "Advance paid", balance_due: "Balance due", paid: "Paid in full", refunded: "Refunded", cancelled: "Cancelled" };
 
   return (
     <AdminPage>
-      <PageTitle title="Billing" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <ProjectHeader project={project} active="billing" />
       {order && (
-        <dl className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-black/[0.06] bg-black/[0.06] sm:grid-cols-5">
+        <dl className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-surface-3 sm:grid-cols-5">
           {[
             ["Total", formatPaise(total)],
             ["Advance", formatPaise(order.advance_paise)],
@@ -59,8 +60,8 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
             ["Balance", formatPaise(Math.max(0, total - paid))],
             ["Status", statusLabel[order.status] ?? order.status],
           ].map(([k, v]) => (
-            <div key={k} className="bg-white p-4">
-              <dt className="text-xs text-black/50">{k}</dt>
+            <div key={k} className="bg-surface p-4">
+              <dt className="text-xs text-fg-subtle">{k}</dt>
               <dd className="mt-1 text-lg font-semibold tabular-nums">{v}</dd>
             </div>
           ))}
@@ -107,3 +108,6 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

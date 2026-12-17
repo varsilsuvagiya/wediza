@@ -50,7 +50,7 @@ export function ProjectForm({
           {lockCustomer ? (
             <>
               <input type="hidden" name="customer_id" value={v("customer_id")} />
-              <input readOnly value={customers.find((c) => c.id === v("customer_id"))?.full_name ?? ""} className={`${inputClass} bg-black/[0.02]`} />
+              <input readOnly value={customers.find((c) => c.id === v("customer_id"))?.full_name ?? ""} className={`${inputClass} bg-surface-2`} />
             </>
           ) : (
             <select id="customer_id" name="customer_id" defaultValue={v("customer_id")} className={inputClass} aria-invalid={!!err("customer_id")}>
@@ -108,7 +108,7 @@ export function ProjectForm({
             </label>
           ))}
         </div>
-        {err("languages") && <p className="mt-1 text-xs text-red-600">{err("languages")}</p>}
+        {err("languages") && <p className="mt-1 text-xs text-danger">{err("languages")}</p>}
       </fieldset>
       <Field label="Internal notes" name="internal_notes" hint="Only visible to you.">
         <textarea id="internal_notes" name="internal_notes" rows={4} defaultValue={v("internal_notes")} className={textareaClass} />

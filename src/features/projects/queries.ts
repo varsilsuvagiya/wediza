@@ -22,7 +22,16 @@ const listCols = () => sql`
   (select json_build_object('id', c.id, 'full_name', c.full_name, 'phone', c.phone, 'whatsapp', c.whatsapp) from customers c where c.id = w.customer_id) as customer,
   (select json_build_object('id', k.id, 'name', k.name) from packages k where k.id = w.package_id) as package`;
 
-export type ProjectFilter = { q?: string; status?: string; group?: string; includeClosed?: boolean };
+export type ProjectFilter = { q?: string; status?: string; group?: string; includeClosed?: boolean; sort?: ProjectSort; dir?: "asc" | "desc"; page?: number; pageSize?: number };
+
+/** Sortable columns of the project list (whitelisted SQL, never user text). */
+export const projectSorts = {
+  wedding: "w.wedding_date",
+  deadline: "w.delivery_deadline",
+  updated: "w.status_changed_at",
+  code: "w.code",
+} as const;
+export type ProjectSort = keyof typeof projectSorts;
 
 function clean(q: string) {
   return q.replace(/[%_\\,()*]/g, " ").trim().slice(0, 100);
@@ -41,12 +50,16 @@ export async function listProjects(filter: ProjectFilter) {
   const like = `%${term}%`;
   const search = term ? sql`and (w.bride_name ilike ${like} or w.groom_name ilike ${like} or w.code ilike ${like} or w.city ilike ${like})` : sql``;
   try {
-    const rows = await sql<ProjectRow[]>`
-      select ${listCols()} from weddings w
+    const sort = filter.sort && filter.sort in projectSorts ? filter.sort : "wedding";
+    const dir = filter.dir === "desc" ? "desc" : "asc";
+    const size = Math.min(300, filter.pageSize ?? 300);
+    const page = Math.max(1, filter.page ?? 1);
+    const rows = await sql<(ProjectRow & { total: number })[]>`
+      select ${listCols()}, count(*) over()::int as total from weddings w
        where w.deleted_at is null ${statusFilter} ${search}
-       order by w.wedding_date asc nulls last
-       limit 300`;
-    return { ok: true as const, rows: [...rows] };
+       order by ${sql.unsafe(projectSorts[sort])} ${sql.unsafe(dir)} nulls last, w.id
+       limit ${size} offset ${(page - 1) * size}`;
+    return { ok: true as const, rows: [...rows], total: rows[0]?.total ?? 0 };
   } catch (e) {
     return { ok: false as const, error: dbError(e) };
   }
@@ -108,6 +121,20 @@ export async function getProject(id: string): Promise<ProjectDetail | null> {
   return p;
 }
 
+export type ProjectSummary = ProjectRow & { package_id: string | null; primary_language: string };
+
+/**
+ * Header fields for the project tabs (billing, design, kankotri, previews), without the events,
+ * uploads, history and forms aggregates that only the project page and the Website tab need.
+ */
+export async function getProjectSummary(id: string): Promise<ProjectSummary | null> {
+  const [p] = await sql<ProjectSummary[]>`
+    select ${listCols()}, w.package_id, w.primary_language
+      from weddings w
+     where w.id = ${id} and w.deleted_at is null`;
+  return p ?? null;
+}
+
 export async function getActivity(weddingId: string) {
   // activity_logs (current) plus audit_logs (written before activity_logs existed).
   return sql<{ id: string; action: string; created_at: string; actor_type: string }[]>`
@@ -119,9 +146,12 @@ export async function getActivity(weddingId: string) {
     ) a order by created_at desc limit 50`;
 }
 
-export async function projectFormOptions() {
+/** Choices for the project form. `customers: false` skips the customer list (edit form, customer locked). */
+export async function projectFormOptions({ customers: withCustomers = true }: { customers?: boolean } = {}) {
   const [customers, packages] = await Promise.all([
-    sql<{ id: string; full_name: string }[]>`select id, full_name from customers where deleted_at is null order by full_name limit 1000`,
+    withCustomers
+      ? sql<{ id: string; full_name: string }[]>`select id, full_name from customers where deleted_at is null order by full_name limit 1000`
+      : Promise.resolve([] as { id: string; full_name: string }[]),
     sql<{ id: string; name: string }[]>`select id, name from packages where deleted_at is null and active order by sort_order`,
   ]);
   return { customers: [...customers], packages: [...packages] };

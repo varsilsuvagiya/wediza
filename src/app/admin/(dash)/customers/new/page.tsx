@@ -17,3 +17,6 @@ export default async function NewCustomerPage() {
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

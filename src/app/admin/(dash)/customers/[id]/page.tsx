@@ -46,13 +46,13 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
             {customer.forms.length === 0 ? (
               <EmptyState title="No forms sent yet" />
             ) : (
-              <ul className="divide-y divide-black/[0.05]">
+              <ul className="divide-y divide-line">
                 {customer.forms.map((f) => (
                   <li key={f.id}>
-                    <Link href={`/admin/inquiries/${f.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-black/[0.015]">
+                    <Link href={`/admin/inquiries/${f.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-surface-2">
                       <div>
                         <p className="text-sm font-medium">{f.label ?? "Details form"}</p>
-                        <p className="text-xs text-black/50">
+                        <p className="text-xs text-fg-subtle">
                           Sent {formatDate(f.created_at)}
                           {f.submitted_at ? ` · submitted ${formatDate(f.submitted_at)}` : ` · expires ${formatDate(f.expires_at)}`}
                         </p>
@@ -69,13 +69,13 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
             {customer.weddings.length === 0 ? (
               <EmptyState title="No projects yet" description="Convert a submitted form into a project." />
             ) : (
-              <ul className="divide-y divide-black/[0.05]">
+              <ul className="divide-y divide-line">
                 {customer.weddings.map((w) => (
                   <li key={w.id}>
-                    <Link href={`/admin/projects/${w.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-black/[0.015]">
+                    <Link href={`/admin/projects/${w.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-surface-2">
                     <div>
                       <p className="text-sm font-medium">{w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code}</p>
-                      <p className="text-xs text-black/50">
+                      <p className="text-xs text-fg-subtle">
                         {w.code}
                         {w.wedding_date ? ` · ${formatDate(w.wedding_date)}` : ""}
                       </p>
@@ -104,3 +104,6 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

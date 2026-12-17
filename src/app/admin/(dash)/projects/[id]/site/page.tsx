@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
+import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
 import { siteContentOf } from "@/templates/data.server";
@@ -14,7 +15,7 @@ import { formatDate } from "@/lib/format";
 import { weddingSlug } from "@/lib/slug";
 import { toE164 } from "@/lib/phone";
 import { site as siteConfig } from "@/lib/site";
-import { AdminPage, Card, PageTitle } from "@/components/admin/ui";
+import { AdminPage, Card } from "@/components/admin/ui";
 import { ContentEditor } from "./content-editor";
 import { PublishPanel } from "./publish-panel";
 
@@ -68,12 +69,11 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
   const attending = (rsvps ?? []).filter((r) => r.status === "attending");
   const headcount = attending.reduce((n, r) => n + r.guests_count, 0);
   const eventName = new Map(project.events.map((e) => [e.id, e.name.en]));
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
 
   return (
     <AdminPage>
       {isR2() && <SignedLinkRefresher endpoint={`/api/admin/links?wedding=${id}`} />}
-      <PageTitle title="Website" description={title} back={{ href: `/admin/projects/${id}`, label: "Project" }} />
+      <ProjectHeader project={project} active="site" />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <ContentEditor
           weddingId={id}
@@ -95,23 +95,23 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
           />
           <Card title={`RSVPs (${rsvps?.length ?? 0})`}>
             {!rsvps?.length ? (
-              <p className="px-5 py-8 text-center text-sm text-black/45">No replies yet.</p>
+              <p className="px-5 py-8 text-center text-sm text-fg-subtle">No replies yet.</p>
             ) : (
               <>
                 <p className="px-5 pt-4 text-sm">
                   <strong>{headcount}</strong> guests attending · {(rsvps.length - attending.length)} declined
                 </p>
-                <ul className="max-h-[480px] divide-y divide-black/[0.05] overflow-y-auto">
+                <ul className="max-h-[480px] divide-y divide-line overflow-y-auto">
                   {rsvps.map((r) => (
                     <li key={r.id} className="px-5 py-3 text-sm">
                       <p className="flex justify-between gap-2">
                         <span className="font-medium">{r.guest_name}</span>
-                        <span className={r.status === "attending" ? "text-emerald-700" : "text-black/45"}>{r.status === "attending" ? `+${r.guests_count}` : "Declined"}</span>
+                        <span className={r.status === "attending" ? "text-success" : "text-fg-subtle"}>{r.status === "attending" ? `+${r.guests_count}` : "Declined"}</span>
                       </p>
-                      <p className="text-xs text-black/50">
+                      <p className="text-xs text-fg-subtle">
                         {[r.phone, (r.event_ids as string[]).map((e) => eventName.get(e)).filter(Boolean).join(", "), formatDate(r.created_at)].filter(Boolean).join(" · ")}
                       </p>
-                      {r.message && <p className="mt-1 text-black/70">“{r.message}”</p>}
+                      {r.message && <p className="mt-1 text-fg-muted">“{r.message}”</p>}
                     </li>
                   ))}
                 </ul>
@@ -123,3 +123,6 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

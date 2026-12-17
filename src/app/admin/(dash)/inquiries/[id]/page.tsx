@@ -41,7 +41,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
         back={{ href: "/admin/inquiries", label: "Inquiries" }}
         actions={
           inquiry.customer && (
-            <Link href={`/admin/customers/${inquiry.customer.id}`} className="text-sm text-black/55 hover:text-ink">
+            <Link href={`/admin/customers/${inquiry.customer.id}`} className="text-sm text-fg-muted hover:text-fg">
               View customer →
             </Link>
           )
@@ -64,10 +64,10 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
               if (fields.length === 0) return null;
               return (
                 <Card key={section.key} title={section.title.en}>
-                  <dl className="divide-y divide-black/[0.05]">
+                  <dl className="divide-y divide-line">
                     {fields.map((f) => (
                       <div key={f.key} className="grid gap-1 px-5 py-3 sm:grid-cols-[180px_1fr] sm:gap-4">
-                        <dt className="text-sm text-black/50">{f.label.en}</dt>
+                        <dt className="text-sm text-fg-subtle">{f.label.en}</dt>
                         <dd className="text-sm">
                           <Answer field={f} value={inquiry.data[f.key]} uploads={inquiry.uploads.filter((u) => u.field_key === f.key).map((u) => ({ id: u.id, url: urls.get(u.path) }))} />
                         </dd>
@@ -84,7 +84,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
           <Card title="Actions">
             <InquiryActions formId={inquiry.id} status={inquiry.status} revoked={!!inquiry.revoked_at} weddingId={inquiry.wedding_id} />
           </Card>
-          <p className="px-1 text-xs text-black/45">Photo links expire after 15 minutes. Reload the page to refresh them.</p>
+          <p className="px-1 text-xs text-fg-subtle">Photo links expire after 15 minutes. Reload the page to refresh them.</p>
         </aside>
       </div>
     </AdminPage>
@@ -92,19 +92,19 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
 }
 
 function Answer({ field, value, uploads }: { field: FieldDef; value: unknown; uploads: { id: string; url?: string }[] }) {
-  const empty = <span className="text-black/30">—</span>;
+  const empty = <span className="text-fg-subtle">—</span>;
   if (field.type === "files") {
     if (uploads.length === 0) return empty;
     return (
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {uploads.map((u) =>
           u.url ? (
-            <a key={u.id} href={u.url} target="_blank" rel="noopener noreferrer" className="block aspect-square overflow-hidden rounded-lg bg-black/[0.04]">
+            <a key={u.id} href={u.url} target="_blank" rel="noopener noreferrer" className="block aspect-square overflow-hidden rounded-lg bg-surface-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
               <img src={u.url} alt="" className="size-full object-cover" />
             </a>
           ) : (
-            <div key={u.id} className="aspect-square rounded-lg bg-black/[0.04]" />
+            <div key={u.id} className="aspect-square rounded-lg bg-surface-3" />
           ),
         )}
       </div>
@@ -116,13 +116,13 @@ function Answer({ field, value, uploads }: { field: FieldDef; value: unknown; up
     return (
       <ol className="space-y-3">
         {events.map((e, i) => (
-          <li key={i} className="rounded-lg border border-black/[0.06] p-3">
+          <li key={i} className="rounded-lg border border-line p-3">
             <p className="font-medium">{e.kind === "custom" && e.name ? e.name : eventKindLabels[e.kind]?.en}</p>
-            <p className="text-black/60">
+            <p className="text-fg-muted">
               {[e.date && formatDate(e.date), [e.start_time, e.end_time].filter(Boolean).join("–"), e.venue].filter(Boolean).join(" · ") || "No date or venue yet"}
             </p>
-            {e.address && <p className="text-black/60">{e.address}</p>}
-            {e.dress_code && <p className="text-black/60">Dress code: {e.dress_code}</p>}
+            {e.address && <p className="text-fg-muted">{e.address}</p>}
+            {e.dress_code && <p className="text-fg-muted">Dress code: {e.dress_code}</p>}
             {e.description && <p className="mt-1 whitespace-pre-line">{e.description}</p>}
             {e.maps_url && (
               <a href={e.maps_url} target="_blank" rel="noopener noreferrer nofollow" className="text-kumkum hover:underline">
@@ -148,3 +148,6 @@ function Answer({ field, value, uploads }: { field: FieldDef; value: unknown; up
   if (field.type === "date") return <>{formatDate(value)}</>;
   return <span className="whitespace-pre-line">{value}</span>;
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;

@@ -36,7 +36,7 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
 
   const fontSelect = (k: "display" | "body" | "script" | "gu" | "hi", script: "latin" | "gu" | "hi", label: string) => (
     <label className="block text-sm" key={k}>
-      <span className="text-black/60">{label}</span>
+      <span className="text-fg-muted">{label}</span>
       <select value={value.typography[k]} onChange={(e) => set("typography", { ...value.typography, [k]: e.target.value as FontKey })} className={cn(inputClass, "mt-1")}>
         {fontKeys
           .filter((f) => fontScripts[f] === script || fontAlsoScripts[f]?.includes(script))
@@ -64,8 +64,8 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
         <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {(Object.keys(paletteLabels) as (keyof Palette)[]).map((k) => (
             <label key={k} className="flex items-center gap-2 text-sm">
-              <input type="color" value={value.palette[k]} onChange={(e) => set("palette", { ...value.palette, [k]: e.target.value })} className="h-9 w-10 cursor-pointer rounded border border-black/10 bg-white p-0.5" aria-label={paletteLabels[k]} />
-              <span className="text-black/60">{paletteLabels[k]}</span>
+              <input type="color" value={value.palette[k]} onChange={(e) => set("palette", { ...value.palette, [k]: e.target.value })} className="h-9 w-10 cursor-pointer rounded border border-line-strong bg-surface p-0.5" aria-label={paletteLabels[k]} />
+              <span className="text-fg-muted">{paletteLabels[k]}</span>
             </label>
           ))}
         </div>
@@ -80,11 +80,11 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
           {fontSelect("gu", "gu", "Gujarati")}
           {fontSelect("hi", "hi", "Hindi / Sanskrit")}
           <label className="block text-sm">
-            <span className="text-black/60">Heading size</span>
+            <span className="text-fg-muted">Heading size</span>
             <input type="range" min={0.8} max={1.3} step={0.05} value={value.typography.scale} onChange={(e) => set("typography", { ...value.typography, scale: Number(e.target.value) })} className="mt-3 w-full accent-kumkum" />
           </label>
         </div>
-        <label className="mt-3 flex items-center gap-2 text-sm text-black/60">
+        <label className="mt-3 flex items-center gap-2 text-sm text-fg-muted">
           <input type="checkbox" checked={value.typography.labelCase === "upper"} onChange={(e) => set("typography", { ...value.typography, labelCase: e.target.checked ? "upper" : "normal" })} className="accent-kumkum" />
           Uppercase small labels (English only)
         </label>
@@ -104,16 +104,16 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
 
       <fieldset>
         <legend className="text-sm font-medium">Sections</legend>
-        <p className="text-xs text-black/45">Order, visibility, and which design each section uses.</p>
-        <ol className="mt-2 divide-y divide-black/[0.05] rounded-lg border border-black/[0.06]">
+        <p className="text-xs text-fg-subtle">Order, visibility, and which design each section uses.</p>
+        <ol className="mt-2 divide-y divide-line rounded-lg border border-line">
           {value.sections.map((s, i) => (
             <li key={s.key} className="flex items-center gap-2 px-3 py-2">
               <input type="checkbox" checked={s.enabled} onChange={(e) => set("sections", value.sections.map((x) => (x.key === s.key ? { ...x, enabled: e.target.checked } : x)))} className="accent-kumkum" aria-label={`Show ${sectionNames[s.key]}`} />
-              <span className={cn("flex-1 text-sm", !s.enabled && "text-black/35")}>{sectionNames[s.key]}</span>
+              <span className={cn("flex-1 text-sm", !s.enabled && "text-fg-subtle")}>{sectionNames[s.key]}</span>
               <select
                 value={s.variant}
                 onChange={(e) => set("sections", value.sections.map((x) => (x.key === s.key ? { ...x, variant: e.target.value as VariantKey } : x)))}
-                className="h-8 rounded-md border border-black/10 bg-white px-2 text-xs"
+                className="h-8 rounded-md border border-line-strong bg-surface px-2 text-xs"
                 aria-label={`${sectionNames[s.key]} design`}
               >
                 {variantKeys.map((k) => (
@@ -122,10 +122,10 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
                   </option>
                 ))}
               </select>
-              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="grid size-7 place-items-center rounded text-black/45 hover:bg-black/[0.05] disabled:opacity-30" aria-label="Move up">
+              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="grid size-7 place-items-center rounded text-fg-subtle hover:bg-surface-3 disabled:opacity-30" aria-label="Move up">
                 <ArrowUp className="size-3.5" />
               </button>
-              <button type="button" onClick={() => move(i, 1)} disabled={i === value.sections.length - 1} className="grid size-7 place-items-center rounded text-black/45 hover:bg-black/[0.05] disabled:opacity-30" aria-label="Move down">
+              <button type="button" onClick={() => move(i, 1)} disabled={i === value.sections.length - 1} className="grid size-7 place-items-center rounded text-fg-subtle hover:bg-surface-3 disabled:opacity-30" aria-label="Move down">
                 <ArrowDown className="size-3.5" />
               </button>
             </li>
@@ -139,7 +139,7 @@ export function TokenSectionEditor({ value, onChange }: { value: TemplateConfig;
 function Select({ label, value, options, onChange }: { label: string; value: string; options: Record<string, string>; onChange: (v: string) => void }) {
   return (
     <label className="block text-sm">
-      <span className="text-black/60">{label}</span>
+      <span className="text-fg-muted">{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value)} className={cn(inputClass, "mt-1")}>
         {Object.entries(options).map(([k, v]) => (
           <option key={k} value={k}>

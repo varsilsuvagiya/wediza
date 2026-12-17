@@ -37,16 +37,16 @@ export default async function SettingsPage() {
           <StudioForm initial={{ monthly_slots: s?.monthly_slots ?? 10, whatsapp_number: s?.whatsapp_number ?? "", contact_email: s?.contact_email ?? "" }} />
         </Card>
         <Card title="Integrations">
-          <ul className="divide-y divide-black/[0.05]">
+          <ul className="divide-y divide-line">
             {integrations().map((i) => (
               <li key={i.name} className="flex items-center gap-3 px-5 py-2.5 text-sm">
-                {i.ok ? <Check className="size-4 text-emerald-600" aria-label="Configured" /> : <X className="size-4 text-black/30" aria-label="Not configured" />}
+                {i.ok ? <Check className="size-4 text-success" aria-label="Configured" /> : <X className="size-4 text-fg-subtle" aria-label="Not configured" />}
                 <span className="w-48 font-medium">{i.name}</span>
-                <span className="text-black/50">{i.note}</span>
+                <span className="text-fg-subtle">{i.note}</span>
               </li>
             ))}
           </ul>
-          <p className="px-5 pb-4 text-xs text-black/45">Values are set as environment variables (see docs/DEPLOYMENT.md). Secrets are never displayed.</p>
+          <p className="px-5 pb-4 text-xs text-fg-subtle">Values are set as environment variables (see docs/DEPLOYMENT.md). Secrets are never displayed.</p>
         </Card>
         <Card title={`Password · ${admin.email}`}>
           <PasswordForm />
@@ -55,3 +55,6 @@ export default async function SettingsPage() {
     </AdminPage>
   );
 }
+
+/** Blocking on purpose: fresh admin data per request, no route skeleton (see (dash)/layout.tsx). */
+export const instant = false;
