@@ -94,7 +94,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mx-auto flex w-max gap-6 px-5 sm:px-8 lg:max-w-6xl lg:w-auto lg:grid lg:grid-cols-4">
             {designKeys.map((key, i) => (
               <Reveal key={key} delay={(i % 4) * 0.06} className="w-[200px] lg:w-auto">
-                <Link href="/designs" className="group block">
+                <Link href={`/designs#${key}`} className="group block">
                   <div className="overflow-hidden rounded-2xl shadow-[0_20px_40px_-24px_rgba(60,30,20,0.5)] transition-transform duration-500 group-hover:-translate-y-1.5">
                     <InvitationMock design={key} />
                   </div>
