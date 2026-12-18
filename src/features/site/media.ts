@@ -113,11 +113,15 @@ export async function pruneOldEpochs(weddingId: string, keep: Record<string, Man
  */
 export async function retractPublicMedia(weddingId: string): Promise<{ removed: number; leftovers: boolean }> {
   if (isR2()) {
+    const t0 = performance.now();
     const [row] = await sql<{ slug: string | null }[]>`select slug from weddings where id = ${weddingId}`;
+    const tSlug = performance.now() - t0;
     if (row?.slug) await deleteManifest(row.slug);
+    const tManifest = performance.now() - t0;
     try {
       const keys = await listObjects(PUBLIC, `${weddingId}/`);
       await removeObjects(PUBLIC, keys);
+      log.info("site.media_retracted", { entity: { type: "weddings", id: weddingId }, durationMs: performance.now() - t0, meta: { files: keys.length, slugMs: Math.round(tSlug), manifestMs: Math.round(tManifest) } });
       return { removed: keys.length, leftovers: false };
     } catch (e) {
       log.error("site.media_cleanup_pending", { entity: { type: "weddings", id: weddingId }, error: e });

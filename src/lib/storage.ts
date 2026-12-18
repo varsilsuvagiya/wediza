@@ -37,6 +37,9 @@ function s3(): S3Client {
     // Non-AWS S3 servers reject the SDK's default flexible-checksum headers.
     requestChecksumCalculation: "WHEN_REQUIRED",
     responseChecksumValidation: "WHEN_REQUIRED",
+    // A stalled connection must fail fast (and be retried) instead of hanging a whole server action until the platform kills it.
+    requestHandler: { connectionTimeout: 5000, requestTimeout: 20000 },
+    maxAttempts: 3,
   });
   return g.__wzS3;
 }
