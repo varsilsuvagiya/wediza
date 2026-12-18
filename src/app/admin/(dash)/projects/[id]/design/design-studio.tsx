@@ -6,7 +6,7 @@ import { CheckCircle2, ExternalLink, Eye, RotateCw, Undo2 } from "lucide-react";
 import { saveCustomization } from "@/features/templates/actions";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { buildOverrides } from "@/templates/engine/diff";
-import type { Overrides, TemplateConfig, ThemeKey } from "@/templates/engine/types";
+import type { KnownThemeKey, Overrides, TemplateConfig } from "@/templates/engine/types";
 import { ColoursEditor, SectionsEditor, StyleEditor, ThemeSelect, TypographyEditor } from "@/components/admin/design-editor";
 import { Badge, Button, inputClass, Notice } from "@/components/admin/ui";
 import { Modal, Tip, toast, useConfirm } from "@/components/admin/overlays";
@@ -15,7 +15,7 @@ import { JumpLink } from "@/components/admin/jump-link";
 import { cn } from "@/lib/utils";
 
 type Froms = Pick<Overrides, "paletteFrom" | "typographyFrom" | "backgroundFrom" | "motionFrom">;
-type Snapshot = { base: ThemeKey; froms: Froms; current: TemplateConfig };
+type Snapshot = { base: KnownThemeKey; froms: Froms; current: TemplateConfig };
 
 const groups = [
   { id: "design-combine", label: "Combine" },
@@ -34,9 +34,9 @@ const langs = [
 export function DesignStudio({
   weddingId, configs, initialBase, initialOverrides, savedRevision, primaryLanguage,
 }: {
-  weddingId: string; configs: Record<ThemeKey, TemplateConfig>; initialBase: ThemeKey; initialOverrides: Overrides; savedRevision: number | null; primaryLanguage: string;
+  weddingId: string; configs: Record<KnownThemeKey, TemplateConfig>; initialBase: KnownThemeKey; initialOverrides: Overrides; savedRevision: number | null; primaryLanguage: string;
 }) {
-  const lookup = (k: ThemeKey) => configs[k];
+  const lookup = (k: KnownThemeKey) => configs[k];
   const confirm = useConfirm();
 
   // The last saved state. Discard restores exactly this; it moves forward only after a successful save.
@@ -50,7 +50,7 @@ export function DesignStudio({
     return { base: initialBase, froms, current: resolveConfig(initialBase, initialOverrides, lookup) };
   });
   const [revision, setRevision] = useState(savedRevision);
-  const [base, setBase] = useState<ThemeKey>(saved.base);
+  const [base, setBase] = useState<KnownThemeKey>(saved.base);
   const [froms, setFroms] = useState<Froms>(saved.froms);
   // Editor shows the fully resolved design; only differences from base+froms are saved.
   const [current, setCurrent] = useState<TemplateConfig>(saved.current);
@@ -66,7 +66,7 @@ export function DesignStudio({
   useUnsavedChanges(dirty, "Your design changes have not been saved and will be lost.");
 
   /** Changing base or a source re-applies it, discarding fine-tuning of the affected group. */
-  const applySources = (nextBase: ThemeKey, nextFroms: Froms, keepSections: boolean) => {
+  const applySources = (nextBase: KnownThemeKey, nextFroms: Froms, keepSections: boolean) => {
     const r = resolveConfig(nextBase, nextFroms, lookup);
     setCurrent({ ...r, sections: keepSections ? current.sections : r.sections });
   };

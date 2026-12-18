@@ -17,7 +17,7 @@ import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize 
 import { sampleKankotri, sampleSajode } from "@/templates/kankotri/traditional/sample";
 import { venueMapUrl } from "@/templates/kankotri/traditional/resolve";
 
-const MUSLIM_DESIGNS = new Set<ThemeKey>(["andaaz", "jannatbagh", "noor"] as ThemeKey[]);
+const MUSLIM_DESIGNS = new Set<ThemeKey>(["andaaz", "jannatbagh"] as ThemeKey[]);
 
 export type KankotriOptions = { format: KankotriFormat; size: KankotriSize; locale: SiteLocale };
 
@@ -47,7 +47,7 @@ export async function loadKankotri(
   if (id === "demo") {
     // The sample page renders the same print-grade art, so it needs the same access as a real project.
     if (!demoOpen() && !(await canPrint("demo", token))) return null;
-    const key = (themeKeys as readonly string[]).includes(theme ?? "") ? (theme as ThemeKey) : "kesariya";
+    const key = (themeKeys as readonly string[]).includes(theme ?? "") ? (theme as ThemeKey) : "rajwada";
     const sample = sampleForTheme(key);
     // Hindu traditional-card texts for the demo; the Muslim designs keep the generated (data-only) texts.
     const data = sample.kankotri || MUSLIM_DESIGNS.has(key) ? sample : { ...sample, kankotri: sajode ? { ...sampleKankotri, sajode: sampleSajode } : sampleKankotri };
@@ -59,7 +59,7 @@ export async function loadKankotri(
   const project = await getProject(id);
   if (!project) return null;
   const [custom, lookup] = await Promise.all([getCustomization(id), themeLookup()]);
-  const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
+  const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("rajwada", {}, lookup);
   const data = await previewWeddingData(project);
   return { config, data, qrSvg: project.slug ? await qr(`${site.url}/w/${project.slug}`) : null, mapQrSvg: await mapQr(data) };
 }

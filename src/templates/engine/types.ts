@@ -17,8 +17,14 @@ export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "m
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = [...baseVariantKeys, "mahal", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy"] as const;
+export const themeKeys = ["rajwada", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy"] as const;
 export type ThemeKey = (typeof themeKeys)[number];
+/** Templates no longer offered for new projects (see themes/retired.ts). Existing projects that use one still render. */
+export const retiredThemeKeys = ["kesariya", "gulbahar", "shwet", "noor", "mahal", "terra", "sage", "mono", "minimal", "glasshouse", "lavender"] as const;
+export type RetiredThemeKey = (typeof retiredThemeKeys)[number];
+/** Every key a saved project may reference. */
+export const knownThemeKeys = [...themeKeys, ...retiredThemeKeys] as const;
+export type KnownThemeKey = (typeof knownThemeKeys)[number];
 
 /** Looks of a template that has several (Royal Palace: four colour/photo/type treatments of the same layout). */
 export const looks = ["royal", "minimal", "romantic", "destination"] as const;
@@ -107,10 +113,10 @@ export type TemplateConfig = z.infer<typeof templateConfigSchema>;
 
 /** Per-project customisation layered on a base template. */
 export const overridesSchema = z.object({
-  paletteFrom: z.enum(themeKeys).optional(),
-  typographyFrom: z.enum(themeKeys).optional(),
-  backgroundFrom: z.enum(themeKeys).optional(),
-  motionFrom: z.enum(themeKeys).optional(),
+  paletteFrom: z.enum(knownThemeKeys).optional(),
+  typographyFrom: z.enum(knownThemeKeys).optional(),
+  backgroundFrom: z.enum(knownThemeKeys).optional(),
+  motionFrom: z.enum(knownThemeKeys).optional(),
   palette: paletteSchema.partial().optional(),
   typography: typographySchema.partial().optional(),
   radius: z.enum(["none", "soft", "round"]).optional(),
@@ -125,7 +131,7 @@ export const overridesSchema = z.object({
 });
 export type Overrides = z.infer<typeof overridesSchema>;
 
-export type ResolvedConfig = TemplateConfig & { base: ThemeKey };
+export type ResolvedConfig = TemplateConfig & { base: KnownThemeKey };
 
 // ───────────────────────────── wedding data ─────────────────────────────
 

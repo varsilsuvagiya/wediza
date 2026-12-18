@@ -8,7 +8,7 @@ import { getProjectSummary } from "@/features/projects/queries";
 import { getCustomization } from "@/features/templates/server";
 import { latestTemplateVersions } from "@/templates/registry.server";
 import { builtInThemes } from "@/templates/themes";
-import { themeKeys, type TemplateConfig, type ThemeKey } from "@/templates/engine/types";
+import { knownThemeKeys, type KnownThemeKey, type TemplateConfig } from "@/templates/engine/types";
 import { formatDate } from "@/lib/format";
 import { ExternalLink, History } from "lucide-react";
 import { AdminPage, Badge, Card } from "@/components/admin/ui";
@@ -33,13 +33,13 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   if (!project) notFound();
 
   // Latest config of every template, for "take X from template Y" in the editor.
-  const configs = Object.fromEntries(themeKeys.map((k) => [k, versions[k]?.config ?? builtInThemes[k]])) as Record<ThemeKey, TemplateConfig>;
+  const configs = Object.fromEntries(knownThemeKeys.map((k) => [k, versions[k]?.config ?? builtInThemes[k]])) as Record<KnownThemeKey, TemplateConfig>;
   if (current) configs[current.base] = current.baseConfig; // base stays pinned to the saved version
 
   return (
     <AdminPage wide>
       <ProjectHeader project={project} active="design" note={current ? `design revision ${current.revision}` : "no design saved yet"} />
-      <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} savedRevision={current?.revision ?? null} primaryLanguage={project.primary_language} />
+      <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "rajwada"} initialOverrides={current?.overrides ?? {}} savedRevision={current?.revision ?? null} primaryLanguage={project.primary_language} />
       {revisions && revisions.length > 0 && (
         <Card title={`Revisions (${revisions.length})`} icon={<History />} className="mt-6">
           <ul className="divide-y divide-line">

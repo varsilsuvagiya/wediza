@@ -55,7 +55,7 @@ async function publishPhotos(p: ProjectDetail, ids: string[]): Promise<Map<strin
 export async function buildSnapshot(p: ProjectDetail, gateway?: { epoch: number }): Promise<{ snapshot: SiteSnapshot; assets: Record<string, ManifestAsset> | null }> {
   const [custom, lookup] = await Promise.all([getCustomization(p.id), themeLookup()]);
   if (!custom) throw new Error("Save a design for this project before publishing.");
-  const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
+  const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("rajwada", {}, lookup);
 
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);

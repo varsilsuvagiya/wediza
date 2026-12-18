@@ -3,7 +3,7 @@ import "server-only";
 import { sql } from "@/lib/db/sql";
 import { signedUrls } from "@/lib/storage";
 import { hashToken, isWellFormedToken } from "@/lib/tokens";
-import { overridesSchema, siteLocales, templateConfigSchema, themeKeys, type ResolvedConfig, type SiteLocale, type ThemeKey, type WeddingData } from "@/templates/engine/types";
+import { overridesSchema, siteLocales, knownThemeKeys, templateConfigSchema, type KnownThemeKey, type ResolvedConfig, type SiteLocale, type WeddingData } from "@/templates/engine/types";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { themeLookup } from "@/templates/registry.server";
 import { hydratePhotos, referencedUploads } from "./photos";
@@ -58,10 +58,10 @@ export async function loadPreview(token: string, { markViewed = false } = {}): P
   if (r.status !== "approved" && r.expires_at && new Date(r.expires_at) < new Date()) return { state: "expired" };
 
   // Design: base version pinned in the customization; "...From" sources use latest.
-  const base = r.customization.template_versions.templates.key as ThemeKey;
+  const base = r.customization.template_versions.templates.key as KnownThemeKey;
   const baseConfig = templateConfigSchema.safeParse(r.customization.template_versions.config);
   const overrides = overridesSchema.safeParse(r.customization.overrides);
-  if (!(themeKeys as readonly string[]).includes(base) || !baseConfig.success || !overrides.success) return { state: "invalid" };
+  if (!(knownThemeKeys as readonly string[]).includes(base) || !baseConfig.success || !overrides.success) return { state: "invalid" };
   const latest = await themeLookup();
   const config = resolveConfig(base, overrides.data, (k) => (k === base ? baseConfig.data : latest(k)));
 

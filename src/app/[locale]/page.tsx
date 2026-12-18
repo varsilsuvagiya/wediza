@@ -52,13 +52,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <div className="relative mx-auto h-[540px] w-full max-w-[460px] sm:h-[600px]">
             <PhoneFrame className="absolute top-12 left-0 w-[44%] -rotate-[7deg]">
-              <InvitationMock design="kesariya" />
+              <InvitationMock design="ayodhya" />
             </PhoneFrame>
             <PhoneFrame className="absolute top-0 left-1/2 z-10 w-[50%] -translate-x-1/2">
-              <InvitationMock design="rajwada" />
+              <InvitationMock design="palace" />
             </PhoneFrame>
             <PhoneFrame className="absolute top-12 right-0 w-[44%] rotate-[7deg]">
-              <InvitationMock design="gulbahar" />
+              <InvitationMock design="sheeshmahal" />
             </PhoneFrame>
           </div>
         </Container>
@@ -114,7 +114,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <div className="relative mx-auto w-[260px]">
               <div className="absolute -inset-10 rounded-full bg-gold-soft/50 blur-3xl" aria-hidden />
               <PhoneFrame className="relative">
-                <InvitationMock design="shwet" />
+                <InvitationMock design="haveli" />
               </PhoneFrame>
             </div>
           </Reveal>
@@ -142,7 +142,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <div className="relative mx-auto w-full max-w-[380px]">
               <div className="absolute top-6 left-8 w-[86%] rotate-[5deg] rounded-sm bg-[#efe6d4] shadow-lg" style={{ aspectRatio: "9/16" }} aria-hidden />
               <div className="relative w-[86%] -rotate-[2deg] rounded-sm shadow-[0_30px_50px_-25px_rgba(60,30,20,0.55)]">
-                <InvitationMock design="kesariya" />
+                <InvitationMock design="patola" />
               </div>
             </div>
           </Reveal>
@@ -170,7 +170,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <Reveal>
             <PhoneFrame className="mx-auto w-[260px]">
-              <InvitationMock design="noor" />
+              <InvitationMock design="midnight" />
             </PhoneFrame>
           </Reveal>
         </Container>

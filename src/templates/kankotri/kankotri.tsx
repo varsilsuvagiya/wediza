@@ -12,12 +12,6 @@ import { velvetKankotri } from "../sections/velvet/kankotri";
 import { roseKankotri } from "../sections/rose/kankotri";
 import { orchidKankotri } from "../sections/orchid/kankotri";
 import { peonyKankotri } from "../sections/peony/kankotri";
-import { glasshouseKankotri } from "../sections/glasshouse/kankotri";
-import { lavenderKankotri } from "../sections/lavender/kankotri";
-import { minimalKankotri } from "../sections/minimal/kankotri";
-import { terraKankotri } from "../sections/terra/kankotri";
-import { monoKankotri } from "../sections/mono/kankotri";
-import { sageKankotri } from "../sections/sage/kankotri";
 import { jannatKankotri } from "../sections/jannatbagh/kankotri";
 import { andaazKankotri } from "../sections/andaaz/kankotri";
 import { ayodhyaKankotri } from "../sections/ayodhya/kankotri";
@@ -35,18 +29,13 @@ import { timesKankotri } from "../sections/times/kankotri";
 import { velvetboxKankotri } from "../sections/velvetbox/kankotri";
 import { vrindavanKankotri } from "../sections/vrindavan/kankotri";
 import { rajwadaKankotri } from "./rajwada";
-import { kesariyaKankotri } from "./kesariya";
-import { gulbaharKankotri } from "./gulbahar";
-import { shwetKankotri } from "./shwet";
-import { noorKankotri } from "./noor";
-import { mahalKankotri } from "./mahal";
 import { toranKankotri } from "./toran";
 import { traditionalPages } from "./traditional/pages";
 import { defaultTraditionalSkin } from "./traditional/default-skin";
 import { frameSkin } from "./traditional/frame-skin";
 import { venueMapUrl } from "./traditional/resolve";
 
-const extraStyles: KankotriStyle[] = [patolaKankotri, emeraldKankotri, midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, glasshouseKankotri, lavenderKankotri, minimalKankotri, terraKankotri, monoKankotri, sageKankotri, jannatKankotri, andaazKankotri, ayodhyaKankotri, bellissimoKankotri, cathedralKankotri, dakshinKankotri, filmyKankotri, garbaKankotri, haveliKankotri, kesarKankotri, palaceKankotri, safedrannKankotri, sheeshmahalKankotri, timesKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, kesariyaKankotri, gulbaharKankotri, shwetKankotri, noorKankotri, mahalKankotri, toranKankotri];
+const extraStyles: KankotriStyle[] = [patolaKankotri, emeraldKankotri, midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, jannatKankotri, andaazKankotri, ayodhyaKankotri, bellissimoKankotri, cathedralKankotri, dakshinKankotri, filmyKankotri, garbaKankotri, haveliKankotri, kesarKankotri, palaceKankotri, safedrannKankotri, sheeshmahalKankotri, timesKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, toranKankotri];
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
 const extraStyle = (c: ResolvedConfig) => extraStyles.find((s) => s.match(c));
 

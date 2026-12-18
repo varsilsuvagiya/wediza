@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const fakeToken = "x".repeat(43);
 
 test.describe("public pages", () => {
-  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/mahal", "/demo/toran", "/demo/patola", "/demo/patola?lang=hi", "/demo/emerald", "/demo/emerald?lang=gu", "/print/kankotri/demo?theme=emerald&lang=gu", "/demo/kesariya?lang=gu", "/print/kankotri/demo?lang=hi", "/print/kankotri/demo?theme=patola&lang=gu&format=booklet", "/sitemap.xml", "/robots.txt"]) {
+  for (const path of ["/", "/gu", "/hi", "/designs", "/pricing", "/kankotri", "/faq", "/contact", "/privacy", "/demo/rajwada", "/demo/toran", "/demo/patola", "/demo/patola?lang=hi", "/demo/emerald", "/demo/emerald?lang=gu", "/print/kankotri/demo?theme=emerald&lang=gu", "/demo/toran?lang=gu", "/print/kankotri/demo?lang=hi", "/print/kankotri/demo?theme=patola&lang=gu&format=booklet", "/sitemap.xml", "/robots.txt"]) {
     test(`${path} renders`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -85,7 +85,7 @@ test.describe("security", () => {
 });
 
 test.describe("accessibility (WCAG 2 AA, serious/critical)", () => {
-  for (const path of ["/", "/gu", "/pricing", "/demo/kesariya?lang=gu", "/demo/gulbahar", "/demo/noor?lang=hi", "/demo/patola", "/demo/patola?lang=gu", "/demo/emerald", "/demo/emerald?lang=hi", "/admin/login"]) {
+  for (const path of ["/", "/gu", "/pricing", "/demo/toran?lang=gu", "/demo/midnight?lang=hi", "/demo/patola", "/demo/patola?lang=gu", "/demo/emerald", "/demo/emerald?lang=hi", "/admin/login"]) {
     test(path, async ({ page }) => {
       await page.goto(path);
       // Decorative invitation miniatures (role="img") are artwork; the intro overlay is a dialog over the page.
@@ -94,18 +94,6 @@ test.describe("accessibility (WCAG 2 AA, serious/critical)", () => {
       expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
     });
   }
-});
-
-test("Mahal storybook: wax seal opens, pages turn by button and keyboard", async ({ page }) => {
-  await page.goto("/demo/mahal");
-  await page.getByRole("button", { name: "Tap the seal to open" }).click();
-  await expect(page.getByRole("button", { name: "Next page" })).toBeVisible();
-  await page.getByRole("button", { name: "Next page" }).click();
-  await expect(page.getByRole("heading", { name: "Mehndi" })).toBeVisible();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("heading", { name: "Garba Night" })).toBeVisible();
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.getByRole("heading", { name: "Mehndi" })).toBeVisible();
 });
 
 test("Toran: invite then seal opens, header menu jumps to sections, scratch card reveals", async ({ page }) => {

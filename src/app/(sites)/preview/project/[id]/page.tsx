@@ -32,7 +32,7 @@ async function Preview({ params, searchParams }: PageProps<"/preview/project/[id
   if (!project) notFound();
 
   const [custom, lookup] = await Promise.all([getCustomization(id, rev.success ? rev.data : undefined), themeLookup()]);
-  const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("kesariya", {}, lookup);
+  const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("rajwada", {}, lookup);
   const requested = String(sp.lang);
   const locale = (siteLocales as readonly string[]).includes(requested) ? (requested as SiteLocale) : ((project.primary_language as SiteLocale) ?? "en");
   const data = await previewWeddingData(project);

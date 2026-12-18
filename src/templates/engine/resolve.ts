@@ -1,6 +1,6 @@
-import { sectionKeys, type Overrides, type ResolvedConfig, type TemplateConfig, type ThemeKey } from "./types";
+import { sectionKeys, type Overrides, type ResolvedConfig, type TemplateConfig, type KnownThemeKey } from "./types";
 
-export type ConfigLookup = (key: ThemeKey) => TemplateConfig;
+export type ConfigLookup = (key: KnownThemeKey) => TemplateConfig;
 
 /**
  * Merge a base template with per-project overrides. Pure and deterministic.
@@ -8,9 +8,9 @@ export type ConfigLookup = (key: ThemeKey) => TemplateConfig;
  * Order of precedence (later wins):
  *   base template → "...From" template (whole group) → explicit partial overrides.
  */
-export function resolveConfig(base: ThemeKey, overrides: Overrides, lookup: ConfigLookup): ResolvedConfig {
+export function resolveConfig(base: KnownThemeKey, overrides: Overrides, lookup: ConfigLookup): ResolvedConfig {
   const b = lookup(base);
-  const from = <K extends keyof TemplateConfig>(key: ThemeKey | undefined, field: K): TemplateConfig[K] => (key ? lookup(key)[field] : b[field]);
+  const from = <K extends keyof TemplateConfig>(key: KnownThemeKey | undefined, field: K): TemplateConfig[K] => (key ? lookup(key)[field] : b[field]);
 
   const palette = { ...from(overrides.paletteFrom, "palette"), ...stripUndefined(overrides.palette) };
   const typography = { ...from(overrides.typographyFrom, "typography"), ...stripUndefined(overrides.typography) };

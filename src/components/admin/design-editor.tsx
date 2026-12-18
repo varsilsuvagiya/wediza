@@ -2,7 +2,7 @@
 
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { fontAlsoScripts, fontLabels, fontScripts } from "@/templates/engine/fonts-meta";
-import { fontKeys, themeKeys, variantKeys, type FontKey, type Palette, type SectionKey, type TemplateConfig, type ThemeKey, type VariantKey } from "@/templates/engine/types";
+import { fontKeys, themeKeys, variantKeys, type FontKey, type KnownThemeKey, type Palette, type SectionKey, type TemplateConfig, type ThemeKey, type VariantKey } from "@/templates/engine/types";
 import { Badge, Button, labelClass, selectClass } from "./ui";
 import { Tip } from "./overlays";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * values and option keys are unchanged.
  */
 
-const themeNames: Record<ThemeKey, string> = { rajwada: "Rajwada", kesariya: "Kesariya", gulbahar: "Gulbahar", shwet: "Shwet", noor: "Noor", mahal: "Mahal", toran: "Toran", patola: "Patola", emerald: "Emerald Mahal", midnight: "Midnight Royale", ivory: "Ivory Dynasty", velvet: "Velvet Maharaja", rose: "Rose Garden", orchid: "Orchid Elegance", peony: "Blush Bloom", glasshouse: "Garden Romance", lavender: "Lavender Dreams", minimal: "The Minimal Edit", terra: "Terra Modern", mono: "Monochrome Love", sage: "Sage & Silk", andaaz: "Andaaz", bellissimo: "Bellissimo", cathedral: "Cathedral", dakshin: "Dakshin", vrindavan: "Vrindavan", kesar: "Kesar", palace: "Royal Palace", filmy: "Filmy Forever", safedrann: "Safed Rann · White Desert of Kutch", sheeshmahal: "Sheesh Mahal · Palace of Mirrors", velvetbox: "The Velvet Box", ayodhya: "Ayodhya · Siya Ram", jannatbagh: "Jannat Bagh", haveli: "Haveli Gramophone", times: "The Shaadi Times", garba: "Garba Nights" };
+const themeNames: Record<VariantKey, string> = { rajwada: "Rajwada", kesariya: "Kesariya", gulbahar: "Gulbahar", shwet: "Shwet", noor: "Noor", toran: "Toran", patola: "Patola", emerald: "Emerald Mahal", midnight: "Midnight Royale", ivory: "Ivory Dynasty", velvet: "Velvet Maharaja", rose: "Rose Garden", orchid: "Orchid Elegance", peony: "Blush Bloom", glasshouse: "Garden Romance", lavender: "Lavender Dreams", minimal: "The Minimal Edit", terra: "Terra Modern", mono: "Monochrome Love", sage: "Sage & Silk", andaaz: "Andaaz", bellissimo: "Bellissimo", cathedral: "Cathedral", dakshin: "Dakshin", vrindavan: "Vrindavan", kesar: "Kesar", palace: "Royal Palace", filmy: "Filmy Forever", safedrann: "Safed Rann · White Desert of Kutch", sheeshmahal: "Sheesh Mahal · Palace of Mirrors", velvetbox: "The Velvet Box", ayodhya: "Ayodhya · Siya Ram", jannatbagh: "Jannat Bagh", haveli: "Haveli Gramophone", times: "The Shaadi Times", garba: "Garba Nights" };
 const sectionNames: Record<SectionKey, string> = {
   hero: "Hero", welcome: "Welcome message", couple: "Bride & groom", story: "Couple story", countdown: "Countdown", timeline: "Event timeline",
   venue: "Venue & map", gallery: "Gallery", family: "Families", invitation: "Invitation & blessing", rsvp: "RSVP", contact: "Contacts", footer: "Footer",
@@ -37,7 +37,7 @@ const introDesign: Partial<Record<IntroKey, string>> = {
 type EditorProps = { value: TemplateConfig; onChange: (v: TemplateConfig) => void };
 const setter = ({ value, onChange }: EditorProps) => <K extends keyof TemplateConfig>(k: K, v: TemplateConfig[K]) => onChange({ ...value, [k]: v });
 
-export function ThemeSelect({ value, onChange, allowEmpty, label, id }: { value: ThemeKey | undefined; onChange: (v: ThemeKey | undefined) => void; allowEmpty?: string; label: string; id: string }) {
+export function ThemeSelect({ value, onChange, allowEmpty, label, id }: { value: KnownThemeKey | undefined; onChange: (v: ThemeKey | undefined) => void; allowEmpty?: string; label: string; id: string }) {
   return (
     <label htmlFor={id} className="block">
       <span className={labelClass}>{label}</span>

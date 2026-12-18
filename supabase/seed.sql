@@ -64,12 +64,6 @@ insert into public.templates (key, name, description, base_price_paise, status, 
   ('andaaz', 'Andaaz', 'Andaaz: warm ivory invitation, carved doorway details, antique gold and a family led wedding layout.', 449900, 'draft', 6),
   ('midnight', 'Midnight Royale', 'Midnight Royale (royal-003): celestial night sky, astrolabe gold rings, moon phases and constellations, champagne gold on navy.', 599900, 'draft', 0),
   ('ivory', 'Ivory Dynasty', 'Ivory Dynasty (royal-004): cotton paper, embossed borders and fine gold foil, editorial asymmetric layouts, folding card opening.', 599900, 'draft', 0),
-  ('sage', 'Sage & Silk', 'Sage & Silk (minimal-004): quiet organic luxury, ivory silk and handmade paper, sage satin ribbon opening, embossed initials, botanical linework.', 649900, 'draft', 0),
-  ('mono', 'Monochrome Love', 'Monochrome Love (minimal-003): cinematic black-and-white luxury editorial, wedding-film title opening, film-strip story, contact-sheet gallery, admin photo treatments.', 649900, 'draft', 0),
-  ('terra', 'Terra Modern', 'Terra Modern (minimal-002): architectural organic luxury, sunlit sandstone arch, terracotta and limestone surfaces, moving sunlight and shadows.', 649900, 'draft', 0),
-  ('minimal', 'The Minimal Edit', 'The Minimal Edit (minimal-001): Swiss editorial wedding publication, oversized serif names, monochrome photography, typographic reveal opening, luxury programme.', 599900, 'draft', 0),
-  ('lavender', 'Lavender Dreams', 'Lavender Dreams (floral-005): twilight lavender estate, moonrise and fireflies over the fields, winding-path love story, moonlit finale.', 699900, 'draft', 0),
-  ('glasshouse', 'Garden Romance', 'Garden Romance (floral-004): secret botanical glasshouse, glass doors opening onto a sunlit garden, winding-path love story, golden-hour finale.', 699900, 'draft', 0),
   ('peony', 'Blush Bloom', 'Blush Bloom (floral-003): cinematic 3D blooming peony opening, golden-hour peony garden, love story in chapters, final bloom.', 699900, 'draft', 0),
   ('orchid', 'Orchid Elegance', 'Orchid Elegance (floral-002): white Phalaenopsis orchids on pearl paper, side-opening envelope, editorial botanical layout, champagne gold.', 449900, 'draft', 0),
   ('rose', 'Rose Garden', 'Rose Garden (floral-001): romantic watercolour roses on warm ivory, rose-sealed envelope opening, love-story vine, garden event cards.', 449900, 'draft', 0),
@@ -77,12 +71,7 @@ insert into public.templates (key, name, description, base_price_paise, status, 
   ('emerald', 'Emerald Mahal', 'Emerald Mahal (royal-002): Mughal arched doors opening, ivory marble with emerald and gold inlay, arched portraits, events in a royal garden grid.', 599900, 'draft', 0),
   ('patola', 'Patola', 'Woven heritage: loom opening, Patola border bands, names in an ikat diamond, silk-swatch functions on a thread, diamond photo lattice and tassels.', 499900, 'draft', 0),
   ('toran', 'Toran', 'Marigold heritage: invite-and-seal opening, monogram wreath, story thread, rich event cards and rituals explained.', 499900, 'draft', 0),
-  ('mahal', 'Mahal', 'Storybook palace: wax-seal opening, pages turned like a book over a lakeside palace scene.', 549900, 'draft', 0),
-  ('rajwada', 'Rajwada', 'Royal Indian: palace arches, deep maroon and antique gold, ceremonial pacing.', 449900, 'draft', 1),
-  ('kesariya', 'Kesariya', 'Traditional Gujarati: saffron and green, bandhani patterns, Ganesh invocation.', 349900, 'draft', 2),
-  ('gulbahar', 'Gulbahar', 'Elegant floral: watercolour blooms, blush and sage, soft serif type.', 349900, 'draft', 3),
-  ('shwet', 'Shwet', 'Modern minimal: ivory, ink and one accent, editorial grid, generous whitespace.', 299900, 'draft', 4),
-  ('noor', 'Noor', 'Luxury cinematic: midnight and champagne, full-bleed imagery, title-card reveals.', 599900, 'draft', 5)
+  ('rajwada', 'Rajwada', 'Royal Indian: palace arches, deep maroon and antique gold, ceremonial pacing.', 449900, 'draft', 1)
 on conflict (key) do update set name = excluded.name, description = excluded.description;
 
 insert into public.template_category_links (template_id, category_id)
@@ -105,12 +94,6 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('dakshin', 'traditional'), ('dakshin', 'floral'), ('dakshin', 'hindu'), ('dakshin', 'wedding'),
   ('cathedral', 'minimal'), ('cathedral', 'luxury'), ('cathedral', 'cinematic'), ('cathedral', 'wedding'),
   ('ivory', 'royal'), ('ivory', 'luxury'), ('ivory', 'wedding'),
-  ('sage', 'minimal'), ('sage', 'luxury'), ('sage', 'wedding'),
-  ('mono', 'minimal'), ('mono', 'luxury'), ('mono', 'wedding'),
-  ('terra', 'minimal'), ('terra', 'luxury'), ('terra', 'wedding'),
-  ('minimal', 'minimal'), ('minimal', 'luxury'), ('minimal', 'wedding'),
-  ('lavender', 'floral'), ('lavender', 'luxury'), ('lavender', 'wedding'),
-  ('glasshouse', 'floral'), ('glasshouse', 'luxury'), ('glasshouse', 'wedding'),
   ('peony', 'floral'), ('peony', 'luxury'), ('peony', 'wedding'),
   ('orchid', 'floral'), ('orchid', 'wedding'), ('orchid', 'engagement'),
   ('rose', 'floral'), ('rose', 'wedding'), ('rose', 'engagement'),
@@ -118,11 +101,6 @@ select t.id, c.id from public.templates t join public.template_categories c on (
   ('emerald', 'royal'), ('emerald', 'luxury'), ('emerald', 'hindu'), ('emerald', 'wedding'),
   ('patola', 'traditional'), ('patola', 'gujarati'), ('patola', 'hindu'), ('patola', 'wedding'),
   ('toran', 'traditional'), ('toran', 'gujarati'), ('toran', 'hindu'), ('toran', 'wedding'),
-  ('mahal', 'royal'), ('mahal', 'luxury'), ('mahal', 'marwari'), ('mahal', 'wedding'),
-  ('rajwada', 'royal'), ('rajwada', 'marwari'), ('rajwada', 'wedding'),
-  ('kesariya', 'traditional'), ('kesariya', 'gujarati'), ('kesariya', 'jain'), ('kesariya', 'wedding'),
-  ('gulbahar', 'floral'), ('gulbahar', 'wedding'), ('gulbahar', 'engagement'),
-  ('shwet', 'minimal'), ('shwet', 'wedding'), ('shwet', 'engagement'),
-  ('noor', 'luxury'), ('noor', 'cinematic'), ('noor', 'wedding')
+  ('rajwada', 'royal'), ('rajwada', 'marwari'), ('rajwada', 'wedding')
 )
 on conflict do nothing;

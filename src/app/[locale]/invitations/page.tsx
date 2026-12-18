@@ -10,9 +10,9 @@ import { Container, Section } from "@/components/marketing/ui";
 import { CtaBand } from "@/components/marketing/cta-band";
 
 const items: { service: "websites" | "kankotri" | "animated"; design: DesignKey }[] = [
-  { service: "websites", design: "shwet" },
-  { service: "kankotri", design: "kesariya" },
-  { service: "animated", design: "noor" },
+  { service: "websites", design: "filmy" },
+  { service: "kankotri", design: "patola" },
+  { service: "animated", design: "midnight" },
 ];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/invitations">): Promise<Metadata> {

@@ -51,7 +51,7 @@ src/
   lib/                   # db/sql.ts (postgres.js), auth.ts (requireAdmin), admin-session.ts, tokens.ts, razorpay.ts,
                          # email.ts, pdf.ts, storage.ts (S3), ratelimit*.ts, log/, audit.ts, workflow.ts (status enum)
   templates/
-    themes/              # 37 house designs (filmy, palace, rajwada, noor, …); themes/index.ts lists them
+    themes/              # 32 house designs (filmy, palace, rajwada, …); themes/index.ts lists them; themes/retired.ts keeps 5 retired ones (kesariya, gulbahar, shwet, noor, mahal) only so existing projects still render
     engine/              # resolve.ts + render.tsx: design config + wedding data → site
     sections/            # section variants shared by themes
     kankotri/            # print kankotri per theme + traditional/ Gujarati format

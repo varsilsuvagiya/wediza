@@ -6,7 +6,7 @@ const BASE = process.env.BASE ?? "http://127.0.0.1:3111";
 const CONTROL = process.env.CONTROL ?? "http://127.0.0.1:54330";
 const BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 const GOOGLEBOT = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
-const DESIGNS = ["filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "vrindavan", "kesar", "dakshin", "cathedral", "bellissimo", "andaaz", "sage", "mono", "terra", "minimal", "lavender", "glasshouse", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "mahal", "rajwada", "kesariya", "gulbahar", "shwet", "noor"];
+const DESIGNS = ["filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "vrindavan", "kesar", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"];
 
 const q = async (sql, params = []) => (await fetch(`${CONTROL}/query`, { method: "POST", body: JSON.stringify({ sql, params }) }).then((r) => r.json()));
 const get = async (path, ip, ua = BROWSER, extra = {}) => {

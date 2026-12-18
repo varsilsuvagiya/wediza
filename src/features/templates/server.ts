@@ -1,7 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/db/sql";
 import { builtInThemes } from "@/templates/themes";
-import { overridesSchema, templateConfigSchema, themeKeys, type Overrides, type TemplateConfig, type ThemeKey } from "@/templates/engine/types";
+import { overridesSchema, knownThemeKeys, templateConfigSchema, type KnownThemeKey, type Overrides, type TemplateConfig, type ThemeKey } from "@/templates/engine/types";
 import { resolveConfig } from "@/templates/engine/resolve";
 import type { ResolvedConfig } from "@/templates/engine/types";
 
@@ -24,7 +24,7 @@ export async function ensureTemplateVersion(key: ThemeKey): Promise<{ id: string
   return { id: created.id, version: created.version, config: builtInThemes[key] };
 }
 
-export type Customization = { id: string; revision: number; base: ThemeKey; overrides: Overrides; baseConfig: TemplateConfig; created_at: string; note: string | null };
+export type Customization = { id: string; revision: number; base: KnownThemeKey; overrides: Overrides; baseConfig: TemplateConfig; created_at: string; note: string | null };
 
 /** A project's customisation revision (latest when `revision` is omitted). */
 export async function getCustomization(weddingId: string, revision?: number): Promise<Customization | null> {
@@ -36,10 +36,10 @@ export async function getCustomization(weddingId: string, revision?: number): Pr
      where c.wedding_id = ${weddingId} ${revision ? sql`and c.revision = ${revision}` : sql``}
      order by c.revision desc limit 1`;
   if (!data) return null;
-  const base = data.key as ThemeKey;
+  const base = data.key as KnownThemeKey;
   const baseConfig = templateConfigSchema.safeParse(data.config);
   const overrides = overridesSchema.safeParse(data.overrides);
-  if (!(themeKeys as readonly string[]).includes(base) || !baseConfig.success || !overrides.success) return null;
+  if (!(knownThemeKeys as readonly string[]).includes(base) || !baseConfig.success || !overrides.success) return null;
   return { id: data.id, revision: data.revision, base, overrides: overrides.data, baseConfig: baseConfig.data, created_at: data.created_at, note: data.note };
 }
 
@@ -47,6 +47,6 @@ export async function getCustomization(weddingId: string, revision?: number): Pr
  * Resolve a customisation. The base template uses the version pinned in the revision
  * (so later template edits don't change an approved design); "...From" sources use latest.
  */
-export function resolveCustomization(c: Customization, latest: (k: ThemeKey) => TemplateConfig): ResolvedConfig {
+export function resolveCustomization(c: Customization, latest: (k: KnownThemeKey) => TemplateConfig): ResolvedConfig {
   return resolveConfig(c.base, c.overrides, (k) => (k === c.base ? c.baseConfig : latest(k)));
 }

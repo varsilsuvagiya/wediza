@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { buildOverrides } from "@/templates/engine/diff";
 import { normalizeSections, resolveConfig } from "@/templates/engine/resolve";
-import { overridesSchema, sectionKeys, templateConfigSchema, themeKeys } from "@/templates/engine/types";
+import { overridesSchema, sectionKeys, templateConfigSchema, themeKeys, type KnownThemeKey } from "@/templates/engine/types";
 import { builtInThemes } from "@/templates/themes";
 import { isPatola } from "@/templates/kankotri/patola";
 import { isEmerald } from "@/templates/kankotri/emerald";
 
-const lookup = (k: (typeof themeKeys)[number]) => builtInThemes[k];
+const lookup = (k: KnownThemeKey) => builtInThemes[k];
 
 describe("built-in themes", () => {
   it.each(themeKeys)("%s is a valid config with every section exactly once", (key) => {
@@ -26,17 +26,10 @@ describe("built-in themes", () => {
     expect(orders.size).toBe(themeKeys.length);
   });
 
-  it("Mahal is a storybook with a wax-seal opening, and layout can be mixed", () => {
-    expect(resolveConfig("mahal", {}, lookup)).toMatchObject({ layout: "storybook", motion: { intro: "seal" } });
-    expect(resolveConfig("shwet", {}, lookup).layout).toBe("scroll");
-    expect(resolveConfig("shwet", { layout: "storybook" }, lookup).layout).toBe("storybook");
-    expect(resolveConfig("mahal", { layout: "scroll" }, lookup).layout).toBe("scroll");
-  });
-
   it("Toran has the header menu and invite opening; nav can be toggled per project", () => {
     expect(resolveConfig("toran", {}, lookup)).toMatchObject({ nav: true, motion: { intro: "invite" } });
     expect(resolveConfig("toran", { nav: false }, lookup).nav).toBe(false);
-    expect(resolveConfig("shwet", {}, lookup).nav).toBe(false);
+    expect(resolveConfig("minimal", {}, lookup).nav).toBe(false);
   });
 });
 
@@ -61,8 +54,8 @@ describe("Patola", () => {
     expect(isPatola(resolveConfig("patola", {}, lookup))).toBe(true);
     expect(isPatola(resolveConfig("toran", {}, lookup))).toBe(false);
     // A Patola hero on another base keeps the matching Kankotri.
-    const sections = builtInThemes.shwet.sections.map((s) => (s.key === "hero" ? { ...s, variant: "patola" as const } : s));
-    expect(isPatola(resolveConfig("shwet", { sections }, lookup))).toBe(true);
+    const sections = builtInThemes.minimal.sections.map((s) => (s.key === "hero" ? { ...s, variant: "patola" as const } : s));
+    expect(isPatola(resolveConfig("minimal", { sections }, lookup))).toBe(true);
     // The new motion values are valid per-project overrides.
     expect(overridesSchema.safeParse({ motion: { preset: "weave", intro: "loom" } }).success).toBe(true);
   });
@@ -86,31 +79,31 @@ describe("Emerald Mahal", () => {
 
 describe("resolveConfig", () => {
   it("returns the base unchanged with no overrides", () => {
-    const r = resolveConfig("shwet", {}, lookup);
-    expect(r.palette).toEqual(builtInThemes.shwet.palette);
-    expect(r.sections).toEqual(builtInThemes.shwet.sections);
-    expect(r.base).toBe("shwet");
+    const r = resolveConfig("minimal", {}, lookup);
+    expect(r.palette).toEqual(builtInThemes.minimal.palette);
+    expect(r.sections).toEqual(builtInThemes.minimal.sections);
+    expect(r.base).toBe("minimal");
   });
 
   it("combines elements from different templates", () => {
-    const sections = builtInThemes.shwet.sections.map((s) => (s.key === "hero" ? { ...s, variant: "rajwada" as const } : s));
-    const r = resolveConfig("shwet", { typographyFrom: "gulbahar", backgroundFrom: "kesariya", motionFrom: "noor", sections }, lookup);
+    const sections = builtInThemes.minimal.sections.map((s) => (s.key === "hero" ? { ...s, variant: "rajwada" as const } : s));
+    const r = resolveConfig("minimal", { typographyFrom: "sage", backgroundFrom: "toran", motionFrom: "midnight", sections }, lookup);
     expect(r.sections.find((s) => s.key === "hero")!.variant).toBe("rajwada");
-    expect(r.typography).toEqual(builtInThemes.gulbahar.typography);
-    expect(r.background).toEqual(builtInThemes.kesariya.background);
-    expect(r.motion).toEqual(builtInThemes.noor.motion);
-    expect(r.palette).toEqual(builtInThemes.shwet.palette);
+    expect(r.typography).toEqual(builtInThemes.sage.typography);
+    expect(r.background).toEqual(builtInThemes.toran.background);
+    expect(r.motion).toEqual(builtInThemes.midnight.motion);
+    expect(r.palette).toEqual(builtInThemes.minimal.palette);
   });
 
   it("explicit overrides win over ...From", () => {
-    const r = resolveConfig("shwet", { paletteFrom: "noor", palette: { accent: "#ff0000" } }, lookup);
+    const r = resolveConfig("minimal", { paletteFrom: "midnight", palette: { accent: "#ff0000" } }, lookup);
     expect(r.palette.accent).toBe("#ff0000");
-    expect(r.palette.bg).toBe(builtInThemes.noor.palette.bg);
+    expect(r.palette.bg).toBe(builtInThemes.midnight.palette.bg);
   });
 
   it("ignores undefined partial values", () => {
-    const r = resolveConfig("shwet", { palette: { accent: undefined } }, lookup);
-    expect(r.palette.accent).toBe(builtInThemes.shwet.palette.accent);
+    const r = resolveConfig("minimal", { palette: { accent: undefined } }, lookup);
+    expect(r.palette.accent).toBe(builtInThemes.minimal.palette.accent);
   });
 });
 
@@ -134,16 +127,16 @@ describe("validation", () => {
 
 describe("buildOverrides", () => {
   it("stores only froms when nothing was fine-tuned", () => {
-    const baseline = resolveConfig("shwet", { typographyFrom: "noor" }, lookup);
-    const o = buildOverrides({ typographyFrom: "noor" }, baseline, baseline, builtInThemes.shwet.sections);
-    expect(o).toEqual({ typographyFrom: "noor" });
+    const baseline = resolveConfig("minimal", { typographyFrom: "midnight" }, lookup);
+    const o = buildOverrides({ typographyFrom: "midnight" }, baseline, baseline, builtInThemes.minimal.sections);
+    expect(o).toEqual({ typographyFrom: "midnight" });
   });
   it("stores changed fields and round-trips through resolve", () => {
-    const baseline = resolveConfig("kesariya", {}, lookup);
+    const baseline = resolveConfig("toran", {}, lookup);
     const current = { ...baseline, palette: { ...baseline.palette, accent: "#123456" }, sections: baseline.sections.map((s) => (s.key === "hero" ? { ...s, variant: "noor" as const } : s)) };
-    const o = buildOverrides({}, current, baseline, builtInThemes.kesariya.sections);
+    const o = buildOverrides({}, current, baseline, builtInThemes.toran.sections);
     expect(o.palette).toEqual({ accent: "#123456" });
-    const r = resolveConfig("kesariya", o, lookup);
+    const r = resolveConfig("toran", o, lookup);
     expect(r.palette.accent).toBe("#123456");
     expect(r.sections.find((s) => s.key === "hero")!.variant).toBe("noor");
     expect(overridesSchema.safeParse(o).success).toBe(true);

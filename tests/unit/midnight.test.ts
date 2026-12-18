@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resolveConfig } from "@/templates/engine/resolve";
-import type { themeKeys } from "@/templates/engine/types";
+import type { KnownThemeKey } from "@/templates/engine/types";
 import { builtInThemes } from "@/templates/themes";
 import { siteLocales } from "@/templates/engine/types";
 import { midnightKankotri } from "@/templates/sections/midnight/kankotri";
@@ -8,7 +8,7 @@ import { midnightSections } from "@/templates/sections/midnight/registry";
 import { midnightStrings } from "@/templates/sections/midnight/strings";
 import { starPoints } from "@/templates/sections/midnight/art";
 
-const lookup = (k: (typeof themeKeys)[number]) => builtInThemes[k];
+const lookup = (k: KnownThemeKey) => builtInThemes[k];
 
 describe("Midnight Royale", () => {
   it("resolves to the celestial opening, Gilda display and the scroll layout", () => {
@@ -22,7 +22,7 @@ describe("Midnight Royale", () => {
 
   it("switches the Kankotri style only for Midnight designs", () => {
     expect(midnightKankotri.match(resolveConfig("midnight", {}, lookup))).toBe(true);
-    expect(midnightKankotri.match(resolveConfig("noor", {}, lookup))).toBe(false);
+    expect(midnightKankotri.match(resolveConfig("rajwada", {}, lookup))).toBe(false);
     expect(midnightKankotri.match(resolveConfig("emerald", {}, lookup))).toBe(false);
   });
 

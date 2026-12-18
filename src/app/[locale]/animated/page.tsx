@@ -12,5 +12,5 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/animated
 export default async function Page({ params }: PageProps<"/[locale]/animated">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  return <ServicePage service="animated" designs={["gulbahar","noor","rajwada"]} frame="phone" />;
+  return <ServicePage service="animated" designs={["toran","midnight","rajwada"]} frame="phone" />;
 }

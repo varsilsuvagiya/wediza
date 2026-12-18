@@ -266,42 +266,6 @@
         "tagline": "Ivory paper, a carved doorway and soft antique gold frame a family led wedding invitation, with your names, date and celebrations at the centre.",
         "suits": "Heritage, family led and intimate weddings"
       },
-      "sage": {
-        "name": "Sage & Silk",
-        "style": "Quiet organic luxury",
-        "tagline": "Ivory silk, handmade paper and a sage satin ribbon: an invitation that feels like opening fine stationery, with embossed initials and delicate botanical linework.",
-        "suits": "Calm, elegant and nature-loving weddings"
-      },
-      "mono": {
-        "name": "Monochrome Love",
-        "style": "Cinematic black & white",
-        "tagline": "A love story told like a black-and-white film: a title-sequence opening, a film-strip story, a contact-sheet gallery and dramatic light.",
-        "suits": "Modern, urban and photography-led weddings"
-      },
-      "terra": {
-        "name": "Terra Modern",
-        "style": "Architectural organic",
-        "tagline": "A sunlit sandstone arch, terracotta and limestone surfaces and slow-moving shadows: an architectural editorial for modern couples.",
-        "suits": "Modern, destination and design-led weddings"
-      },
-      "minimal": {
-        "name": "The Minimal Edit",
-        "style": "Swiss editorial",
-        "tagline": "A wedding issue of a luxury magazine: oversized serif names, monochrome photography, a typographic reveal and a programme set like a fashion show.",
-        "suits": "Modern, urban and minimal weddings"
-      },
-      "lavender": {
-        "name": "Lavender Dreams",
-        "style": "Twilight lavender estate",
-        "tagline": "The moon rises over a lavender estate at twilight and fireflies light the path to your invitation: a dreamlike destination wedding with a moonlit finale.",
-        "suits": "Destination, evening and romantic weddings"
-      },
-      "glasshouse": {
-        "name": "Garden Romance",
-        "style": "Botanical glasshouse",
-        "tagline": "Glass doors open onto a secret sunlit conservatory: lush greenery, a winding stone path for your story and a golden-hour finale.",
-        "suits": "Garden, destination and daytime weddings"
-      },
       "peony": {
         "name": "Blush Bloom",
         "style": "Cinematic floral",
@@ -356,41 +320,11 @@
         "tagline": "An invitation you open twice, then marigold garlands, your story on a thread, every ritual explained and a dress-code guide.",
         "suits": "Gujarati, Maharashtrian and traditional Hindu weddings"
       },
-      "mahal": {
-        "name": "Mahal",
-        "style": "Storybook palace",
-        "tagline": "A wax seal to open, then the wedding unfolds page by page over a lakeside palace at dawn.",
-        "suits": "Rajasthani, Marwari and destination weddings"
-      },
       "rajwada": {
         "name": "Rajwada",
         "style": "Royal Indian",
         "tagline": "Palace arches, deep maroon and antique gold. Ceremonial and grand.",
         "suits": "Rajasthani, Marwari and grand celebrations"
-      },
-      "kesariya": {
-        "name": "Kesariya",
-        "style": "Traditional Gujarati",
-        "tagline": "Saffron and green, bandhani detail, Ganesh invocation at the top.",
-        "suits": "Gujarati, Jain and Vaishnav families"
-      },
-      "gulbahar": {
-        "name": "Gulbahar",
-        "style": "Elegant floral",
-        "tagline": "Watercolour blooms in blush and sage with a soft serif voice.",
-        "suits": "Day weddings, engagements, garden venues"
-      },
-      "shwet": {
-        "name": "Shwet",
-        "style": "Modern minimal",
-        "tagline": "Ivory, ink and one accent. An editorial grid with room to breathe.",
-        "suits": "Modern couples, intimate weddings"
-      },
-      "noor": {
-        "name": "Noor",
-        "style": "Luxury cinematic",
-        "tagline": "Midnight and champagne, full-bleed photographs, title-card reveals.",
-        "suits": "Destination and evening celebrations"
       }
     }
   },

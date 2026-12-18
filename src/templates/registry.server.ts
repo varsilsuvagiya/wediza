@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { sql } from "@/lib/db/sql";
 import { builtInThemes } from "./themes";
-import { templateConfigSchema, themeKeys, type TemplateConfig, type ThemeKey } from "./engine/types";
+import { templateConfigSchema, knownThemeKeys, type KnownThemeKey, type TemplateConfig } from "./engine/types";
 import type { ConfigLookup } from "./engine/resolve";
 
 /** Cache tag for template versions; saveTemplateVersion calls updateTag(templatesTag). */
@@ -16,7 +16,7 @@ export type TemplateVersionInfo = { id: string; version: number; config: Templat
  * to make them available to public demo pages too.
  * Cached (one DB query instead of one per page view) until a template is saved.
  */
-export async function latestTemplateVersions(): Promise<Partial<Record<ThemeKey, TemplateVersionInfo>>> {
+export async function latestTemplateVersions(): Promise<Partial<Record<KnownThemeKey, TemplateVersionInfo>>> {
   "use cache";
   cacheTag(templatesTag);
   cacheLife("hours");
@@ -27,10 +27,10 @@ export async function latestTemplateVersions(): Promise<Partial<Record<ThemeKey,
         from template_versions v join templates t on t.id = v.template_id
        where v.published
        order by v.version desc`;
-    const out: Partial<Record<ThemeKey, TemplateVersionInfo>> = {};
+    const out: Partial<Record<KnownThemeKey, TemplateVersionInfo>> = {};
     for (const row of data) {
-      const key = row.key as ThemeKey;
-      if (!(themeKeys as readonly string[]).includes(key) || out[key]) continue;
+      const key = row.key as KnownThemeKey;
+      if (!(knownThemeKeys as readonly string[]).includes(key) || out[key]) continue;
       const parsed = templateConfigSchema.safeParse(row.config);
       if (parsed.success) out[key] = { id: row.id, version: row.version, config: parsed.data };
     }
@@ -42,5 +42,5 @@ export async function latestTemplateVersions(): Promise<Partial<Record<ThemeKey,
 
 export async function themeLookup(): Promise<ConfigLookup> {
   const versions = await latestTemplateVersions();
-  return (key: ThemeKey) => versions[key]?.config ?? builtInThemes[key];
+  return (key: KnownThemeKey) => versions[key]?.config ?? builtInThemes[key];
 }
