@@ -4,6 +4,7 @@ import { uploadAdminMedia } from "@/lib/image-upload";
 import { useState, useTransition } from "react";
 import { Music, Trash2 } from "lucide-react";
 import { saveSiteContent } from "@/features/site/actions";
+import { addToMusicLibrary, deleteMusicTrack, musicTrackUrl, copyMusicTrack, type MusicTrack } from "@/features/site/music-library";
 import { blessingPresets, type SiteContentInput } from "@/features/site/schema";
 import { ritualPresets } from "@/features/site/rituals";
 import { Button, Card, inputClass, Notice, textareaClass } from "@/components/admin/ui";
@@ -17,7 +18,7 @@ const langNames: Record<Lang, string> = { en: "English", gu: "Gujarati", hi: "Hi
 
 
 const treatmentNames: Record<PhotoTreatment, string> = { original: "Original colour", bw: "Black & white", contrast: "High contrast", soft: "Soft monochrome" };
-export function ContentEditor({ weddingId, initial, languages, photos, musicUrl }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null }) {
+export function ContentEditor({ weddingId, initial, languages, photos, musicUrl, library: initialLibrary }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null; library: MusicTrack[] }) {
   const [c, setC] = useState<SiteContentInput>(initial);
   const [lang, setLang] = useState<Lang>((languages.includes("gu") ? "gu" : languages[0] ?? "en") as Lang);
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -64,6 +65,41 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
       setC((x) => ({ ...x, music_path: json.path, music_title: x.music_title || file.name.replace(/\.mp3$/i, "") }));
     }
   };
+
+  const [library, setLibrary] = useState(initialLibrary);
+  const [pickId, setPickId] = useState("");
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [libBusy, libStart] = useTransition();
+
+  const pickTrack = (id: string) => {
+    setPickId(id);
+    setPreviewUrl(null);
+    if (id) void musicTrackUrl(id).then(setPreviewUrl);
+  };
+  const applyTrack = () =>
+    libStart(async () => {
+      const r = await copyMusicTrack(weddingId, pickId);
+      if (!r.ok) return setMsg({ tone: "error", text: r.error });
+      setPlayUrl(r.url);
+      setC((x) => ({ ...x, music_path: r.path, music_title: r.title }));
+      setMsg({ tone: "success", text: "Song added. Save content, then republish." });
+    });
+  const saveToLibrary = () =>
+    libStart(async () => {
+      if (!c.music_path) return;
+      const r = await addToMusicLibrary(weddingId, c.music_path, c.music_title ?? "");
+      if (!r.ok) return setMsg({ tone: "error", text: r.error });
+      setLibrary((l) => [r.track, ...l]);
+      setMsg({ tone: "success", text: "Saved to the music library." });
+    });
+  const removeTrack = () =>
+    libStart(async () => {
+      if (!window.confirm("Delete this song from the library? Projects already using it keep their copy.")) return;
+      const r = await deleteMusicTrack(pickId);
+      if (!r.ok) return setMsg({ tone: "error", text: r.error });
+      setLibrary((l) => l.filter((t) => t.id !== pickId));
+      pickTrack("");
+    });
 
   return (
     <div className="space-y-6">
@@ -338,12 +374,36 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl 
                 <Button variant="ghost" onClick={() => setC((x) => ({ ...x, music_path: null, music_title: "" }))}>
                   Remove
                 </Button>
+                <Button variant="ghost" onClick={saveToLibrary} pending={libBusy} disabled={!c.music_title?.trim()}>
+                  Save to library
+                </Button>
               </div>
             ) : (
-              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line-strong px-3 py-2 text-sm hover:bg-surface-2">
-                <Music className="size-4" /> {uploading ? `Uploading… ${musicPct}%` : "Upload MP3"}
-                <input type="file" accept="audio/mpeg,.mp3" className="sr-only" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadMusic(e.target.files[0])} />
-              </label>
+              <div className="mt-2 space-y-3">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line-strong px-3 py-2 text-sm hover:bg-surface-2">
+                  <Music className="size-4" /> {uploading ? `Uploading… ${musicPct}%` : "Upload MP3"}
+                  <input type="file" accept="audio/mpeg,.mp3" className="sr-only" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadMusic(e.target.files[0])} />
+                </label>
+                {library.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select value={pickId} onChange={(e) => pickTrack(e.target.value)} className={`${inputClass} max-w-xs`} aria-label="Song from library">
+                      <option value="">Or pick from the library…</option>
+                      {library.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.title}
+                        </option>
+                      ))}
+                    </select>
+                    {pickId && previewUrl && <audio controls src={previewUrl} className="h-9" preload="none" />}
+                    <Button onClick={applyTrack} pending={libBusy} disabled={!pickId}>
+                      Use this song
+                    </Button>
+                    <Button variant="ghost" onClick={removeTrack} disabled={!pickId || libBusy}>
+                      <Trash2 className="size-4" /> Delete from library
+                    </Button>
+                  </div>
+                )}
+              </div>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4">

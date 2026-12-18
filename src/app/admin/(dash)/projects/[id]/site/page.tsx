@@ -1,6 +1,7 @@
 import { SignedLinkRefresher } from "@/components/signed-link-refresher";
 import { isR2 } from "@/lib/storage-layout";
 import { previewMusicUrl } from "@/features/site/media";
+import { listMusicTracks } from "@/features/site/music-library";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -81,6 +82,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
           languages={project.languages}
           photos={photos.map((u) => ({ id: u.id, kind: u.kind, url: urls.get(u.path) ?? null }))}
           musicUrl={initial.music_path ? await previewMusicUrl(initial.music_path) : null}
+          library={await listMusicTracks()}
         />
         <aside className="space-y-6">
           <PublishPanel
