@@ -15,6 +15,8 @@ const origin = (u?: string) => {
 };
 const publicBases = Object.entries(process.env).filter(([k]) => k === "STORAGE_PUBLIC_URL" || k.startsWith("STORAGE_PUBLIC_URL_")).map(([, v]) => origin(v));
 const storage = [...new Set([...publicBases, origin(process.env.S3_ENDPOINT), origin(process.env.MEDIA_BASE_URL)].filter(Boolean))].join(" ");
+/** Direct uploads: the browser PUTs photos, music and video straight to the storage endpoint (presigned links), so it must be allowed in connect-src. Only the S3 endpoint, never the public bases. */
+const uploadOrigin = origin(process.env.S3_ENDPOINT);
 
 /**
  * Content-Security-Policy. Next.js injects inline bootstrap scripts, so script-src needs
@@ -30,7 +32,7 @@ const cspFor = (ga: boolean) => {
     `img-src 'self' data: blob: ${storage}${extra(gaCspOrigins.img)}`,
     `media-src 'self' ${storage}`,
     "font-src 'self' data:",
-    `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}${extra(gaCspOrigins.connect)}`,
+    `connect-src 'self'${uploadOrigin ? ` ${uploadOrigin}` : ""}${isDev ? " ws: http://localhost:*" : ""}${extra(gaCspOrigins.connect)}`,
     // Google Maps embed (Royal Palace loads it only when a guest taps the map)
     "frame-src 'self' https://maps.google.com https://www.google.com",
     "frame-ancestors 'self'",
