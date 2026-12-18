@@ -71,10 +71,10 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
   const eventName = new Map(project.events.map((e) => [e.id, e.name.en]));
 
   return (
-    <AdminPage>
+    <AdminPage wide>
       {isR2() && <SignedLinkRefresher endpoint={`/api/admin/links?wedding=${id}`} />}
       <ProjectHeader project={project} active="site" />
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_440px]">
         <ContentEditor
           weddingId={id}
           initial={initial}

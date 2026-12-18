@@ -123,7 +123,7 @@ export function DesignStudio({
   const previewProps = { weddingId, lang, setLang, frameKey, reload: () => setFrameKey((k) => k + 1), stale: dirty, revision };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_480px]">
       <div className="min-w-0">
         {/* Jump links (same page, so they never trigger the unsaved-changes guard). */}
         <nav aria-label="Design sections" className="sticky top-14 z-10 -mx-1 mb-4 flex items-center gap-1 overflow-x-auto bg-canvas/90 px-1 py-2 backdrop-blur-md">
@@ -279,7 +279,7 @@ function PreviewPanel({ weddingId, lang, setLang, frameKey, reload, stale, revis
       {stale && (
         <Notice tone="warning">Showing the last saved revision. Save to see your changes here.</Notice>
       )}
-      <PhoneFrame className="mx-auto w-full max-w-[360px]" screenClassName="bg-surface">
+      <PhoneFrame className="mx-auto w-full max-w-[360px] 2xl:max-w-[400px]" screenClassName="bg-surface">
         <iframe key={`${frameKey}-${lang}`} src={src} title="Design preview" className="h-full w-full" />
       </PhoneFrame>
     </div>

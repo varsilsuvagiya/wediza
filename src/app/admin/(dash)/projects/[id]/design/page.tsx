@@ -37,7 +37,7 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   if (current) configs[current.base] = current.baseConfig; // base stays pinned to the saved version
 
   return (
-    <AdminPage>
+    <AdminPage wide>
       <ProjectHeader project={project} active="design" note={current ? `design revision ${current.revision}` : "no design saved yet"} />
       <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "kesariya"} initialOverrides={current?.overrides ?? {}} savedRevision={current?.revision ?? null} primaryLanguage={project.primary_language} />
       {revisions && revisions.length > 0 && (
