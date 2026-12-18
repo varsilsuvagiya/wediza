@@ -76,7 +76,7 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
   const formatName: Record<string, string> = { single: "Single page", two: "Two page", booklet: "Booklet", full: "Full invitation" };
 
   return (
-    <AdminPage>
+    <AdminPage wide>
       <ProjectHeader project={project} active="kankotri" />
       <KankotriWorkspace
         weddingId={id}

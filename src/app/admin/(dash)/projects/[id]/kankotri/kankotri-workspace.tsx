@@ -186,7 +186,7 @@ export function KankotriWorkspace({ defaultLocale, ...editor }: Omit<KankotriCon
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px] 2xl:grid-cols-[minmax(0,1fr)_520px]">
       <KankotriContentEditor
         {...editor}
         lang={lang}

@@ -29,7 +29,7 @@ export function TemplateEditor({ themeKey, initial, status }: { themeKey: ThemeK
     });
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1fr_420px]">
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px] 2xl:grid-cols-[minmax(0,1fr)_500px]">
       <Card title="Design">
         <div className="space-y-6 p-5">
           <TokenSectionEditor value={config} onChange={setConfig} />
