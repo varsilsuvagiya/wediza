@@ -1,0 +1,929 @@
+/*
+ * Meenakari: bridal jewellery in enamel, champagne gold and pearls. Everything is under the prefix mee-, so its sections can be mixed into
+ * other designs. Measurements: docs/research/meenakari-design-spec.md.
+ *
+ * 1 grounds, type, buttons · 2 the stage: opening and first screen · 3 the opening moves · 4 sections · 5 movement on the page
+ */
+
+/* ═════════════ 1. grounds, type, buttons ═════════════ */
+
+.mee,
+.w-site[data-template="meenakari"] {
+  --mee-i-lattice: url("/templates/meenakari/lattice.webp");
+  --mee-i-garnet: url("/templates/meenakari/ground-garnet.webp");
+  --mee-i-peacock: url("/templates/meenakari/ground-peacock.webp");
+  --mee-i-hem-garnet: url("/templates/meenakari/hem-garnet.webp");
+  --mee-i-hem-peacock: url("/templates/meenakari/hem-peacock.webp");
+  --mee-i-rail: url("/templates/meenakari/rail.webp");
+  --mee-i-wall: url("/templates/meenakari/wall.webp");
+  --mee-i-niche: url("/templates/meenakari/niche.webp");
+  --mee-i-belt: url("/templates/meenakari/belt.webp");
+  --mee-i-belt-peacock: url("/templates/meenakari/belt-peacock.webp");
+  --mee-i-flame: url("/templates/meenakari/flame.webp");
+  --mee-i-strand-0: url("/templates/meenakari/strand-0.webp");
+  --mee-i-strand-1: url("/templates/meenakari/strand-1.webp");
+  --mee-i-strand-2: url("/templates/meenakari/strand-2.webp");
+  --mee-i-pearls: url("/templates/meenakari/pearls.webp");
+  --mee-i-ruby: url("/templates/meenakari/stone-ruby.webp");
+  --mee-i-emerald: url("/templates/meenakari/stone-emerald.webp");
+  /* over the pattern on a dark page colour, so that it only shimmers and the colour stays the one the admin chose */
+  --mee-veil: linear-gradient(var(--w-bg) 0 0);
+}
+@supports (color: color-mix(in srgb, red, red)) {
+  .mee,
+  .w-site[data-template="meenakari"] { --mee-veil: linear-gradient(color-mix(in srgb, var(--w-bg) 68%, transparent) 0 0); }
+}
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .mee,
+  .w-site[data-template="meenakari"] {
+    --mee-i-lattice: image-set(url("/templates/meenakari/lattice.avif") type("image/avif"), url("/templates/meenakari/lattice.webp") type("image/webp"));
+    --mee-i-garnet: image-set(url("/templates/meenakari/ground-garnet.avif") type("image/avif"), url("/templates/meenakari/ground-garnet.webp") type("image/webp"));
+    --mee-i-peacock: image-set(url("/templates/meenakari/ground-peacock.avif") type("image/avif"), url("/templates/meenakari/ground-peacock.webp") type("image/webp"));
+    --mee-i-hem-garnet: image-set(url("/templates/meenakari/hem-garnet.avif") type("image/avif"), url("/templates/meenakari/hem-garnet.webp") type("image/webp"));
+    --mee-i-hem-peacock: image-set(url("/templates/meenakari/hem-peacock.avif") type("image/avif"), url("/templates/meenakari/hem-peacock.webp") type("image/webp"));
+    --mee-i-rail: image-set(url("/templates/meenakari/rail.avif") type("image/avif"), url("/templates/meenakari/rail.webp") type("image/webp"));
+    --mee-i-wall: image-set(url("/templates/meenakari/wall.avif") type("image/avif"), url("/templates/meenakari/wall.webp") type("image/webp"));
+    --mee-i-niche: image-set(url("/templates/meenakari/niche.avif") type("image/avif"), url("/templates/meenakari/niche.webp") type("image/webp"));
+    --mee-i-belt: image-set(url("/templates/meenakari/belt.avif") type("image/avif"), url("/templates/meenakari/belt.webp") type("image/webp"));
+    --mee-i-belt-peacock: image-set(url("/templates/meenakari/belt-peacock.avif") type("image/avif"), url("/templates/meenakari/belt-peacock.webp") type("image/webp"));
+    --mee-i-flame: image-set(url("/templates/meenakari/flame.avif") type("image/avif"), url("/templates/meenakari/flame.webp") type("image/webp"));
+    --mee-i-strand-0: image-set(url("/templates/meenakari/strand-0.avif") type("image/avif"), url("/templates/meenakari/strand-0.webp") type("image/webp"));
+    --mee-i-strand-1: image-set(url("/templates/meenakari/strand-1.avif") type("image/avif"), url("/templates/meenakari/strand-1.webp") type("image/webp"));
+    --mee-i-strand-2: image-set(url("/templates/meenakari/strand-2.avif") type("image/avif"), url("/templates/meenakari/strand-2.webp") type("image/webp"));
+    --mee-i-pearls: image-set(url("/templates/meenakari/pearls.avif") type("image/avif"), url("/templates/meenakari/pearls.webp") type("image/webp"));
+    --mee-i-ruby: image-set(url("/templates/meenakari/stone-ruby.avif") type("image/avif"), url("/templates/meenakari/stone-ruby.webp") type("image/webp"));
+    --mee-i-emerald: image-set(url("/templates/meenakari/stone-emerald.avif") type("image/avif"), url("/templates/meenakari/stone-emerald.webp") type("image/webp"));
+  }
+}
+
+.mee {
+  /* text size: Gujarati and Hindi letters are smaller on the same font size */
+  --mee-fs: 1;
+  --mee-body: 16.5px;
+  --mee-gut: 26px;
+  /* one design px of the pieces that fill the width of a 390 px phone; smaller phones scale them down */
+  --mee-c: min(1px, calc(100vw / 390));
+  --mee-head: #0c4643;
+  --mee-ink: var(--w-text);
+  --mee-name: var(--w-accent);
+  --mee-soft: var(--w-muted);
+  --mee-gold-ink: var(--w-accent2);
+  --mee-and-ink: color-mix(in srgb, var(--w-accent2), #9e6c24);
+  --mee-heavy: 400;
+  position: relative;
+  color: var(--mee-ink);
+  font: 400 calc(var(--mee-body) * var(--mee-fs)) / 1.68 var(--w-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* globals.css gives every single element on Gujarati and Hindi pages the font of the marketing site; here they take the font of this design */
+.mee :where(*) { font-family: inherit; }
+/*
+ * The first font of every stack is a Latin one, so Gujarati and Hindi words sit on its baseline, a little too low for frames and buttons. These bring them back to the middle: --mee-low for text, --mee-low-d for headings, --mee-lift is room below the words of a button.
+ */
+.mee:lang(gu) { --mee-fs: 1.13; --mee-heavy: 500; --mee-low: -.138em; --mee-low-d: -.0755em; --mee-lift: .276em; line-height: 1.55; }
+.mee:lang(hi) { --mee-fs: 1.04; --mee-low: -.111em; --mee-low-d: -.0485em; --mee-lift: .222em; line-height: 1.7; }
+/* a dark page colour: light headings, and gold words take the colour of the names (the page itself: Once() in sections.tsx) */
+.mee-dusk { --mee-head: var(--w-text); --mee-gold-ink: var(--w-accent); --mee-and-ink: var(--w-accent); }
+
+/* The ivory ground runs through the whole page; in another design each ivory section brings its own. */
+.w-site[data-template="meenakari"] { background-image: var(--mee-i-lattice); background-size: 128px 108px; }
+.w-site:not([data-template="meenakari"]) .mee-ivory { background: var(--mee-i-lattice) 0 0 / 128px 108px, var(--w-bg); }
+.w-site:not([data-template="meenakari"]) .mee-ivory.mee-dusk { background: var(--mee-veil), var(--mee-i-lattice) 0 0 / 128px 108px, var(--w-bg); background-blend-mode: normal, soft-light; }
+
+.mee-garnet {
+  --mee-head: #fff3dc; --mee-ink: #f6dfc0; --mee-name: #fff6e4; --mee-soft: #f6dfc0; --mee-gold-ink: #f3d9a0;
+  background:
+    linear-gradient(90deg, rgba(30, 0, 8, .3), rgba(30, 0, 8, .1) 60px, transparent 130px calc(100% - 130px), rgba(30, 0, 8, .1) calc(100% - 60px), rgba(30, 0, 8, .3)),
+    linear-gradient(rgba(30, 0, 8, .3), transparent 130px),
+    var(--mee-i-garnet) 50% 100% / 128px 108px, #6d1229;
+}
+.mee-peacock {
+  --mee-head: #fff3dc; --mee-ink: #e9dcc0; --mee-name: #fff6e4; --mee-soft: #e9dcc0; --mee-gold-ink: #f3d9a0;
+  background:
+    linear-gradient(90deg, rgba(0, 22, 24, .34), rgba(0, 22, 24, .12) 60px, transparent 130px calc(100% - 130px), rgba(0, 22, 24, .12) calc(100% - 60px), rgba(0, 22, 24, .34)),
+    linear-gradient(rgba(0, 22, 24, .34), transparent 130px),
+    var(--mee-i-peacock) 50% 100% / 128px 108px, #0c5150;
+}
+
+/* Joins: dark enamel starts with a pearl rail and ends in a cusped hem; two ivory sections are parted by a lotus divider. */
+.mee-section { --pad: 56px; padding-block: var(--pad); }
+.mee-ivory[data-before="garnet"], .mee-ivory[data-before="peacock"] { padding-top: 22px; }
+.mee-ivory[data-before="ivory"] { padding-top: 34px; }
+.mee-ivory[data-after="ivory"] { padding-bottom: 26px; }
+.mee-garnet, .mee-peacock { padding-top: 62px; }
+.mee-garnet:not([data-after="garnet"], [data-after="peacock"], [data-after="none"]), .mee-peacock:not([data-after="garnet"], [data-after="peacock"], [data-after="none"]) { padding-bottom: 10px; }
+.mee-rail { position: absolute; inset: 0 0 auto; height: 32px; background: var(--mee-i-rail) 50% 0 / 39px 32px repeat-x; }
+[data-before="hero"] > .mee-rail { display: none; }
+.mee-hem { height: 74px; background: var(--mee-i-hem-garnet) 50% 0 / 130px 74px repeat-x; }
+.mee-hem-peacock { background-image: var(--mee-i-hem-peacock); }
+.w-site:not([data-template="meenakari"]) .mee-hem { background: var(--mee-i-hem-garnet) 50% 0 / 130px 74px repeat-x, var(--mee-i-lattice) 0 0 / 128px 108px, var(--w-bg); }
+.w-site:not([data-template="meenakari"]) .mee-hem-peacock { background-image: var(--mee-i-hem-peacock), var(--mee-i-lattice); }
+.w-site:not([data-template="meenakari"]) .mee-hem.mee-dusk { background: var(--mee-i-hem-garnet) 50% 0 / 130px 74px repeat-x, var(--mee-veil), var(--mee-i-lattice) 0 0 / 128px 108px, var(--w-bg); background-blend-mode: normal, normal, soft-light; }
+.w-site:not([data-template="meenakari"]) .mee-hem-peacock.mee-dusk { background-image: var(--mee-i-hem-peacock), var(--mee-veil), var(--mee-i-lattice); }
+.mee-divider { width: 190px; margin: 24px auto 0; }
+
+.mee-in { max-width: 1160px; margin-inline: auto; padding-inline: var(--mee-gut); }
+.mee-narrow { max-width: 672px; }
+.mee-center { text-align: center; }
+.mee-heading { max-width: 760px; margin-inline: auto; padding-inline: 14px; text-align: center; }
+.mee-in > .mee-heading { padding-inline: 0; }
+.mee h2 { font: var(--mee-heavy) calc(34px * var(--mee-fs) * var(--w-scale)) / 1.15 var(--w-font-display); color: var(--mee-head); letter-spacing: .005em; text-wrap: balance; }
+.mee h3 { font: var(--mee-heavy) calc(24px * var(--mee-fs) * var(--w-scale)) / 1.2 var(--w-font-display); color: var(--mee-name); text-wrap: balance; }
+.mee h2:lang(hi), .mee h3:lang(hi) { line-height: 1.35; }
+.mee-heading p { max-width: 38em; margin: 8px auto 0; text-wrap: pretty; }
+.mee-lines-kept { white-space: pre-line; text-wrap: pretty; overflow-wrap: break-word; }
+.mee-large-text { font-size: calc(18px * var(--mee-fs)); }
+.mee-when { font-weight: 600; font-size: calc(14.5px * var(--mee-fs)); line-height: 1.5; color: var(--mee-head); }
+
+/* gold button, garnet button, small outlined button */
+.mee-gold, .mee-btn, .mee-calendar > button, .mee-map > button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 6px 24px calc(6px + var(--mee-lift, 0em)); border: 0; border-radius: 23px; overflow: hidden;
+  font: 600 calc(14.5px * var(--mee-fs)) / 1.25 var(--w-font-body); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mee-gold, .mee-calendar > button, .mee-map > button {
+  color: #4d0c1d; background: linear-gradient(180deg, #fff3cf 0, #ecd094 38%, #cfa252 72%, #e9cd8d 100%);
+  box-shadow: 0 0 0 1.5px #8a5c22, 0 0 0 4px rgba(255, 236, 190, .22), 0 6px 14px rgba(20, 0, 6, .45), inset 0 1px 0 #fffbea, inset 0 -1.5px 1px rgba(110, 66, 12, .55);
+}
+.mee-btn {
+  color: #fff3dc; background: linear-gradient(180deg, #b03457, #7d1733 55%, #5c0f22);
+  box-shadow: 0 0 0 1.5px #d6b36c, 0 0 0 3px #7a4f18, 0 5px 12px rgba(70, 20, 20, .35), inset 0 1px 0 rgba(255, 220, 220, .5);
+}
+.mee-btn[disabled] { opacity: .7; cursor: default; }
+.mee-pill {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 3px 15px calc(3px + var(--mee-lift, 0em)); border: 1.4px solid #b98d47; border-radius: 18px;
+  font: 600 calc(13px * var(--mee-fs)) / 1.25 var(--w-font-body); color: var(--w-accent); background: var(--w-surface); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+/* drawn 36 px high, but a finger reaches 44 px */
+.mee-pill::before { content: ""; position: absolute; inset: -5.5px 0; }
+.mee-pill svg, .mee-btn svg { flex: none; width: 1.15em; height: 1.15em; margin-bottom: calc(-1 * var(--mee-lift, 0em)); stroke-width: 1.8; }
+.mee-garnet .mee-pill, .mee-peacock .mee-pill { color: #fff3dc; background: rgba(0, 0, 0, .22); border-color: #d6b36c; }
+.mee :is(a, button, summary, input, textarea):focus-visible { outline: 2.5px solid var(--mee-head); outline-offset: 4px; }
+.mee-veil :is(button):focus-visible { outline-color: #fff3dc; }
+
+/* photographs in pendant frames */
+.mee-frame { position: relative; display: block; flex: none; width: var(--mee-w); }
+.mee-frame-art { position: relative; width: 100%; height: auto; pointer-events: none; }
+.mee-photo { position: absolute; overflow: hidden; }
+.mee-photo img { width: 100%; height: 100%; object-fit: cover; }
+.mee-frame-bride, .mee-frame-groom { --mee-w: calc(194 * var(--mee-c)); }
+.mee-frame-bride .mee-photo, .mee-frame-groom .mee-photo { left: 11.34%; top: 13.67%; width: 77.32%; height: 68.35%; border-radius: 40% 40% 17.3% 17.3% / 36.8% 36.8% 13.7% 13.7%; }
+.mee-frame-bride img, .mee-frame-groom img { object-position: 50% 18%; }
+.mee-frame-large { --mee-w: 280px; }
+.mee-frame-large .mee-photo { left: 7.86%; top: 10.16%; width: 84.29%; height: 76.47%; border-radius: 40% 40% 17% 17% / 38% 38% 14% 14%; }
+.mee-frame-small { --mee-w: calc(148 * var(--mee-c)); }
+.mee-frame-small .mee-photo { left: 14.86%; top: 17.59%; width: 70.27%; height: 59.26%; border-radius: 40% 40% 17% 17% / 37.4% 37.4% 13.8% 13.8%; }
+
+.mee-coin { position: relative; flex: none; display: block; width: 72px; height: 72px; }
+.mee-coin > span { position: absolute; inset: 0; display: grid; place-items: center; font: 400 26px / 1 var(--w-font-display); color: #fff3dc; }
+.mee-coin img { width: 100%; height: 100%; }
+.mee-coin svg { width: 26px; height: 26px; stroke-width: 1.5; }
+.mee-coin-gold > span { color: #5c0f22; }
+.mee-coin-garnet > span { inset-block: var(--mee-low-d, 0em) calc(-1 * var(--mee-low-d, 0em)); }
+
+@media (min-width: 700px) {
+  .mee { --mee-body: 17px; --mee-gut: 36px; }
+  .mee h2 { font-size: calc(44px * var(--mee-fs) * var(--w-scale)); }
+  .mee-section { --pad: 80px; }
+  .mee-garnet, .mee-peacock { padding-top: 88px; }
+  .mee-ivory[data-before="garnet"], .mee-ivory[data-before="peacock"] { padding-top: 36px; }
+  .mee-ivory[data-before="ivory"] { padding-top: 52px; }
+  .mee-ivory[data-after="ivory"] { padding-bottom: 44px; }
+  .mee-divider { margin-top: 44px; }
+}
+@media (min-width: 1080px) {
+  .mee { --mee-body: 18px; }
+  .mee h2 { font-size: calc(56px * var(--mee-fs) * var(--w-scale)); }
+  .mee h3 { font-size: calc(28px * var(--mee-fs) * var(--w-scale)); }
+  .mee-heading p { margin-top: 12px; }
+  .mee-large-text { font-size: calc(20px * var(--mee-fs)); }
+  .mee-when { font-size: calc(16px * var(--mee-fs)); }
+  .mee-pill { min-height: 38px; font-size: calc(14px * var(--mee-fs)); }
+  .mee-btn, .mee-calendar > button, .mee-map > button { min-height: 50px; padding-inline: 28px; border-radius: 25px; font-size: calc(16px * var(--mee-fs)); }
+  .mee-section { --pad: 110px; }
+  .mee-garnet, .mee-peacock { padding-top: 116px; }
+  .mee-garnet:not([data-after="garnet"], [data-after="peacock"], [data-after="none"]), .mee-peacock:not([data-after="garnet"], [data-after="peacock"], [data-after="none"]) { padding-bottom: 36px; }
+  .mee-hem, .w-site:not([data-template="meenakari"]) .mee-hem { height: 91px; background-size: 160px 91px; }
+  .w-site:not([data-template="meenakari"]) .mee-hem { background-size: 160px 91px, 128px 108px; }
+  .mee-ivory[data-before="garnet"], .mee-ivory[data-before="peacock"] { padding-top: 44px; }
+  .mee-ivory[data-before="ivory"] { padding-top: 66px; }
+  .mee-ivory[data-after="ivory"] { padding-bottom: 58px; }
+  .mee-divider { width: 215px; margin-top: 58px; }
+}
+
+/* ═════════════ 2. the stage: opening and first screen ═════════════
+ * The doorway hangs from the top, the belt lies at the bottom; on a taller screen only more of the columns shows. Everything is measured in
+ *   --mee-u  one design px            --mee-h  height of the scene
+ *   --mee-t  0 to 1u: how much of the extra height of a tall screen is used for larger words
+ *   --mee-b  one design px of the belt (larger on landscape screens)
+ *   --mee-k  one design px of the plaque, --mee-y its top
+ * They are registered as lengths, so each is worked out once and handed down as a finished number.
+ */
+@property --mee-u { syntax: "<length>"; inherits: true; initial-value: 1px; }
+@property --mee-h { syntax: "<length>"; inherits: true; initial-value: 844px; }
+@property --mee-t { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --mee-b { syntax: "<length>"; inherits: true; initial-value: 1px; }
+@property --mee-k { syntax: "<length>"; inherits: true; initial-value: 1px; }
+@property --mee-y { syntax: "<length>"; inherits: true; initial-value: 226px; }
+@property --mee-side { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --mee-n { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --mee-z { syntax: "<length>"; inherits: true; initial-value: 48px; }
+
+.mee-stage { container-type: inline-size; overflow: hidden; }
+/* above the invitation, so that its necklace hangs from behind the belt */
+.mee-hero { z-index: 1; }
+/* with the menu bar switched on, the page starts below it; the doorway still has to lie exactly under the one of the opening */
+.pt-14 > .mee-hero:first-of-type { margin-top: -3.5rem; }
+
+/* upright tablets, and the base for the others */
+.mee-scene {
+  --mee-cw: 1vw;
+  --mee-sh: 1vh;
+  --mee-u: min(100 * var(--mee-sh) / 844, 100 * var(--mee-cw) / 390);
+  --mee-h: calc(100 * var(--mee-sh));
+  --mee-t: var(--mee-u);
+  --mee-b: var(--mee-u);
+  --mee-k: var(--mee-u);
+  --mee-y: calc(226 * var(--mee-u));
+  --mee-side: calc((100 * var(--mee-cw) - 390 * var(--mee-u)) / 2);
+  /* words: sizes in design px, then what a tall screen adds, then the smallest size on the real screen */
+  --tog: 12; --tog-min: 12px; --amp: 25; --amp-min: 12px; --day: 18.5; --day-t: 1.5; --day-min: 16px; --day-room: 266; --place: 15.5; --place-t: 0; --place-min: 15px;
+  --p-bless: 13.5; --bless-min: 12px; --p-wed: 15; --wed-min: 14px; --p-amp: 18; --p-date: 16.5; --date-min: 15px; --p-btn: 14.5; --btn-min: 14.5px;
+  position: relative; height: var(--mee-h); overflow: hidden;
+}
+@supports (width: 1cqw) { .mee-scene { --mee-cw: 1cqw; } }
+@supports (height: 1svh) { .mee-scene { --mee-sh: 1svh; } }
+.mee-scene:lang(gu) { --tog: 17; --tog-min: 16px; --amp: 19; --amp-min: 13px; --day: 20; --day-t: 2; --day-min: 18px; --place: 18; --place-min: 16px; --p-bless: 18; --bless-min: 16px; --p-wed: 18; --wed-min: 16px; --p-amp: 16; --p-date: 18; --date-min: 16px; --p-btn: 18; --btn-min: 17px; }
+.mee-scene:lang(hi) { --tog: 16; --tog-min: 15px; --amp: 18; --amp-min: 13px; --day: 18.5; --day-t: 1.5; --day-min: 17px; --place: 16.5; --place-min: 15px; --p-bless: 16.5; --bless-min: 15px; --p-wed: 16.5; --wed-min: 15px; --p-amp: 15; --p-date: 16.5; --date-min: 15px; --p-btn: 18; --btn-min: 17px; }
+
+/* phones */
+@media (max-width: 599.98px) and (max-aspect-ratio: 39/56) {
+  .mee-scene {
+    --mee-u: calc(100 * var(--mee-cw) / 390);
+    --mee-h: clamp(790 * var(--mee-u), 100 * var(--mee-sh), 1000 * var(--mee-u));
+    --mee-t: clamp(0px, (var(--mee-h) - 790 * var(--mee-u)) / 54, var(--mee-u));
+    --mee-k: calc(.93 * var(--mee-u) + .07 * var(--mee-t));
+    --mee-y: calc(200 * var(--mee-u) + 26 * var(--mee-t) + .42 * max(0px, var(--mee-h) - 844 * var(--mee-u)));
+    --mee-side: 0px;
+  }
+}
+/* landscape */
+@media (min-aspect-ratio: 23/20) {
+  .mee-scene {
+    --mee-u: min(100 * var(--mee-sh) / 864, 100 * var(--mee-cw) / 1150);
+    --mee-t: clamp(0px, (var(--mee-h) - 864 * var(--mee-u)) / 136, var(--mee-u));
+    --mee-b: calc(1.32 * var(--mee-u));
+    --mee-k: calc(var(--mee-u) + .16 * var(--mee-t));
+    --mee-y: calc(264 * var(--mee-u) + 16 * var(--mee-t));
+    --mee-side: calc((100 * var(--mee-cw) - 1126 * var(--mee-u)) / 2);
+    --tog: 14; --day: 29; --day-t: 2; --day-room: 386; --place: 19; --place-t: 1; --p-bless: 16; --p-wed: 17.5; --p-amp: 27; --p-date: 20; --p-btn: 16;
+  }
+  .mee-scene:lang(gu) { --tog: 20; --day: 31; --day-t: 2; --place: 22; --place-t: 1; --p-bless: 20; --p-wed: 19; --p-amp: 22; --p-date: 22; --p-btn: 19; }
+  .mee-scene:lang(hi) { --tog: 19; --day: 28; --day-t: 2; --place: 20; --place-t: 1; --p-bless: 18; --p-wed: 17.5; --p-amp: 20; --p-date: 20; --p-btn: 19; }
+}
+@media (min-aspect-ratio: 36/25) {
+  .mee-scene { --mee-u: min(100 * var(--mee-sh) / 864, 100 * var(--mee-cw) / 1440); }
+}
+
+.mee-scene > *, .mee-front > * { position: absolute; }
+.mee-scene img { max-width: none; }
+
+/* wall and niches */
+.mee-wall {
+  inset: 0 0 calc(50 * var(--mee-b));
+  background: radial-gradient(ellipse 80% 80% at 50% 45%, transparent 50%, rgba(0, 20, 22, .5)), var(--mee-i-wall) 50% 0 / calc(126.72 * var(--mee-u)) calc(109.44 * var(--mee-u)), #06393b;
+}
+.mee-niche {
+  display: none;
+  --mee-n: min((var(--mee-h) - 88 * var(--mee-b) - 10px) / 780, var(--mee-side) / 178);
+  --w: min(170 * var(--mee-n), max(0px, (var(--mee-side) - 84px) * 999)); /* nothing when the side is narrower than 84 px */
+  left: calc((var(--mee-side) - var(--w)) / 2); top: calc((var(--mee-h) - 88 * var(--mee-b) - 770 * var(--mee-n)) / 2);
+  width: var(--w); height: calc(770 * var(--mee-n)); background: var(--mee-i-niche) 50% 0 / 100% 100% no-repeat;
+}
+.mee-niche-r { left: auto; right: calc((var(--mee-side) - var(--w)) / 2); }
+/* everywhere except on the phone layout, which has no sides and need not load the picture */
+@media (min-width: 600px), (min-aspect-ratio: 39/56) { .mee-niche { display: block; } }
+
+/* the room behind the doorway: ivory chamber on the first screen, garnet hall in the opening */
+.mee-chamber, .mee-hall { left: calc(50% - 155 * var(--mee-u)); width: calc(310 * var(--mee-u)); top: calc(60 * var(--mee-u)); bottom: calc(60 * var(--mee-b)); overflow: hidden; }
+.mee-chamber { background: var(--w-bg); }
+@supports (color: color-mix(in srgb, red, red)) { .mee-chamber { background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--w-bg) 45%, #fffff6), color-mix(in srgb, var(--w-bg) 91%, #cfa866)); } .mee-dusk .mee-chamber { background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--w-bg) 86%, #fffff6), color-mix(in srgb, var(--w-bg) 96%, #000)); } }
+
+/* doorway, belt, peacocks */
+.mee-front { inset: 0; pointer-events: none; }
+.mee-door { left: calc(50% - 195 * var(--mee-u)); width: calc(390 * var(--mee-u)); top: 0; bottom: calc(56 * var(--mee-u)); overflow: hidden; }
+.mee-door-art { width: 100%; height: auto; }
+.mee-belt { inset: auto 0 calc(-2 * var(--mee-b)); height: calc(96 * var(--mee-b)); background: var(--mee-i-belt) 50% 0 / calc(90 * var(--mee-b)) calc(96 * var(--mee-b)) repeat-x; }
+.mee-front > picture { position: static; }
+.mee-birds { position: absolute; left: calc(50% - 195 * var(--mee-u)); width: calc(390 * var(--mee-u)); height: calc(190 * var(--mee-u)); bottom: calc(72 * var(--mee-u)); }
+/* what shows below the belt: the ground of the next section */
+.mee-strip { inset: auto 0 0; height: calc(60 * var(--mee-b)); }
+.mee-scene > .mee-garnet, .mee-scene > .mee-peacock { padding: 0; }
+
+/* the lamp: everything is placed from the middle of its flames */
+.mee-lamp { --l: calc(106 * var(--mee-u)); left: 50%; bottom: calc(173.86 * var(--mee-u)); width: 0; height: 0; pointer-events: none; }
+.mee-lamp > i { position: absolute; }
+.mee-glow { left: calc(-.55 * var(--l)); top: calc(-.42 * var(--l)); width: calc(1.1 * var(--l)); height: calc(.8 * var(--l)); background: radial-gradient(ellipse at 50% 48%, rgba(255, 214, 120, .62) 0, rgba(255, 190, 90, .22) 38%, transparent 70%); }
+.mee-flame { left: calc(-.25735 * var(--l)); top: calc(-.17506 * var(--l)); width: calc(.11471 * var(--l)); height: calc(.18529 * var(--l)); background: var(--mee-i-flame) 50% / 100% 100% no-repeat; transform-origin: 50% 88%; }
+.mee-flame + .mee-flame { left: calc(.14265 * var(--l)); }
+.mee-flame:last-child { left: calc(-.07265 * var(--l)); top: calc(-.20654 * var(--l)); width: calc(.14529 * var(--l)); height: calc(.23471 * var(--l)); }
+
+/*
+ * Words of the first screen, centred in the free space between pendant and lamp. Between the columns there are 274 design px, between the
+ * beaks of the peacocks on a landscape screen 380. --pf is the size of the place, --pw its width in em (fitPlace() in fit.ts), and --free
+ * the width left for the lotus divider: 0 where the place needs a second line, or the names more than two, and the screen has no room for both.
+ * --gone counts missing lines (date, place): on a landscape screen the group then ends higher, so that the names stay above the peacocks.
+ */
+.mee-words {
+  --room: calc(268 * var(--mee-u)); --pf: max(var(--place-min), var(--place) * var(--mee-u) + var(--place-t) * var(--mee-t)); --free: 999px;
+  inset: calc(248 * var(--mee-u) - 10 * var(--mee-t)) 0 calc(240 * var(--mee-u)); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-inline: calc(50% - 146 * var(--mee-u)); text-align: center; color: var(--w-text);
+}
+.mee-words > *, .mee-lines > * { flex: none; position: relative; top: var(--mee-low, 0em); }
+.mee-together { font-size: max(var(--tog-min), var(--tog) * var(--mee-u)); font-weight: 600; line-height: 1.4; color: var(--mee-gold-ink); white-space: nowrap; }
+.w-site[data-label-case="upper"] .mee-together:lang(en) { text-transform: uppercase; letter-spacing: .1em; }
+.mee-words-divider { width: min(150 * var(--mee-u), var(--free)); margin: min(12 * var(--mee-u), var(--free)) auto min(7 * var(--mee-u), var(--free)); }
+.mee-day { top: var(--mee-low-d, 0em); font: 400 min(max(var(--day-min), var(--day) * var(--mee-u) + var(--day-t) * var(--mee-t)), var(--day-room) * var(--mee-u) / var(--fit, 14)) / 1.3 var(--w-font-display); margin-top: max(0px, 9 * var(--mee-u) - var(--free)); color: var(--mee-head); white-space: nowrap; }
+.mee-day:lang(gu) { font-weight: 600; }
+.mee-place { max-width: var(--room); font-size: var(--pf); line-height: 1.5; margin-top: calc(3 * var(--mee-u)); text-wrap: balance; }
+
+/* both names: as large as their width and the number of lines allow. The second value stops a larger heading size before the words meet bells or lamp. */
+.mee-names {
+  --mee-z: min((52 * var(--mee-u) + 11 * var(--mee-t)) * var(--w-scale), 54 * var(--mee-u) + 20 * var(--mee-t), 252 * var(--mee-u) / (var(--fit) * var(--mee-fl, 1)), (124 * var(--mee-u) + 22 * var(--mee-t)) / var(--rows));
+  top: 0; margin-top: calc(.24 * var(--mee-z)); font: 400 var(--mee-z) / 1 var(--w-font-script); color: var(--mee-name); -webkit-text-stroke: .45px; white-space: nowrap;
+}
+.mee-names[data-script="gu"] {
+  --mee-z: min((50 * var(--mee-u) + 10 * var(--mee-t)) * var(--w-scale), 52 * var(--mee-u) + 19 * var(--mee-t), 252 * var(--mee-u) / (var(--fit) * var(--mee-fg, 1)), (118 * var(--mee-u) + 21 * var(--mee-t)) / var(--rows));
+  --down: calc(-.0115 * var(--mee-z)); margin-top: calc(.2 * var(--mee-z)); font-weight: 500; line-height: 1.05; -webkit-text-stroke: 0;
+}
+.mee-names[data-script="hi"] {
+  --mee-z: min((40 * var(--mee-u) + 10 * var(--mee-t)) * var(--w-scale), 44 * var(--mee-u) + 18 * var(--mee-t), 252 * var(--mee-u) / (var(--fit) * var(--mee-fh, 1)), (101 * var(--mee-u) + 18 * var(--mee-t)) / var(--rows));
+  --down: calc(.0155 * var(--mee-z)); margin-top: calc(.2 * var(--mee-z)); line-height: 1.22; -webkit-text-stroke: 0;
+}
+.mee-n, .mee-n > span, .mee-amp { display: block; }
+.mee-n, .mee-amp { position: relative; top: var(--down, 0px); }
+.mee-amp { top: var(--mee-low, 0em); margin: calc(5 * var(--mee-u) + .11 * var(--tail, 0) * var(--mee-z)) 0 calc(3 * var(--mee-u) + var(--air, 0) * var(--mee-z)); font: italic 400 max(var(--amp-min, 12px), var(--amp, 25) * var(--mee-u)) / 1 var(--w-font-body); color: var(--mee-and-ink); -webkit-text-stroke: 0; }
+.mee-amp:not(:lang(en)) { margin: calc(4 * var(--mee-u) + .11 * var(--tail, 0) * var(--mee-z)) 0 calc(5 * var(--mee-u) + var(--air, 0) * var(--mee-z)); font-style: normal; font-weight: 500; }
+/* phones, except the tallest: browser bars leave this shape on most of them */
+@media (max-width: 599.98px) and (min-aspect-ratio: 467/1000) and (max-aspect-ratio: 39/56) {
+  .mee-words { --free: max(0px, min(var(--room) - var(--pw, 0) * var(--pf), (2.5 - var(--rows, 2)) * 1px) * 999); }
+}
+
+@media (min-aspect-ratio: 23/20) {
+  .mee-wall { background-size: auto, calc(176 * var(--mee-u)) calc(152 * var(--mee-u)); }
+  .mee-chamber, .mee-hall { left: calc(50% - 493 * var(--mee-u)); width: calc(986 * var(--mee-u)); }
+  .mee-door { left: calc(50% - 563 * var(--mee-u)); width: calc(1126 * var(--mee-u)); top: calc(17.6 * var(--mee-u)); bottom: calc(60 * var(--mee-b)); }
+  .mee-birds { left: calc(50% - 508 * var(--mee-u)); width: calc(1016 * var(--mee-u)); height: calc(320 * var(--mee-u)); bottom: calc(90 * var(--mee-u)); }
+  .mee-lamp { --l: calc(150 * var(--mee-u)); bottom: calc(236.5 * var(--mee-u)); }
+  .mee-words {
+    --room: calc(344 * var(--mee-u)); --free: max(0px, (var(--room) - var(--pw, 0) * var(--pf) + 1px) * 999);
+    --pf: max(var(--place-min), min(var(--place) * var(--mee-u) + var(--place-t) * var(--mee-t), max(var(--room) / max(var(--pw, 1), 1), 17 * var(--mee-u))));
+    inset: calc(326 * var(--mee-u) + .37 * (var(--mee-h) - 864 * var(--mee-u))) 0 calc((270 + 30 * var(--gone, 0)) * var(--mee-u)); padding-inline: calc(50% - 360 * var(--mee-u));
+  }
+  .w-site[data-label-case="upper"] .mee-together:lang(en) { letter-spacing: .16em; }
+  .mee-words-divider { width: min(215 * var(--mee-u), var(--free)); margin: min(15 * var(--mee-u), var(--free)) auto min(9 * var(--mee-u), var(--free)); }
+  .mee-names { --mee-z: min((90 * var(--mee-u) + 12 * var(--mee-t)) * var(--w-scale) * var(--compact, 1), 97 * var(--mee-u) + 70 * var(--mee-t), (600 * var(--mee-u) + 70 * var(--mee-t)) / (var(--pair) * var(--mee-fl, 1))); margin-top: calc(.18 * var(--mee-z)); }
+  .mee-names[data-script="gu"] { --mee-z: min((90 * var(--mee-u) + 12 * var(--mee-t)) * var(--w-scale) * var(--compact, 1), 90 * var(--mee-u) + 80 * var(--mee-t), (600 * var(--mee-u) + 70 * var(--mee-t)) / (var(--pair) * var(--mee-fg, 1))); margin-top: calc(.12 * var(--mee-z)); }
+  .mee-names[data-script="hi"] { --mee-z: min((74 * var(--mee-u) + 12 * var(--mee-t)) * var(--w-scale) * var(--compact, 1), 84 * var(--mee-u) + 60 * var(--mee-t), (600 * var(--mee-u) + 70 * var(--mee-t)) / (var(--pair) * var(--mee-fh, 1))); margin-top: calc(.12 * var(--mee-z)); }
+  .mee-n, .mee-n > span, .mee-amp { display: inline; }
+  .mee-amp { top: var(--down, 0px); margin: 0; font-size: max(var(--amp-min, 12px), .45 * var(--mee-z)); line-height: normal; vertical-align: calc(.13 * var(--mee-z)); }
+  .mee-amp:not(:lang(en)) { margin: 0; font-size: max(var(--amp-min, 12px), .34 * var(--mee-z)); }
+  /* two very long names: the second one moves to its own line */
+  .mee-names[data-stacked] { --mee-z: min(52 * var(--mee-u), (550 * var(--mee-u) + 70 * var(--mee-t)) / ((var(--solo) + .9) * max(var(--mee-fl, 1), var(--mee-fg, 1), var(--mee-fh, 1)))); }
+  .mee-names[data-stacked] .mee-n:first-child { display: block; }
+}
+
+/* Very low screens: only names, date, place and button. */
+@media (min-aspect-ratio: 23/20) and (max-height: 499.98px) {
+  .mee-scene, .mee-scene:lang(gu), .mee-scene:lang(hi) { --compact: .9; --day-room: 510; --place-min: 12.5px; }
+  .mee-words { --room: calc(372 * var(--mee-u)); top: calc(306 * var(--mee-u)); }
+}
+@media (min-aspect-ratio: 23/20) and (max-height: 499.98px), (max-aspect-ratio: 1149/1000) and (min-width: 600px) and (max-height: 632.98px), (min-aspect-ratio: 39/56) and (max-aspect-ratio: 1149/1000) and (max-height: 632.98px) {
+  .mee-together, .mee-words-divider, .mee-bless, .mee-wed { display: none; }
+}
+/* A narrow doorway has no room for spaced capitals. */
+@media (max-width: 349.98px), (min-width: 600px) and (max-aspect-ratio: 1149/1000) and (max-height: 757px), (min-aspect-ratio: 39/56) and (max-aspect-ratio: 1149/1000) and (max-height: 757px) {
+  .w-site .mee-together.mee-together:lang(en) { font-size: var(--tog-low, 13.5px); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0; }
+}
+@media (min-width: 350px) { .w-site .mee-together.mee-together:lang(en) { --tog-low: clamp(12px, 15.2 * var(--mee-u), 13.5px); } }
+/* On tablets the doorway stands free on the wall; its outer 5 px would show a cut edge. */
+@media (min-width: 600px) and (max-aspect-ratio: 1149/1000), (min-aspect-ratio: 39/56) and (max-aspect-ratio: 1149/1000) {
+  .mee-door { clip-path: inset(calc(5 * var(--mee-u)) calc(5 * var(--mee-u)) 0); }
+}
+
+/* ═════════════ 3. the opening moves ═════════════ */
+
+.mee-veil { height: 100%; --mee-name: #fff6e4; --mee-gold-ink: #f3d9a0; }
+/* the bar of a classic scrollbar keeps its place, so the page does not shift when it appears */
+html:has(.mee-veil) { scrollbar-gutter: stable; background: #06393b; }
+/* from the third second on the guest may scroll: the veil then belongs to the page and moves with it */
+.w-intro[data-mee-free] { position: absolute !important; bottom: auto !important; height: auto !important; pointer-events: none; }
+
+.mee-hall { background: #5c0f22; }
+/* The wall of the veil is open behind the hall: when the hall fades, the names of the first screen show through it. */
+.mee-veil .mee-wall {
+  --x: calc(154 * var(--mee-u)); --top: calc(61 * var(--mee-u)); --low: calc(100% - 11 * var(--mee-b));
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(50% - var(--x)) var(--top), calc(50% - var(--x)) var(--low), calc(50% + var(--x)) var(--low), calc(50% + var(--x)) var(--top), calc(50% - var(--x)) var(--top));
+}
+.mee-hall-art { width: 100%; height: 100%; }
+/* a small soft disc that grows: cheap for phones, and it never has to be painted again */
+.mee-light {
+  position: absolute; left: calc(50% - 100 * var(--mee-u)); bottom: calc(13.86 * var(--mee-u)); width: calc(200 * var(--mee-u)); height: calc(200 * var(--mee-u)); opacity: 0;
+  background: radial-gradient(circle closest-side, #fffaec 52%, #ffe9b8 60%, rgba(255, 196, 98, .75) 72%, rgba(255, 170, 70, .35) 86%, rgba(255, 170, 70, 0));
+}
+
+/* as wide as the doorway: a string that swings out never shows on the wall beside it */
+.mee-strings { inset: 0 calc(50% - 188 * var(--mee-u)); overflow: hidden; pointer-events: none; }
+.mee-string {
+  --reach: max(var(--q), -1 * var(--q));
+  --dx: calc(var(--side) * (161 - 125 * var(--reach)) * var(--mee-u));
+  --swing: calc(var(--side) * -9deg);
+  position: absolute; left: calc(50% + (var(--q) * 135 - 13) * var(--mee-u)); width: calc(26 * var(--mee-u));
+  top: calc((92 + 170 * var(--arc)) * var(--mee-u)); bottom: calc((180 + 78 * var(--q) * var(--q) + 22 * var(--odd-u)) * var(--mee-u)); max-height: calc(598 * var(--mee-u));
+  background: 50% 100% / 100% auto no-repeat; transform-origin: 50% 0;
+}
+.mee-string:nth-child(even) { display: none; }
+.mee-u0 { background-image: var(--mee-i-strand-0); }
+.mee-u1 { background-image: var(--mee-i-strand-1); }
+.mee-u2 { background-image: var(--mee-i-strand-2); }
+
+.mee-plaque { left: calc(50% - 153 * var(--mee-k)); top: var(--mee-y); width: calc(306 * var(--mee-k)); --bh: max(44px, 46 * var(--mee-k)); }
+.mee-plaque-art { width: 100%; height: auto; margin-top: calc(36 * var(--mee-k)); }
+.mee-lines {
+  position: absolute; left: calc(41 * var(--mee-k)); width: calc(224 * var(--mee-k)); top: calc(83 * var(--mee-k)); height: calc(247 * var(--mee-k) - .52 * var(--bh));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; white-space: nowrap; line-height: 1.25; color: #fbe9c6;
+}
+.mee-bless { font-size: max(var(--bless-min), var(--p-bless) * var(--mee-k)); font-weight: 500; color: #f3d9a0; }
+.mee-bless:not(:lang(en)) { font-weight: 600; }
+.mee-wed { font-size: max(var(--wed-min), var(--p-wed) * var(--mee-k)); margin: calc(5 * var(--mee-k)) 0 calc(4 * var(--mee-k)); }
+.mee-wed:lang(en) { font-style: italic; }
+.mee-date-line { top: var(--mee-low-d, 0em); font-family: var(--w-font-display); font-size: max(var(--date-min), var(--p-date) * var(--mee-k)); margin-top: calc(5 * var(--mee-k)); }
+.mee-date-line:lang(en) { margin-top: calc(9 * var(--mee-k)); }
+.mee-lines .mee-names { --mee-z: min(44 * var(--mee-k), 212 * var(--mee-k) / (var(--fit) * var(--mee-fl, 1)), 124 * var(--mee-k) / var(--rows)); margin: 0; }
+.mee-lines .mee-names[data-script="gu"] { --mee-z: min(40 * var(--mee-k), 212 * var(--mee-k) / (var(--fit) * var(--mee-fg, 1)), 118 * var(--mee-k) / var(--rows)); }
+.mee-lines .mee-names[data-script="hi"] { --mee-z: min(34 * var(--mee-k), 212 * var(--mee-k) / (var(--fit) * var(--mee-fh, 1)), 101 * var(--mee-k) / var(--rows)); }
+.mee-lines .mee-amp { margin: calc(2 * var(--mee-k) + .11 * var(--tail, 0) * var(--mee-z)) 0 calc(var(--mee-k) + var(--air, 0) * var(--mee-z)); font-size: max(var(--amp-min), var(--p-amp) * var(--mee-k)); color: #f3d9a0; }
+.mee-lines .mee-amp:not(:lang(en)) { margin: calc(2 * var(--mee-k) + .11 * var(--tail, 0) * var(--mee-z)) 0 calc(2 * var(--mee-k) + var(--air, 0) * var(--mee-z)); font-size: max(var(--amp-min), var(--p-amp) * var(--mee-k)); }
+.mee-open {
+  --bh: max(44px, 46 * var(--mee-k));
+  inset-inline: 0; top: calc(var(--mee-y) + 330 * var(--mee-k) - .52 * var(--bh)); width: max-content; height: var(--bh); min-height: 0; margin-inline: auto; padding: 0 max(22px, 26 * var(--mee-k)) var(--mee-lift, 0em); border-radius: calc(var(--bh) / 2);
+  font-size: max(var(--btn-min), var(--p-btn) * var(--mee-k)); line-height: 1; white-space: nowrap;
+}
+.mee-open[data-tapped] { filter: brightness(.93); }
+
+@media (min-aspect-ratio: 23/20) {
+  .mee-veil .mee-wall { --x: calc(492 * var(--mee-u)); }
+  .mee-light { bottom: calc(57.3 * var(--mee-u)); }
+  .mee-strings { inset-inline: calc(50% - 555 * var(--mee-u)); }
+  .mee-string {
+    --dx: calc(var(--side) * (472 - 412 * var(--reach)) * var(--mee-u));
+    left: calc(50% + (var(--q) * 436 - 13.26) * var(--mee-u)); width: calc(26.52 * var(--mee-u)); max-height: calc(610 * var(--mee-u));
+    top: calc((100 + 330 * var(--arc)) * var(--mee-u)); bottom: calc((258 + 100 * var(--q) * var(--q) + 24 * var(--odd)) * var(--mee-u) + 30 * var(--mee-t));
+  }
+  .mee-string:nth-child(even) { display: block; }
+  .mee-w0 { background-image: var(--mee-i-strand-0); }
+  .mee-w1 { background-image: var(--mee-i-strand-1); }
+  .mee-w2 { background-image: var(--mee-i-strand-2); }
+  .mee-plaque { left: calc(50% - 292 * var(--mee-k)); width: calc(584 * var(--mee-k)); --bh: max(44px, 50 * var(--mee-k)); }
+  .mee-lines { width: calc(502 * var(--mee-k)); height: calc(193 * var(--mee-k) - .5 * var(--bh)); }
+  .mee-wed { margin: calc(3 * var(--mee-k)) 0 calc(2 * var(--mee-k)); }
+  .mee-date-line:lang(en) { margin-top: calc(2 * var(--mee-k)); }
+  .mee-lines .mee-names { --mee-z: min(62 * var(--mee-k), 470 * var(--mee-k) / (var(--pair) * var(--mee-fl, 1))); line-height: 1.12; }
+  .mee-lines .mee-names[data-script="gu"] { --mee-z: min(60 * var(--mee-k), 470 * var(--mee-k) / (var(--pair) * var(--mee-fg, 1))); line-height: 1.05; }
+  .mee-lines .mee-names[data-script="hi"] { --mee-z: min(50 * var(--mee-k), 470 * var(--mee-k) / (var(--pair) * var(--mee-fh, 1))); line-height: 1.22; }
+  .mee-lines .mee-names[data-stacked] { --mee-z: min(42 * var(--mee-k), 470 * var(--mee-k) / ((var(--solo) + .9) * max(var(--mee-fl, 1), var(--mee-fg, 1), var(--mee-fh, 1)))); line-height: 1.08; }
+  .mee-lines .mee-amp, .mee-lines .mee-amp:not(:lang(en)) { margin: 0; vertical-align: calc(8 * var(--mee-k)); }
+  .mee-open { --bh: max(44px, 50 * var(--mee-k)); top: calc(var(--mee-y) + 276 * var(--mee-k) - .5 * var(--bh)); }
+}
+
+.mee-skip {
+  top: 7px; right: 12px; display: grid; place-items: center; min-width: 60px; height: 44px; padding: 0 14px var(--mee-lift, 0em); font: 600 calc(13px * var(--mee-fs)) / 1 var(--w-font-body); color: #fbe9c6; cursor: pointer; isolation: isolate;
+}
+.mee-skip::before { content: ""; position: absolute; z-index: -1; inset: 5px 0; border-radius: 17px; background: rgba(3, 30, 32, .8); box-shadow: 0 0 0 1px rgba(243, 217, 160, .55); }
+
+.mee-veil .mee-lamp { opacity: 0; }
+.mee-veil[data-run] { cursor: pointer; }
+.mee-veil[data-run] .mee-open { pointer-events: none; }
+.mee-veil[data-run] :is(.mee-lines, .mee-open) { animation: mee-out .3s ease-out both; }
+.mee-veil[data-run] .mee-plaque { animation: mee-lift 1.3s cubic-bezier(.45, .05, .7, .6) .2s both; }
+.mee-veil[data-run] .mee-lamp { animation: mee-in .45s ease-out .25s both; }
+.mee-veil[data-run] .mee-light { animation: mee-in .35s ease-out .5s both, mee-grow 2.5s cubic-bezier(.45, .1, .7, .55) .5s both; will-change: transform, opacity; }
+.mee-veil[data-run] .mee-hall { animation: mee-out 1.5s ease-in-out 2.1s both; }
+.mee-veil[data-run] .mee-string { animation: mee-part 2.76s linear calc(460ms + 1380ms * var(--reach)) both; will-change: transform; }
+.mee-veil[data-run] .mee-skip { animation: mee-in .3s ease-out both, mee-out .3s ease-in 2.8s forwards; }
+.mee-veil[data-run] .mee-scene { animation: mee-out .4s ease-in-out 4.3s both; }
+
+@keyframes mee-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mee-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes mee-lift { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(-26 * var(--mee-u))) scale(1.05); visibility: hidden; } }
+@keyframes mee-grow { from { transform: scale(.12); } to { transform: scale(17); } }
+@keyframes mee-part {
+  0% { transform: translateX(calc(0 * var(--dx))) rotate(calc(0 * var(--swing))); }
+  6.25% { transform: translateX(calc(.001 * var(--dx))) rotate(calc(.1951 * var(--swing))); }
+  12.5% { transform: translateX(calc(.0078 * var(--dx))) rotate(calc(.3827 * var(--swing))); }
+  18.75% { transform: translateX(calc(.0264 * var(--dx))) rotate(calc(.5556 * var(--swing))); }
+  25% { transform: translateX(calc(.0625 * var(--dx))) rotate(calc(.7071 * var(--swing))); }
+  31.25% { transform: translateX(calc(.1221 * var(--dx))) rotate(calc(.8315 * var(--swing))); }
+  37.5% { transform: translateX(calc(.2109 * var(--dx))) rotate(calc(.9239 * var(--swing))); }
+  43.75% { transform: translateX(calc(.335 * var(--dx))) rotate(calc(.9808 * var(--swing))); }
+  50% { transform: translateX(calc(.5 * var(--dx))) rotate(calc(1 * var(--swing))); }
+  56.25% { transform: translateX(calc(.665 * var(--dx))) rotate(calc(.9808 * var(--swing))); }
+  62.5% { transform: translateX(calc(.7891 * var(--dx))) rotate(calc(.9239 * var(--swing))); }
+  68.75% { transform: translateX(calc(.8779 * var(--dx))) rotate(calc(.8315 * var(--swing))); }
+  75% { transform: translateX(calc(.9375 * var(--dx))) rotate(calc(.7071 * var(--swing))); }
+  81.25% { transform: translateX(calc(.9736 * var(--dx))) rotate(calc(.5556 * var(--swing))); }
+  87.5% { transform: translateX(calc(.9922 * var(--dx))) rotate(calc(.3827 * var(--swing))); }
+  93.75% { transform: translateX(calc(.999 * var(--dx))) rotate(calc(.1951 * var(--swing))); }
+  100% { transform: translateX(calc(1 * var(--dx))) rotate(calc(0 * var(--swing))); }
+}
+
+/* ═════════════ 4. sections ═════════════ */
+
+/* prayer and invitation: the necklace hangs from behind the belt of the first screen, or from a pearl rail when another section stands above */
+.mee-invitation { isolation: isolate; padding-top: 0; }
+.mee-haar-box { position: relative; width: min(100%, 560px); aspect-ratio: 390 / 172; margin-inline: auto; }
+.mee-haar { position: absolute; left: 0; top: -22.1%; width: 100%; height: auto; transform-origin: 50% 0; }
+.mee-invitation:not([data-before="hero"]) .mee-haar-box { overflow: hidden; }
+.mee-invitation:not([data-before="hero"])::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 32px; background: var(--mee-i-rail) 50% 0 / 39px 32px repeat-x; }
+.mee-prayer { position: relative; display: grid; gap: 18px; max-width: 720px; padding: 14px 30px 0; text-align: center; }
+.mee-prayer::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(118%, 640px); aspect-ratio: 1; transform: translate(-50%, -50%); background: url("/templates/meenakari/mandala.svg") 50% / contain no-repeat; opacity: .3; }
+.mee-shloka { font-size: 19px; line-height: 1.6; color: var(--mee-name); }
+.mee-shloka-gu { font-weight: 600; }
+.mee-shloka-en { font-size: 17px; font-style: italic; }
+.mee-elders { margin-top: 6px; font: var(--mee-heavy) calc(21px * var(--mee-fs)) / 1.35 var(--w-font-display); color: var(--mee-head); }
+
+.mee-lotus { width: 150px; margin: 0 auto 12px; }
+.mee-lotus + .mee-heading + div { margin-top: 14px; }
+
+/* bride and groom: frame and text side by side on phones, on alternating sides */
+.mee-couple { margin: 18px calc(6px - var(--mee-gut)) 0; }
+.mee-person { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6 * var(--mee-c)); }
+.mee-person figcaption { flex: 1; min-width: 0; margin-top: calc(-26 * var(--mee-c)); padding-right: 6px; }
+.mee-person:last-child { flex-direction: row-reverse; margin-top: 2px; text-align: right; }
+.mee-person:last-child figcaption { padding: 0 8px 0 4px; }
+.mee-and { display: none; }
+.mee .mee-name { --mee-z: min(45 * var(--mee-c) * var(--w-scale), 155 * var(--mee-c) / (var(--fit) * var(--mee-fl, 1))); font: 400 var(--mee-z) / 1 var(--w-font-script); -webkit-text-stroke: .45px; }
+.mee .mee-name[data-script="gu"] { --mee-z: min(40 * var(--mee-c) * var(--w-scale), 155 * var(--mee-c) / (var(--fit) * var(--mee-fg, 1))); font-weight: 500; line-height: 1.1; -webkit-text-stroke: 0; }
+.mee .mee-name[data-script="hi"] { --mee-z: min(34 * var(--mee-c) * var(--w-scale), 155 * var(--mee-c) / (var(--fit) * var(--mee-fh, 1))); line-height: 1.3; -webkit-text-stroke: 0; }
+.mee-relation { margin-top: 12px; font-size: calc(15px * var(--mee-fs)); line-height: 1.4; color: var(--mee-gold-ink); }
+.mee-relation:lang(en) { font-style: italic; }
+.mee-parents { font-weight: 600; font-size: calc(max(14px, 15.5 * var(--mee-c)) * var(--mee-fs)); line-height: 1.45; text-wrap: balance; }
+.mee-bio { flex: 0 0 100%; padding: 4px 20px 14px; text-align: center; font-size: calc(15.5px * var(--mee-fs)); line-height: 1.6; }
+.mee-letter { position: absolute; inset: 28% 0 auto; text-align: center; font: 400 calc(.36 * var(--mee-w)) / 1 var(--w-font-script); color: #fbe9c6; -webkit-text-stroke: .45px; }
+.mee-letter[data-script="gu"], .mee-letter[data-script="hi"] { top: 30%; font-size: calc(.3 * var(--mee-w)); font-weight: 500; -webkit-text-stroke: 0; }
+
+/* date: an armlet of three plates; each plate is the same picture, cut at the links */
+.mee-date { --s: min(calc(100vw / 390), 1.22px); }
+.mee-armlet { position: relative; width: calc(390 * var(--s)); height: calc(176 * var(--s)); margin: 22px calc(50% - 195 * var(--s)) 0; }
+.mee-plate { position: absolute; inset: 0; text-align: center; }
+.mee-plate img { width: 100%; height: 100%; }
+.mee-plate-l { clip-path: inset(0 67.28% 0 0); }
+.mee-plate-c { clip-path: inset(0 32.7% 0 32.7%); }
+.mee-plate-r { clip-path: inset(0 0 0 67.28%); }
+.mee-plate > span, .mee-plate > b { position: absolute; display: flex; flex-direction: column; justify-content: center; }
+/* --fit: width of the words at 1 px; long ones ("September", "રાત્રે ૧૦:૩૦ વાગ્યે") get smaller */
+.mee-plate > span { top: calc(60 * var(--s)); width: calc(92 * var(--s)); height: calc(48 * var(--s)); margin-top: var(--mee-low-d, 0em); font: var(--mee-heavy) min(18 * var(--s), 76 * var(--s) / var(--fit, 4)) / 1.28 var(--w-font-display); white-space: nowrap; color: #fbe9c6; }
+.mee-plate-l > span { left: calc(27 * var(--s)); }
+.mee-plate-r > span { right: calc(27 * var(--s)); }
+.mee-plate small { font: 400 min(max(12px, 12.5 * var(--s)), 84 * var(--s) / var(--fit, 4)) / 1.2 var(--w-font-body); color: #fae3b2; }
+.mee-plate small:lang(gu) { font-size: min(max(12.5px, 13.5 * var(--s)), 84 * var(--s) / var(--fit, 4)); }
+.mee-plate > b { left: calc(140 * var(--s)); top: calc(43 * var(--s)); width: calc(110 * var(--s)); height: calc(73 * var(--s)); margin-top: var(--mee-low-d, 0em); font: var(--mee-heavy) calc(66 * var(--s)) / 1.1 var(--w-font-display); color: #6b1428; }
+
+.mee-drops { position: relative; width: calc(390 * var(--s)); height: calc(222 * var(--s)); margin: 2px calc(50% - 195 * var(--s)) 0; }
+.mee-swag { position: absolute; left: calc(17 * var(--s)); top: 0; width: calc(356 * var(--s)); }
+.mee-drop { position: absolute; left: calc(20.5 * var(--s)); top: calc(18.3 * var(--s)); width: calc(88 * var(--s)); transform-origin: 50% 0; }
+.mee-drop:nth-of-type(2) { left: calc(107.5 * var(--s)); }
+.mee-drop:nth-of-type(3) { left: calc(194.5 * var(--s)); }
+.mee-drop:nth-of-type(4) { left: calc(281.5 * var(--s)); }
+.mee-drop:nth-of-type(2), .mee-drop:nth-of-type(3) { top: calc(27.1 * var(--s)); }
+.mee-drop img { width: 100%; }
+.mee-drop > span { position: absolute; inset: calc(60 * var(--s)) 0 auto; margin-top: var(--mee-low, 0em); text-align: center; font: 500 max(12px, 12 * var(--s)) / 1.3 var(--w-font-body); color: #5b3b1e; }
+.mee-drop:nth-of-type(2) > span, .mee-drop:nth-of-type(3) > span { top: calc(78 * var(--s)); }
+.mee-drop > span:lang(gu) { font-size: max(12.5px, 13.5 * var(--s)); }
+.mee-drop b { display: block; font: var(--mee-heavy) calc(30 * var(--s)) / 1 var(--w-font-display); font-variant-numeric: tabular-nums; color: #6b1428; }
+.mee-drop[data-long] b { font-size: calc(26 * var(--s)); line-height: 1.15; }
+.mee-married { padding: 34px 0 10px; text-align: center; font: var(--mee-heavy) calc(26px * var(--mee-fs)) / 1.3 var(--w-font-display); color: #fff3dc; }
+.mee-calendar { margin: 12px 0 26px; text-align: center; }
+.mee-date:has(.mee-married) + .mee-calendar { display: none; }
+
+/* celebrations: one row per event on phones */
+.mee-events { margin-top: 26px; }
+.mee-row-swag { display: none; }
+.mee-row { display: grid; gap: 16px; padding: 0 14px 0 calc(10 * var(--mee-c)); }
+.mee-row + .mee-row { margin-top: 16px; }
+.mee-event { display: flex; align-items: center; gap: calc(14 * var(--mee-c)); }
+/* with its details open the picture stays beside the name */
+@media (max-width: 1079.98px) { .mee-event:has(.mee-more[open]) { align-items: flex-start; } }
+.mee-tile { position: relative; flex: none; width: calc(132 * var(--mee-c)); transform-origin: 50% 4%; }
+.mee-tile img { width: 100%; height: auto; }
+.mee-tile picture { position: relative; display: block; }
+.mee-tile .mee-tile-photo { position: absolute; left: 11%; top: 17%; width: 78%; height: 73%; object-fit: cover; border-radius: 42% 42% 12% 12% / 40% 40% 10% 10%; }
+.mee-event-text { flex: 1; min-width: 0; font-size: calc(14.5px * var(--mee-fs)); line-height: 1.45; }
+.mee-event-text h3 { font-size: calc(25px * var(--mee-fs) * var(--w-scale)); line-height: 1.12; }
+.mee-event-text .mee-when { margin-top: 5px; }
+.mee-event-text > p + p { margin-top: 2px; }
+.mee-aside { font-size: calc(14px * var(--mee-fs)); color: var(--mee-gold-ink); }
+.mee-aside:lang(en) { font-style: italic; }
+.mee-event-text .mee-pill { margin-top: 10px; }
+.mee-more { margin-top: 11px; }
+.mee-more summary { display: inline-block; margin: -5.5px 0; padding: 11.5px 0; font-weight: 600; color: var(--mee-head); text-decoration: underline; text-decoration-color: var(--w-line); text-underline-offset: 4px; cursor: pointer; }
+.mee-more[open] summary { margin-bottom: 0; }
+.mee-more dl { margin-top: 6px; }
+.mee-more dl > div { display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid color-mix(in srgb, var(--w-line) 45%, transparent); }
+.mee-more dt { flex: none; min-width: 5.2em; font-weight: 600; color: var(--mee-head); }
+
+/* numbered or marked coins: rituals, travel */
+.mee-coins { display: grid; gap: 26px; margin-top: 30px; }
+.mee-coins > li { display: flex; gap: 16px; }
+.mee-coins h3 { margin-top: 9px; font-size: calc(22px * var(--mee-fs) * var(--w-scale)); }
+.mee-native { font-size: 15.5px; line-height: 1.5; color: var(--mee-gold-ink); }
+.mee-native[data-script="gu"] { font-size: 18px; font-weight: 600; }
+.mee-native[data-script="hi"] { font-size: 16.5px; }
+.mee-coins .mee-lines-kept { margin-top: 3px; font-size: calc(15.5px * var(--mee-fs)); line-height: 1.6; }
+.mee-all { margin-top: 28px; text-align: center; }
+.mee-all .mee-coins { text-align: start; }
+.mee-all summary { list-style: none; }
+.mee-all summary::-webkit-details-marker { display: none; }
+.mee-all[open] summary { display: none; }
+.mee-all[open] { margin-top: 26px; }
+.mee-all[open] .mee-coins { margin-top: 0; }
+
+/* story: stones on a line of pearls */
+.mee-line { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 30px; }
+.mee-line::before { content: ""; position: absolute; left: 16px; top: 18px; bottom: 0; width: 24px; background: var(--mee-i-pearls) 0 0 / 24px 66px repeat-y; -webkit-mask: linear-gradient(#000 calc(100% - 70px), transparent); mask: linear-gradient(#000 calc(100% - 70px), transparent); }
+.mee-line > li { position: relative; padding-left: 74px; }
+.mee-stone { position: absolute; left: 0; top: -6px; width: 56px; height: 56px; background: var(--mee-i-ruby) 50% / contain no-repeat; }
+.mee-stone-emerald { background-image: var(--mee-i-emerald); }
+.mee-line h3 { margin: 2px 0 4px; }
+.mee-line .mee-when { padding-top: 8px; }
+.mee-step-photos { display: flex; gap: 8px; margin: 8px 0 0 -10px; }
+.mee-step-photos .mee-frame { width: min(var(--mee-w), 50% - 4px); }
+.mee-tale { display: grid; justify-items: center; gap: 22px; margin-top: 22px; }
+.mee-narrow.mee-center { margin-top: 18px; }
+
+/* gallery: one large frame, two small ones */
+.mee-album { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 36px; max-width: 1240px; margin: 14px auto 0; }
+.mee-set { display: flex; flex-direction: column; align-items: center; }
+.mee-set-one { align-self: center; }
+.mee-pair { display: flex; margin-top: -6px; }
+.mee-shot { display: block; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.mee-shot .mee-frame { transition: translate .3s; }
+
+/* venue: the map opens inside a jharokha, after a tap */
+.mee-venue { display: grid; gap: 26px; text-align: center; }
+.mee-venue .mee-heading + div { margin-top: 12px; }
+.mee-venue .mee-lines-kept { max-width: 26em; margin: 4px auto 0; }
+.mee-venue .mee-when { margin-top: 8px; }
+.mee-venue .mee-btn { margin-top: 18px; }
+.mee-jharokha { position: relative; width: min(100%, 360px); margin-inline: auto; aspect-ratio: 360 / 444; }
+.mee-jharokha-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mee-map { position: absolute; left: 12.6%; top: 23%; width: 74.8%; height: 56.6%; display: grid; place-items: center; background: url("/templates/meenakari/paisley.svg") 50% 0 / 96px 52px, var(--w-surface); }
+.mee-map iframe { width: 100%; height: 100%; border: 0; }
+.mee-map > button { margin-top: 12%; }
+
+/* what to wear: a stone for every colour */
+.mee-dress { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px 44px; margin-top: 26px; text-align: center; }
+.mee-dress p::first-letter { text-transform: uppercase; }
+.mee-colours { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; margin-top: 10px; }
+.mee-colours > li { width: 88px; font-size: calc(13.5px * var(--mee-fs)); line-height: 1.35; }
+.mee-set-stone { position: relative; display: block; width: 64px; height: 64px; margin: 0 auto 4px; }
+.mee-set-stone::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--stone); }
+.mee-set-stone img { position: relative; width: 100%; height: 100%; }
+
+/* family */
+.mee-families { display: grid; gap: 44px; margin-top: 30px; text-align: center; }
+.mee-families .mee-frame { margin: 0 auto 6px; }
+.mee-families .mee-swag { position: static; width: 210px; margin: 8px auto 10px; }
+.mee-families li { padding: 3px 0; line-height: 1.5; text-wrap: balance; }
+
+/* reply form */
+.mee-medallion { width: 132px; margin-inline: auto; }
+.mee-reply .mee-heading { margin-top: 6px; }
+/* answered or closed: no more "Kindly reply by …" */
+.mee-reply:has(.mee-note) .mee-heading p { display: none; }
+.mee-form { display: grid; gap: 16px; margin-top: 18px; text-align: start; }
+.mee-form label > span, .mee-form legend { display: block; margin-bottom: 6px; font-weight: 600; font-size: calc(13.5px * var(--mee-fs)); line-height: 1.35; color: var(--mee-head); }
+.mee-form :is(input, textarea) { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1.4px solid var(--w-line); border-radius: calc(1.2 * var(--w-radius)); font: 400 max(16px, calc(16px * var(--mee-fs))) / 1.4 var(--w-font-body); color: var(--w-text); background: var(--w-surface); }
+.mee-form input[hidden] { display: none; }
+.mee-form ::placeholder { color: color-mix(in srgb, var(--w-muted) 88%, transparent); }
+.mee-form :is(input, textarea):focus { outline: 2px solid var(--mee-head); outline-offset: 0; border-color: transparent; }
+.mee-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mee-chip { min-height: 44px; padding: 6px 18px calc(6px + var(--mee-lift, 0em)); border: 1.4px solid #b98d47; border-radius: 22px; font: 600 calc(14px * var(--mee-fs)) / 1.25 var(--w-font-body); color: var(--w-accent); background: var(--w-surface); cursor: pointer; }
+.mee-chip:is([aria-checked="true"], [aria-pressed="true"]) { color: #fff3dc; background: #0f5150; border-color: #d6b36c; }
+.mee-count { display: flex; align-items: center; gap: 6px; }
+.mee-count button { display: grid; place-items: center; width: 44px; height: 44px; border: 1.4px solid #b98d47; border-radius: 50%; color: var(--w-accent); background: var(--w-surface); cursor: pointer; }
+.mee-count button:disabled { opacity: .4; cursor: default; }
+.mee-count svg { width: 18px; height: 18px; }
+.mee-count output { position: relative; top: var(--mee-low-d, 0em); min-width: 58px; text-align: center; font: var(--mee-heavy) calc(24px * var(--mee-fs)) / 1 var(--w-font-display); color: var(--mee-head); }
+.mee-form .mee-btn { justify-self: center; margin-top: 8px; }
+.mee-note, .mee-alert { text-align: center; }
+.mee-note { display: grid; justify-items: center; gap: 8px; margin-top: 18px; font: var(--mee-heavy) calc(21px * var(--mee-fs)) / 1.4 var(--w-font-display); color: var(--mee-head); }
+.mee-note svg { width: 28px; height: 28px; stroke-width: 1.5; }
+
+/* contact */
+.mee-contacts { display: grid; gap: 30px; margin-top: 26px; text-align: center; }
+.mee-contacts .mee-coin { margin: 0 auto 8px; }
+.mee-contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px 8px; margin-top: 10px; }
+
+/* closing: the veil returns, parted; the peacocks and the lamp below. One design px is --mee-u again. */
+.mee-closing {
+  --mee-u: min(calc(100vw / 390), 1.18px); --mee-b: var(--mee-u); overflow: hidden; padding: 0; text-align: center;
+  background:
+    radial-gradient(ellipse 78% 50% at 50% 40%, rgba(205, 45, 90, .2), transparent),
+    linear-gradient(90deg, rgba(30, 0, 8, .42), rgba(30, 0, 8, .12) 60px, transparent 130px calc(100% - 130px), rgba(30, 0, 8, .12) calc(100% - 60px), rgba(30, 0, 8, .42)),
+    linear-gradient(rgba(30, 0, 8, .3), transparent 130px),
+    var(--mee-i-garnet) 50% 100% / 128px 108px, #6d1229;
+}
+.mee-closing .mee-strings { position: absolute; inset: -14px 0 auto; overflow: visible; }
+.mee-closing .mee-string { left: calc(50% + var(--q) * 1.2 * (50% - 8px) - 11.2 * var(--mee-u)); width: calc(22.4 * var(--mee-u)); top: 0; bottom: auto; max-height: none; height: calc((88 + 170 * var(--q) * var(--q) - 16 * var(--odd-u)) * var(--mee-u)); }
+.mee-closing .mee-string:nth-child(-n + 4), .mee-closing .mee-string:nth-child(n + 46) { display: none; }
+.mee-farewell { position: relative; padding: calc(206 * var(--mee-u)) 34px 0; }
+.mee-closing-line { max-width: 18em; margin-inline: auto; font: var(--mee-heavy) calc(30px * var(--mee-fs) * var(--w-scale)) / 1.2 var(--w-font-display); color: #fff3dc; }
+.mee-closing .mee-names { --mee-z: min(50px * var(--w-scale), calc(100vw - 68px) / (var(--pair) * var(--mee-fl, 1))); margin-top: 22px; line-height: 1.1; }
+.mee-closing .mee-names[data-script="gu"] { --mee-z: min(44px * var(--w-scale), calc(100vw - 68px) / (var(--pair) * var(--mee-fg, 1))); }
+.mee-closing .mee-names[data-script="hi"] { --mee-z: min(38px * var(--w-scale), calc(100vw - 68px) / (var(--pair) * var(--mee-fh, 1))); line-height: 1.3; }
+.mee-closing .mee-names[data-stacked] { --mee-z: min(44px * var(--w-scale), calc(100vw - 68px) / ((var(--solo) + .9) * max(var(--mee-fl, 1), var(--mee-fg, 1), var(--mee-fh, 1)))); }
+.mee-closing :is(.mee-n, .mee-n > span, .mee-amp) { display: inline; }
+.mee-closing .mee-names[data-stacked] .mee-n:first-child { display: block; }
+.mee-closing .mee-amp, .mee-closing .mee-amp:not(:lang(en)) { top: var(--down, 0px); margin: 0; font-size: max(13px, .46 * var(--mee-z)); vertical-align: .16em; color: #f3d9a0; }
+.mee-closing .mee-amp:not(:lang(en)) { font-size: max(13px, .36 * var(--mee-z)); }
+.mee-tag { margin-top: 10px; color: #f3d9a0; overflow-wrap: anywhere; }
+.mee-closing-scene { position: relative; height: calc(334 * var(--mee-u)); }
+.mee-closing-scene > * { position: absolute; }
+.mee-closing-scene > picture { position: static; }
+.mee-closing-scene .mee-birds { bottom: calc(84 * var(--mee-u)); max-width: none; }
+.mee-closing-scene .mee-lamp { bottom: calc(185.86 * var(--mee-u)); }
+.mee-closing-scene .mee-belt { bottom: 0; }
+.mee-belt-peacock { background-image: var(--mee-i-belt-peacock); }
+.mee-made { position: relative; padding: 12px 20px 20px; font-size: calc(13px * var(--mee-fs)); color: #f3d9a0; }
+
+/* music and share */
+.mee-dock { position: fixed; z-index: 30; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column-reverse; gap: 6px; }
+.mee-dock-coin { position: relative; display: grid; place-items: center; width: 62px; height: 62px; color: #5c0f22; cursor: pointer; filter: drop-shadow(0 3px 5px rgba(40, 10, 10, .4)); -webkit-tap-highlight-color: transparent; }
+.mee-dock-coin img { width: 100%; height: 100%; }
+.mee-dock-coin svg { position: absolute; width: 21px; height: 21px; stroke-width: 1.8; }
+
+@media (min-width: 700px) {
+  .mee-prayer { gap: 22px; }
+  .mee-shloka { font-size: 23px; }
+  .mee-shloka-en { font-size: 20px; }
+  .mee-elders { font-size: calc(25px * var(--mee-fs)); }
+  /* two frames side by side, the words below */
+  .mee-couple { display: flex; justify-content: center; gap: 40px; margin: 30px 0 0; }
+  .mee-person, .mee-person:last-child { flex: 0 1 320px; flex-flow: column nowrap; justify-content: flex-start; gap: 6px; margin: 0; text-align: center; }
+  .mee-person figcaption, .mee-person:last-child figcaption { flex: none; width: 100%; margin: 0; padding: 0; }
+  .mee-bio { flex: none; padding: 0; }
+  .mee-frame-bride, .mee-frame-groom { --mee-w: 250px; }
+  .mee .mee-name { --mee-z: min(58px * var(--w-scale), 300px / (var(--fit) * var(--mee-fl, 1))); }
+  .mee .mee-name[data-script="gu"] { --mee-z: min(52px * var(--w-scale), 300px / (var(--fit) * var(--mee-fg, 1))); }
+  .mee .mee-name[data-script="hi"] { --mee-z: min(44px * var(--w-scale), 300px / (var(--fit) * var(--mee-fh, 1))); }
+  .mee-frame-small { --mee-w: 160px; }
+  .mee-row { grid-template-columns: 1fr 1fr; gap: 26px 22px; max-width: 900px; margin-inline: auto; padding-inline: 24px; }
+  /* an odd last event stands in the middle (the first child of the row is the pearl swag) */
+  .mee-event:last-child:nth-child(even) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 11px); }
+  .mee-two { grid-template-columns: 1fr 1fr; gap: 34px 48px; }
+  .mee-families:not([data-count="1"]) { grid-template-columns: 1fr 1fr; }
+  .mee-families:not([data-count="1"]) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mee-contacts { display: flex; flex-wrap: wrap; justify-content: center; }
+  .mee-contacts > li { flex: 0 1 270px; }
+  /* an event without words for the clothes: its stones still line up with the others */
+  .mee-dress:has(p) > li:not(:has(p)) .mee-colours { margin-top: calc(10px + 1lh); }
+  .mee-tale { grid-template-columns: auto minmax(0, 26em); align-items: center; justify-content: center; gap: 48px; text-align: start; }
+  .mee-form { gap: 20px; }
+  .mee-closing .mee-string:nth-child(odd) { display: block; left: calc(50% + var(--q) * (50% - 10px) - 11.2 * var(--mee-u)); }
+}
+@media (min-width: 900px) {
+  .mee-venue { grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+  .mee-jharokha { width: min(100%, 480px); }
+  .mee-jharokha .mee-map > button { margin-top: 8%; }
+}
+@media (min-width: 1080px) {
+  .mee-shloka { font-size: 25px; }
+  .mee-elders { font-size: calc(28px * var(--mee-fs)); }
+  /* text, frame, &, frame, text */
+  .mee-couple { align-items: center; gap: 18px; margin-top: 40px; }
+  .mee-person, .mee-person:last-child { flex: 1 1 0; flex-flow: row-reverse wrap; align-items: center; gap: 22px; text-align: right; }
+  .mee-person:last-child { flex-direction: row; text-align: left; }
+  .mee-person figcaption, .mee-person:last-child figcaption { flex: 1; width: auto; margin-top: -26px; }
+  .mee-bio { flex: 0 0 100%; padding-inline: 24px; }
+  .mee-frame-bride, .mee-frame-groom { --mee-w: 270px; }
+  .mee .mee-name { --mee-z: min(66px * var(--w-scale), 230px / (var(--fit) * var(--mee-fl, 1))); }
+  .mee .mee-name[data-script="gu"] { --mee-z: min(60px * var(--w-scale), 230px / (var(--fit) * var(--mee-fg, 1))); }
+  .mee .mee-name[data-script="hi"] { --mee-z: min(48px * var(--w-scale), 230px / (var(--fit) * var(--mee-fh, 1))); }
+  .mee-relation { font-size: calc(17px * var(--mee-fs)); }
+  .mee-parents { font-size: calc(18px * var(--mee-fs)); }
+  .mee-and { display: block; font: italic 400 34px / 1 var(--w-font-body); color: var(--mee-and-ink); }
+  .mee-and:not(:lang(en)) { font-style: normal; font-weight: 500; font-size: 26px; }
+  /* with words of the couple below, the two frames still hang at one height */
+  .mee-couple:has(.mee-bio) { align-items: flex-start; }
+  .mee-couple:has(.mee-bio) .mee-and { display: grid; align-items: center; height: 387px; }
+  .mee-date { --s: 1.3px; display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 26px; }
+  .mee-armlet, .mee-drops { flex: none; margin: 0; }
+  .mee-married { padding: 0; font-size: calc(40px * var(--mee-fs)); }
+  .mee-calendar { margin: 22px 0 20px; }
+
+  /* tiles hang from a pearl swag; --drop and --gap come from the number of tiles in the row */
+  .mee-events { margin-top: 44px; }
+  .mee-row { --e: min(1px, calc(100vw / 1280)); position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 0; width: calc(1200 * var(--e)); max-width: none; padding: 0; }
+  .mee-row + .mee-row { margin-top: 56px; }
+  .mee-row-swag { display: block; position: absolute; inset: 0 0 auto; }
+  .mee-row-swag img { width: 100%; height: auto; }
+  .mee-event, .mee-event:last-child:nth-child(even) { flex-direction: column; gap: 12px; width: calc(var(--gap) * var(--e)); margin-top: calc(var(--drop) * var(--e)); padding-inline: 8px; text-align: center; }
+  .mee-tile { width: calc(176 * var(--e)); }
+  .mee-event-text { flex: none; width: 100%; font-size: calc(16px * var(--mee-fs)); }
+  .mee-event-text h3 { font-size: calc(29px * var(--mee-fs) * var(--w-scale)); line-height: 1.15; }
+  .mee-aside { font-size: calc(15.5px * var(--mee-fs)); }
+  .mee-more dl > div { justify-content: center; }
+  .mee-more dt { min-width: 0; }
+
+  .mee-coins { margin-top: 44px; }
+  .mee-coins h3 { font-size: calc(25px * var(--mee-fs) * var(--w-scale)); }
+  .mee-coins .mee-lines-kept { font-size: calc(17px * var(--mee-fs)); }
+  .mee-coin { width: 84px; height: 84px; }
+  .mee-coin > span { font-size: 30px; }
+  .mee-coin svg { width: 30px; height: 30px; }
+
+  /* milestones on alternating sides of the line */
+  .mee-line { gap: 20px; margin-top: 48px; }
+  .mee-line::before { left: calc(50% - 12px); }
+  .mee-line > li { width: 50%; padding: 0 64px 0 0; text-align: right; }
+  .mee-line > li:nth-child(even) { margin-left: 50%; padding: 0 0 0 64px; text-align: left; }
+  .mee-line > li + li { margin-top: -40px; }
+  .mee-stone { left: auto; right: -28px; }
+  .mee-line > li:nth-child(even) .mee-stone { left: -28px; right: auto; }
+  .mee-step-photos { justify-content: flex-end; margin: 10px 0 0; }
+  .mee-line > li:nth-child(even) .mee-step-photos { justify-content: flex-start; }
+  .mee-tale .mee-frame-large { --mee-w: 364px; }
+
+  .mee-album { gap: 24px 60px; margin-top: 30px; }
+  .mee-set .mee-frame-large { --mee-w: 330px; }
+  .mee-set .mee-frame-small { --mee-w: 168px; }
+  .mee-album:not([data-columns="3"]) { max-width: 860px; }
+  .mee-album:not([data-columns="3"]) .mee-frame-large { --mee-w: 384px; }
+  .mee-album:not([data-columns="3"]) .mee-frame-small { --mee-w: 196px; }
+  /* five photos: one, three, one. seven: three, one, three */
+  .mee-album[data-photos="5"] > :nth-child(2) { order: -1; }
+  .mee-album[data-photos="7"] > :nth-child(2) { order: 1; }
+  .mee-contacts { gap: 40px; margin-top: 40px; }
+  .mee-families { gap: 56px 80px; margin-top: 40px; }
+  .mee-families[data-count="3"] { grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
+  .mee-families[data-count="3"] > :last-child:nth-child(odd) { grid-column: auto; }
+
+  .mee-closing { --mee-u: 1.24px; --v: clamp(.75px, 100vw / 1440, 1.35px); }
+  .mee-closing .mee-string:nth-child(n) { display: block; left: calc(50% + var(--q) * (50% - 10px) - 15 * var(--v)); width: calc(30 * var(--v)); height: calc((110 + 270 * var(--q) * var(--q) - 24 * var(--odd)) * var(--v)); }
+  .mee-farewell { padding-top: calc(200px + 50 * var(--v)); }
+  .mee-closing-line { font-size: calc(46px * var(--mee-fs) * var(--w-scale)); }
+  .mee-closing .mee-names { --mee-z: min(84px * var(--w-scale), 900px / (var(--pair) * var(--mee-fl, 1))); }
+  .mee-closing .mee-names[data-script="gu"] { --mee-z: min(76px * var(--w-scale), 900px / (var(--pair) * var(--mee-fg, 1))); }
+  .mee-closing .mee-names[data-script="hi"] { --mee-z: min(64px * var(--w-scale), 900px / (var(--pair) * var(--mee-fh, 1))); }
+  .mee-closing .mee-names[data-stacked] { --mee-z: 60px; }
+  .mee-dock { right: 20px; bottom: 20px; }
+}
+/* the closing scene uses the wide drawing on landscape screens */
+@media (min-aspect-ratio: 23/20) {
+  .mee-closing { --mee-u: min(calc(100vw / 1150), 1px); --mee-b: 1.18px; }
+  .mee-closing-scene { height: calc(420 * var(--mee-u)); }
+  .mee-closing-scene .mee-birds { bottom: 78px; }
+  .mee-closing-scene .mee-lamp { bottom: calc(78px + 146.5 * var(--mee-u)); }
+}
+
+/* ═════════════ 5. movement on the page ═════════════ */
+
+/* chrome.tsx marks what is still below the screen with "wait" and turns it to "in" when it comes near; without that script all is visible */
+:where(.mee) [data-rise="wait"] { opacity: 0; transform: translateY(28px); }
+:where(.mee) [data-rise="in"] { transition: opacity 1s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * .12s), transform 1s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * .12s); }
+.mee-couple > :last-child, .mee-pair > :last-child, .mee-drop:nth-of-type(2) { --i: 1; }
+.mee-drop:nth-of-type(3) { --i: 2; }
+.mee-drop:nth-of-type(4) { --i: 3; }
+
+/* hanging pieces swing once and come to rest */
+:where(.mee) :is([data-rise="in"][data-swing], [data-rise="in"] [data-swing]) { animation: mee-swing 1.6s ease-in-out calc(.15s + var(--i, 0) * .12s) both; }
+@keyframes mee-swing { 0% { rotate: 0deg; } 16% { rotate: 4deg; } 40% { rotate: -2.7deg; } 62% { rotate: 1.5deg; } 82% { rotate: -.6deg; } 100% { rotate: 0deg; } }
+
+/* the armlet closes: first the middle plate, then the side plates from behind it */
+.mee-armlet[data-rise] { transform: none; }
+.mee-armlet[data-rise="wait"] .mee-plate-l { transform: translateX(30%); opacity: 0; }
+.mee-armlet[data-rise="wait"] .mee-plate-r { transform: translateX(-30%); opacity: 0; }
+.mee-armlet[data-rise="in"] :is(.mee-plate-l, .mee-plate-r) { transition: transform 1.1s cubic-bezier(.2, .8, .2, 1) .45s, opacity .25s linear .45s; }
+
+/* flames: slow, irregular, only while they can be seen */
+.mee-lamp[data-seen] .mee-flame { animation: mee-flicker 2.3s ease-in-out infinite; }
+.mee-lamp[data-seen] .mee-flame + .mee-flame { animation-duration: 1.9s; animation-delay: -.7s; }
+.mee-lamp[data-seen] .mee-flame:last-child { animation-duration: 2.6s; animation-delay: -1.3s; }
+.mee-lamp[data-seen] .mee-glow { animation: mee-glow 2.6s ease-in-out -1.3s infinite; }
+@keyframes mee-flicker { 0%, 100% { transform: none; } 18% { transform: scale(.97, 1.06) rotate(-1.4deg); } 37% { transform: scale(1.02, .95) rotate(.8deg); } 58% { transform: scale(.98, 1.08) rotate(1.5deg); } 79% { transform: scale(1.01, .97) rotate(-.7deg); } }
+@keyframes mee-glow { 0%, 100% { opacity: .92; } 37% { opacity: .8; } 58% { opacity: 1; } }
+
+/* buttons: light runs across the metal */
+.mee-gold, .mee-btn, .mee-calendar > button, .mee-map > button { transition: translate .3s; }
+.mee-gold::after, .mee-btn::after, .mee-calendar > button::after, .mee-map > button::after { content: ""; position: absolute; inset: 0 auto 0 -45%; width: 34%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transition: translate .3s; pointer-events: none; }
+@media (hover: hover) {
+  .mee-gold:hover, .mee-btn:hover, .mee-calendar > button:hover, .mee-map > button:hover, .mee-pill:hover, .mee-dock-coin:hover { translate: 0 -2px; }
+  .mee-gold:hover::after, .mee-btn:hover::after, .mee-calendar > button:hover::after, .mee-map > button:hover::after { translate: 460% 0; }
+  .mee-shot:hover .mee-frame { translate: 0 -4px; }
+  .mee-pill, .mee-dock-coin { transition: translate .3s; }
+}
+.w-site[data-motion="none"] .mee-lamp > i { animation: none; }
+@media print {
+  :where(.mee) [data-rise] { opacity: 1 !important; transform: none !important; }
+  .mee-dock { display: none; }
+}

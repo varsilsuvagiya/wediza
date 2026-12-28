@@ -735,6 +735,167 @@ export const sampleFilmy: WeddingData = {
   },
 };
 
+/** Meenakari: a Gujarati wedding in Ahmedabad, written out in all three languages. */
+export const sampleMeenakari: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Riddhi", gu: "રિદ્ધિ", hi: "रिद्धि" },
+    parents: { en: "Smt. Kalpanaben & Shri Nileshbhai Patel", gu: "શ્રીમતી કલ્પનાબેન અને શ્રી નિલેશભાઈ પટેલ", hi: "श्रीमती कल्पनाबेन एवं श्री नीलेशभाई पटेल" },
+    photo: "/templates/velvetbox/couple/bride.webp",
+  },
+  groom: {
+    name: { en: "Harshil", gu: "હર્ષિલ", hi: "हर्षिल" },
+    parents: { en: "Smt. Varshaben & Shri Dineshbhai Shah", gu: "શ્રીમતી વર્ષાબેન અને શ્રી દિનેશભાઈ શાહ", hi: "श्रीमती वर्षाबेन एवं श्री दिनेशभाई शाह" },
+    photo: "/templates/velvetbox/couple/groom.webp",
+  },
+  brideFirst: true,
+  date: "2027-12-17",
+  city: { en: "Ahmedabad", gu: "અમદાવાદ", hi: "अहमदाबाद" },
+  heroImage: null,
+  blessing: "વક્રતુણ્ડ મહાકાય સૂર્યકોટિ સમપ્રભ ।\nનિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥",
+  blessedBy: undefined,
+  grandparents: { en: "Smt. Hansaben &\nShri Rameshbhai Patel", gu: "શ્રીમતી હંસાબેન અને\nશ્રી રમેશભાઈ પટેલ", hi: "श्रीमती हंसाबेन एवं\nश्री रमेशभाई पटेल" },
+  invitation: {
+    en: "request the honour of your presence at the wedding of their granddaughter, and invite you to bless the couple as they begin their life together.",
+    gu: "અમારી પૌત્રી ચિ. રિદ્ધિના શુભ લગ્ન ચિ. હર્ષિલ સાથે નિરધાર્યા છે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારી નવદંપતીને આશીર્વાદ આપશો.",
+    hi: "हमारी पौत्री सौ. रिद्धि का शुभ विवाह चि. हर्षिल के साथ होना निश्चित हुआ है। इस मंगल अवसर पर आप सपरिवार पधारकर नवदंपति को आशीर्वाद दें।",
+  },
+  welcome: {
+    en: "We have been counting the days, and the nicest part of the wait is knowing that you will be there.",
+    gu: "અમે દિવસો ગણી રહ્યાં છીએ, અને આપ સૌ સાથે હશો એ જ સૌથી મોટો આનંદ છે.",
+    hi: "हम दिन गिन रहे हैं, और सबसे बड़ी खुशी यही है कि आप सब साथ होंगे।",
+  },
+  story: { en: "", gu: "", hi: "" },
+  storyPhoto: null,
+  storyMilestones: [
+    {
+      label: { en: "Uttarayan 2022", gu: "ઉત્તરાયણ 2022", hi: "उत्तरायण 2022" },
+      title: { en: "The kite on the wrong terrace", gu: "ભૂલથી આવેલી પતંગ", hi: "ग़लत छत पर उतरी पतंग" },
+      text: { en: "Harshil's kite came down on the Patel terrace in the old city. He climbed over to fetch it and stayed for undhiyu.", gu: "હર્ષિલની પતંગ પોળમાં પટેલ પરિવારની અગાશીએ ઊતરી. લેવા ગયા અને ઊંધિયું જમવા રોકાઈ ગયા.", hi: "हर्षिल की पतंग पोल में पटेल परिवार की छत पर उतरी। वे लेने गए और ऊँधियू खाने रुक गए।" },
+      photos: [],
+    },
+    {
+      label: { en: "Monsoon 2025", gu: "ચોમાસું 2025", hi: "मानसून 2025" },
+      title: { en: "One umbrella on the riverfront", gu: "રિવરફ્રન્ટ પર એક છત્રી", hi: "रिवरफ़्रंट पर एक छाता" },
+      text: { en: "It rained, they walked, and somewhere between two bridges he asked. Riddhi said yes before the next lamp post.", gu: "વરસાદમાં ચાલતાં ચાલતાં, બે પુલ વચ્ચે ક્યાંક તેમણે પૂછ્યું. આગલા થાંભલા પહેલાં રિદ્ધિએ હા પાડી.", hi: "बारिश में चलते-चलते, दो पुलों के बीच कहीं उन्होंने पूछा। अगले खंभे से पहले रिद्धि ने हाँ कह दी।" },
+      photos: ["/templates/velvetbox/couple/6.webp"],
+    },
+    {
+      label: { en: "Akshaya Tritiya 2027", gu: "અખાત્રીજ 2027", hi: "अक्षय तृतीया 2027" },
+      title: { en: "Two families, one plate of sweets", gu: "બે પરિવાર, એક મીઠાઈનો થાળ", hi: "दो परिवार, मिठाई का एक थाल" },
+      text: { en: "The elders met, the date was found, and the pedas were gone in ten minutes.", gu: "વડીલો મળ્યા, મુહૂર્ત નીકળ્યું અને પેંડા દસ મિનિટમાં પૂરા.", hi: "बड़े मिले, मुहूर्त निकला और पेड़े दस मिनट में ख़त्म।" },
+      photos: [],
+    },
+  ],
+  events: [
+    { id: "e1", kind: "haldi", name: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2027-12-15T09:30:00+05:30", endsAt: "2027-12-15T12:00:00+05:30", venue: "Patel Residence", address: "Bodakdev", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bodakdev+Ahmedabad", dressCode: "yellow", colors: [{ name: "Turmeric", hex: "#e9a90f" }, { name: "Marigold", hex: "#e27420" }, { name: "Ivory", hex: "#f3e6c8" }], description: {} },
+    { id: "e2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2027-12-15T16:00:00+05:30", endsAt: "2027-12-15T20:00:00+05:30", venue: "Patel Residence", address: "Bodakdev", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bodakdev+Ahmedabad", dressCode: null, colors: [{ name: "Leaf green", hex: "#5f7f2c" }, { name: "Parrot", hex: "#1f8a5b" }], description: {} },
+    { id: "e3", kind: "garba", name: { en: "Garba Night", gu: "ગરબા રાત્રિ", hi: "गरबा रात्रि" }, short: { en: "Garba", gu: "ગરબા", hi: "गरबा" }, startsAt: "2027-12-16T20:00:00+05:30", endsAt: "2027-12-16T23:59:00+05:30", venue: "Rangoli Lawns", address: "SG Highway", mapsUrl: "https://www.google.com/maps/search/?api=1&query=SG+Highway+Ahmedabad", dressCode: "chaniya choli, kediyu", colors: [{ name: "Rani pink", hex: "#c01e63" }, { name: "Peacock", hex: "#0f6e73" }, { name: "Marigold", hex: "#e27420" }], description: {} },
+    { id: "e4", kind: "ceremony", name: { en: "Wedding", gu: "શુભ લગ્ન", hi: "शुभ विवाह" }, startsAt: "2027-12-17T18:30:00+05:30", endsAt: "2027-12-17T20:30:00+05:30", venue: "Shri Vatika", address: "Sindhu Bhavan Road", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sindhu+Bhavan+Road+Ahmedabad", dressCode: null, colors: [{ name: "Garnet", hex: "#8c1a38" }, { name: "Gold", hex: "#c99a3f" }], description: {} },
+    { id: "e5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2027-12-17T20:30:00+05:30", endsAt: "2027-12-17T23:30:00+05:30", venue: "Shri Vatika", address: "Sindhu Bhavan Road", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sindhu+Bhavan+Road+Ahmedabad", dressCode: null, description: {} },
+  ],
+  venue: { name: "Shri Vatika", address: "Sindhu Bhavan Road, Bodakdev, Ahmedabad", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sindhu+Bhavan+Road+Ahmedabad" },
+  families: [
+    { title: { en: "Patel family", gu: "પટેલ પરિવાર", hi: "पटेल परिवार" }, members: ["Smt. Hansaben & Shri Rameshbhai Patel", "Smt. Kalpanaben & Shri Nileshbhai Patel", "Dhruvi & Parth Patel", "Jigna & Ketan Amin"] },
+    { title: { en: "Shah family", gu: "શાહ પરિવાર", hi: "शाह परिवार" }, members: ["Smt. Sharadaben & Shri Kantilal Shah", "Smt. Varshaben & Shri Dineshbhai Shah", "Mansi Shah", "Bina & Paresh Mehta"] },
+  ],
+  gallery: [
+    { url: "/templates/velvetbox/couple/2.webp", alt: "Just us" },
+    { url: "/templates/velvetbox/couple/3.webp", alt: "A quiet minute" },
+    { url: "/templates/velvetbox/couple/5.webp", alt: "Getting ready" },
+    { url: "/templates/velvetbox/couple/1.webp", alt: "In the garden" },
+    { url: "/templates/velvetbox/couple/4.webp", alt: "That laugh" },
+    { url: "/templates/velvetbox/couple/6.webp", alt: "On the terrace" },
+  ],
+  rituals: ["ganesh_sthapana", "mameru", "pithi", "jaan", "hasta_melap", "saptapadi"].map((k) => ({ title: ritualPresets[k].title, native: ritualPresets[k].title.gu ?? ritualPresets[k].native, text: ritualPresets[k].text })),
+  travel: [
+    { icon: "plane", title: { en: "By air", gu: "વિમાન માર્ગે", hi: "हवाई मार्ग से" }, text: { en: "Ahmedabad airport is about 40 minutes from the venue by car.", gu: "અમદાવાદ ઍરપોર્ટથી સ્થળ કાર દ્વારા લગભગ ૪૦ મિનિટ દૂર છે.", hi: "अहमदाबाद हवाई अड्डे से स्थल कार द्वारा लगभग ४० मिनट दूर है।" } },
+    { icon: "train", title: { en: "By train", gu: "ટ્રેન દ્વારા", hi: "रेल से" }, text: { en: "Get down at Ahmedabad Junction or Sabarmati. Tell us your train and someone will meet you.", gu: "અમદાવાદ જંક્શન કે સાબરમતી ઊતરશો. ટ્રેન જણાવશો તો અમે લેવા આવીશું.", hi: "अहमदाबाद जंक्शन या साबरमती उतरें। ट्रेन बता दें, हम लेने आएँगे।" } },
+    { icon: "hotel", title: { en: "Where to stay", gu: "રોકાણ", hi: "ठहरने की जगह" }, text: { en: "Rooms are kept for our guests near Bodakdev. Write to us in your reply.", gu: "મહેમાનો માટે બોડકદેવ પાસે રૂમ રાખ્યા છે. જવાબમાં લખી જણાવશો.", hi: "मेहमानों के लिए बोडकदेव के पास कमरे रखे हैं। जवाब में लिख दें।" } },
+    { icon: "weather", title: { en: "December evenings", gu: "ડિસેમ્બરની સાંજ", hi: "दिसंबर की शामें" }, text: { en: "Days are pleasant, evenings turn cool. A light shawl is a good idea for the garba.", gu: "દિવસ ખુશનુમા, સાંજે ઠંડક. ગરબા માટે હળવી શાલ રાખશો.", hi: "दिन सुहावने, शामें ठंडी। गरबा के लिए हल्की शॉल रखें।" } },
+  ],
+  contacts: [
+    { name: "Parth Patel", phone: "+919800000003", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Mansi Shah", phone: "+919800000004", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  music: null,
+  rsvp: { enabled: true, deadline: "2027-12-01" },
+  hashtag: "#RiddhiKaHarshil",
+  closing: { en: "Your blessings are our greatest gift", gu: "આપના આશીર્વાદ એ જ અમારી અમૂલ્ય ભેટ", hi: "आपका आशीर्वाद ही हमारा सबसे अनमोल उपहार है" },
+};
+
+/** Aaras: a Jain wedding in Palitana. No Tirthankara is named or shown; the blessing is the Navkar Mantra. */
+export const sampleAaras: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Diya", gu: "દિયા", hi: "दिया" },
+    parents: { en: "Smt. Hetalben & Shri Rajeshbhai Shah", gu: "શ્રીમતી હેતલબેન અને શ્રી રાજેશભાઈ શાહ", hi: "श्रीमती हेतलबेन एवं श्री राजेशभाई शाह" },
+    photo: "/templates/velvetbox/couple/bride.webp",
+  },
+  groom: {
+    name: { en: "Manan", gu: "મનન", hi: "मनन" },
+    parents: { en: "Smt. Jigishaben & Shri Bhaveshbhai Mehta", gu: "શ્રીમતી જિગીષાબેન અને શ્રી ભાવેશભાઈ મહેતા", hi: "श्रीमती जिगीषाबेन एवं श्री भावेशभाई महेता" },
+    photo: "/templates/velvetbox/couple/groom.webp",
+  },
+  brideFirst: true,
+  date: "2028-02-18",
+  city: { en: "Palitana", gu: "પાલીતાણા", hi: "पालीताणा" },
+  heroImage: null,
+  blessing: "णमो अरिहंताणं ।\nणमो सिद्धाणं ।\nणमो आयरियाणं ।\nणमो उवज्झायाणं ।\nणमो लोए सव्वसाहूणं ॥",
+  blessedBy: undefined,
+  grandparents: { en: "Smt. Kantaben &\nShri Navinchandra Shah", gu: "શ્રીમતી કાંતાબેન અને\nશ્રી નવીનચંદ્ર શાહ", hi: "श्रीमती कांताबेन एवं\nश्री नवीनचंद्र शाह" },
+  invitation: {
+    en: "request the honour of your presence at the wedding of their granddaughter, and invite you to bless the couple as they begin their life together.",
+    gu: "અમારી પૌત્રી ચિ. દિયાના શુભ લગ્ન ચિ. મનન સાથે નિરધાર્યા છે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારી નવદંપતીને આશીર્વાદ આપશો.",
+    hi: "हमारी पौत्री सौ. दिया का शुभ विवाह चि. मनन के साथ होना निश्चित हुआ है। इस मंगल अवसर पर आप सपरिवार पधारकर नवदंपति को आशीर्वाद दें।",
+  },
+  welcome: {
+    en: "We look forward to welcoming you at the foot of Shatrunjay.",
+    gu: "શત્રુંજયની તળેટીમાં આપને આવકારવા અમે આતુર છીએ.",
+    hi: "शत्रुंजय की तलहटी में आपके स्वागत की प्रतीक्षा है।",
+  },
+  story: {
+    en: "Two families who have walked the same pilgrimage for years, and two children who only met last winter.",
+    gu: "વર્ષોથી સાથે યાત્રા કરતા બે પરિવાર, અને ગયા શિયાળે જ મળેલાં બે સંતાનો.",
+    hi: "वर्षों से साथ यात्रा करते दो परिवार, और पिछली सर्दी में ही मिले दो बच्चे।",
+  },
+  storyMilestones: [],
+  storyPhoto: null,
+  events: [
+    { id: "a1", kind: "custom", name: { en: "Mandap Muhurat", gu: "મંડપ મુહૂર્ત", hi: "मंडप मुहूर्त" }, startsAt: "2028-02-16T09:00:00+05:30", endsAt: "2028-02-16T11:00:00+05:30", venue: "Shah Residence", address: "Taleti Road", mapsUrl: null, dressCode: "yellow and white", colors: [{ name: "Turmeric", hex: "#e9a90f" }, { name: "Ivory", hex: "#f3e6c8" }], description: {} },
+    { id: "a2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2028-02-16T15:00:00+05:30", endsAt: "2028-02-16T17:30:00+05:30", venue: "Shah Residence", address: "Taleti Road", mapsUrl: null, dressCode: null, colors: [{ name: "Leaf green", hex: "#5f7f2c" }], description: {} },
+    { id: "a3", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત સંધ્યા", hi: "संगीत संध्या" }, startsAt: "2028-02-17T19:00:00+05:30", endsAt: "2028-02-17T22:00:00+05:30", venue: "Kalpavruksh Lawns", address: "Taleti Road", mapsUrl: null, dressCode: "festive", colors: [{ name: "Saffron", hex: "#c2661a" }], description: {} },
+    { id: "a4", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્ન વિધિ", hi: "लग्न विधि" }, startsAt: "2028-02-18T10:00:00+05:30", endsAt: "2028-02-18T13:00:00+05:30", venue: "Kalpavruksh Lawns", address: "Taleti Road", mapsUrl: null, dressCode: null, colors: [{ name: "Maroon", hex: "#6e1f2a" }, { name: "Gold", hex: "#c99a3f" }], description: {} },
+    { id: "a5", kind: "reception", name: { en: "Chauvihar Dinner", gu: "ચૌવિહાર ભોજન", hi: "चौविहार भोजन" }, startsAt: "2028-02-18T16:30:00+05:30", endsAt: "2028-02-18T18:15:00+05:30", venue: "Kalpavruksh Lawns", address: "Taleti Road", mapsUrl: null, dressCode: null, description: { en: "Served before sunset.", gu: "સૂર્યાસ્ત પહેલાં પીરસાશે.", hi: "सूर्यास्त से पहले परोसा जाएगा।" } },
+  ],
+  venue: { name: "Kalpavruksh Lawns", address: "Taleti Road, Palitana", mapsUrl: null },
+  families: [
+    { title: { en: "Shah family", gu: "શાહ પરિવાર", hi: "शाह परिवार" }, members: ["Smt. Kantaben & Shri Navinchandra Shah", "Smt. Hetalben & Shri Rajeshbhai Shah", "Khushbu & Jay Shah"] },
+    { title: { en: "Mehta family", gu: "મહેતા પરિવાર", hi: "महेता परिवार" }, members: ["Smt. Lilavatiben & Shri Chandulal Mehta", "Smt. Jigishaben & Shri Bhaveshbhai Mehta", "Riya Mehta"] },
+  ],
+  gallery: [1, 2, 3, 4, 5].map((n) => ({ url: `/templates/velvetbox/couple/${n}.webp` })),
+  rituals: [
+    ["Lagna Lekhan", "લગ્ન લેખન", "लग्न लेखन", "The auspicious day and hour are written down and sent to the groom's family."],
+    ["Mameru", "મામેરું", "मामेरा", "The bride's maternal uncle arrives with gifts and blessings."],
+    ["Mandap Ropan", "મંડપ રોપણ", "मंडप रोपण", "The mandap is raised and made ready with prayer."],
+    ["Hasta Melap", "હસ્ત મેળાપ", "हस्त मिलाप", "The hands of the couple are joined."],
+    ["Mangal Phera", "મંગળ ફેરા", "मंगल फेरे", "The couple walk around the sacred fire."],
+    ["Ashirvad", "આશીર્વાદ", "आशीर्वाद", "Elders bless the couple as they begin their life together."],
+  ].map(([en, gu, hi, text]) => ({ title: { en, gu, hi }, native: gu, text: { en: text } })),
+  travel: [
+    { icon: "plane", title: { en: "By air", gu: "વિમાન માર્ગે", hi: "हवाई मार्ग से" }, text: { en: "Bhavnagar airport is about an hour away by car." } },
+    { icon: "train", title: { en: "By train", gu: "ટ્રેન દ્વારા", hi: "रेल से" }, text: { en: "Palitana station is close to the venue. Tell us your train." } },
+  ],
+  contacts: [
+    { name: "Jay Shah", phone: "+919800000005", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Riya Mehta", phone: "+919800000006", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  music: null,
+  rsvp: { enabled: true, deadline: "2028-02-01" },
+  hashtag: "#DiyaMananSangathe",
+  closing: { en: "Your blessings are our greatest gift", gu: "આપના આશીર્વાદ એ જ અમારી અમૂલ્ય ભેટ", hi: "आपका आशीर्वाद ही हमारा सबसे अनमोल उपहार है" },
+};
+
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   switch (key) {
@@ -749,6 +910,8 @@ export function sampleForTheme(key: string): WeddingData {
     case "sheeshmahal": return sampleSheeshmahal;
     case "safedrann": return sampleSafedrann;
     case "filmy": return sampleFilmy;
+    case "meenakari": return sampleMeenakari;
+    case "aaras": return sampleAaras;
     default: return sampleWedding;
   }
 }

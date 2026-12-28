@@ -170,6 +170,18 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "aaras": {
+        "name": "Aaras",
+        "style": "White marble, saffron and gold",
+        "tagline": "Your invitation as the carved white marble of a derasar: a lamp lights and the marble doors swing inward, then come your names, arched tablets for every celebration and the blessing of the Navkar Mantra.",
+        "suits": "Jain weddings, and families who want a calm, white and gold look"
+      },
+      "meenakari": {
+        "name": "Meenakari",
+        "style": "Peacock enamel, gold and pearls",
+        "tagline": "Your invitation as a piece of bridal jewellery in peacock and garnet enamel: a tap lights the lamp between two peacocks and parts a veil of pearls, then come your names in an ivory chamber, the two of you in pendant frames, the date on a gold armlet and an enamel tile for every celebration.",
+        "suits": "Hindu, Gujarati and traditional weddings with a jewelled, royal look"
+      },
       "filmy": {
         "name": "Filmy Forever",
         "style": "A Bollywood blockbuster",

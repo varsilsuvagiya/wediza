@@ -31,6 +31,8 @@
 @import "../templates/sections/sheeshmahal/sheeshmahal.css";
 @import "../templates/sections/safedrann/safedrann.css";
 @import "../templates/sections/filmy/filmy.css";
+@import "../templates/sections/meenakari/meenakari.css";
+@import "../templates/sections/aaras/aaras.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
