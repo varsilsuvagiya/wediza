@@ -1,6 +1,6 @@
 # Saptapadi: design spec
 
-**Status: built on 29 December 2026, look not yet approved. Hidden from the public list; the database row is not added.** Key `saptapadi` (સપ્તપદી, the seven steps).
+**Status: built on 29 December 2026, published to the public list on 29 December 2026. The database row is not added.** Key `saptapadi` (સપ્તપદી, the seven steps).
 
 ## Idea
 The invitation as the moment of the seven steps: a mandap at night, lit by the sacred fire. Deep plum, brass, saffron flame and ivory panels. Original Wediza design and art; no deity is drawn.

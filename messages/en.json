@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "saptapadi": {
+        "name": "Saptapadi",
+        "style": "Plum night, ivory arch and sacred fire",
+        "tagline": "Your invitation around the wedding fire: a tap lights the flame and seven heaps of rice, then come your names under the mandap arch, the seven steps with their vows, and every celebration.",
+        "suits": "Hindu and Gujarati weddings, and families who want the rituals to lead the invitation"
+      },
       "gharcholu": {
         "name": "Gharcholu",
         "style": "Red bridal silk and gold zari",

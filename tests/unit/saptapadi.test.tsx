@@ -39,8 +39,8 @@ describe("Saptapadi: registration", () => {
     expect(sampleForTheme("saptapadi")).toBe(sample);
   });
 
-  it("stays out of the public list until it is approved", () => {
-    expect(designKeys as readonly string[]).not.toContain("saptapadi");
+  it("is in the public list once", () => {
+    expect(designKeys.filter((k) => k === "saptapadi")).toHaveLength(1);
   });
 });
 
