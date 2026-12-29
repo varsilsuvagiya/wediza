@@ -28,9 +28,8 @@ import { MeenakariMock } from "@/templates/sections/meenakari/mock";
 import { AarasMock } from "@/templates/sections/aaras/mock";
 import { GharcholuMock } from "@/templates/sections/gharcholu/mock";
 
-export const designKeys = ["aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
-/** Gharcholu is not public yet: it has a preview for the admin list, but it is not in `designKeys`. */
-export type DesignKey = (typeof designKeys)[number] | "gharcholu";
+export const designKeys = ["gharcholu", "aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
+export type DesignKey = (typeof designKeys)[number];
 
 /**
  * Static, code-drawn previews of the design catalog, shown on the marketing site.

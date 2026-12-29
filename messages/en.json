@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "gharcholu": {
+        "name": "Gharcholu",
+        "style": "Red bridal silk and gold zari",
+        "tagline": "Your invitation as the gharchola itself: a tied red cloth opens knot by knot, then come your names among squares of gold zari with lotus, peacock and elephant, your rituals in order, and every celebration down to the pallu.",
+        "suits": "Hindu and Gujarati weddings, and families who love a traditional red and gold look"
+      },
       "aaras": {
         "name": "Aaras",
         "style": "White marble, saffron and gold",

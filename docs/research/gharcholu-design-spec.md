@@ -1,6 +1,6 @@
 # Gharcholu: design plan for a Hindu Gujarati wedding template
 
-**Status: built on 28 December 2026, look not yet approved. Hidden from the public list; the database row is not added.** Key `gharcholu` (ઘરચોળું, the bridal silk).
+**Status: built on 28 December 2026, published to the public list on 29 December 2026. The database row is not added.** Key `gharcholu` (ઘરચોળું, the bridal silk).
 
 ## 1. Idea
 The invitation as one bridal sari: ivory silk, vermilion silk with a grid of gold zari, and the pallu as the finale. No current design uses the gharchola.
@@ -35,7 +35,7 @@ First screen, welcome, rituals, invitation, celebrations, couple, countdown, gal
 Drawn by our own scripts: silk weave and fold shading, zari grid, motifs, border, pallu, tie dots, event icons. AVIF with WebP, under 500 KB for the first phone view. The silk must look like cloth; if flat colour is all the scripts can give, it is not good enough.
 
 ## 8. Files and changes
-Same pattern as Aaras: `src/templates/sections/gharcholu/`, `public/templates/gharcholu/`, `scripts/render/gharcholu/`, `tests/unit/gharcholu.test.tsx`, an insert file for one database row (written, not run), and a few added lines in the same shared files, including two display names in `design-editor.tsx`. Hidden from the public list until approved. Kankotri Studio, database structure, publishing and existing templates stay untouched.
+Same pattern as Aaras: `src/templates/sections/gharcholu/`, `public/templates/gharcholu/`, `scripts/render/gharcholu/`, `tests/unit/gharcholu.test.tsx`, an insert file for one database row (written, not run), and a few added lines in the same shared files, including two display names in `design-editor.tsx`. Added to the public list on 29 December 2026. Kankotri Studio, database structure, publishing and existing templates stay untouched.
 
 ## 9. Not Patola
 No loom, no pixel motifs, no "two threads" story, no knot-tying game.
