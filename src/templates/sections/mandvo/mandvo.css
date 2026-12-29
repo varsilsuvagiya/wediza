@@ -1,0 +1,387 @@
+/*
+ * Mandvo: a Gujarati wedding pavilion in the morning; leaf green, turmeric, clay and cream. Everything is under the prefix mdv-, so its
+ * sections can be mixed into other designs. Design: docs/research/mandvo-design-spec.md.
+ *
+ * 1 grounds, type, buttons · 2 the mandvo and first screen · 3 the opening · 4 sections · 5 movement
+ */
+
+/* ═════════════ 1. grounds, type, buttons ═════════════ */
+
+.mdv,
+.w-site[data-template="mandvo"] {
+  --mdv-i-leaves: url("/templates/mandvo/leaves.webp");
+  --mdv-i-toran: url("/templates/mandvo/toran.webp");
+  --mdv-i-pool: url("/templates/mandvo/border-780.webp");
+  --mdv-i-canopy: url("/templates/mandvo/canopy.webp");
+  --mdv-i-ground: url("/templates/mandvo/ground.webp");
+}
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .mdv,
+  .w-site[data-template="mandvo"] {
+    --mdv-i-leaves: image-set(url("/templates/mandvo/leaves.avif") type("image/avif"), url("/templates/mandvo/leaves.webp") type("image/webp"));
+    --mdv-i-toran: image-set(url("/templates/mandvo/toran.avif") type("image/avif"), url("/templates/mandvo/toran.webp") type("image/webp"));
+    --mdv-i-pool: image-set(url("/templates/mandvo/border-780.avif") type("image/avif"), url("/templates/mandvo/border-780.webp") type("image/webp"));
+    --mdv-i-canopy: image-set(url("/templates/mandvo/canopy.avif") type("image/avif"), url("/templates/mandvo/canopy.webp") type("image/webp"));
+    --mdv-i-ground: image-set(url("/templates/mandvo/ground.avif") type("image/avif"), url("/templates/mandvo/ground.webp") type("image/webp"));
+  }
+}
+
+.mdv {
+  /* text size: Gujarati and Hindi letters are smaller on the same font size */
+  --mdv-fs: 1;
+  --mdv-stone: #eef2d8;
+  --mdv-gold: #c29a34;
+  /* the page's own inks, kept so that cream cards on leaf green can take them back */
+  --mdv-ink: var(--w-text); --mdv-ink-muted: var(--w-muted); --mdv-ink-accent: var(--w-accent); --mdv-ink-accent2: var(--w-accent2);
+  position: relative;
+  color: var(--w-text);
+  font: 400 calc(16.5px * var(--mdv-fs)) / 1.68 var(--w-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* globals.css gives every single element on Gujarati and Hindi pages the font of the marketing site; here they take the font of this design */
+.mdv :where(*) { font-family: inherit; }
+.mdv:lang(gu) { --mdv-fs: 1.13; line-height: 1.6; }
+.mdv:lang(hi) { --mdv-fs: 1.04; line-height: 1.75; }
+.w-site[data-template="mandvo"] { background: var(--w-bg); }
+
+.mdv-marble { background: var(--w-bg); }
+/* on leaf green the words are cream and turmeric */
+.mdv-stone > *, .mdv-closing > * { --w-text: #f6f0d8; --w-muted: #cbe0c2; --w-accent: #ffd766; --w-accent2: #ffc04d; color: var(--w-text); }
+.mdv-stone, .mdv-closing { background: var(--mdv-i-leaves) 50% 0 / 240px 240px repeat, #1b4f30; }
+.mdv-stone { border-block: 3px solid var(--mdv-gold); }
+.mdv :is(.mdv-tablet, .mdv-form, .mdv-niche, .mdv-pill, .mdv-bead, .mdv-dock-btn) { --w-text: var(--mdv-ink); --w-muted: var(--mdv-ink-muted); --w-accent: var(--mdv-ink-accent); --w-accent2: var(--mdv-ink-accent2); color: var(--w-text); }
+.mdv :is(.mdv-pill, .mdv-bead) { color: var(--w-accent); }
+.mdv-stone :is(.mdv-btn, .mdv-calendar > button, .mdv-chip[aria-checked="true"]) { color: #17361f; background: #ffd766; }
+.mdv-stone .mdv-form :is(.mdv-btn, .mdv-chip:is([aria-checked="true"], [aria-pressed="true"])) { color: #fffdf4; background: var(--mdv-ink-accent); border-color: var(--mdv-ink-accent); }
+.mdv-stone :is(a, button, summary):focus-visible, .mdv-closing a:focus-visible { outline-color: #ffd766; }
+.mdv-section { padding-block: 60px; overflow: hidden; }
+.mdv-in { position: relative; max-width: 1080px; margin-inline: auto; padding-inline: 22px; }
+.mdv-narrow { max-width: 640px; }
+.mdv-center { text-align: center; }
+.mdv-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+.mdv h2 { font: 400 calc(34px * var(--mdv-fs) * var(--w-scale)) / 1.2 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.mdv h3 { font: 400 calc(23px * var(--mdv-fs) * var(--w-scale)) / 1.25 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.mdv h2:lang(hi), .mdv h3:lang(hi) { line-height: 1.4; }
+.mdv-heading p { max-width: 36em; margin: 8px auto 0; color: var(--w-muted); text-wrap: pretty; }
+.mdv-lines-kept { white-space: pre-line; text-wrap: pretty; overflow-wrap: break-word; }
+.mdv-large-text { font-size: calc(18px * var(--mdv-fs)); }
+.mdv-when { font-weight: 600; font-size: calc(14.5px * var(--mdv-fs)); color: var(--w-accent2); }
+.mdv-divider { display: block; width: 190px; height: auto; margin: 40px auto -26px; }
+.mdv-crest { display: block; width: 96px; height: auto; margin: 0 auto 12px; }
+
+.mdv-section > .mdv-toran, .mdv-closing > .mdv-toran { display: block; height: 80px; background: var(--mdv-i-toran) 50% -7px / 326px 92px repeat-x; pointer-events: none; }
+.mdv-pool { height: 84px; background: var(--mdv-i-pool) 50% 100% / 327.6px 84px repeat-x; pointer-events: none; }
+
+/* a card with a double gold line */
+.mdv-tablet { position: relative; background: var(--w-surface); border: 1px solid var(--mdv-gold); border-radius: 6px; box-shadow: inset 0 0 0 4px var(--w-surface), inset 0 0 0 5px var(--mdv-gold), 0 10px 24px -18px rgba(20, 60, 30, .55); }
+
+/* buttons */
+.mdv-btn, .mdv-calendar > button, .mdv-map > button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 26px; border: 0; border-radius: 24px;
+  font: 600 calc(14.5px * var(--mdv-fs)) / 1.3 var(--w-font-body); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  color: var(--w-surface); background: var(--w-accent); box-shadow: 0 0 0 1.5px var(--w-surface), 0 0 0 3px var(--mdv-gold);
+}
+.mdv-btn[disabled] { opacity: .7; cursor: default; }
+.mdv-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 18px; border: 1.5px solid var(--mdv-gold); border-radius: 22px;
+  font: 600 calc(13.5px * var(--mdv-fs)) / 1.3 var(--w-font-body); color: var(--w-accent); background: var(--w-surface); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mdv-pill svg, .mdv-btn svg { flex: none; width: 1.15em; height: 1.15em; }
+.mdv :is(a, button, summary, input, textarea):focus-visible { outline: 2.5px solid var(--w-accent); outline-offset: 4px; }
+
+/* photographs in leaf frames; the window of the frame picture is set by the four values --wl --wt --ww --wh */
+.mdv-frame { --wl: 8%; --wt: 7%; --ww: 84%; --wh: 87%; position: relative; display: block; width: var(--fw, 220px); max-width: 100%; margin-inline: auto; }
+.mdv-frame-art { position: relative; width: 100%; height: auto; pointer-events: none; }
+.mdv-photo { position: absolute; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); overflow: hidden; border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; background: var(--w-surface); }
+.mdv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.mdv-letter { display: grid; place-items: center; height: 100%; font: 400 64px / 1 var(--w-font-script); color: var(--w-accent); }
+.mdv-frame-large { --fw: 280px; }
+.mdv-frame-small { --fw: 140px; margin: 0; }
+
+.mdv-bead { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--w-surface); color: var(--w-accent); border: 1.5px solid var(--mdv-gold); box-shadow: 0 0 0 4px var(--w-surface), 0 0 0 5px var(--mdv-gold); font: 400 21px / 1 var(--w-font-display); }
+.mdv-bead svg { width: 22px; height: 22px; stroke-width: 1.5; }
+
+/* ═════════════ 2. the mandvo and first screen ═════════════
+ * The mandvo is laid out on a board 390 wide and 740 high; --mdv-u is one px of that board on this screen. The canopy hangs from the top and
+ * the floor lies at the bottom of the screen, whatever its height; x places are counted from the middle.
+ */
+.mdv-hero { overflow: hidden; }
+.pt-14 > .mdv-hero:first-of-type { margin-top: -3.5rem; }
+.mdv-stage {
+  --mdv-u: min(calc(100vw / 390), calc(100vh / 740));
+  --room: calc(220 * var(--mdv-u));
+  container-type: inline-size; position: relative; width: 100%; height: 100vh; min-height: 480px; overflow: hidden;
+  background: linear-gradient(#fdf0c4, #fdf9ea 46%, #fbf8e8 68%, #dcecc4);
+}
+@supports (width: 1cqw) and (height: 1svh) {
+  .mdv-stage { --mdv-u: min(calc(100vw / 390), calc(100svh / 740)); height: 100svh; }
+}
+.mdv-stage picture, .mdv-stage img { display: block; }
+.mdv-stage img { max-width: none; width: 100%; height: auto; }
+.mdv-stage > span { position: absolute; display: block; pointer-events: none; }
+.mdv-stage > .mdv-ground { inset: auto 0 0; height: calc(150 * var(--mdv-u)); background: var(--mdv-i-ground) 50% 0 / calc(390 * var(--mdv-u)) calc(180 * var(--mdv-u)) repeat-x; }
+.mdv-chowk { left: calc(50% - 105 * var(--mdv-u)); bottom: calc(20 * var(--mdv-u)); width: calc(210 * var(--mdv-u)); }
+.mdv-post { left: calc(50% + (var(--x) - 85 * var(--k)) * var(--mdv-u)); top: calc(var(--top) * var(--mdv-u)); bottom: calc(var(--foot) * var(--mdv-u)); width: calc(170 * var(--k) * var(--mdv-u)); --k: 1; --top: 30; --foot: 104; z-index: 1; }
+.mdv-stage .mdv-post picture { height: 100%; }
+.mdv-stage .mdv-post img { height: 100%; object-fit: cover; object-position: 50% 0; }
+.mdv-post[data-at="left"] { --x: -176; }
+.mdv-post[data-at="right"] { --x: 176; }
+.mdv-post:is([data-at="back-left"], [data-at="back-right"]) { --k: .66; --top: 66; --foot: 128; z-index: 0; filter: saturate(.75) brightness(1.1); }
+.mdv-post[data-at="back-left"] { --x: -134; }
+.mdv-post[data-at="back-right"] { --x: 134; }
+.mdv-post:is([data-at="right"], [data-at="back-right"], [data-at="far-right"]) picture { transform: scaleX(-1); }
+.mdv-stage > .mdv-post:is([data-at="far-left"], [data-at="far-right"]) { display: none; }
+.mdv-pots { bottom: calc(62 * var(--mdv-u)); width: calc(80 * var(--mdv-u)); z-index: 2; }
+.mdv-pots[data-at="left"] { left: max(0px, calc(50% - 215 * var(--mdv-u))); }
+.mdv-pots[data-at="right"] { right: max(0px, calc(50% - 215 * var(--mdv-u))); }
+.mdv-stage > .mdv-canopy { inset: calc(-14 * var(--mdv-u)) 0 auto; height: calc(100 * var(--mdv-u)); background: var(--mdv-i-canopy) 50% 0 / calc(390 * var(--mdv-u)) 100% repeat-x; z-index: 3; }
+.mdv-stage > .mdv-toran { inset: calc(52 * var(--mdv-u)) 0 auto; height: calc(110 * var(--mdv-u)); background: var(--mdv-i-toran) 50% 0 / calc(390 * var(--mdv-u)) 100% repeat-x; z-index: 2; }
+.mdv-words {
+  position: absolute; z-index: 4; left: calc(50% - 122 * var(--mdv-u)); width: calc(244 * var(--mdv-u)); top: calc(160 * var(--mdv-u)); bottom: calc(150 * var(--mdv-u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.35;
+}
+.mdv-words > * { flex: none; }
+/* the sky is always light, whatever the page colour */
+.mdv-words { --w-text: #17361f; --w-muted: #4d6449; --w-accent: #1f5c33; --w-accent2: #8f4706; color: var(--w-text); }
+.mdv-bless { font-size: max(13px, calc(15 * var(--mdv-u))); font-weight: 600; color: var(--w-accent2); }
+.mdv-together { max-width: 100%; margin-top: calc(2 * var(--mdv-u)); font-size: max(12px, calc(13 * var(--mdv-u))); font-style: italic; color: var(--w-muted); text-wrap: balance; }
+.mdv-words-divider { width: calc(140 * var(--mdv-u)); height: auto; margin-block: calc(6 * var(--mdv-u)) calc(4 * var(--mdv-u)); }
+.mdv-stage img.mdv-words-divider { width: calc(140 * var(--mdv-u)); }
+.mdv-day { max-width: 100%; font: 600 max(14px, calc(16.5 * var(--mdv-u))) / 1.3 var(--w-font-display); text-wrap: balance; }
+.mdv-place { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; font-size: max(13px, calc(14 * var(--mdv-u))); color: var(--w-muted); text-wrap: balance; }
+
+/* both names: as large as the widest line and the number of lines allow */
+.mdv-names {
+  --mdv-z: min(calc(62 * var(--mdv-u) * var(--w-scale)), calc(72 * var(--mdv-u)), calc(var(--room) / var(--fit, 4)), calc(188 * var(--mdv-u) / var(--rows, 2)));
+  margin-top: calc(10 * var(--mdv-u)); font: 400 var(--mdv-z) / 1.04 var(--w-font-script); color: var(--w-accent); white-space: nowrap;
+}
+.mdv-names[data-script="gu"] { line-height: 1.2; }
+.mdv-names[data-script="hi"] { line-height: 1.32; }
+.mdv-n, .mdv-n > span, .mdv-amp { display: block; }
+.mdv-amp { margin-block: calc(3 * var(--mdv-u)); font: 400 max(14px, calc(24 * var(--mdv-u))) / 1.2 var(--w-font-body); color: var(--w-accent2); }
+
+/* the kalash above the border of the last page */
+.mdv-lamp { position: relative; display: block; width: 100px; }
+.mdv-lamp picture, .mdv-lamp img { display: block; width: 100%; height: auto; }
+
+/* wide screens: a broader mandvo with a second pair of posts far out */
+@media (min-aspect-ratio: 23/20) {
+  .mdv-stage { --mdv-u: min(calc(100vw / 1100), calc(100vh / 740)); --room: calc(420 * var(--mdv-u)); }
+  @supports (width: 1cqw) and (height: 1svh) {
+    .mdv-stage { --mdv-u: min(calc(100vw / 1100), calc(100svh / 740)); }
+  }
+  .mdv-words { left: calc(50% - 215 * var(--mdv-u)); width: calc(430 * var(--mdv-u)); }
+  .mdv-post[data-at="left"] { --x: -320; --k: 1.1; }
+  .mdv-post[data-at="right"] { --x: 320; --k: 1.1; }
+  .mdv-post[data-at="back-left"] { --x: -256; --k: .74; }
+  .mdv-post[data-at="back-right"] { --x: 256; --k: .74; }
+  .mdv-stage > .mdv-post:is([data-at="far-left"], [data-at="far-right"]) { display: block; --k: 1.25; }
+  .mdv-post[data-at="far-left"] { --x: -520; }
+  .mdv-post[data-at="far-right"] { --x: 520; }
+  .mdv-pots { width: calc(100 * var(--mdv-u)); }
+  .mdv-pots[data-at="left"] { left: calc(50% - 370 * var(--mdv-u)); }
+  .mdv-pots[data-at="right"] { right: calc(50% - 370 * var(--mdv-u)); }
+  .mdv-chowk { left: calc(50% - 140 * var(--mdv-u)); width: calc(280 * var(--mdv-u)); }
+  .mdv-names { --mdv-z: min(calc(84 * var(--mdv-u) * var(--w-scale)), calc(96 * var(--mdv-u)), calc(var(--room) / var(--fit, 4)), calc(190 * var(--mdv-u) / var(--rows, 2))); }
+  .mdv-bless { font-size: max(13px, calc(19 * var(--mdv-u))); }
+  .mdv-together { font-size: max(12px, calc(16 * var(--mdv-u))); }
+  .mdv-day { font-size: max(15px, calc(23 * var(--mdv-u))); }
+  .mdv-place { font-size: max(13px, calc(17 * var(--mdv-u))); }
+}
+
+/* a phone held sideways: names, date and place stay above the fold */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .mdv-stage { min-height: 340px; }
+  .mdv-words { top: 70px; bottom: 34px; }
+  .mdv-names { --mdv-z: min(38px, calc(var(--room) / var(--fit, 4)), calc(84px / var(--rows, 2))); margin-top: 2px; }
+  .mdv-words-divider { display: none; }
+  .mdv-stage .mdv-words picture { display: none; }
+}
+
+/* ═════════════ 3. the opening ═════════════ */
+
+.mdv-veil { position: relative; height: 100%; overflow: hidden; touch-action: none; user-select: none; background: #fdf7e4; }
+html:has(.mdv-veil) { scrollbar-gutter: stable; }
+.mdv-veil .mdv-stage { height: 100%; min-height: 0; }
+.mdv-veil .mdv-words { justify-content: center; }
+/* the card of the closed screen */
+.mdv-veil .mdv-words::before { content: ""; position: absolute; z-index: -1; inset: 50% -10px auto; height: min(100%, calc(340px * var(--mdv-fs))); transform: translateY(-50%); background: #fffdf4; border: 2px solid #c29a34; border-radius: 50% 50% 14px 14px / 64px 64px 14px 14px; box-shadow: 0 0 0 4px #1f5c33, 0 0 0 7px #c29a34, 0 22px 40px -22px rgba(20, 60, 30, .6); }
+.mdv-veil { --mdv-fs: 1; }
+.mdv-veil:lang(gu) { --mdv-fs: 1.1; }
+.mdv-wed { font-size: max(12px, calc(13 * var(--mdv-u))); font-style: italic; color: var(--w-muted); }
+.mdv-veil .mdv-names { margin-top: 4px; --mdv-z: min(calc(48 * var(--mdv-u)), calc(var(--room) / var(--fit, 4)), calc(130 * var(--mdv-u) / var(--rows, 2))); }
+.mdv-veil .mdv-day { margin-top: 6px; }
+.mdv-words .mdv-open { margin-top: 14px; min-width: 190px; color: #fffdf4; background: #1f5c33; box-shadow: 0 0 0 2px #fffdf4, 0 0 0 4px #c29a34; }
+.mdv-open[data-tapped] { filter: brightness(.93); }
+/* before the tap the floor is bare: posts, canopy, leaves and pots wait */
+.mdv-veil .mdv-post { opacity: 0; transform: translateY(70%); }
+.mdv-veil .mdv-canopy { opacity: 0; transform: translateY(-105%); }
+.mdv-veil .mdv-toran { opacity: 0; clip-path: inset(0 50% 0 50%); }
+.mdv-veil .mdv-pots { opacity: 0; transform: translateY(24px) scale(.7); }
+.mdv-skip { position: absolute; z-index: 6; bottom: max(14px, env(safe-area-inset-bottom)); right: 14px; min-width: 64px; min-height: 44px; padding: 0 16px; border: 1px solid #c29a34; border-radius: 22px; font: 600 13px / 1 var(--w-font-body); color: #1f5c33; background: #fffdf4; cursor: pointer; }
+.mdv-petals { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.mdv-petals i { position: absolute; top: -20px; left: calc(var(--x) * 1%); width: 16px; height: 16px; opacity: 0; }
+.mdv-petals img { width: 100%; height: 100%; }
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .mdv-veil .mdv-words { top: 30px; bottom: 20px; }
+  .mdv-veil .mdv-bless, .mdv-veil .mdv-wed { display: none; }
+  .mdv-veil .mdv-names { --mdv-z: min(30px, calc(var(--room) / var(--fit, 4)), calc(72px / var(--rows, 2))); }
+  .mdv-veil .mdv-words::before { height: 100%; }
+}
+
+.mdv-veil[data-run] { cursor: pointer; animation: mdv-out .7s ease-in-out 2.5s both; }
+.mdv-veil[data-run] .mdv-open { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.mdv-veil[data-run] .mdv-words::before { animation: mdv-gone .6s ease-in 1.3s both; }
+.mdv-veil[data-run] .mdv-post { animation: mdv-plant .6s cubic-bezier(.2, .8, .3, 1.15) calc(var(--i) * .24s) both; }
+.mdv-veil[data-run] .mdv-canopy { animation: mdv-drop .55s cubic-bezier(.2, .8, .3, 1.1) 1.15s both; }
+.mdv-veil[data-run] .mdv-toran { animation: mdv-unroll .6s ease-out 1.5s both; }
+.mdv-veil[data-run] .mdv-pots { animation: mdv-set .4s cubic-bezier(.2, .8, .3, 1.3) 1.85s both; }
+.mdv-veil[data-run] .mdv-petals i { animation: mdv-fall 1.6s ease-in calc(.9s + var(--d) * 1.2s) both; }
+
+@keyframes mdv-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes mdv-gone { to { opacity: 0; } }
+@keyframes mdv-plant { from { opacity: 0; transform: translateY(70%); } 25% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes mdv-drop { from { opacity: 0; transform: translateY(-105%); } to { opacity: 1; transform: none; } }
+@keyframes mdv-unroll { from { opacity: 0; clip-path: inset(0 50% 0 50%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes mdv-set { from { opacity: 0; transform: translateY(24px) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes mdv-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--drift) * 10px), 70vh) rotate(260deg); } }
+
+/* ═════════════ 4. sections ═════════════ */
+
+.mdv-invitation { padding-top: 0; }
+.mdv-invitation > .mdv-toran { margin-bottom: 30px; }
+.mdv-prayer { display: flex; flex-direction: column; gap: 22px; max-width: 640px; text-align: center; }
+.mdv-shloka { font-size: calc(18px * var(--mdv-fs)); line-height: 2; color: var(--w-accent2); }
+.mdv-shloka-hi { font-family: var(--w-font-hi, var(--w-font-body)); }
+.mdv-blessed { color: var(--w-muted); }
+.mdv-elders { font: 400 calc(21px * var(--mdv-fs)) / 1.45 var(--w-font-display); color: var(--w-accent); }
+
+.mdv-couple { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+.mdv-person { width: 100%; max-width: 320px; }
+.mdv-person figcaption { margin-top: 16px; }
+.mdv h3.mdv-name { font-size: min(calc(38px * var(--mdv-fs) * var(--w-scale)), calc(270px / var(--fit, 4))); font-family: var(--w-font-script); line-height: 1.25; }
+.mdv-relation { font-size: calc(13px * var(--mdv-fs)); color: var(--w-muted); }
+.mdv-bio { margin-top: 10px; color: var(--w-muted); }
+.mdv-and { font: 400 34px / 1 var(--w-font-display); color: var(--w-accent2); }
+
+.mdv-date { max-width: 260px; margin: 0 auto 26px; padding: 40px 16px 22px; border-radius: 6px; }
+.mdv-date b { display: block; font: 400 76px / 1.1 var(--w-font-display); color: var(--w-accent); }
+.mdv-count-down { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin: 0 auto 28px; }
+.mdv-niche { display: flex; flex-direction: column; align-items: center; padding: 22px 2px 10px; background: var(--w-surface); border: 1px solid var(--mdv-gold); border-radius: 6px; font-size: calc(12px * var(--mdv-fs)); color: var(--w-muted); }
+.mdv-niche b { font: 400 28px / 1.3 var(--w-font-display); color: var(--w-accent); font-variant-numeric: tabular-nums; }
+.mdv-niche[data-long] b { font-size: 23px; }
+.mdv-married { margin-bottom: 28px; font: 400 calc(30px * var(--mdv-fs)) / 1.3 var(--w-font-display); color: var(--w-accent); }
+
+.mdv-events { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; }
+.mdv-event { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 320px; padding: 30px 22px 24px; border-radius: 6px; text-align: center; overflow-wrap: break-word; }
+.mdv-event-art { display: block; width: 112px; height: 112px; object-fit: contain; }
+.mdv-event-photo { border-radius: 6px; object-fit: cover; border: 2px solid var(--mdv-gold); }
+.mdv-aside { font-size: calc(14px * var(--mdv-fs)); color: var(--w-muted); }
+.mdv-event > .mdv-pill { margin-top: 8px; }
+.mdv-more { width: 100%; }
+.mdv-more summary { min-height: 44px; padding-block: 10px; font-weight: 600; font-size: calc(14px * var(--mdv-fs)); color: var(--w-accent); cursor: pointer; }
+.mdv-more dl div { display: flex; gap: 12px; justify-content: center; }
+.mdv-more dt { font-weight: 600; white-space: nowrap; }
+
+/* the ceremonies: a bamboo pole with a kalash at each */
+.mdv-steps { position: relative; display: grid; gap: 18px; max-width: 920px; margin-inline: auto; }
+.mdv-steps::before { content: ""; position: absolute; left: 29px; top: 30px; bottom: 30px; width: 6px; border-radius: 3px; background: repeating-linear-gradient(#c79a4e 0 46px, #8a6428 46px 50px); }
+.mdv-steps > li { position: relative; display: flex; gap: 14px; align-items: center; }
+.mdv-node { position: relative; flex: none; width: 64px; }
+.mdv-node picture, .mdv-node img { display: block; width: 100%; height: auto; }
+.mdv-node b { display: grid; place-items: center; width: 28px; height: 28px; margin: -4px auto 0; position: relative; border: 1.5px solid var(--mdv-gold); border-radius: 50%; font: 600 16px / 1 var(--w-font-display); color: #17361f; background: #ffd766; }
+.mdv-steps > li > div { flex: 1; min-width: 0; padding: 18px 16px; overflow-wrap: break-word; }
+.mdv-native { font-size: calc(15px * var(--mdv-fs)); color: var(--w-accent2); }
+.mdv-all { margin-top: 28px; text-align: center; }
+.mdv-all > summary { list-style: none; }
+.mdv-all > summary::-webkit-details-marker { display: none; }
+.mdv-all > ol { margin-top: 28px; text-align: left; }
+/* story: milestones along a gold thread */
+.mdv-line { position: relative; display: grid; gap: 34px; max-width: 620px; margin-inline: auto; }
+.mdv-line::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; border-left: 1.5px solid var(--mdv-gold); }
+.mdv-line > li { position: relative; padding-left: 38px; }
+.mdv-point { position: absolute; left: 1px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--w-accent2); box-shadow: 0 0 0 4px var(--w-bg), 0 0 0 5px var(--mdv-gold); }
+.mdv-step-photos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.mdv-tale { display: grid; gap: 28px; align-items: center; text-align: center; }
+
+.mdv-album { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin-inline: auto; }
+.mdv-shot { display: block; min-width: 0; aspect-ratio: 3 / 4; padding: 5px; background: var(--w-surface); border: 1px solid var(--mdv-gold); border-radius: 6px; cursor: pointer; }
+.mdv-shot img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.mdv-shot:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; width: min(100%, 420px); justify-self: center; }
+
+.mdv-venue { display: grid; gap: 30px; text-align: center; }
+.mdv-venue .mdv-btn { margin-top: 16px; }
+.mdv-map-arch { position: relative; width: 100%; max-width: 460px; height: 380px; margin-inline: auto; padding: 8px; background: var(--w-surface); border: 1.5px solid var(--mdv-gold); border-radius: 6px; }
+.mdv-map { display: grid; place-items: center; height: 100%; overflow: hidden; border-radius: inherit; background: var(--mdv-stone); }
+.mdv-map iframe { width: 100%; height: 100%; border: 0; }
+
+.mdv-cards, .mdv-dress, .mdv-contacts, .mdv-families { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px; }
+.mdv-cards > li, .mdv-dress > li, .mdv-contacts > li, .mdv-families > div { width: 100%; max-width: 320px; padding: 26px 20px; text-align: center; overflow-wrap: break-word; }
+.mdv-cards .mdv-bead, .mdv-contacts .mdv-bead { margin: 0 auto 14px; }
+.mdv-colours { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; font-size: calc(13px * var(--mdv-fs)); }
+.mdv-colours li { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 56px; }
+.mdv-inlay { width: 38px; height: 38px; border-radius: 50%; background: var(--stone); box-shadow: 0 0 0 3px var(--w-surface), 0 0 0 4.5px var(--mdv-gold); }
+.mdv-families .mdv-frame { --fw: 220px; margin-bottom: 14px; }
+.mdv-rule { display: block; width: 130px; height: auto; margin: 8px auto 12px; }
+
+.mdv-form { display: grid; gap: 18px; max-width: 460px; margin-inline: auto; padding: 26px 20px; background: var(--w-surface); border: 1px solid var(--mdv-gold); border-radius: 14px; }
+.mdv-form label > span, .mdv-form legend { display: block; margin-bottom: 6px; font-weight: 600; font-size: calc(14px * var(--mdv-fs)); }
+.mdv-form fieldset { min-width: 0; border: 0; }
+.mdv-form :is(input, textarea) { width: 100%; min-height: 46px; padding: 9px 13px; font-size: 16px; color: var(--w-text); background: var(--w-bg); border: 1px solid var(--mdv-gold); border-radius: 10px; }
+.mdv-form input[hidden] { display: none; }
+.mdv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mdv-chip { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--mdv-gold); border-radius: 22px; font-size: calc(14px * var(--mdv-fs)); color: var(--w-text); background: var(--w-surface); cursor: pointer; }
+.mdv-chip:is([aria-checked="true"], [aria-pressed="true"]) { color: var(--w-surface); background: var(--w-accent); border-color: var(--w-accent); }
+.mdv-stepper { display: flex; align-items: center; gap: 14px; }
+.mdv-stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--mdv-gold); border-radius: 50%; color: var(--w-accent); background: var(--w-surface); cursor: pointer; }
+.mdv-stepper button[disabled] { opacity: .4; cursor: default; }
+.mdv-stepper svg { width: 18px; height: 18px; }
+.mdv-stepper output { min-width: 2em; text-align: center; font-size: 20px; }
+.mdv-note { max-width: 460px; margin-inline: auto; text-align: center; font-size: calc(18px * var(--mdv-fs)); }
+.mdv-note svg { display: inline; width: 20px; height: 20px; vertical-align: -4px; }
+.mdv-alert { text-align: center; font-weight: 600; color: var(--w-accent); }
+.mdv-contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+
+.mdv-closing { padding-block: 0 24px; text-align: center; }
+.mdv-closing > .mdv-toran { margin-bottom: 26px; position: relative; }
+.mdv-closing > * { position: relative; }
+.mdv-closing-line { font: 400 calc(24px * var(--mdv-fs)) / 1.45 var(--w-font-display); color: var(--w-accent2); }
+.mdv-closing .mdv-names { --mdv-u: 1px; --mdv-z: min(calc(52px * var(--w-scale)), 64px, calc(min(100vw - 56px, 420px) / var(--fit, 4))); margin-top: 24px; }
+.mdv-tag { margin-top: 16px; color: var(--w-muted); overflow-wrap: break-word; }
+.mdv-shore { margin-top: 30px; }
+.mdv-shore .mdv-lamp { margin: 0 auto -10px; z-index: 1; }
+.mdv-made { position: relative; margin-top: 18px; font-size: 12px; color: var(--w-muted); }
+
+.mdv-dock { position: fixed; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 40; display: grid; gap: 12px; }
+.mdv-dock-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #c29a34; color: #1f5c33; background: #fffdf4; box-shadow: 0 0 0 3px #fffdf4, 0 6px 14px rgba(20, 60, 30, .35); cursor: pointer; }
+.mdv-dock-btn svg { width: 22px; height: 22px; }
+
+@media (min-width: 700px) {
+  .mdv { font-size: calc(17px * var(--mdv-fs)); }
+  .mdv h2 { font-size: calc(44px * var(--mdv-fs) * var(--w-scale)); }
+  .mdv-section { padding-block: 88px; }
+  .mdv-invitation { padding-top: 0; }
+  .mdv-closing { padding-block: 0 30px; }
+  .mdv-divider { margin: 58px auto -40px; }
+  .mdv-couple { flex-direction: row; justify-content: center; align-items: flex-start; }
+  .mdv-and { align-self: center; }
+  .mdv-steps::before { left: calc(50% - 3px); }
+  .mdv-steps > li { width: calc(50% + 32px); gap: 22px; }
+  .mdv-steps > li:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+  .mdv-steps > li:nth-child(even) { margin-left: calc(50% - 32px); }
+  .mdv-album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .mdv-shot:first-child { grid-column: span 2; grid-row: span 2; width: 100%; aspect-ratio: auto; }
+}
+@media (min-width: 900px) {
+  .mdv-venue { grid-template-columns: 1fr 1fr; align-items: center; }
+  .mdv-tale { grid-template-columns: auto 1fr; text-align: left; }
+}
+
+/* ═════════════ 5. movement ═════════════ */
+
+.mdv [data-rise="wait"] { opacity: 0; transform: translateY(18px); }
+.mdv [data-rise="in"] { animation: mdv-rise .7s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes mdv-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mdv [data-rise] { opacity: 1; transform: none; animation: none; }
+}

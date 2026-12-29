@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "mandvo": {
+        "name": "Mandvo",
+        "style": "Banana posts, mango leaves and turmeric",
+        "tagline": "Your invitation as the mandvo goes up: a tap plants the posts, the canopy and leaf strings come down, then come your names, the ceremonies in order and every celebration.",
+        "suits": "Hindu and Gujarati weddings, morning muhurat and families who love a fresh, traditional mandvo"
+      },
       "saptapadi": {
         "name": "Saptapadi",
         "style": "Plum night, ivory arch and sacred fire",

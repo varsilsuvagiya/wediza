@@ -28,8 +28,9 @@ import { MeenakariMock } from "@/templates/sections/meenakari/mock";
 import { AarasMock } from "@/templates/sections/aaras/mock";
 import { GharcholuMock } from "@/templates/sections/gharcholu/mock";
 import { SaptapadiMock } from "@/templates/sections/saptapadi/mock";
+import { MandvoMock } from "@/templates/sections/mandvo/mock";
 
-export const designKeys = ["saptapadi", "gharcholu", "aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
+export const designKeys = ["mandvo", "saptapadi", "gharcholu", "aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
@@ -37,7 +38,7 @@ export type DesignKey = (typeof designKeys)[number];
  * Sample couples and dates are illustrative.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { saptapadi: SaptapadiMock, gharcholu: GharcholuMock, aaras: AarasMock, meenakari: MeenakariMock, filmy: FilmyMock, safedrann: SafedrannMock, sheeshmahal: SheeshmahalMock, velvetbox: VelvetboxMock, ayodhya: AyodhyaMock, jannatbagh: JannatbagMock, haveli: HaveliMock, times: TimesMock, garba: GarbaMock, palace: PalaceMock, kesar: KesarMock, vrindavan: VrindavanMock, dakshin: DakshinMock, cathedral: CathedralMock, bellissimo: BellissimoMock, andaaz: AndaazMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, rajwada: Rajwada }[design];
+  const Comp = { mandvo: MandvoMock, saptapadi: SaptapadiMock, gharcholu: GharcholuMock, aaras: AarasMock, meenakari: MeenakariMock, filmy: FilmyMock, safedrann: SafedrannMock, sheeshmahal: SheeshmahalMock, velvetbox: VelvetboxMock, ayodhya: AyodhyaMock, jannatbagh: JannatbagMock, haveli: HaveliMock, times: TimesMock, garba: GarbaMock, palace: PalaceMock, kesar: KesarMock, vrindavan: VrindavanMock, dakshin: DakshinMock, cathedral: CathedralMock, bellissimo: BellissimoMock, andaaz: AndaazMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, rajwada: Rajwada }[design];
   return (
     <div data-artwork role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}

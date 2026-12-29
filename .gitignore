@@ -50,3 +50,6 @@ kankotri-sample/
 
 # email template previews (scripts/preview-emails.ts)
 /.email-preview/
+
+# research notes and drafts
+docs/research/

@@ -1002,6 +1002,50 @@ export const sampleSaptapadi: WeddingData = {
   hashtag: "#AanyaNeDev",
 };
 
+/** Mandvo: the sample wedding of the design; its rituals begin with Ganesh Sthapana and Mandap Muhurat. */
+export const sampleMandvo: WeddingData = {
+  ...sampleSaptapadi,
+  bride: { name: { en: "Dhruvi", gu: "ધ્રુવી", hi: "ध्रुवी" }, parents: { en: "Smt. Jigna & Shri Mahesh Patel", gu: "શ્રીમતી જીજ્ઞા અને શ્રી મહેશ પટેલ", hi: "श्रीमती जिज्ञा एवं श्री महेश पटेल" }, photo: "/templates/velvetbox/couple/bride.webp" },
+  groom: { name: { en: "Harsh", gu: "હર્ષ", hi: "हर्ष" }, parents: { en: "Smt. Bhavna & Shri Ketan Desai", gu: "શ્રીમતી ભાવના અને શ્રી કેતન દેસાઈ", hi: "श्रीमती भावना एवं श्री केतन देसाई" }, photo: "/templates/velvetbox/couple/groom.webp" },
+  date: "2028-12-06",
+  city: { en: "Anand", gu: "આણંદ", hi: "आणंद" },
+  grandparents: { en: "Smt. Savitaben &\nShri Ramanbhai Patel", gu: "શ્રીમતી સવિતાબેન અને\nશ્રી રમણભાઈ પટેલ", hi: "श्रीमती सविताबेन एवं\nश्री रमणभाई पटेल" },
+  invitation: { en: "request the honour of your presence as their granddaughter marries Harsh beneath the mandvo.", gu: "અમારી પૌત્રી ચિ. ધ્રુવી અને ચિ. હર્ષના શુભ લગ્ન અમારા આંગણે રોપાયેલા માંડવે નિર્ધાર્યા છે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારશો.", hi: "हमारी पौत्री सौ. ध्रुवी और चि. हर्ष का शुभ विवाह हमारे आँगन के मंडप में होगा। इस मंगल अवसर पर आप सपरिवार पधारें।" },
+  welcome: { en: "The mandvo is up and the leaves are tied. Now we wait for you.", gu: "માંડવો રોપાયો, તોરણ બંધાયાં. હવે બસ આપની રાહ છે.", hi: "मंडप सज गया, तोरण बँध गए। अब बस आपकी प्रतीक्षा है।" },
+  story: { en: "Neighbours as children, strangers for ten years, and then the same queue at an Anand tea stall.", gu: "બાળપણના પાડોશી, દસ વર્ષ અજાણ્યા, અને પછી આણંદની એક ચાની કીટલી પર એક જ લાઇનમાં.", hi: "बचपन के पड़ोसी, दस साल अनजान, और फिर आणंद की एक चाय की दुकान पर एक ही कतार में।" },
+  events: [
+    { id: "m1", kind: "custom", name: { en: "Mandap Muhurat", gu: "મંડપ મુહૂર્ત", hi: "मंडप मुहूर्त" }, startsAt: "2028-12-04T09:00:00+05:30", endsAt: "2028-12-04T11:00:00+05:30", venue: "Patel Residence", address: "Station Road, Anand", mapsUrl: null, dressCode: "traditional", colors: [{ name: "Leaf green", hex: "#2f7a3d" }], description: {} },
+    { id: "m2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2028-12-04T16:00:00+05:30", endsAt: "2028-12-04T19:00:00+05:30", venue: "Patel Residence", address: "Station Road, Anand", mapsUrl: null, dressCode: null, colors: [{ name: "Parrot green", hex: "#6fae2f" }], description: {} },
+    { id: "m3", kind: "haldi", name: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2028-12-05T09:00:00+05:30", endsAt: "2028-12-05T11:30:00+05:30", venue: "Patel Residence", address: "Station Road, Anand", mapsUrl: null, dressCode: "yellow", colors: [{ name: "Turmeric", hex: "#eaa912" }], description: {} },
+    { id: "m4", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત સંધ્યા", hi: "संगीत संध्या" }, startsAt: "2028-12-05T19:00:00+05:30", endsAt: "2028-12-05T23:00:00+05:30", venue: "Amrut Baug", address: "Station Road, Anand", mapsUrl: null, dressCode: "festive", colors: [{ name: "Rani pink", hex: "#c2306a" }], description: {} },
+    { id: "m5", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્ન વિધિ", hi: "लग्न विधि" }, startsAt: "2028-12-06T10:00:00+05:30", endsAt: "2028-12-06T14:00:00+05:30", venue: "Amrut Baug", address: "Station Road, Anand", mapsUrl: null, dressCode: null, colors: [{ name: "Cream", hex: "#f6ecc8" }, { name: "Vermilion", hex: "#c4361c" }], description: {} },
+    { id: "m6", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2028-12-06T19:00:00+05:30", endsAt: "2028-12-06T22:30:00+05:30", venue: "Amrut Baug", address: "Station Road, Anand", mapsUrl: null, dressCode: "formal", colors: [{ name: "Deep green", hex: "#14452a" }], description: {} },
+  ],
+  venue: { name: "Amrut Baug", address: "Station Road, Anand", mapsUrl: null },
+  families: [
+    { title: { en: "Patel family", gu: "પટેલ પરિવાર", hi: "पटेल परिवार" }, members: ["Smt. Savitaben & Shri Ramanbhai Patel", "Smt. Jigna & Shri Mahesh Patel", "Hetvi & Nirav Patel"] },
+    { title: { en: "Desai family", gu: "દેસાઈ પરિવાર", hi: "देसाई परिवार" }, members: ["Smt. Manjulaben & Shri Chandubhai Desai", "Smt. Bhavna & Shri Ketan Desai", "Pooja Desai"] },
+  ],
+  rituals: [
+    { title: { en: "Ganesh Sthapana", gu: "ગણેશ સ્થાપના", hi: "गणेश स्थापना" }, native: "गणेश स्थापना", text: { en: "Ganesha is welcomed first, so that every ceremony that follows begins without hindrance.", gu: "સૌથી પહેલાં ગણપતિને આવકારીએ, જેથી આગળની દરેક વિધિ નિર્વિઘ્ને પાર પડે.", hi: "सबसे पहले गणपति का स्वागत, ताकि आगे की हर रस्म बिना विघ्न के पूरी हो।" } },
+    { title: { en: "Mandap Muhurat", gu: "મંડપ મુહૂર્ત", hi: "मंडप मुहूर्त" }, native: "मंडप मुहूर्त", text: { en: "The first post of the mandvo is planted and blessed at the chosen hour.", gu: "શુભ ઘડીએ મંડપનો પહેલો સ્તંભ રોપી તેનું પૂજન થાય છે.", hi: "शुभ घड़ी में मंडप का पहला स्तंभ रोपकर उसका पूजन होता है।" } },
+    { title: { en: "Grah Shanti", gu: "ગ્રહ શાંતિ", hi: "ग्रह शांति" }, native: "ग्रह शांति", text: { en: "Prayers for peace and good fortune for both families.", gu: "બંને પરિવારની સુખ-શાંતિ માટે પ્રાર્થના.", hi: "दोनों परिवारों की सुख-शांति के लिए प्रार्थना।" } },
+    { title: { en: "Mameru", gu: "મામેરું", hi: "मामेरा" }, native: "मामेरा", text: { en: "The mother's brother arrives with gifts and blessings for the bride.", gu: "મોસાળ પક્ષ તરફથી કન્યા માટે ભેટ અને આશીર્વાદ લઈને મામા પધારે છે.", hi: "ननिहाल से मामा कन्या के लिए उपहार और आशीर्वाद लेकर पधारते हैं।" } },
+    { title: { en: "Hast Melap", gu: "હસ્તમેળાપ", hi: "हस्त मिलाप" }, native: "पाणिग्रहण", text: { en: "The hands of the bride and groom are joined before the elders.", gu: "વડીલોની સાક્ષીએ વર-કન્યાના હાથ મળે છે.", hi: "बड़ों की साक्षी में वर-वधू के हाथ मिलाए जाते हैं।" } },
+    { title: { en: "Mangal Phera", gu: "મંગળ ફેરા", hi: "मंगल फेरे" }, native: "मंगल फेरे", text: { en: "Four rounds around the sacred fire beneath the mandvo.", gu: "માંડવા નીચે પવિત્ર અગ્નિની ફરતે ચાર મંગળ ફેરા.", hi: "मंडप के नीचे पवित्र अग्नि के चारों ओर चार मंगल फेरे।" } },
+  ],
+  travel: [
+    { icon: "train", title: { en: "By train", gu: "રેલ માર્ગે", hi: "रेल मार्ग से" }, text: { en: "Anand junction is about 10 minutes away by car.", gu: "આણંદ જંક્શન કારથી આશરે ૧૦ મિનિટ દૂર છે.", hi: "आणंद जंक्शन कार से लगभग 10 मिनट दूर है।" } },
+    { icon: "car", title: { en: "Parking", gu: "પાર્કિંગ", hi: "पार्किंग" }, text: { en: "Parking is available beside the hall.", gu: "હૉલની બાજુમાં પાર્કિંગની વ્યવસ્થા છે.", hi: "हॉल के पास पार्किंग की व्यवस्था है।" } },
+  ],
+  contacts: [
+    { name: "Nirav Patel", phone: "+919800000011", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Pooja Desai", phone: "+919800000012", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  rsvp: { enabled: true, deadline: "2028-11-18" },
+  hashtag: "#DhruviNoHarsh",
+};
+
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   switch (key) {
@@ -1020,6 +1064,7 @@ export function sampleForTheme(key: string): WeddingData {
     case "aaras": return sampleAaras;
     case "gharcholu": return sampleGharcholu;
     case "saptapadi": return sampleSaptapadi;
+    case "mandvo": return sampleMandvo;
     default: return sampleWedding;
   }
 }

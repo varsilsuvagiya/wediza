@@ -39,6 +39,7 @@ import { MEENAKARI_OPEN_MS, MeenakariIntro } from "./meenakari/intro";
 import { AARAS_OPEN_MS, AarasIntro } from "./aaras/intro";
 import { GHARCHOLU_OPEN_MS, GharcholuIntro } from "./gharcholu/intro";
 import { SAPTAPADI_OPEN_MS, SaptapadiIntro } from "./saptapadi/intro";
+import { MANDVO_OPEN_MS, MandvoIntro } from "./mandvo/intro";
 
 /** Openings owned by self-contained template folders. */
 const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) => React.ReactNode>> = {
@@ -73,6 +74,7 @@ const templateIntros: Partial<Record<Motion["intro"], (p: TemplateIntroProps) =>
   templedoors: AarasIntro,
   silkties: GharcholuIntro,
   sevensteps: SaptapadiIntro,
+  leafmandvo: MandvoIntro,
 };
 
 export const OPEN_EVENT = "wediza:open";
@@ -126,7 +128,7 @@ export function Intro({ kind, locale = "en", groom, bride, date, isoDate, brideF
     window.dispatchEvent(new Event(OPEN_EVENT));
     sessionStorage.setItem(storageKey, "1");
     setState("opening");
-    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind === "needledrop" ? HAVELI_OPEN_MS : kind === "wheelturn" ? JANNAT_OPEN_MS : kind === "aartithali" ? AYODHYA_OPEN_MS : kind === "unboxing" ? VELVET_OPEN_MS : kind === "candlehold" ? SHEESH_OPEN_MS : kind === "moonrise" ? SAFED_OPEN_MS : kind === "filmleader" ? FILMY_OPEN_MS : kind === "pearlveil" ? MEENAKARI_OPEN_MS : kind === "templedoors" ? AARAS_OPEN_MS : kind === "silkties" ? GHARCHOLU_OPEN_MS : kind === "sevensteps" ? SAPTAPADI_OPEN_MS : kind in templateIntros ? 900 : 1900);
+    window.setTimeout(() => setState("done"), reduce ? 350 : kind === "title" ? 1400 : kind === "loom" ? 1500 : kind === "arch" ? 800 : kind === "noirenvelope" ? CATHEDRAL_OPEN_MS : kind === "palacedoors" ? PALACE_OPEN_MS : kind === "dandiya" ? GARBA_OPEN_MS : kind === "newsflash" ? TIMES_OPEN_MS : kind === "needledrop" ? HAVELI_OPEN_MS : kind === "wheelturn" ? JANNAT_OPEN_MS : kind === "aartithali" ? AYODHYA_OPEN_MS : kind === "unboxing" ? VELVET_OPEN_MS : kind === "candlehold" ? SHEESH_OPEN_MS : kind === "moonrise" ? SAFED_OPEN_MS : kind === "filmleader" ? FILMY_OPEN_MS : kind === "pearlveil" ? MEENAKARI_OPEN_MS : kind === "templedoors" ? AARAS_OPEN_MS : kind === "silkties" ? GHARCHOLU_OPEN_MS : kind === "sevensteps" ? SAPTAPADI_OPEN_MS : kind === "leafmandvo" ? MANDVO_OPEN_MS : kind in templateIntros ? 900 : 1900);
   };
 
   const opening = state === "opening";

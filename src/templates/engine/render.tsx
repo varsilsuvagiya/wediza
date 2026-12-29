@@ -49,6 +49,7 @@ import { meenakariSections } from "../sections/meenakari/registry";
 import { aarasSections } from "../sections/aaras/registry";
 import { gharcholuSections } from "../sections/gharcholu/registry";
 import { saptapadiSections } from "../sections/saptapadi/registry";
+import { mandvoSections } from "../sections/mandvo/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -127,6 +128,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   aaras: { sections: aarasSections, fallback: "shwet", ownChrome: true },
   gharcholu: { sections: gharcholuSections, fallback: "shwet", ownChrome: true },
   saptapadi: { sections: saptapadiSections, fallback: "shwet", ownChrome: true },
+  mandvo: { sections: mandvoSections, fallback: "shwet", ownChrome: true },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },

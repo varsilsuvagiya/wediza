@@ -35,6 +35,7 @@
 @import "../templates/sections/aaras/aaras.css";
 @import "../templates/sections/gharcholu/gharcholu.css";
 @import "../templates/sections/saptapadi/saptapadi.css";
+@import "../templates/sections/mandvo/mandvo.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

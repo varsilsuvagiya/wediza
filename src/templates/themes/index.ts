@@ -24,6 +24,7 @@ import { meenakariMeta, meenakariTheme } from "../sections/meenakari/theme";
 import { aarasMeta, aarasTheme } from "../sections/aaras/theme";
 import { gharcholuMeta, gharcholuTheme } from "../sections/gharcholu/theme";
 import { saptapadiMeta, saptapadiTheme } from "../sections/saptapadi/theme";
+import { mandvoMeta, mandvoTheme } from "../sections/mandvo/theme";
 import { retiredThemes } from "./retired";
 import type { KnownThemeKey, ThemeKey, SectionConfig, SectionKey, TemplateConfig, VariantKey } from "../engine/types";
 
@@ -40,6 +41,7 @@ export const builtInThemes: Record<KnownThemeKey, TemplateConfig> = {
   aaras: aarasTheme,
   gharcholu: gharcholuTheme,
   saptapadi: saptapadiTheme,
+  mandvo: mandvoTheme,
   safedrann: safedrannTheme,
   sheeshmahal: sheeshmahalTheme,
   velvetbox: velvetboxTheme,
@@ -141,6 +143,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   aaras: aarasMeta,
   gharcholu: gharcholuMeta,
   saptapadi: saptapadiMeta,
+  mandvo: mandvoMeta,
   safedrann: safedrannMeta,
   sheeshmahal: sheeshmahalMeta,
   velvetbox: velvetboxMeta,
