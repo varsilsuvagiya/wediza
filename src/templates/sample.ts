@@ -957,6 +957,51 @@ export const sampleGharcholu: WeddingData = {
   closing: { en: "Your blessings are our greatest gift", gu: "આપના આશીર્વાદ એ જ અમારી અમૂલ્ય ભેટ", hi: "आपका आशीर्वाद ही हमारा सबसे अनमोल उपहार है" },
 };
 
+/** Saptapadi: the sample wedding of the design; its rituals are the seven steps. */
+export const sampleSaptapadi: WeddingData = {
+  ...sampleGharcholu,
+  bride: { name: { en: "Aanya", gu: "આન્યા", hi: "आन्या" }, parents: { en: "Smt. Nita & Shri Rajesh Shah", gu: "શ્રીમતી નીતા અને શ્રી રાજેશ શાહ", hi: "श्रीमती नीता एवं श्री राजेश शाह" }, photo: "/templates/velvetbox/couple/bride.webp" },
+  groom: { name: { en: "Dev", gu: "દેવ", hi: "देव" }, parents: { en: "Smt. Hetal & Shri Paresh Mehta", gu: "શ્રીમતી હેતલ અને શ્રી પરેશ મહેતા", hi: "श्रीमती हेतल एवं श्री परेश मेहता" }, photo: "/templates/velvetbox/couple/groom.webp" },
+  date: "2028-04-22",
+  city: { en: "Vadodara", gu: "વડોદરા", hi: "वडोदरा" },
+  blessing: "॥ श्री गणेशाय नमः ॥",
+  grandparents: { en: "Smt. Kantaben &\nShri Jayantilal Shah", gu: "શ્રીમતી કાંતાબેન અને\nશ્રી જયંતીલાલ શાહ", hi: "श्रीमती कांताबेन एवं\nश्री जयंतीलाल शाह" },
+  invitation: { en: "request the honour of your presence as their granddaughter takes the seven steps with Dev around the sacred fire.", gu: "અમારી પૌત્રી ચિ. આન્યા ચિ. દેવ સાથે પવિત્ર અગ્નિની સાક્ષીએ સપ્તપદી લેશે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારશો.", hi: "हमारी पौत्री सौ. आन्या चि. देव के साथ पवित्र अग्नि की साक्षी में सप्तपदी लेगी। इस मंगल अवसर पर आप सपरिवार पधारें।" },
+  welcome: { en: "The fire will be lit at dusk. Come and stand with us.", gu: "સંધ્યા સમયે અગ્નિ પ્રગટશે. અમારી સાથે રહેવા પધારજો.", hi: "संध्या के समय अग्नि प्रज्वलित होगी। हमारे साथ रहने पधारिए।" },
+  story: { en: "They met on the last bench of a music class and have disagreed about ragas ever since.", gu: "સંગીતના વર્ગની છેલ્લી પાટલી પર મળ્યાં, અને ત્યારથી રાગ વિશે મતભેદ ચાલુ છે.", hi: "संगीत कक्षा की आख़िरी बेंच पर मिले, और तब से रागों पर बहस जारी है।" },
+  events: [
+    { id: "s1", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2028-04-20T16:00:00+05:30", endsAt: "2028-04-20T19:00:00+05:30", venue: "Shah Residence", address: "Gotri Road, Vadodara", mapsUrl: null, dressCode: null, colors: [{ name: "Leaf green", hex: "#3f7a46" }], description: {} },
+    { id: "s2", kind: "haldi", name: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2028-04-21T09:00:00+05:30", endsAt: "2028-04-21T11:30:00+05:30", venue: "Shah Residence", address: "Gotri Road, Vadodara", mapsUrl: null, dressCode: "yellow", colors: [{ name: "Turmeric", hex: "#e9a90f" }], description: {} },
+    { id: "s3", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત સંધ્યા", hi: "संगीत संध्या" }, startsAt: "2028-04-21T19:00:00+05:30", endsAt: "2028-04-21T23:00:00+05:30", venue: "Sayaji Lawns", address: "Gotri Road, Vadodara", mapsUrl: null, dressCode: "festive", colors: [{ name: "Deep plum", hex: "#4a1738" }], description: {} },
+    { id: "s4", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્ન વિધિ", hi: "लग्न विधि" }, startsAt: "2028-04-22T18:30:00+05:30", endsAt: "2028-04-22T22:30:00+05:30", venue: "Sayaji Lawns", address: "Gotri Road, Vadodara", mapsUrl: null, dressCode: null, colors: [{ name: "Saffron", hex: "#e07b1a" }, { name: "Ivory", hex: "#f9f0dd" }], description: {} },
+    { id: "s5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2028-04-23T19:00:00+05:30", endsAt: "2028-04-23T22:30:00+05:30", venue: "Sayaji Lawns", address: "Gotri Road, Vadodara", mapsUrl: null, dressCode: "formal", colors: [{ name: "Brass", hex: "#c99a43" }], description: {} },
+  ],
+  venue: { name: "Sayaji Lawns", address: "Gotri Road, Vadodara", mapsUrl: null },
+  families: [
+    { title: { en: "Shah family", gu: "શાહ પરિવાર", hi: "शाह परिवार" }, members: ["Smt. Kantaben & Shri Jayantilal Shah", "Smt. Nita & Shri Rajesh Shah", "Riddhi & Parth Shah"] },
+    { title: { en: "Mehta family", gu: "મહેતા પરિવાર", hi: "मेहता परिवार" }, members: ["Smt. Sushilaben & Shri Navinbhai Mehta", "Smt. Hetal & Shri Paresh Mehta", "Krupa Mehta"] },
+  ],
+  rituals: [
+    { title: { en: "First step: nourishment", gu: "પહેલું પગલું: અન્ન", hi: "पहला कदम: अन्न" }, native: "अन्न", text: { en: "May we never lack food, and may we share it with whoever comes to our door.", gu: "અમારા ઘરમાં અન્નની ખોટ ન પડે, અને આંગણે આવેલા સૌ સાથે વહેંચીને જમીએ.", hi: "हमारे घर में अन्न की कमी न हो, और द्वार पर आए हर व्यक्ति के साथ बाँटकर खाएँ।" } },
+    { title: { en: "Second step: strength", gu: "બીજું પગલું: બળ", hi: "दूसरा कदम: बल" }, native: "ऊर्जा", text: { en: "May we be strong in body and in mind, and lend each other strength on hard days.", gu: "અમે તન અને મનથી સશક્ત રહીએ, અને કઠિન દિવસોમાં એકબીજાનું બળ બનીએ.", hi: "हम तन और मन से सशक्त रहें, और कठिन दिनों में एक-दूसरे का बल बनें।" } },
+    { title: { en: "Third step: prosperity", gu: "ત્રીજું પગલું: સમૃદ્ધિ", hi: "तीसरा कदम: समृद्धि" }, native: "धन", text: { en: "May we earn honestly and spend wisely, and be content with what is ours.", gu: "અમે પ્રામાણિકતાથી કમાઈએ, સમજીને વાપરીએ અને પોતાના હિસ્સામાં સંતોષ રાખીએ.", hi: "हम ईमानदारी से कमाएँ, समझदारी से खर्च करें और अपने हिस्से में संतोष रखें।" } },
+    { title: { en: "Fourth step: happiness", gu: "ચોથું પગલું: સુખ", hi: "चौथा कदम: सुख" }, native: "सुख", text: { en: "May our home be a happy one, where both families are honoured.", gu: "અમારું ઘર આનંદથી ભરેલું રહે, અને બંને પરિવારનું માન જળવાય.", hi: "हमारा घर आनंद से भरा रहे, और दोनों परिवारों का सम्मान बना रहे।" } },
+    { title: { en: "Fifth step: family", gu: "પાંચમું પગલું: પરિવાર", hi: "पाँचवाँ कदम: परिवार" }, native: "प्रजा", text: { en: "May we care for our elders and raise those who come after us with love.", gu: "અમે વડીલોની સેવા કરીએ અને આવનારી પેઢીને પ્રેમથી ઉછેરીએ.", hi: "हम बड़ों की सेवा करें और आने वाली पीढ़ी को प्रेम से पालें।" } },
+    { title: { en: "Sixth step: every season", gu: "છઠ્ઠું પગલું: દરેક ઋતુ", hi: "छठा कदम: हर ऋतु" }, native: "ऋतु", text: { en: "May we stay side by side through every season, in health and in trouble.", gu: "સુખ હોય કે દુઃખ, દરેક ઋતુમાં અમે સાથે રહીએ.", hi: "सुख हो या दुख, हर ऋतु में हम साथ रहें।" } },
+    { title: { en: "Seventh step: friendship", gu: "સાતમું પગલું: મૈત્રી", hi: "सातवाँ कदम: मैत्री" }, native: "सख्य", text: { en: "With this step we are friends for life.", gu: "આ પગલા સાથે અમે જીવનભરના મિત્ર બન્યાં.", hi: "इस कदम के साथ हम जीवनभर के मित्र बने।" } },
+  ],
+  travel: [
+    { icon: "train", title: { en: "By train", gu: "રેલ માર્ગે", hi: "रेल मार्ग से" }, text: { en: "Vadodara station is about 20 minutes away by car.", gu: "વડોદરા સ્ટેશન કારથી આશરે ૨૦ મિનિટ દૂર છે.", hi: "वडोदरा स्टेशन कार से लगभग 20 मिनट दूर है।" } },
+    { icon: "car", title: { en: "Parking", gu: "પાર્કિંગ", hi: "पार्किंग" }, text: { en: "Parking is available at the lawns.", gu: "લૉન ખાતે પાર્કિંગની વ્યવસ્થા છે.", hi: "लॉन पर पार्किंग की व्यवस्था है।" } },
+  ],
+  contacts: [
+    { name: "Parth Shah", phone: "+919800000009", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Krupa Mehta", phone: "+919800000010", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  rsvp: { enabled: true, deadline: "2028-04-05" },
+  hashtag: "#AanyaNeDev",
+};
+
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   switch (key) {
@@ -974,6 +1019,7 @@ export function sampleForTheme(key: string): WeddingData {
     case "meenakari": return sampleMeenakari;
     case "aaras": return sampleAaras;
     case "gharcholu": return sampleGharcholu;
+    case "saptapadi": return sampleSaptapadi;
     default: return sampleWedding;
   }
 }
