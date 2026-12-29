@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "kankavati": {
+        "name": "Kankavati",
+        "style": "A letter tied with red thread, kumkum and rice",
+        "tagline": "Your invitation as a wedding letter: a tap unties the red thread, a kumkum mark lands, rice falls and the folds open to your names and every ceremony from Kankotri Lekhan to Vidai.",
+        "suits": "Hindu and Gujarati weddings and families who want the feel of a traditional kankotri"
+      },
       "mandvo": {
         "name": "Mandvo",
         "style": "Banana posts, mango leaves and turmeric",

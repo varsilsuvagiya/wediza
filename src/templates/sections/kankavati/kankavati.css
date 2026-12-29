@@ -1,0 +1,381 @@
+/*
+ * Kankavati: the first invitation of a Gujarati wedding; cream paper, vermilion, brass and a red cloth. Everything is under the prefix kkv-,
+ * so its sections can be mixed into other designs. Design: docs/research/kankavati-design-spec.md.
+ *
+ * 1 grounds, type, buttons · 2 the letter and first screen · 3 the opening · 4 sections · 5 movement
+ */
+
+/* ═════════════ 1. grounds, type, buttons ═════════════ */
+
+.kkv,
+.w-site[data-template="kankavati"] {
+  --kkv-i-cloth: url("/templates/kankavati/cloth.webp");
+  --kkv-i-paper: url("/templates/kankavati/paper.webp");
+  --kkv-i-thread: url("/templates/kankavati/thread.webp");
+  --kkv-i-pool: url("/templates/kankavati/border-780.webp");
+}
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .kkv,
+  .w-site[data-template="kankavati"] {
+    --kkv-i-cloth: image-set(url("/templates/kankavati/cloth.avif") type("image/avif"), url("/templates/kankavati/cloth.webp") type("image/webp"));
+    --kkv-i-paper: image-set(url("/templates/kankavati/paper.avif") type("image/avif"), url("/templates/kankavati/paper.webp") type("image/webp"));
+    --kkv-i-thread: image-set(url("/templates/kankavati/thread.avif") type("image/avif"), url("/templates/kankavati/thread.webp") type("image/webp"));
+    --kkv-i-pool: image-set(url("/templates/kankavati/border-780.avif") type("image/avif"), url("/templates/kankavati/border-780.webp") type("image/webp"));
+  }
+}
+
+.kkv {
+  /* text size: Gujarati and Hindi letters are smaller on the same font size */
+  --kkv-fs: 1;
+  --kkv-stone: #f0e0bd;
+  --kkv-gold: #bd9034;
+  /* the page's own inks, kept so that cream cards on the red cloth can take them back */
+  --kkv-ink: var(--w-text); --kkv-ink-muted: var(--w-muted); --kkv-ink-accent: var(--w-accent); --kkv-ink-accent2: var(--w-accent2);
+  position: relative;
+  color: var(--w-text);
+  font: 400 calc(16.5px * var(--kkv-fs)) / 1.68 var(--w-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* globals.css gives every single element on Gujarati and Hindi pages the font of the marketing site; here they take the font of this design */
+.kkv :where(*) { font-family: inherit; }
+.kkv:lang(gu) { --kkv-fs: 1.13; line-height: 1.6; }
+.kkv:lang(hi) { --kkv-fs: 1.04; line-height: 1.75; }
+.w-site[data-template="kankavati"] { background: var(--w-bg); }
+
+.kkv-marble { background: var(--kkv-i-paper) 50% 0 / 390px 390px repeat, var(--w-bg); }
+/* on the red cloth the words are cream and brass */
+.kkv-stone > *, .kkv-closing > * { --w-text: #fbeed0; --w-muted: #efcbb4; --w-accent: #ffd677; --w-accent2: #ffbe5c; color: var(--w-text); }
+.kkv-stone, .kkv-closing { background: var(--kkv-i-cloth) 50% 0 / 240px 240px repeat, #7d1a14; }
+.kkv-stone { border-block: 3px solid var(--kkv-gold); }
+.kkv :is(.kkv-tablet, .kkv-form, .kkv-niche, .kkv-pill, .kkv-bead, .kkv-dock-btn) { --w-text: var(--kkv-ink); --w-muted: var(--kkv-ink-muted); --w-accent: var(--kkv-ink-accent); --w-accent2: var(--kkv-ink-accent2); color: var(--w-text); }
+.kkv :is(.kkv-pill, .kkv-bead) { color: var(--w-accent); }
+.kkv-stone :is(.kkv-btn, .kkv-calendar > button, .kkv-chip[aria-checked="true"]) { color: #3a140f; background: #ffd677; }
+.kkv-stone .kkv-form :is(.kkv-btn, .kkv-chip:is([aria-checked="true"], [aria-pressed="true"])) { color: #fffaea; background: var(--kkv-ink-accent); border-color: var(--kkv-ink-accent); }
+.kkv-stone :is(a, button, summary):focus-visible, .kkv-closing a:focus-visible { outline-color: #ffd677; }
+.kkv-section { padding-block: 60px; overflow: hidden; }
+.kkv-in { position: relative; max-width: 1080px; margin-inline: auto; padding-inline: 22px; }
+.kkv-narrow { max-width: 640px; }
+.kkv-center { text-align: center; }
+.kkv-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+.kkv h2 { font: 400 calc(34px * var(--kkv-fs) * var(--w-scale)) / 1.2 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.kkv h3 { font: 400 calc(23px * var(--kkv-fs) * var(--w-scale)) / 1.25 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.kkv h2:lang(hi), .kkv h3:lang(hi) { line-height: 1.4; }
+.kkv-heading p { max-width: 36em; margin: 8px auto 0; color: var(--w-muted); text-wrap: pretty; }
+.kkv-lines-kept { white-space: pre-line; text-wrap: pretty; overflow-wrap: break-word; }
+.kkv-large-text { font-size: calc(18px * var(--kkv-fs)); }
+.kkv-when { font-weight: 600; font-size: calc(14.5px * var(--kkv-fs)); color: var(--w-accent2); }
+.kkv-divider { display: block; width: 190px; height: auto; margin: 40px auto -26px; }
+.kkv-crest { display: block; width: 96px; height: auto; margin: 0 auto 12px; }
+
+.kkv-section > .kkv-toran, .kkv-closing > .kkv-toran { display: block; height: 40px; background: var(--kkv-i-thread) 50% 0 / 390px 40px repeat-x; pointer-events: none; }
+.kkv-pool { height: 84px; background: var(--kkv-i-pool) 50% 100% / 327.6px 84px repeat-x; pointer-events: none; }
+
+/* a card with a double gold line */
+.kkv-tablet { position: relative; background: var(--w-surface); border: 1px solid var(--kkv-gold); border-radius: 6px; box-shadow: inset 0 0 0 4px var(--w-surface), inset 0 0 0 5px var(--kkv-gold), 0 10px 24px -18px rgba(60, 20, 10, .55); }
+
+/* buttons */
+.kkv-btn, .kkv-calendar > button, .kkv-map > button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 26px; border: 0; border-radius: 24px;
+  font: 600 calc(14.5px * var(--kkv-fs)) / 1.3 var(--w-font-body); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  color: var(--w-surface); background: var(--w-accent); box-shadow: 0 0 0 1.5px var(--w-surface), 0 0 0 3px var(--kkv-gold);
+}
+.kkv-btn[disabled] { opacity: .7; cursor: default; }
+.kkv-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 18px; border: 1.5px solid var(--kkv-gold); border-radius: 22px;
+  font: 600 calc(13.5px * var(--kkv-fs)) / 1.3 var(--w-font-body); color: var(--w-accent); background: var(--w-surface); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.kkv-pill svg, .kkv-btn svg { flex: none; width: 1.15em; height: 1.15em; }
+.kkv :is(a, button, summary, input, textarea):focus-visible { outline: 2.5px solid var(--w-accent); outline-offset: 4px; }
+
+/* photographs in vermilion frames; the window of the frame picture is set by the four values --wl --wt --ww --wh */
+.kkv-frame { --wl: 8%; --wt: 7%; --ww: 84%; --wh: 87%; position: relative; display: block; width: var(--fw, 220px); max-width: 100%; margin-inline: auto; }
+.kkv-frame-art { position: relative; width: 100%; height: auto; pointer-events: none; }
+.kkv-photo { position: absolute; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); overflow: hidden; border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; background: var(--w-surface); }
+.kkv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.kkv-letter { display: grid; place-items: center; height: 100%; font: 400 64px / 1 var(--w-font-script); color: var(--w-accent); }
+.kkv-frame-large { --fw: 280px; }
+.kkv-frame-small { --fw: 140px; margin: 0; }
+
+.kkv-bead { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--w-surface); color: var(--w-accent); border: 1.5px solid var(--kkv-gold); box-shadow: 0 0 0 4px var(--w-surface), 0 0 0 5px var(--kkv-gold); font: 400 21px / 1 var(--w-font-display); }
+.kkv-bead svg { width: 22px; height: 22px; stroke-width: 1.5; }
+
+/* ═════════════ 2. the letter and first screen ═════════════
+ * The letter is laid out on a board 390 wide and 740 high; --kkv-u is one px of that board on this screen. The sheet keeps to the top and
+ * bottom of the screen whatever its height; the thali lies over its foot.
+ */
+.kkv-hero { overflow: hidden; }
+.pt-14 > .kkv-hero:first-of-type { margin-top: -3.5rem; }
+.kkv-stage {
+  --kkv-u: min(calc(100vw / 390), calc(100vh / 740));
+  --room: calc(264 * var(--kkv-u)); --wide: 346; --thali: 300;
+  container-type: inline-size; position: relative; width: 100%; height: 100vh; min-height: 480px; overflow: hidden;
+  background: var(--kkv-i-cloth) 50% 0 / 240px 240px repeat, #7d1a14;
+}
+@supports (width: 1cqw) and (height: 1svh) {
+  .kkv-stage { --kkv-u: min(calc(100vw / 390), calc(100svh / 740)); height: 100svh; }
+}
+.kkv-stage picture, .kkv-stage img { display: block; }
+.kkv-stage img { max-width: none; width: 100%; height: auto; }
+.kkv-sheet {
+  position: absolute; left: calc(50% - var(--wide) / 2 * var(--kkv-u)); width: calc(var(--wide) * var(--kkv-u)); top: calc(22 * var(--kkv-u)); bottom: calc(96 * var(--kkv-u));
+  perspective: 1400px; background: var(--kkv-i-paper) 50% 0 / calc(390 * var(--kkv-u)) calc(390 * var(--kkv-u)) repeat, #f8efd9;
+  border-radius: calc(6 * var(--kkv-u)); box-shadow: inset 0 0 0 calc(9 * var(--kkv-u)) #a02018, inset 0 0 0 calc(12 * var(--kkv-u)) #d8ad4a, 0 24px 50px -20px rgba(30, 0, 0, .75);
+}
+/* the letter is always cream, whatever the page colour */
+.kkv-sheet { --w-text: #3a140f; --w-muted: #6f463b; --w-accent: #a02018; --w-accent2: #85500a; color: var(--w-text); }
+.kkv-stage .kkv-corner { position: absolute; width: calc(76 * var(--kkv-u)); left: calc(14 * var(--kkv-u)); top: calc(14 * var(--kkv-u)); pointer-events: none; }
+.kkv-stage .kkv-corner[data-at="1"] { left: auto; right: calc(14 * var(--kkv-u)); transform: scaleX(-1); }
+.kkv-stage .kkv-corner[data-at="2"] { top: auto; bottom: calc(14 * var(--kkv-u)); transform: scaleY(-1); }
+.kkv-stage .kkv-corner[data-at="3"] { left: auto; right: calc(14 * var(--kkv-u)); top: auto; bottom: calc(14 * var(--kkv-u)); transform: scale(-1); }
+.kkv-stage img.kkv-mark, .kkv-sheet > picture { position: absolute; left: 50%; top: calc(28 * var(--kkv-u)); width: calc(64 * var(--kkv-u)); transform: translateX(-50%); }
+.kkv-sheet > picture img { width: 100%; }
+.kkv-words {
+  position: absolute; left: 50%; transform: translateX(-50%); width: var(--room); top: calc(96 * var(--kkv-u)); bottom: calc(96 * var(--kkv-u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.35;
+}
+.kkv-words > * { flex: none; }
+.kkv-bless { font-size: max(13px, calc(16 * var(--kkv-u))); font-weight: 600; color: var(--w-accent2); }
+.kkv-together { max-width: 100%; margin-top: calc(4 * var(--kkv-u)); font-size: max(12px, calc(13 * var(--kkv-u))); font-style: italic; color: var(--w-muted); text-wrap: balance; }
+.kkv-words-divider { width: calc(140 * var(--kkv-u)); height: auto; margin-block: calc(8 * var(--kkv-u)) calc(6 * var(--kkv-u)); }
+.kkv-stage img.kkv-words-divider { width: calc(140 * var(--kkv-u)); }
+.kkv-day { max-width: 100%; font: 600 max(14px, calc(17 * var(--kkv-u))) / 1.3 var(--w-font-display); text-wrap: balance; }
+.kkv-place { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; font-size: max(13px, calc(14 * var(--kkv-u))); color: var(--w-muted); text-wrap: balance; }
+.kkv-stage .kkv-thali { position: absolute; z-index: 6; left: calc(50% - var(--thali) / 2 * var(--kkv-u)); width: calc(var(--thali) * var(--kkv-u)); bottom: calc(-6 * var(--kkv-u)); pointer-events: none; }
+.kkv-stage .kkv-side { display: none; }
+
+/* both names: as large as the widest line and the number of lines allow */
+.kkv-names {
+  --kkv-z: min(calc(62 * var(--kkv-u) * var(--w-scale)), calc(72 * var(--kkv-u)), calc(var(--room) / var(--fit, 4)), calc(188 * var(--kkv-u) / var(--rows, 2)));
+  margin-top: calc(10 * var(--kkv-u)); font: 400 var(--kkv-z) / 1.04 var(--w-font-script); color: var(--w-accent); white-space: nowrap;
+}
+.kkv-names[data-script="gu"] { line-height: 1.2; }
+.kkv-names[data-script="hi"] { line-height: 1.32; }
+.kkv-n, .kkv-n > span, .kkv-amp { display: block; }
+.kkv-amp { margin-block: calc(3 * var(--kkv-u)); font: 400 max(14px, calc(24 * var(--kkv-u))) / 1.2 var(--w-font-body); color: var(--w-accent2); }
+
+/* the kumkum pot above the border of the last page */
+.kkv-lamp { position: relative; display: block; width: 100px; }
+.kkv-lamp picture, .kkv-lamp img { display: block; width: 100%; height: auto; }
+
+@media (min-aspect-ratio: 23/20) {
+  .kkv-stage { --kkv-u: min(calc(100vw / 1100), calc(100vh / 740)); --room: calc(430 * var(--kkv-u)); --wide: 560; --thali: 340; }
+  @supports (width: 1cqw) and (height: 1svh) {
+    .kkv-stage { --kkv-u: min(calc(100vw / 1100), calc(100svh / 740)); }
+  }
+  .kkv-stage .kkv-side { display: block; position: absolute; bottom: calc(60 * var(--kkv-u)); width: calc(150 * var(--kkv-u)); }
+  .kkv-side[data-at="left"] { left: calc(50% - 470 * var(--kkv-u)); }
+  .kkv-side[data-at="right"] { right: calc(50% - 470 * var(--kkv-u)); }
+  .kkv-names { --kkv-z: min(calc(84 * var(--kkv-u) * var(--w-scale)), calc(96 * var(--kkv-u)), calc(var(--room) / var(--fit, 4)), calc(190 * var(--kkv-u) / var(--rows, 2))); }
+  .kkv-bless { font-size: max(13px, calc(19 * var(--kkv-u))); }
+  .kkv-together { font-size: max(12px, calc(16 * var(--kkv-u))); }
+  .kkv-day { font-size: max(15px, calc(22 * var(--kkv-u))); }
+  .kkv-place { font-size: max(13px, calc(17 * var(--kkv-u))); }
+}
+
+/* a phone held sideways: names, date and place stay above the fold */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .kkv-stage { min-height: 340px; --thali: 260; }
+  .kkv-sheet { top: 8px; bottom: 30px; }
+  .kkv-words { top: 40px; bottom: 56px; }
+  .kkv-names { --kkv-z: min(38px, calc(var(--room) / var(--fit, 4)), calc(84px / var(--rows, 2))); margin-top: 2px; }
+  .kkv-stage img.kkv-mark, .kkv-sheet > picture { top: 12px; width: 26px; }
+  .kkv-stage .kkv-words picture { display: none; }
+}
+
+/* ═════════════ 3. the opening ═════════════ */
+
+.kkv-veil { position: relative; height: 100%; overflow: hidden; touch-action: none; user-select: none; background: #7d1a14; }
+html:has(.kkv-veil) { scrollbar-gutter: stable; }
+.kkv-veil .kkv-stage { height: 100%; min-height: 0; }
+.kkv-veil .kkv-thali { transform: translateY(8%); }
+/* the two folds of the closed letter, each hinged at its outer edge */
+.kkv-sheet .kkv-flap { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50.3%; transform-style: preserve-3d; }
+.kkv-flap[data-at="left"] { left: 0; transform-origin: 0 50%; }
+.kkv-flap[data-at="right"] { right: 0; transform-origin: 100% 50%; }
+.kkv-stage .kkv-flap picture, .kkv-stage .kkv-flap img { height: 100%; }
+.kkv-flap[data-at="right"] picture { transform: scaleX(-1); }
+/* the red thread round the folded letter and its knot */
+.kkv-tie { position: absolute; z-index: 3; top: 44%; width: 52%; height: calc(40 * var(--kkv-u)); margin-top: calc(-20 * var(--kkv-u)); background: var(--kkv-i-thread) 0 0 / calc(390 * var(--kkv-u)) 100% repeat-x; }
+.kkv-tie[data-at="left"] { left: -2%; }
+.kkv-tie[data-at="right"] { right: -2%; }
+.kkv-stage .kkv-knot { position: absolute; z-index: 4; left: 50%; top: 44%; width: calc(120 * var(--kkv-u)); transform: translate(-50%, -40%); }
+.kkv-card { position: absolute; z-index: 4; left: 50%; top: 53%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: calc(250 * var(--kkv-u)); padding: calc(16 * var(--kkv-u)) 10px calc(18 * var(--kkv-u)); text-align: center; line-height: 1.3; background: #fffaea; border: 2px solid #bd9034; border-radius: 14px; box-shadow: 0 0 0 4px #a02018, 0 0 0 6px #bd9034, 0 16px 30px -18px rgba(40, 0, 0, .7); }
+.kkv-wed { font-size: max(12px, calc(13 * var(--kkv-u))); font-style: italic; color: var(--w-muted); }
+.kkv-card .kkv-names { margin-top: 2px; --kkv-z: min(calc(42 * var(--kkv-u)), calc(220 * var(--kkv-u) / var(--fit, 4)), calc(96 * var(--kkv-u) / var(--rows, 2))); }
+.kkv-card .kkv-amp { margin-block: 0; font-size: max(13px, calc(16 * var(--kkv-u))); }
+.kkv-card .kkv-open { margin-top: 12px; min-width: 180px; color: #fffaea; background: #a02018; box-shadow: 0 0 0 2px #fffaea, 0 0 0 4px #bd9034; }
+.kkv-open[data-tapped] { filter: brightness(.93); }
+.kkv-veil img.kkv-mark, .kkv-veil .kkv-sheet > picture { z-index: 5; top: calc(44% - 120 * var(--kkv-u)); width: calc(80 * var(--kkv-u)); opacity: 0; }
+.kkv-skip { position: absolute; z-index: 8; top: 8px; right: 12px; min-width: 64px; min-height: 44px; padding: 0 16px; border: 1px solid #bd9034; border-radius: 22px; font: 600 13px / 1 var(--w-font-body); color: #a02018; background: #fffaea; cursor: pointer; }
+.kkv-rice { position: absolute; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+.kkv-rice i { position: absolute; top: -30px; left: calc(var(--x) * 1%); width: 9px; height: 18px; opacity: 0; }
+.kkv-rice img { width: 100%; height: 100%; }
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .kkv-card { top: 30%; padding-block: 6px; }
+  .kkv-wed { display: none; }
+  .kkv-card .kkv-names { --kkv-z: min(26px, calc(220px / var(--fit, 4)), calc(56px / var(--rows, 2))); }
+  .kkv-veil .kkv-thali, .kkv-stage .kkv-knot { display: none; }
+  .kkv-tie { top: 16%; }
+}
+
+.kkv-veil[data-run] { cursor: pointer; animation: kkv-out .7s ease-in-out 2.7s both; }
+.kkv-veil[data-run] .kkv-card { animation: kkv-gone .4s ease-in both; pointer-events: none; }
+.kkv-veil[data-run] .kkv-knot { animation: kkv-drop .7s cubic-bezier(.5, 0, .9, .5) .15s both; }
+.kkv-veil[data-run] .kkv-tie[data-at="left"] { animation: kkv-away-left .7s ease-in .3s both; }
+.kkv-veil[data-run] .kkv-tie[data-at="right"] { animation: kkv-away-right .7s ease-in .3s both; }
+.kkv-veil[data-run] img.kkv-mark, .kkv-veil[data-run] .kkv-sheet > picture { animation: kkv-stamp .45s cubic-bezier(.2, .8, .3, 1.4) .8s both; }
+.kkv-veil[data-run] .kkv-flap[data-at="left"] { animation: kkv-fold-left 1.1s cubic-bezier(.5, .05, .3, 1) 1.35s both; }
+.kkv-veil[data-run] .kkv-flap[data-at="right"] { animation: kkv-fold-right 1.1s cubic-bezier(.5, .05, .3, 1) 1.35s both; }
+.kkv-veil[data-run] .kkv-rice i { animation: kkv-fall 1.5s ease-in calc(.7s + var(--d) * 1.4s) both; }
+.kkv-veil[data-run] .kkv-thali { animation: kkv-settle .9s ease-out 1.6s both; }
+
+@keyframes kkv-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes kkv-gone { to { opacity: 0; transform: translateX(-50%) scale(.9); visibility: hidden; } }
+@keyframes kkv-drop { to { opacity: 0; transform: translate(-50%, 260%) rotate(24deg); } }
+@keyframes kkv-away-left { to { opacity: 0; transform: translate(-110%, 70px) rotate(-14deg); } }
+@keyframes kkv-away-right { to { opacity: 0; transform: translate(110%, 70px) rotate(14deg); } }
+@keyframes kkv-stamp { from { opacity: 0; transform: translateX(-50%) scale(2.2); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes kkv-fold-left { to { transform: rotateY(-112deg); opacity: 0; } }
+@keyframes kkv-fold-right { to { transform: rotateY(112deg); opacity: 0; } }
+@keyframes kkv-settle { from { transform: translateY(8%); } to { transform: none; } }
+@keyframes kkv-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(0, 80vh) rotate(calc(var(--turn) * 1deg)); } }
+
+/* ═════════════ 4. sections ═════════════ */
+
+.kkv-invitation { padding-top: 0; }
+.kkv-invitation > .kkv-toran { margin-bottom: 30px; }
+.kkv-prayer { display: flex; flex-direction: column; gap: 22px; max-width: 640px; text-align: center; }
+.kkv-shloka { font-size: calc(18px * var(--kkv-fs)); line-height: 2; color: var(--w-accent2); }
+.kkv-shloka-hi { font-family: var(--w-font-hi, var(--w-font-body)); }
+.kkv-blessed { color: var(--w-muted); }
+.kkv-elders { font: 400 calc(21px * var(--kkv-fs)) / 1.45 var(--w-font-display); color: var(--w-accent); }
+
+.kkv-couple { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+.kkv-person { width: 100%; max-width: 320px; }
+.kkv-person figcaption { margin-top: 16px; }
+.kkv h3.kkv-name { font-size: min(calc(38px * var(--kkv-fs) * var(--w-scale)), calc(270px / var(--fit, 4))); font-family: var(--w-font-script); line-height: 1.25; }
+.kkv-relation { font-size: calc(13px * var(--kkv-fs)); color: var(--w-muted); }
+.kkv-bio { margin-top: 10px; color: var(--w-muted); }
+.kkv-and { font: 400 34px / 1 var(--w-font-display); color: var(--w-accent2); }
+
+.kkv-date { max-width: 260px; margin: 0 auto 26px; padding: 40px 16px 22px; border-radius: 6px; }
+.kkv-date b { display: block; font: 400 76px / 1.1 var(--w-font-display); color: var(--w-accent); }
+.kkv-count-down { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin: 0 auto 28px; }
+.kkv-niche { display: flex; flex-direction: column; align-items: center; padding: 22px 2px 10px; background: var(--w-surface); border: 1px solid var(--kkv-gold); border-radius: 6px; font-size: calc(12px * var(--kkv-fs)); color: var(--w-muted); }
+.kkv-niche b { font: 400 28px / 1.3 var(--w-font-display); color: var(--w-accent); font-variant-numeric: tabular-nums; }
+.kkv-niche[data-long] b { font-size: 23px; }
+.kkv-married { margin-bottom: 28px; font: 400 calc(30px * var(--kkv-fs)) / 1.3 var(--w-font-display); color: var(--w-accent); }
+
+.kkv-events { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; }
+.kkv-event { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 320px; padding: 30px 22px 24px; border-radius: 6px; text-align: center; overflow-wrap: break-word; }
+.kkv-event-art { display: block; width: 112px; height: 112px; object-fit: contain; }
+.kkv-event-photo { border-radius: 6px; object-fit: cover; border: 2px solid var(--kkv-gold); }
+.kkv-aside { font-size: calc(14px * var(--kkv-fs)); color: var(--w-muted); }
+.kkv-event > .kkv-pill { margin-top: 8px; }
+.kkv-more { width: 100%; }
+.kkv-more summary { min-height: 44px; padding-block: 10px; font-weight: 600; font-size: calc(14px * var(--kkv-fs)); color: var(--w-accent); cursor: pointer; }
+.kkv-more dl div { display: flex; gap: 12px; justify-content: center; }
+.kkv-more dt { font-weight: 600; white-space: nowrap; }
+
+/* the ceremonies: a red thread with a kumkum pot at each */
+.kkv-steps { position: relative; display: grid; gap: 18px; max-width: 920px; margin-inline: auto; }
+.kkv-steps::before { content: ""; position: absolute; left: 29px; top: 30px; bottom: 30px; width: 5px; border-radius: 3px; background: repeating-linear-gradient(170deg, #ffcf5a 0 6px, #d8402c 6px 14px); }
+.kkv-steps > li { position: relative; display: flex; gap: 14px; align-items: center; }
+.kkv-node { position: relative; flex: none; width: 64px; }
+.kkv-node picture, .kkv-node img { display: block; width: 100%; height: auto; }
+.kkv-node b { display: grid; place-items: center; width: 28px; height: 28px; margin: -4px auto 0; position: relative; border: 1.5px solid var(--kkv-gold); border-radius: 50%; font: 600 16px / 1 var(--w-font-display); color: #3a140f; background: #ffd677; }
+.kkv-steps > li > div { flex: 1; min-width: 0; padding: 18px 16px; overflow-wrap: break-word; }
+.kkv-native { font-size: calc(15px * var(--kkv-fs)); color: var(--w-accent2); }
+.kkv-all { margin-top: 28px; text-align: center; }
+.kkv-all > summary { list-style: none; }
+.kkv-all > summary::-webkit-details-marker { display: none; }
+.kkv-all > ol { margin-top: 28px; text-align: left; }
+/* story: milestones along a gold thread */
+.kkv-line { position: relative; display: grid; gap: 34px; max-width: 620px; margin-inline: auto; }
+.kkv-line::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; border-left: 1.5px solid var(--kkv-gold); }
+.kkv-line > li { position: relative; padding-left: 38px; }
+.kkv-point { position: absolute; left: 1px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--w-accent2); box-shadow: 0 0 0 4px var(--w-bg), 0 0 0 5px var(--kkv-gold); }
+.kkv-step-photos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.kkv-tale { display: grid; gap: 28px; align-items: center; text-align: center; }
+
+.kkv-album { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin-inline: auto; }
+.kkv-shot { display: block; min-width: 0; aspect-ratio: 3 / 4; padding: 5px; background: var(--w-surface); border: 1px solid var(--kkv-gold); border-radius: 6px; cursor: pointer; }
+.kkv-shot img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.kkv-shot:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; width: min(100%, 420px); justify-self: center; }
+
+.kkv-venue { display: grid; gap: 30px; text-align: center; }
+.kkv-venue .kkv-btn { margin-top: 16px; }
+.kkv-map-arch { position: relative; width: 100%; max-width: 460px; height: 380px; margin-inline: auto; padding: 8px; background: var(--w-surface); border: 1.5px solid var(--kkv-gold); border-radius: 6px; }
+.kkv-map { display: grid; place-items: center; height: 100%; overflow: hidden; border-radius: inherit; background: var(--kkv-stone); }
+.kkv-map iframe { width: 100%; height: 100%; border: 0; }
+
+.kkv-cards, .kkv-dress, .kkv-contacts, .kkv-families { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px; }
+.kkv-cards > li, .kkv-dress > li, .kkv-contacts > li, .kkv-families > div { width: 100%; max-width: 320px; padding: 26px 20px; text-align: center; overflow-wrap: break-word; }
+.kkv-cards .kkv-bead, .kkv-contacts .kkv-bead { margin: 0 auto 14px; }
+.kkv-colours { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; font-size: calc(13px * var(--kkv-fs)); }
+.kkv-colours li { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 56px; }
+.kkv-inlay { width: 38px; height: 38px; border-radius: 50%; background: var(--stone); box-shadow: 0 0 0 3px var(--w-surface), 0 0 0 4.5px var(--kkv-gold); }
+.kkv-families .kkv-frame { --fw: 220px; margin-bottom: 14px; }
+.kkv-rule { display: block; width: 130px; height: auto; margin: 8px auto 12px; }
+
+.kkv-form { display: grid; gap: 18px; max-width: 460px; margin-inline: auto; padding: 26px 20px; background: var(--w-surface); border: 1px solid var(--kkv-gold); border-radius: 14px; }
+.kkv-form label > span, .kkv-form legend { display: block; margin-bottom: 6px; font-weight: 600; font-size: calc(14px * var(--kkv-fs)); }
+.kkv-form fieldset { min-width: 0; border: 0; }
+.kkv-form :is(input, textarea) { width: 100%; min-height: 46px; padding: 9px 13px; font-size: 16px; color: var(--w-text); background: var(--w-bg); border: 1px solid var(--kkv-gold); border-radius: 10px; }
+.kkv-form input[hidden] { display: none; }
+.kkv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kkv-chip { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--kkv-gold); border-radius: 22px; font-size: calc(14px * var(--kkv-fs)); color: var(--w-text); background: var(--w-surface); cursor: pointer; }
+.kkv-chip:is([aria-checked="true"], [aria-pressed="true"]) { color: var(--w-surface); background: var(--w-accent); border-color: var(--w-accent); }
+.kkv-stepper { display: flex; align-items: center; gap: 14px; }
+.kkv-stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--kkv-gold); border-radius: 50%; color: var(--w-accent); background: var(--w-surface); cursor: pointer; }
+.kkv-stepper button[disabled] { opacity: .4; cursor: default; }
+.kkv-stepper svg { width: 18px; height: 18px; }
+.kkv-stepper output { min-width: 2em; text-align: center; font-size: 20px; }
+.kkv-note { max-width: 460px; margin-inline: auto; text-align: center; font-size: calc(18px * var(--kkv-fs)); }
+.kkv-note svg { display: inline; width: 20px; height: 20px; vertical-align: -4px; }
+.kkv-alert { text-align: center; font-weight: 600; color: var(--w-accent); }
+.kkv-contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+
+.kkv-closing { padding-block: 0 24px; text-align: center; }
+.kkv-closing > .kkv-toran { margin-bottom: 26px; position: relative; }
+.kkv-closing > * { position: relative; }
+.kkv-closing-line { font: 400 calc(24px * var(--kkv-fs)) / 1.45 var(--w-font-display); color: var(--w-accent2); }
+.kkv-closing .kkv-names { --kkv-u: 1px; --kkv-z: min(calc(52px * var(--w-scale)), 64px, calc(min(100vw - 56px, 420px) / var(--fit, 4))); margin-top: 24px; }
+.kkv-tag { margin-top: 16px; color: var(--w-muted); overflow-wrap: break-word; }
+.kkv-shore { margin-top: 30px; }
+.kkv-shore .kkv-lamp { margin: 0 auto -10px; z-index: 1; }
+.kkv-made { position: relative; margin-top: 18px; font-size: 12px; color: var(--w-muted); }
+
+.kkv-dock { position: fixed; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 40; display: grid; gap: 12px; }
+.kkv-dock-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #bd9034; color: #a02018; background: #fffaea; box-shadow: 0 0 0 3px #fffaea, 0 6px 14px rgba(60, 20, 10, .35); cursor: pointer; }
+.kkv-dock-btn svg { width: 22px; height: 22px; }
+
+@media (min-width: 700px) {
+  .kkv { font-size: calc(17px * var(--kkv-fs)); }
+  .kkv h2 { font-size: calc(44px * var(--kkv-fs) * var(--w-scale)); }
+  .kkv-section { padding-block: 88px; }
+  .kkv-invitation { padding-top: 0; }
+  .kkv-closing { padding-block: 0 30px; }
+  .kkv-divider { margin: 58px auto -40px; }
+  .kkv-couple { flex-direction: row; justify-content: center; align-items: flex-start; }
+  .kkv-and { align-self: center; }
+  .kkv-steps::before { left: calc(50% - 3px); }
+  .kkv-steps > li { width: calc(50% + 32px); gap: 22px; }
+  .kkv-steps > li:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+  .kkv-steps > li:nth-child(even) { margin-left: calc(50% - 32px); }
+  .kkv-album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .kkv-shot:first-child { grid-column: span 2; grid-row: span 2; width: 100%; aspect-ratio: auto; }
+}
+@media (min-width: 900px) {
+  .kkv-venue { grid-template-columns: 1fr 1fr; align-items: center; }
+  .kkv-tale { grid-template-columns: auto 1fr; text-align: left; }
+}
+
+/* ═════════════ 5. movement ═════════════ */
+
+.kkv [data-rise="wait"] { opacity: 0; transform: translateY(18px); }
+.kkv [data-rise="in"] { animation: kkv-rise .7s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes kkv-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .kkv [data-rise] { opacity: 1; transform: none; animation: none; }
+}
