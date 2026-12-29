@@ -33,6 +33,7 @@
 @import "../templates/sections/filmy/filmy.css";
 @import "../templates/sections/meenakari/meenakari.css";
 @import "../templates/sections/aaras/aaras.css";
+@import "../templates/sections/gharcholu/gharcholu.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

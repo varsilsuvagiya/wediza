@@ -47,6 +47,7 @@ import { filmySections } from "../sections/filmy/registry";
 import { filmyIntroExtra } from "../sections/filmy/content";
 import { meenakariSections } from "../sections/meenakari/registry";
 import { aarasSections } from "../sections/aaras/registry";
+import { gharcholuSections } from "../sections/gharcholu/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -123,6 +124,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   filmy: { sections: filmySections, fallback: "shwet", ownChrome: true },
   meenakari: { sections: meenakariSections, fallback: "shwet", ownChrome: true },
   aaras: { sections: aarasSections, fallback: "shwet", ownChrome: true },
+  gharcholu: { sections: gharcholuSections, fallback: "shwet", ownChrome: true },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },

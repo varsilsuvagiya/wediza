@@ -896,6 +896,67 @@ export const sampleAaras: WeddingData = {
   closing: { en: "Your blessings are our greatest gift", gu: "આપના આશીર્વાદ એ જ અમારી અમૂલ્ય ભેટ", hi: "आपका आशीर्वाद ही हमारा सबसे अनमोल उपहार है" },
 };
 
+export const sampleGharcholu: WeddingData = {
+  ...sampleWedding,
+  bride: {
+    name: { en: "Riya", gu: "રિયા", hi: "रिया" },
+    parents: { en: "Smt. Kokilaben & Shri Maheshbhai Patel", gu: "શ્રીમતી કોકિલાબેન અને શ્રી મહેશભાઈ પટેલ", hi: "श्रीमती कोकिलाबेन एवं श्री महेशभाई पटेल" },
+    photo: "/templates/velvetbox/couple/bride.webp",
+  },
+  groom: {
+    name: { en: "Neel", gu: "નીલ", hi: "नील" },
+    parents: { en: "Smt. Alpaben & Shri Dineshbhai Desai", gu: "શ્રીમતી અલ્પાબેન અને શ્રી દિનેશભાઈ દેસાઈ", hi: "श्रीमती अल्पाबेन एवं श्री दिनेशभाई देसाई" },
+    photo: "/templates/velvetbox/couple/groom.webp",
+  },
+  brideFirst: true,
+  date: "2028-02-14",
+  city: { en: "Ahmedabad", gu: "અમદાવાદ", hi: "अहमदाबाद" },
+  heroImage: null,
+  blessing: "॥ શ્રી ગણેશાય નમઃ ॥",
+  blessedBy: undefined,
+  grandparents: { en: "Smt. Savitaben &\nShri Ambalal Patel", gu: "શ્રીમતી સવિતાબેન અને\nશ્રી અંબાલાલ પટેલ", hi: "श्रीमती सविताबेन एवं\nश्री अंबालाल पटेल" },
+  invitation: { en: "request the honour of your presence at the wedding of their granddaughter, and invite you to bless the couple as they begin their life together.", gu: "અમારી પૌત્રી ચિ. રિયાના શુભ લગ્ન ચિ. નીલ સાથે નિરધાર્યા છે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારી નવદંપતીને આશીર્વાદ આપશો.", hi: "हमारी पौत्री सौ. रिया का शुभ विवाह चि. नील के साथ होना निश्चित हुआ है। इस मंगल अवसर पर आप सपरिवार पधारकर नवदंपति को आशीर्वाद दें।" },
+  welcome: { en: "Our home is ready and our hearts are full. Come, be part of it.", gu: "અમારું આંગણું સજ્જ છે અને હૈયું હરખાય છે. પધારજો.", hi: "हमारा आँगन सजा है और मन हर्षित है। अवश्य पधारें।" },
+  story: { en: "Two families from the same pol, and a friendship that began over one plate of undhiyu.", gu: "એક જ પોળના બે પરિવાર, અને ઊંધિયાની એક થાળીથી શરૂ થયેલી દોસ્તી.", hi: "एक ही पोल के दो परिवार, और उंधियू की एक थाली से शुरू हुई दोस्ती।" },
+  storyMilestones: [],
+  storyPhoto: null,
+  events: [
+    { id: "g1", kind: "haldi", name: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2028-02-12T09:00:00+05:30", endsAt: "2028-02-12T11:30:00+05:30", venue: "Patel Residence", address: "Sarkhej Road, Ahmedabad", mapsUrl: null, dressCode: "yellow", colors: [{ name: "Turmeric", hex: "#e9a90f" }], description: {} },
+    { id: "g2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2028-02-12T15:00:00+05:30", endsAt: "2028-02-12T18:00:00+05:30", venue: "Patel Residence", address: "Sarkhej Road, Ahmedabad", mapsUrl: null, dressCode: null, colors: [{ name: "Leaf green", hex: "#1f7a4d" }], description: {} },
+    { id: "g3", kind: "garba", name: { en: "Sangeet Garba", gu: "સંગીત ગરબા", hi: "संगीत गरबा" }, startsAt: "2028-02-13T19:00:00+05:30", endsAt: "2028-02-13T23:00:00+05:30", venue: "Shyamal Party Plot", address: "Sarkhej Road, Ahmedabad", mapsUrl: null, dressCode: "chaniya choli and kurta", colors: [{ name: "Rani pink", hex: "#c8246a" }], description: {} },
+    { id: "g4", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્ન વિધિ", hi: "लग्न विधि" }, startsAt: "2028-02-14T10:00:00+05:30", endsAt: "2028-02-14T13:30:00+05:30", venue: "Shyamal Party Plot", address: "Sarkhej Road, Ahmedabad", mapsUrl: null, dressCode: null, colors: [{ name: "Vermilion", hex: "#be1e1a" }, { name: "Ivory", hex: "#fbf4e6" }], description: {} },
+    { id: "g5", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2028-02-14T19:00:00+05:30", endsAt: "2028-02-14T22:30:00+05:30", venue: "Shyamal Party Plot", address: "Sarkhej Road, Ahmedabad", mapsUrl: null, dressCode: "festive", colors: [{ name: "Gold", hex: "#d8a73e" }], description: {} },
+  ],
+  venue: { name: "Shyamal Party Plot", address: "Sarkhej Road, Ahmedabad", mapsUrl: null },
+  families: [
+    { title: { en: "Patel family", gu: "પટેલ પરિવાર", hi: "पटेल परिवार" }, members: ["Smt. Savitaben & Shri Ambalal Patel", "Smt. Kokilaben & Shri Maheshbhai Patel", "Heena & Ketan Patel"] },
+    { title: { en: "Desai family", gu: "દેસાઈ પરિવાર", hi: "देसाई परिवार" }, members: ["Smt. Madhuben & Shri Ratilal Desai", "Smt. Alpaben & Shri Dineshbhai Desai", "Pooja Desai"] },
+  ],
+  gallery: [1, 2, 3, 4, 5].map((n) => ({ url: `/templates/velvetbox/couple/${n}.webp` })),
+  rituals: [
+    ["Ganesh Sthapana", "ગણેશ સ્થાપના", "गणेश स्थापना", "Lord Ganesha is welcomed home and asked to remove every obstacle."],
+    ["Mandvo", "માંડવો", "मंडवा", "The mandap post is set in the courtyard with prayer."],
+    ["Pithi", "પીઠી", "हल्दी", "Turmeric is applied to the bride and groom by the elders."],
+    ["Mameru", "મામેરું", "मामेरा", "The maternal uncle arrives with the panetar and gifts."],
+    ["Jaan Aagman", "જાન આગમન", "बारात आगमन", "The groom arrives with his family and is welcomed at the door."],
+    ["Hasta Melap", "હસ્ત મેળાપ", "हस्त मिलाप", "The hands of the couple are joined."],
+    ["Mangal Phera", "મંગળ ફેરા", "मंगल फेरे", "Four rounds around the sacred fire."],
+    ["Vidaai", "વિદાય", "विदाई", "The bride takes leave of her family with their blessings."],
+  ].map(([en, gu, hi, text]) => ({ title: { en, gu, hi }, native: gu, text: { en: text } })),
+  travel: [
+    { icon: "plane", title: { en: "By air", gu: "વિમાન માર્ગે", hi: "हवाई मार्ग से" }, text: { en: "Ahmedabad airport is about 40 minutes away by car." } },
+    { icon: "car", title: { en: "Parking", gu: "પાર્કિંગ", hi: "पार्किंग" }, text: { en: "Parking is available inside the party plot." } },
+  ],
+  contacts: [
+    { name: "Ketan Patel", phone: "+919800000007", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Pooja Desai", phone: "+919800000008", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  music: null,
+  rsvp: { enabled: true, deadline: "2028-02-01" },
+  hashtag: "#RiyaNeNeel",
+  closing: { en: "Your blessings are our greatest gift", gu: "આપના આશીર્વાદ એ જ અમારી અમૂલ્ય ભેટ", hi: "आपका आशीर्वाद ही हमारा सबसे अनमोल उपहार है" },
+};
+
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   switch (key) {
@@ -912,6 +973,7 @@ export function sampleForTheme(key: string): WeddingData {
     case "filmy": return sampleFilmy;
     case "meenakari": return sampleMeenakari;
     case "aaras": return sampleAaras;
+    case "gharcholu": return sampleGharcholu;
     default: return sampleWedding;
   }
 }
