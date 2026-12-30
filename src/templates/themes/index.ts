@@ -29,6 +29,11 @@ import { kankavatiMeta, kankavatiTheme } from "../sections/kankavati/theme";
 import { varghodoMeta, varghodoTheme } from "../sections/varghodo/theme";
 import { mameruMeta, mameruTheme } from "../sections/mameru/theme";
 import { mehndiMeta, mehndiTheme } from "../sections/mehndi/theme";
+import { pithiMeta, pithiTheme } from "../sections/pithi/theme";
+import { morMeta, morTheme } from "../sections/mor/theme";
+import { divaMeta, divaTheme } from "../sections/diva/theme";
+import { kamalMeta, kamalTheme } from "../sections/kamal/theme";
+import { abhlaMeta, abhlaTheme } from "../sections/abhla/theme";
 import { retiredThemes } from "./retired";
 import type { KnownThemeKey, ThemeKey, SectionConfig, SectionKey, TemplateConfig, VariantKey } from "../engine/types";
 
@@ -50,6 +55,11 @@ export const builtInThemes: Record<KnownThemeKey, TemplateConfig> = {
   varghodo: varghodoTheme,
   mameru: mameruTheme,
   mehndi: mehndiTheme,
+  pithi: pithiTheme,
+  mor: morTheme,
+  diva: divaTheme,
+  kamal: kamalTheme,
+  abhla: abhlaTheme,
   safedrann: safedrannTheme,
   sheeshmahal: sheeshmahalTheme,
   velvetbox: velvetboxTheme,
@@ -156,6 +166,11 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   varghodo: varghodoMeta,
   mameru: mameruMeta,
   mehndi: mehndiMeta,
+  pithi: pithiMeta,
+  mor: morMeta,
+  diva: divaMeta,
+  kamal: kamalMeta,
+  abhla: abhlaMeta,
   safedrann: safedrannMeta,
   sheeshmahal: sheeshmahalMeta,
   velvetbox: velvetboxMeta,

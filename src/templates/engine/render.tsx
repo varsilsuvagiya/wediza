@@ -54,6 +54,11 @@ import { kankavatiSections } from "../sections/kankavati/registry";
 import { varghodoSections } from "../sections/varghodo/registry";
 import { mameruSections } from "../sections/mameru/registry";
 import { mehndiSections } from "../sections/mehndi/registry";
+import { pithiSections } from "../sections/pithi/registry";
+import { morSections } from "../sections/mor/registry";
+import { divaSections } from "../sections/diva/registry";
+import { kamalSections } from "../sections/kamal/registry";
+import { abhlaSections } from "../sections/abhla/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
 
@@ -137,6 +142,11 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   varghodo: { sections: varghodoSections, fallback: "shwet", ownChrome: true },
   mameru: { sections: mameruSections, fallback: "shwet", ownChrome: true },
   mehndi: { sections: mehndiSections, fallback: "shwet", ownChrome: true },
+  pithi: { sections: pithiSections, fallback: "shwet", ownChrome: true },
+  mor: { sections: morSections, fallback: "shwet", ownChrome: true },
+  diva: { sections: divaSections, fallback: "shwet", ownChrome: true },
+  kamal: { sections: kamalSections, fallback: "shwet", ownChrome: true },
+  abhla: { sections: abhlaSections, fallback: "shwet", ownChrome: true },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },

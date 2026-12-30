@@ -170,6 +170,36 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "pithi": {
+        "name": "Pithi",
+        "style": "Haldi and marigold shower",
+        "tagline": "Your invitation begins like the pithi morning: a tap, and marigold petals and turmeric shower from the brass bowl to reveal your names in a ring of flowers.",
+        "suits": "Hindu and Gujarati weddings and couples who love the bright haldi morning"
+      },
+      "mor": {
+        "name": "Mor",
+        "style": "A peacock spreads its tail",
+        "tagline": "A tap, and the folded feathers open into a peacock's full tail with your names at its heart; feathers and ceremonies follow down the page.",
+        "suits": "Hindu and Gujarati weddings in rich peacock blue and green"
+      },
+      "diva": {
+        "name": "Diva",
+        "style": "Lamps that light the night",
+        "tagline": "One clay lamp waits in a quiet courtyard. A tap, and lamps light one after another in an arch until your names glow.",
+        "suits": "Hindu evening weddings and families who love the warmth of clay lamps"
+      },
+      "kamal": {
+        "name": "Kamal",
+        "style": "A lotus blooms on still water",
+        "tagline": "A closed lotus rests on the pond. A tap, and it blooms, ripples spread and your names rise above the water.",
+        "suits": "Hindu weddings and couples who love a calm, painterly lotus pond"
+      },
+      "abhla": {
+        "name": "Abhla",
+        "style": "Kutchi mirror-work curtains",
+        "tagline": "Two embroidered curtains hang closed. A tap, the little mirrors glint and the cloth parts to show your names.",
+        "suits": "Hindu, Gujarati and Kutchi weddings that love colour and mirror work"
+      },
       "mehndi": {
         "name": "Mehndi",
         "style": "Henna that draws itself",

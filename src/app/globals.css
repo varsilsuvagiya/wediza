@@ -40,6 +40,11 @@
 @import "../templates/sections/varghodo/varghodo.css";
 @import "../templates/sections/mameru/mameru.css";
 @import "../templates/sections/mehndi/mehndi.css";
+@import "../templates/sections/pithi/pithi.css";
+@import "../templates/sections/mor/mor.css";
+@import "../templates/sections/diva/diva.css";
+@import "../templates/sections/kamal/kamal.css";
+@import "../templates/sections/abhla/abhla.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

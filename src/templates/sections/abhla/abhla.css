@@ -1,0 +1,382 @@
+/*
+ * Abhla: indigo and maroon cloth, bright threads and small round mirrors. Everything is under the prefix abh-,
+ * so its sections can be mixed into other designs. Design: docs/research/abhla-design-spec.md.
+ *
+ * 1 grounds, type, buttons · 2 the cloth and first screen · 3 the opening · 4 sections · 5 movement
+ */
+
+/* ═════════════ 1. grounds, type, buttons ═════════════ */
+
+.abh,
+.w-site[data-template="abhla"] {
+  --abh-i-indigo: url("/templates/abhla/indigo.webp");
+  --abh-i-maroon: url("/templates/abhla/maroon.webp");
+  --abh-i-toran: url("/templates/abhla/toran.webp");
+  --abh-i-band: url("/templates/abhla/band.webp");
+  --abh-i-edge: url("/templates/abhla/edge.webp");
+}
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .abh,
+  .w-site[data-template="abhla"] {
+    --abh-i-indigo: image-set(url("/templates/abhla/indigo.avif") type("image/avif"), url("/templates/abhla/indigo.webp") type("image/webp"));
+    --abh-i-maroon: image-set(url("/templates/abhla/maroon.avif") type("image/avif"), url("/templates/abhla/maroon.webp") type("image/webp"));
+    --abh-i-toran: image-set(url("/templates/abhla/toran.avif") type("image/avif"), url("/templates/abhla/toran.webp") type("image/webp"));
+    --abh-i-band: image-set(url("/templates/abhla/band.avif") type("image/avif"), url("/templates/abhla/band.webp") type("image/webp"));
+    --abh-i-edge: image-set(url("/templates/abhla/edge.avif") type("image/avif"), url("/templates/abhla/edge.webp") type("image/webp"));
+  }
+}
+
+.abh {
+  /* text size: Gujarati and Hindi letters are smaller on the same font size */
+  --abh-fs: 1;
+  --abh-gold: #e3a93c;
+  /* the inks of the cream cards, whatever the page colours are */
+  --abh-ink: #2a1430; --abh-ink-muted: #654552; --abh-ink-accent: #99104c; --abh-ink-accent2: #0b635b;
+  position: relative;
+  color: var(--w-text);
+  font: 400 calc(16.5px * var(--abh-fs)) / 1.68 var(--w-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* globals.css gives every single element on Gujarati and Hindi pages the font of the marketing site; here they take the font of this design */
+.abh :where(*) { font-family: inherit; }
+.abh:lang(gu) { --abh-fs: 1.13; line-height: 1.6; }
+.abh:lang(hi) { --abh-fs: 1.04; line-height: 1.75; }
+.w-site[data-template="abhla"] { background: #1b1846; }
+
+/* both cloths are dark: the words on them are cream, marigold and turquoise */
+.abh-indigo > *, .abh-maroon > *, .abh-closing > * { --w-text: #fdf0d8; --w-muted: #e6cdd4; --w-accent: #ffc247; --w-accent2: #6fe0cf; color: var(--w-text); }
+.abh-indigo { background: var(--abh-i-indigo) 50% 0 / 240px 240px repeat, #1b1846; }
+.abh-maroon, .abh-closing { background: var(--abh-i-maroon) 50% 0 / 240px 240px repeat, #4a0c26; }
+/* an embroidered band sews each maroon cloth to its neighbours */
+.abh-maroon.abh-section::before, .abh-maroon.abh-section::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: var(--abh-i-band) 50% 0 / 230.5px 26px repeat-x; pointer-events: none; }
+.abh-maroon.abh-section::after { top: auto; bottom: 0; }
+.abh-closing.abh-section::before, .abh-closing.abh-section::after { display: none; }
+.abh :is(.abh-tablet, .abh-form, .abh-niche, .abh-pill, .abh-dock-btn) { --w-text: var(--abh-ink); --w-muted: var(--abh-ink-muted); --w-accent: var(--abh-ink-accent); --w-accent2: var(--abh-ink-accent2); --w-surface: #fff5e0; --w-bg: #fffaf0; color: var(--w-text); }
+.abh .abh-pill { color: var(--w-accent); }
+
+.abh-section { padding-block: 64px; overflow: hidden; }
+.abh-in { position: relative; max-width: 1080px; margin-inline: auto; padding-inline: 22px; }
+.abh-narrow { max-width: 640px; }
+.abh-center { text-align: center; }
+.abh-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+.abh h2 { font: 400 calc(32px * var(--abh-fs) * var(--w-scale)) / 1.22 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.abh h3 { font: 400 calc(22px * var(--abh-fs) * var(--w-scale)) / 1.28 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.abh h2:lang(hi), .abh h3:lang(hi) { line-height: 1.4; }
+.abh-heading p { max-width: 36em; margin: 8px auto 0; color: var(--w-muted); text-wrap: pretty; }
+.abh-lines-kept { white-space: pre-line; text-wrap: pretty; overflow-wrap: break-word; }
+.abh-large-text { font-size: calc(18px * var(--abh-fs)); }
+.abh-when { font-weight: 600; font-size: calc(14.5px * var(--abh-fs)); color: var(--w-accent2); }
+.abh-divider { display: block; width: 190px; height: auto; margin: 40px auto -26px; }
+.abh-crest { display: block; width: 104px; height: auto; margin: 0 auto 12px; }
+
+.abh-section > .abh-toran, .abh-closing > .abh-toran { display: block; height: 80px; background: var(--abh-i-toran) 50% 0 / 390px 80px repeat-x; pointer-events: none; }
+.abh-shore .abh-band { height: 44px; background: var(--abh-i-band) 50% 0 / 390px 44px repeat-x; pointer-events: none; }
+
+/* a cream patch with a gold edge and a ring of running stitches */
+.abh-tablet { position: relative; background: #fff5e0; border: 2px solid var(--abh-gold); border-radius: 12px; outline: 2px dashed #d92d6a; outline-offset: -8px; box-shadow: 0 12px 26px -18px rgba(5, 3, 20, .8); }
+
+/* buttons */
+.abh-btn, .abh-calendar > button, .abh-map > button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 26px; border: 0; border-radius: 24px;
+  font: 600 calc(14.5px * var(--abh-fs)) / 1.3 var(--w-font-body); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  color: #33092a; background: #ffc247; box-shadow: 0 0 0 2px #fff5e0, 0 0 0 4px #d92d6a;
+}
+.abh-btn[disabled] { opacity: .7; cursor: default; }
+.abh-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 18px; border: 1.5px solid var(--abh-gold); border-radius: 22px;
+  font: 600 calc(13.5px * var(--abh-fs)) / 1.3 var(--w-font-body); background: #fff5e0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.abh-pill svg, .abh-btn svg { flex: none; width: 1.15em; height: 1.15em; }
+.abh :is(a, button, summary, input, textarea):focus-visible { outline: 2.5px solid var(--w-accent); outline-offset: 4px; }
+.abh .abh-form .abh-btn { color: #fff5e0; background: var(--abh-ink-accent); }
+
+/* photographs in embroidered arches; the window of the frame picture is set by the four values --wl --wt --ww --wh */
+.abh-frame { --wl: 9%; --wt: 12%; --ww: 82%; --wh: 82%; position: relative; display: block; width: var(--fw, 220px); max-width: 100%; margin-inline: auto; }
+.abh-frame-art { position: relative; width: 100%; height: auto; pointer-events: none; }
+.abh-photo { position: absolute; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); overflow: hidden; border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; background: #fff5e0; }
+.abh-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.abh-letter { display: grid; place-items: center; height: 100%; font: 400 64px / 1 var(--w-font-script); color: #99104c; }
+.abh-frame-large { --fw: 280px; }
+.abh-frame-small { --fw: 140px; margin: 0; }
+
+/* a round mirror in a ring of thread, drawn in the stylesheet */
+.abh-bead { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #3a1040; background: radial-gradient(circle, #fff 0 24%, #dbe3f2 48%, #b7c2da 60%, #f5a623 61% 72%, transparent 73%), repeating-conic-gradient(#fff5e0 0 9deg, #d92d6a 9deg 18deg); }
+.abh-bead svg { width: 20px; height: 20px; stroke-width: 1.8; }
+
+/* ═════════════ 2. the cloth and first screen ═════════════
+ * Laid out on a board 390 wide and 740 high; --abh-u is one px of that board on this screen. The toran hangs from the top, the band lies at
+ * the foot and the medallion with the words floats between them on a taller screen.
+ */
+.abh-hero { overflow: hidden; }
+.pt-14 > .abh-hero:first-of-type { margin-top: -3.5rem; }
+.abh-stage {
+  --abh-u: min(calc(100vw / 390), calc(100vh / 740));
+  --top: calc(100 * var(--abh-u) + (100% - 740 * var(--abh-u)) * .35);
+  --w-text: #fdf0d8; --w-muted: #e6cdd4; --w-accent: #ffc247; --w-accent2: #6fe0cf;
+  position: relative; width: 100%; height: 100vh; min-height: 480px; overflow: hidden; color: var(--w-text);
+  background: var(--abh-i-indigo) 50% 0 / 240px 240px repeat, #1b1846;
+}
+@supports (width: 1cqw) and (height: 1svh) {
+  .abh-stage { --abh-u: min(calc(100vw / 390), calc(100svh / 740)); height: 100svh; }
+}
+.abh-stage > .abh-toran, .abh-stage > .abh-band, .abh-side { position: absolute; pointer-events: none; }
+.abh-stage > .abh-toran { left: 0; right: 0; top: 0; height: calc(80 * var(--abh-u)); background: var(--abh-i-toran) 50% 0 / calc(390 * var(--abh-u)) 100% repeat-x; }
+.abh-stage > .abh-band { left: 0; right: 0; bottom: 0; height: calc(44 * var(--abh-u)); background: var(--abh-i-band) 50% 0 / calc(390 * var(--abh-u)) 100% repeat-x; }
+.abh-side { top: calc(16 * var(--abh-u)); bottom: calc(44 * var(--abh-u)); left: 0; width: calc(15 * var(--abh-u)); background: var(--abh-i-edge) 0 0 / 100% auto repeat-y; }
+.abh-side-right { left: auto; right: 0; }
+.abh-chakla { position: relative; width: 100%; aspect-ratio: 1; pointer-events: none; }
+.abh-chakla img { display: block; width: 100%; height: 100%; }
+.abh-stage > .abh-medal { position: absolute; left: calc(50% - 180 * var(--abh-u)); top: calc(var(--top) + 15 * var(--abh-u)); width: calc(360 * var(--abh-u)); }
+.abh-peacocks { display: flex; justify-content: center; gap: calc(80 * var(--abh-u)); pointer-events: none; }
+.abh-mor { display: block; width: calc(130 * var(--abh-u)); height: auto; }
+.abh-mor-right { transform: scaleX(-1); }
+.abh-stage > .abh-peacocks { position: absolute; left: 0; right: 0; bottom: calc(46 * var(--abh-u)); }
+
+/* points of light on the mirrors: a small four-pointed star */
+.abh-glints { position: absolute; inset: 0; }
+.abh-glints i {
+  position: absolute; width: 9%; aspect-ratio: 1; translate: -50% -50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0 9%, rgba(255, 255, 255, .5) 16%, transparent 34%), linear-gradient(transparent 47%, #fff 50%, transparent 53%), linear-gradient(90deg, transparent 47%, #fff 50%, transparent 53%);
+  -webkit-mask: radial-gradient(circle, #000 0, transparent 68%); mask: radial-gradient(circle, #000 0, transparent 68%);
+}
+.abh-stage .abh-glints i { animation: abh-glint 4.2s ease-in-out var(--d) infinite; }
+
+.abh-words {
+  position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); width: calc(200 * var(--abh-u)); top: calc(var(--top) + 92 * var(--abh-u)); height: calc(206 * var(--abh-u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.3;
+}
+.abh-words > * { flex: none; }
+.abh-bless { max-width: 80%; font-size: max(12px, calc(13 * var(--abh-u))); font-weight: 600; color: var(--w-accent2); text-wrap: balance; }
+.abh-day { max-width: 90%; margin-top: calc(6 * var(--abh-u)); font-size: max(12px, calc(13.5 * var(--abh-u))); line-height: 1.3; text-wrap: balance; }
+.abh-foot { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); width: min(100% - 48px, calc(330 * var(--abh-u))); top: calc(var(--top) + 384 * var(--abh-u)); text-align: center; line-height: 1.35; }
+.abh-weekday { font: 400 max(13px, calc(17 * var(--abh-u))) / 1.3 var(--w-font-display); color: var(--w-accent); }
+.abh-place { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: max(12px, calc(13 * var(--abh-u))); text-wrap: balance; }
+
+/* both names: as large as the widest line and the number of lines allow */
+.abh-names {
+  --abh-z: min(calc(40 * var(--abh-u) * var(--w-scale)), calc(42 * var(--abh-u)), calc(196 * var(--abh-u) / var(--fit, 4)), calc(84 * var(--abh-u) / var(--rows, 2)));
+  margin-top: calc(4 * var(--abh-u)); font: 400 var(--abh-z) / 1.12 var(--w-font-script); color: var(--w-accent); white-space: nowrap;
+}
+.abh-names[data-script="gu"] { line-height: 1.22; }
+.abh-names[data-script="hi"] { line-height: 1.32; }
+.abh-n, .abh-n > span, .abh-amp { display: block; }
+.abh-amp { margin-block: 0; font: 400 max(13px, calc(16 * var(--abh-u))) / 1.2 var(--w-font-body); color: var(--w-accent2); }
+
+/* a phone held sideways: the medallion alone fills the screen */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .abh-stage { --abh-u: min(calc(100vw / 700), calc(100vh / 400)); --top: calc(-5 * var(--abh-u)); min-height: 340px; }
+  @supports (width: 1cqw) and (height: 1svh) {
+    .abh-stage { --abh-u: min(calc(100vw / 700), calc(100svh / 400)); }
+  }
+  .abh-stage > .abh-toran, .abh-stage > .abh-peacocks, .abh-stage > .abh-band { display: none; }
+  .abh-stage > .abh-foot { top: 50%; left: auto; right: calc(30 * var(--abh-u)); transform: translateY(-50%); width: calc(150 * var(--abh-u)); }
+}
+
+/* ═════════════ 3. the opening ═════════════ */
+
+.abh-veil { position: relative; height: 100%; overflow: hidden; touch-action: none; user-select: none; background: #1b1846; }
+html:has(.abh-veil) { scrollbar-gutter: stable; }
+.abh-veil .abh-stage { height: 100%; min-height: 0; }
+.abh-veil .abh-stage > .abh-words, .abh-veil .abh-stage > .abh-medal, .abh-veil .abh-stage > .abh-foot { opacity: 0; }
+/* the layers above the stage are laid out on the same board */
+.abh-curtain, .abh-card, .abh-tap { --cu: min(calc(100vw / 390), calc(100vh / 740)); --top: calc(100 * var(--cu) + (100% - 740 * var(--cu)) * .35); }
+@supports (width: 1cqw) and (height: 1svh) {
+  .abh-curtain, .abh-card, .abh-tap { --cu: min(calc(100vw / 390), calc(100svh / 740)); }
+}
+/* two curtains, each with its pleats, a border down the middle, a toran, a hem and half of the medallion */
+.abh-curtain {
+  position: absolute; z-index: 3; top: 0; bottom: 0; width: 50.2%; overflow: hidden; box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .34) 0, transparent 22px, rgba(255, 190, 200, .1) 34px, transparent 46px, rgba(0, 0, 0, .34) 68px), var(--abh-i-maroon) 0 0 / 240px 240px, #4a0c26;
+}
+.abh-curtain-left { left: 0; transform-origin: 0 0; }
+.abh-curtain-right { right: 0; transform-origin: 100% 0; }
+.abh-curtain::before { content: ""; position: absolute; top: 0; bottom: 0; width: calc(24 * var(--cu)); background: var(--abh-i-edge) 0 0 / 100% auto repeat-y; }
+.abh-curtain-left::before { right: 0; }
+.abh-curtain-right::before { left: 0; }
+.abh-curtain::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(80 * var(--cu)); background: var(--abh-i-toran) 0 0 / calc(390 * var(--cu)) 100% repeat-x; }
+.abh-curtain-right::after { background-position: 100% 0; }
+.abh-hem { position: absolute; left: 0; right: 0; bottom: 0; height: calc(66 * var(--cu)); background: var(--abh-i-band) 50% 0 / calc(292.5 * var(--cu)) 50% repeat; }
+.abh-curtain > .abh-chakla { position: absolute; z-index: 1; top: calc(var(--top) + 15 * var(--cu)); width: calc(360 * var(--cu)); }
+/* a curtain is 50.2% of the screen wide; the two halves must meet in the middle */
+.abh-curtain-left > .abh-chakla { left: calc(100% - 180 * var(--cu) - .2vw); }
+.abh-curtain-right > .abh-chakla { left: calc(-180 * var(--cu) + .2vw); }
+.abh-card, .abh-tap { position: absolute; z-index: 4; left: 0; right: 0; pointer-events: none; }
+.abh-card { top: 0; bottom: 0; text-align: center; line-height: 1.3; color: #fdf0d8; }
+.abh-card { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+/* the words stand in the clear middle of the medallion */
+.abh-card::before { content: ""; flex: none; height: calc(var(--top) + 95 * var(--cu)); }
+.abh-card > * { flex: none; }
+.abh-card::after { content: ""; flex: 1; }
+.abh-card { justify-content: flex-start; }
+.abh-tap { top: 0; bottom: 0; }
+.abh-wed { display: flex; align-items: flex-end; justify-content: center; max-width: calc(170 * var(--cu)); min-height: calc(50 * var(--cu)); font-size: max(12px, calc(13 * var(--cu))); color: #6fe0cf; text-wrap: balance; }
+.abh-card .abh-names { --abh-z: min(calc(36 * var(--cu)), calc(196 * var(--cu) / var(--fit, 4)), calc(84 * var(--cu) / var(--rows, 2))); margin-top: calc(6 * var(--cu)); color: #ffc247; }
+.abh-card .abh-amp { font-size: max(13px, calc(16 * var(--cu))); color: #6fe0cf; }
+.abh-tap > button { position: absolute; left: 50%; translate: -50% 0; top: calc(var(--top) + 394 * var(--cu)); width: max-content; min-width: 200px; max-width: calc(100% - 40px); pointer-events: auto; }
+.abh-open[data-tapped] { filter: brightness(.93); }
+.abh-skip { position: absolute; z-index: 8; top: 8px; right: 12px; min-width: 64px; min-height: 44px; padding: 0 16px; border: 1.5px solid #e3a93c; border-radius: 22px; font: 600 13px / 1 var(--w-font-body); color: #99104c; background: #fff5e0; cursor: pointer; }
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .abh-curtain, .abh-card, .abh-tap { --cu: min(calc(100vw / 700), calc(100vh / 400)); --top: calc(-5 * var(--cu)); }
+  .abh-card > .abh-wed { display: none; }
+  .abh-card::before { height: calc(var(--top) + 145 * var(--cu)); }
+  .abh-tap > button { top: auto; bottom: 8px; }
+}
+
+.abh-veil[data-run] { cursor: pointer; animation: abh-out .6s ease-in-out 3.2s both; }
+.abh-veil[data-run] .abh-card, .abh-veil[data-run] .abh-tap { animation: abh-gone .35s ease-in both; }
+.abh-veil[data-run] .abh-tap > button { pointer-events: none; }
+.abh-veil[data-run] .abh-curtain .abh-glints i { animation: abh-flash .7s ease-in-out calc(.15s + var(--d)) both; }
+.abh-veil[data-run] .abh-curtain-left { animation: abh-part-left 1.7s cubic-bezier(.6, 0, .3, 1) 1.25s both; }
+.abh-veil[data-run] .abh-curtain-right { animation: abh-part-right 1.7s cubic-bezier(.6, 0, .3, 1) 1.25s both; }
+.abh-veil[data-run] .abh-stage > .abh-words, .abh-veil[data-run] .abh-stage > .abh-medal, .abh-veil[data-run] .abh-stage > .abh-foot { animation: abh-in .7s ease-out 2.25s both; }
+
+@keyframes abh-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes abh-gone { to { opacity: 0; visibility: hidden; } }
+@keyframes abh-in { from { opacity: 0; } to { opacity: 1; } }
+/* the cloth gathers towards its side as it is drawn back */
+@keyframes abh-part-left { from { transform: none; } 55% { transform: translateX(-45%) skewY(-1.5deg) scaleX(.9); } to { transform: translateX(-102%) scaleX(.72); } }
+@keyframes abh-part-right { from { transform: none; } 55% { transform: translateX(45%) skewY(1.5deg) scaleX(.9); } to { transform: translateX(102%) scaleX(.72); } }
+@keyframes abh-flash { 0% { opacity: 0; scale: .3; } 45% { opacity: 1; scale: 2; } 100% { opacity: 0; scale: .7; rotate: 45deg; } }
+@keyframes abh-glint { 0%, 70%, 100% { opacity: 0; scale: .4; } 82% { opacity: .95; scale: 1.1; } }
+
+/* ═════════════ 4. sections ═════════════ */
+
+.abh-invitation.abh-section { padding-top: 0; }
+.abh-invitation > .abh-toran { margin-bottom: 30px; }
+.abh-prayer { display: flex; flex-direction: column; gap: 22px; max-width: 640px; text-align: center; }
+.abh-shloka { font-size: calc(18px * var(--abh-fs)); line-height: 2; color: var(--w-accent2); }
+.abh-shloka-hi { font-family: var(--w-font-hi, var(--w-font-body)); }
+.abh-blessed { color: var(--w-muted); }
+.abh-elders { font: 400 calc(21px * var(--abh-fs)) / 1.45 var(--w-font-display); color: var(--w-accent); }
+
+.abh-couple { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+.abh-person { width: 100%; max-width: 320px; }
+.abh-person figcaption { margin-top: 16px; }
+.abh h3.abh-name { font-size: min(calc(36px * var(--abh-fs) * var(--w-scale)), calc(270px / var(--fit, 4))); font-family: var(--w-font-script); line-height: 1.25; }
+.abh-relation { font-size: calc(13px * var(--abh-fs)); color: var(--w-muted); }
+.abh-bio { margin-top: 10px; color: var(--w-muted); }
+.abh-and { font: 400 34px / 1 var(--w-font-display); color: var(--w-accent2); }
+
+.abh-date { max-width: 260px; margin: 0 auto 26px; padding: 30px 16px 26px; }
+.abh-date b { display: block; font: 400 72px / 1.15 var(--w-font-display); color: var(--w-accent); }
+.abh-count-down { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin: 0 auto 28px; }
+.abh-niche { display: flex; flex-direction: column; align-items: center; padding: 18px 2px 12px; background: #fff5e0; border: 2px solid var(--abh-gold); border-radius: 50% 50% 8px 8px / 26% 26% 8px 8px; font-size: calc(12px * var(--abh-fs)); color: var(--w-muted); }
+.abh-niche b { font: 400 26px / 1.3 var(--w-font-display); color: var(--w-accent); font-variant-numeric: tabular-nums; }
+.abh-niche[data-long] b { font-size: 21px; }
+.abh-married { margin-bottom: 28px; font: 400 calc(28px * var(--abh-fs)) / 1.3 var(--w-font-display); color: var(--w-accent); }
+
+.abh-events { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; }
+.abh-event { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 320px; padding: 30px 22px 26px; text-align: center; overflow-wrap: break-word; }
+.abh-event-art { display: block; width: 122px; height: 122px; object-fit: contain; }
+.abh-event-photo { border-radius: 50%; object-fit: cover; border: 3px solid var(--abh-gold); }
+.abh-aside { font-size: calc(14px * var(--abh-fs)); color: var(--w-muted); }
+.abh-event > .abh-pill { margin-top: 8px; }
+.abh-more { width: 100%; }
+.abh-more summary { min-height: 44px; padding-block: 10px; font-weight: 600; font-size: calc(14px * var(--abh-fs)); color: var(--w-accent); cursor: pointer; }
+.abh-more dl div { display: flex; gap: 12px; justify-content: center; }
+.abh-more dt { font-weight: 600; white-space: nowrap; }
+
+/* the ceremonies: a stitched thread from mirror to mirror, the number on each */
+.abh-steps { position: relative; display: grid; gap: 18px; max-width: 920px; margin-inline: auto; }
+.abh-steps > li { position: relative; display: flex; gap: 12px; align-items: center; }
+.abh-node { position: relative; flex: none; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 56px; }
+.abh-thread { position: absolute; left: calc(50% - 2px); top: -9px; bottom: -9px; width: 4px; background: repeating-linear-gradient(#ffc247 0 10px, transparent 10px 16px); }
+.abh-node b { position: relative; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: repeating-conic-gradient(#fff5e0 0 9deg, #d92d6a 9deg 18deg); box-shadow: 0 0 0 3px #f5a623; }
+.abh-node b span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: 400 17px / 1 var(--w-font-display); color: #2a1430; background: radial-gradient(circle at 35% 30%, #fff, #cfd8ea 70%, #9aa8c4); }
+.abh-steps > li > div { flex: 1; min-width: 0; padding: 20px 18px; overflow-wrap: break-word; }
+.abh-native { font-size: calc(15px * var(--abh-fs)); color: var(--w-accent2); }
+.abh-all { margin-top: 28px; text-align: center; }
+.abh-all > summary { list-style: none; }
+.abh-all > summary::-webkit-details-marker { display: none; }
+.abh-all > ol { margin-top: 28px; text-align: left; }
+
+/* story: milestones along a stitched thread */
+.abh-line { position: relative; display: grid; gap: 34px; max-width: 620px; margin-inline: auto; }
+.abh-line::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; border-left: 2px dashed var(--abh-gold); }
+.abh-line > li { position: relative; padding-left: 38px; }
+.abh-point { position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #cfd8ea 70%, #9aa8c4); box-shadow: 0 0 0 3px #d92d6a, 0 0 0 5px #ffc247; }
+.abh-step-photos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.abh-tale { display: grid; gap: 28px; align-items: center; text-align: center; }
+
+.abh-album { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin-inline: auto; }
+.abh-shot { display: block; min-width: 0; aspect-ratio: 3 / 4; padding: 5px; background: #fff5e0; border: 2px solid var(--abh-gold); border-radius: 10px; cursor: pointer; }
+.abh-shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.abh-shot:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; width: min(100%, 420px); justify-self: center; }
+
+.abh-venue { display: grid; gap: 30px; text-align: center; }
+.abh-venue .abh-btn { margin-top: 16px; }
+.abh-map-arch { position: relative; width: 100%; max-width: 460px; height: 380px; margin-inline: auto; padding: 8px; background: #fff5e0; border: 2px solid var(--abh-gold); border-radius: 12px; }
+.abh-map { display: grid; place-items: center; height: 100%; overflow: hidden; border-radius: 6px; background: #2a1f55; }
+.abh-map iframe { width: 100%; height: 100%; border: 0; }
+
+.abh-cards, .abh-dress, .abh-contacts, .abh-families { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px; }
+.abh-cards > li, .abh-dress > li, .abh-contacts > li, .abh-families > div { width: 100%; max-width: 320px; padding: 28px 22px; text-align: center; overflow-wrap: break-word; }
+.abh-cards .abh-bead, .abh-contacts .abh-bead { margin: 0 auto 14px; }
+.abh-colours { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 14px; font-size: calc(13px * var(--abh-fs)); }
+.abh-colours li { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 56px; }
+.abh-inlay { width: 38px; height: 38px; border-radius: 50%; background: var(--stone); border: 2px solid #e3a93c; outline: 2px dashed #99104c; outline-offset: 2px; }
+.abh-families .abh-frame { --fw: 220px; margin-bottom: 14px; }
+.abh-rule { display: block; width: 130px; height: auto; margin: 8px auto 12px; }
+
+.abh-form { display: grid; gap: 18px; max-width: 460px; margin-inline: auto; padding: 26px 20px; background: #fff5e0; border: 2px solid var(--abh-gold); border-radius: 14px; }
+.abh-form label > span, .abh-form legend { display: block; margin-bottom: 6px; font-weight: 600; font-size: calc(14px * var(--abh-fs)); }
+.abh-form fieldset { min-width: 0; border: 0; }
+.abh-form :is(input, textarea) { width: 100%; min-height: 46px; padding: 9px 13px; font-size: 16px; color: var(--w-text); background: var(--w-bg); border: 1px solid var(--abh-gold); border-radius: 10px; }
+.abh-form input[hidden] { display: none; }
+.abh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.abh-chip { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--abh-gold); border-radius: 22px; font-size: calc(14px * var(--abh-fs)); color: var(--w-text); background: #fff5e0; cursor: pointer; }
+.abh-chip:is([aria-checked="true"], [aria-pressed="true"]) { color: #fff5e0; background: #99104c; border-color: #99104c; }
+.abh-stepper { display: flex; align-items: center; gap: 14px; }
+.abh-stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--abh-gold); border-radius: 50%; color: var(--w-accent); background: #fff5e0; cursor: pointer; }
+.abh-stepper button[disabled] { opacity: .4; cursor: default; }
+.abh-stepper svg { width: 18px; height: 18px; }
+.abh-stepper output { min-width: 2em; text-align: center; font-size: 20px; }
+.abh-note { max-width: 460px; margin-inline: auto; text-align: center; font-size: calc(18px * var(--abh-fs)); }
+.abh-note svg { display: inline; width: 20px; height: 20px; vertical-align: -4px; }
+.abh-alert { text-align: center; font-weight: 600; color: var(--w-accent); }
+.abh-contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+
+.abh-closing.abh-section { padding-block: 0 24px; text-align: center; }
+.abh-closing > .abh-toran { margin-bottom: 26px; position: relative; }
+.abh-closing > * { position: relative; }
+.abh-closing-line { font: 400 calc(23px * var(--abh-fs)) / 1.45 var(--w-font-display); color: var(--w-accent2); }
+.abh-closing .abh-names { --abh-z: min(calc(44px * var(--w-scale)), calc(min(100vw - 56px, 420px) / var(--fit, 4))); margin-top: 24px; }
+.abh-closing .abh-amp { font-size: 16px; }
+.abh-tag { margin-top: 16px; color: var(--w-muted); overflow-wrap: break-word; }
+.abh-shore { margin-top: 30px; }
+.abh-shore .abh-peacocks { gap: 40px; margin-bottom: 4px; }
+.abh-shore .abh-mor { width: min(130px, 34vw); }
+.abh-made { position: relative; margin-top: 18px; font-size: 12px; color: var(--w-muted); }
+
+.abh-dock { position: fixed; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 40; display: grid; gap: 12px; }
+.abh-dock-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #e3a93c; color: #99104c; background: #fff5e0; box-shadow: 0 0 0 3px #d92d6a, 0 6px 14px rgba(5, 3, 20, .5); cursor: pointer; }
+.abh-dock-btn svg { width: 22px; height: 22px; }
+
+@media (min-width: 700px) {
+  .abh { font-size: calc(17px * var(--abh-fs)); }
+  .abh h2 { font-size: calc(42px * var(--abh-fs) * var(--w-scale)); }
+  .abh-section { padding-block: 90px; }
+  .abh-divider { margin: 58px auto -40px; }
+  .abh-couple { flex-direction: row; justify-content: center; align-items: flex-start; }
+  .abh-and { align-self: center; }
+  .abh-steps > li { width: calc(50% + 28px); gap: 22px; }
+  .abh-steps > li:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+  .abh-steps > li:nth-child(even) { margin-left: calc(50% - 28px); }
+  .abh-album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .abh-shot:first-child { grid-column: span 2; grid-row: span 2; width: 100%; aspect-ratio: auto; }
+}
+@media (min-width: 900px) {
+  .abh-venue { grid-template-columns: 1fr 1fr; align-items: center; }
+  .abh-tale { grid-template-columns: auto 1fr; text-align: left; }
+}
+
+/* ═════════════ 5. movement ═════════════ */
+
+.abh [data-rise="wait"] { opacity: 0; transform: translateY(18px); }
+.abh [data-rise="in"] { animation: abh-rise .7s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes abh-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.w-site[data-motion="none"] .abh-glints { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .abh [data-rise] { opacity: 1; transform: none; animation: none; }
+  .abh-glints { display: none; }
+}

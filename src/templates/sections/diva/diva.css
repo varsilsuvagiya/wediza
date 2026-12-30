@@ -1,0 +1,342 @@
+/*
+ * Diva: warm indigo night, lamp gold, saffron and terracotta. Everything is under the prefix dva-,
+ * so its sections can be mixed into other designs. Design: docs/research/diva-design-spec.md.
+ *
+ * 1 grounds, type, buttons · 2 lamps and first screen · 3 the opening · 4 sections · 5 movement
+ */
+
+/* ═════════════ 1. grounds, type, buttons ═════════════ */
+
+.dva,
+.w-site[data-template="diva"] {
+  --dva-i-night: url("/templates/diva/night.webp");
+  --dva-i-clay: url("/templates/diva/clay.webp");
+  --dva-i-toran: url("/templates/diva/toran.webp");
+  --dva-i-court: url("/templates/diva/court.webp");
+  --dva-i-parapet: url("/templates/diva/parapet.webp");
+}
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .dva,
+  .w-site[data-template="diva"] {
+    --dva-i-night: image-set(url("/templates/diva/night.avif") type("image/avif"), url("/templates/diva/night.webp") type("image/webp"));
+    --dva-i-clay: image-set(url("/templates/diva/clay.avif") type("image/avif"), url("/templates/diva/clay.webp") type("image/webp"));
+    --dva-i-toran: image-set(url("/templates/diva/toran.avif") type("image/avif"), url("/templates/diva/toran.webp") type("image/webp"));
+    --dva-i-court: image-set(url("/templates/diva/court.avif") type("image/avif"), url("/templates/diva/court.webp") type("image/webp"));
+    --dva-i-parapet: image-set(url("/templates/diva/parapet.avif") type("image/avif"), url("/templates/diva/parapet.webp") type("image/webp"));
+  }
+}
+
+.dva {
+  /* text size: Gujarati and Hindi letters are smaller on the same font size */
+  --dva-fs: 1;
+  --dva-gold: #c9933f;
+  position: relative;
+  color: var(--w-text);
+  font: 400 calc(16.5px * var(--dva-fs)) / 1.68 var(--w-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* globals.css gives every single element on Gujarati and Hindi pages the font of the marketing site; here they take the font of this design */
+.dva :where(*) { font-family: inherit; }
+.dva:lang(gu) { --dva-fs: 1.13; line-height: 1.6; }
+.dva:lang(hi) { --dva-fs: 1.04; line-height: 1.75; }
+.w-site[data-template="diva"] { background: var(--w-bg); }
+
+/* both grounds are dark, so their inks are their own: a section mixed into a light design stays readable */
+.dva-night, .dva-clay { --w-text: #fbeed6; --w-muted: #d5c6e4; --w-accent: #ffc85c; --w-accent2: #ffa35c; --w-surface: #2a1f55; --w-bg: #1d1542; color: var(--w-text); }
+.dva-night { background: var(--dva-i-night) 50% 0 / 390px 390px repeat, #1d1542; }
+.dva-clay { --w-muted: #f0d3c4; --w-accent2: #ffc08a; background: var(--dva-i-clay) 50% 0 / 240px 240px repeat, #62241a; border-block: 3px solid var(--dva-gold); }
+.dva-section { padding-block: 60px; overflow: hidden; }
+.dva-in { position: relative; max-width: 1080px; margin-inline: auto; padding-inline: 22px; }
+.dva-narrow { max-width: 640px; }
+.dva-center { text-align: center; }
+.dva-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+.dva h2 { font: 400 calc(32px * var(--dva-fs) * var(--w-scale)) / 1.22 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.dva h3 { font: 400 calc(22px * var(--dva-fs) * var(--w-scale)) / 1.3 var(--w-font-display); color: var(--w-accent); text-wrap: balance; overflow-wrap: break-word; }
+.dva h2:lang(hi), .dva h3:lang(hi) { line-height: 1.4; }
+.dva-heading p { max-width: 36em; margin: 8px auto 0; color: var(--w-muted); text-wrap: pretty; }
+.dva-lines-kept { white-space: pre-line; text-wrap: pretty; overflow-wrap: break-word; }
+.dva-large-text { font-size: calc(18px * var(--dva-fs)); }
+.dva-when { font-weight: 600; font-size: calc(14.5px * var(--dva-fs)); color: var(--w-accent2); }
+.dva-divider { display: block; width: 190px; height: auto; margin: 40px auto -26px; }
+.dva-crest { display: block; width: 96px; height: auto; margin: 0 auto 12px; }
+
+.dva-section > .dva-toran, .dva-closing > .dva-toran { display: block; height: 44px; background: var(--dva-i-toran) 50% 0 / 390px 44px repeat-x; pointer-events: none; }
+.dva-parapet { height: 100px; margin-top: 30px; background: var(--dva-i-parapet) 50% 100% / 390px 100px repeat-x; pointer-events: none; }
+
+/* a card with a double gold line */
+.dva-tablet { position: relative; background: var(--w-surface); border: 1px solid var(--dva-gold); border-radius: 8px; box-shadow: inset 0 0 0 4px var(--w-surface), inset 0 0 0 5px var(--dva-gold), 0 14px 28px -18px rgba(5, 0, 20, .8); }
+
+/* buttons */
+.dva-btn, .dva-calendar > button, .dva-map > button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 26px; border: 0; border-radius: 24px;
+  font: 600 calc(14.5px * var(--dva-fs)) / 1.3 var(--w-font-body); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  color: #2a1240; background: #ffc85c; box-shadow: 0 0 0 1.5px #2a1240, 0 0 0 3px var(--dva-gold);
+}
+.dva-btn[disabled] { opacity: .7; cursor: default; }
+.dva-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 18px; border: 1.5px solid var(--dva-gold); border-radius: 22px;
+  font: 600 calc(13.5px * var(--dva-fs)) / 1.3 var(--w-font-body); color: var(--w-accent); background: var(--w-surface); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.dva-pill svg, .dva-btn svg { flex: none; width: 1.15em; height: 1.15em; }
+.dva :is(a, button, summary, input, textarea):focus-visible { outline: 2.5px solid var(--w-accent); outline-offset: 4px; }
+
+/* photographs in clay and gold frames; the window of the frame picture is set by the four values --wl --wt --ww --wh */
+.dva-frame { --wl: 8%; --wt: 7%; --ww: 84%; --wh: 87%; position: relative; display: block; width: var(--fw, 220px); max-width: 100%; margin-inline: auto; }
+.dva-frame-art { position: relative; width: 100%; height: auto; pointer-events: none; }
+.dva-photo { position: absolute; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); overflow: hidden; border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; background: var(--w-surface); }
+.dva-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.dva-letter { display: grid; place-items: center; height: 100%; font: 400 58px / 1 var(--w-font-script); color: var(--w-accent); }
+.dva-frame-large { --fw: 280px; }
+.dva-frame-small { --fw: 140px; margin: 0; }
+
+.dva-bead { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--w-surface); color: var(--w-accent); border: 1.5px solid var(--dva-gold); box-shadow: 0 0 0 4px var(--w-surface), 0 0 0 5px var(--dva-gold); }
+.dva-bead svg { width: 22px; height: 22px; stroke-width: 1.5; }
+
+/* ═════════════ 2. lamps and first screen ═════════════
+ * A lamp is as wide as its bowl; the flame stands on the wick and the glow lies behind it.
+ * The first screen is laid out on a board 390 wide and 740 high; --dva-u is one px of that board on this screen. The courtyard keeps to the
+ * foot, the arch with the words floats above it on a taller screen.
+ */
+.dva-lamp { display: block; position: relative; width: 44px; aspect-ratio: 60 / 68; }
+.dva-lamp picture, .dva-lamp img { display: block; }
+.dva-bowl { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.dva-fire { position: absolute; display: block; pointer-events: none; }
+.dva-lamp .dva-fire { left: 27.5%; bottom: 32%; width: 45%; }
+.dva-flame { position: relative; width: 100%; height: auto; transform-origin: 50% 88%; }
+.dva-halo { position: absolute; left: 50%; top: 58%; width: 420%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 180, 70, .42), rgba(255, 130, 40, .13) 50%, rgba(255, 130, 40, 0)); }
+
+.dva-hero { overflow: hidden; background: #1d1542; }
+.pt-14 > .dva-hero:first-of-type { margin-top: -3.5rem; }
+.dva-stage {
+  --dva-u: min(calc(100vw / 390), calc(100vh / 740));
+  --room: calc(236 * var(--dva-u)); --top: calc((100% - 740 * var(--dva-u)) * .35);
+  --w-text: #fbeed6; --w-muted: #d5c6e4; --w-accent: #ffd885; --w-accent2: #ffa35c;
+  container-type: inline-size; position: relative; width: 100%; height: 100vh; min-height: 480px; overflow: hidden; color: var(--w-text);
+  background: var(--dva-i-night) 50% 0 / calc(390 * var(--dva-u)) calc(390 * var(--dva-u)) repeat, #1d1542;
+}
+@supports (width: 1cqw) and (height: 1svh) {
+  .dva-stage { --dva-u: min(calc(100vw / 390), calc(100svh / 740)); height: 100svh; }
+}
+.dva-court { position: absolute; inset: auto 0 0; height: calc(260 * var(--dva-u)); background: var(--dva-i-court) 50% 100% / calc(390 * var(--dva-u)) calc(260 * var(--dva-u)) repeat-x; }
+.dva-arch { position: absolute; left: calc(50% - 195 * var(--dva-u)); top: var(--top); width: calc(390 * var(--dva-u)); height: calc(480 * var(--dva-u)); }
+.dva-arch > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* --x is the middle of the lamp and --y its foot, on the board */
+.dva-arch .dva-lamp { position: absolute; width: calc(44 * var(--dva-u)); left: calc((var(--x) - 22) * var(--dva-u)); top: calc((var(--y) - 49.9) * var(--dva-u)); }
+.dva-great { position: absolute; z-index: 4; left: calc(50% - 110 * var(--dva-u)); bottom: calc(30 * var(--dva-u)); width: calc(220 * var(--dva-u)); height: calc(130 * var(--dva-u)); pointer-events: none; }
+.dva-great > picture > img { display: block; width: 100%; height: 100%; }
+.dva-great .dva-fire { left: 42%; bottom: calc(77 * var(--dva-u)); width: 16%; }
+
+.dva-words {
+  position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); width: var(--room); top: calc(var(--top) + 150 * var(--dva-u)); height: calc(320 * var(--dva-u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.3;
+}
+.dva-words > * { flex: none; }
+.dva-stage .dva-words .dva-words-divider { width: calc(150 * var(--dva-u)); height: auto; margin-top: calc(4 * var(--dva-u)); }
+.dva-bless { max-width: 80%; font-size: max(12px, calc(13 * var(--dva-u))); font-weight: 600; color: var(--w-accent2); text-wrap: balance; }
+.dva-together { max-width: 90%; margin-top: calc(6 * var(--dva-u)); font-size: max(12px, calc(12 * var(--dva-u))); color: var(--w-muted); text-wrap: balance; }
+.dva-day { max-width: 100%; margin-top: calc(6 * var(--dva-u)); font: 400 max(13px, calc(14 * var(--dva-u))) / 1.35 var(--w-font-display); text-wrap: balance; }
+.dva-place { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 90%; font-size: max(12px, calc(12 * var(--dva-u))); color: var(--w-muted); text-wrap: balance; }
+
+/* both names: as large as the widest line and the number of lines allow */
+.dva-names {
+  --dva-z: min(calc(42 * var(--dva-u) * var(--w-scale)), calc(48 * var(--dva-u)), calc(var(--room) / var(--fit, 4)), calc(112 * var(--dva-u) / var(--rows, 2)));
+  margin-top: calc(6 * var(--dva-u)); font: 400 var(--dva-z) / 1.16 var(--w-font-script); color: var(--w-accent); white-space: nowrap;
+  text-shadow: 0 0 18px rgba(255, 170, 60, .55), 0 0 4px rgba(255, 190, 90, .35);
+}
+.dva-names[data-script="gu"] { line-height: 1.26; }
+.dva-names[data-script="hi"] { line-height: 1.36; }
+.dva-n, .dva-n > span, .dva-amp { display: block; }
+.dva-amp { font: 400 max(13px, calc(17 * var(--dva-u))) / 1.2 var(--w-font-body); color: var(--w-accent2); text-shadow: none; }
+
+/* a phone held sideways: the arch and the words alone */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .dva-stage { --dva-u: min(calc(100vw / 700), calc(100vh / 480)); --top: 0px; min-height: 340px; }
+  @supports (width: 1cqw) and (height: 1svh) {
+    .dva-stage { --dva-u: min(calc(100vw / 700), calc(100svh / 480)); }
+  }
+  .dva-court, .dva-great { display: none; }
+  .dva-stage .dva-words .dva-words-divider, .dva-words .dva-together { display: none; }
+}
+
+/* ═════════════ 3. the opening ═════════════ */
+
+.dva-veil { position: relative; height: 100%; overflow: hidden; touch-action: none; user-select: none; background: #1d1542; }
+html:has(.dva-veil) { scrollbar-gutter: stable; }
+.dva-veil .dva-stage { height: 100%; min-height: 0; }
+/* closed: one lamp in a dark courtyard */
+.dva-veil .dva-stage::after { content: ""; position: absolute; z-index: 3; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% calc(100% - 120 * var(--dva-u)), rgba(8, 4, 24, 0) calc(60 * var(--dva-u)), rgba(8, 4, 24, .72) calc(330 * var(--dva-u))); }
+.dva-veil .dva-words, .dva-veil .dva-arch .dva-fire { opacity: 0; }
+.dva-card { position: absolute; z-index: 5; left: 50%; top: calc(var(--top) + 300 * var(--dva-u)); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; width: var(--room); text-align: center; line-height: 1.3; }
+.dva-wed { font-size: max(12px, calc(13 * var(--dva-u))); font-style: italic; color: var(--w-muted); }
+.dva-card .dva-names { margin-top: 4px; --dva-z: min(calc(36 * var(--dva-u)), calc(var(--room) / var(--fit, 4)), calc(96 * var(--dva-u) / var(--rows, 2))); }
+.dva-card .dva-open { margin-top: 18px; min-width: 180px; max-width: 100%; }
+.dva-open[data-tapped] { filter: brightness(.93); }
+.dva-skip { position: absolute; z-index: 8; top: 8px; right: 12px; min-width: 64px; min-height: 44px; padding: 0 16px; border: 1px solid #c9933f; border-radius: 22px; font: 600 13px / 1 var(--w-font-body); color: #fbeed6; background: #2a1f55; cursor: pointer; }
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .dva-wed { display: none; }
+  .dva-card .dva-names { --dva-z: min(26px, calc(var(--room) / var(--fit, 4)), calc(56px / var(--rows, 2))); }
+  .dva-card .dva-open { margin-top: 8px; }
+}
+
+.dva-veil[data-run] { cursor: pointer; animation: dva-out .6s ease-in-out 3.6s both; }
+.dva-veil[data-run] .dva-card { animation: dva-gone .35s ease-in both; pointer-events: none; }
+.dva-veil[data-run] .dva-arch .dva-fire { animation: dva-catch .55s ease-out var(--d) both; }
+.dva-veil[data-run] .dva-stage::after { animation: dva-dawn 2.4s ease-in .4s both; }
+.dva-veil[data-run] .dva-words { animation: dva-in .7s ease-out 2.4s both; }
+.dva-veil[data-run] .dva-words .dva-names { animation: dva-glow 1s ease-out 2.6s both; }
+
+@keyframes dva-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes dva-gone { to { opacity: 0; visibility: hidden; } }
+@keyframes dva-catch { from { opacity: 0; transform: translateY(6px) scale(.4); } 60% { opacity: 1; transform: translateY(0) scale(1.18); } to { opacity: 1; transform: none; } }
+@keyframes dva-dawn { to { opacity: 0; } }
+@keyframes dva-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dva-glow { from { text-shadow: 0 0 0 rgba(255, 170, 60, 0); } 55% { text-shadow: 0 0 30px rgba(255, 190, 80, .95), 0 0 8px rgba(255, 210, 130, .7); } to { text-shadow: 0 0 18px rgba(255, 170, 60, .55), 0 0 4px rgba(255, 190, 90, .35); } }
+
+/* ═════════════ 4. sections ═════════════ */
+
+.dva-invitation { padding-top: 0; }
+.dva-invitation > .dva-toran { margin-bottom: 30px; }
+.dva-prayer { display: flex; flex-direction: column; gap: 22px; max-width: 640px; text-align: center; }
+.dva-shloka { font-size: calc(18px * var(--dva-fs)); line-height: 2; color: var(--w-accent2); }
+.dva-shloka-hi { font-family: var(--w-font-hi, var(--w-font-body)); }
+.dva-blessed { color: var(--w-muted); }
+.dva-elders { font: 400 calc(21px * var(--dva-fs)) / 1.45 var(--w-font-display); color: var(--w-accent); }
+
+.dva-couple { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+.dva-person { width: 100%; max-width: 320px; }
+.dva-person figcaption { margin-top: 16px; }
+.dva h3.dva-name { font-size: min(calc(38px * var(--dva-fs) * var(--w-scale)), calc(270px / var(--fit, 4))); font-family: var(--w-font-script); line-height: 1.25; }
+.dva-relation { font-size: calc(13px * var(--dva-fs)); color: var(--w-muted); }
+.dva-bio { margin-top: 10px; color: var(--w-muted); }
+.dva-and { font: 400 34px / 1 var(--w-font-display); color: var(--w-accent2); }
+
+.dva-date { max-width: 260px; margin: 0 auto 26px; padding: 40px 16px 22px; border-radius: 6px; }
+.dva-date b { display: block; font: 400 76px / 1.1 var(--w-font-display); color: var(--w-accent); }
+.dva-count-down { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin: 0 auto 28px; }
+.dva-niche { display: flex; flex-direction: column; align-items: center; padding: 22px 2px 10px; background: var(--w-surface); border: 1px solid var(--dva-gold); border-radius: 6px; font-size: calc(12px * var(--dva-fs)); color: var(--w-muted); }
+.dva-niche b { font: 400 28px / 1.3 var(--w-font-display); color: var(--w-accent); font-variant-numeric: tabular-nums; }
+.dva-niche[data-long] b { font-size: 23px; }
+.dva-married { margin-bottom: 28px; font: 400 calc(30px * var(--dva-fs)) / 1.3 var(--w-font-display); color: var(--w-accent); }
+
+.dva-events { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; }
+.dva-event { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 320px; padding: 18px 22px 24px; border-radius: 8px; text-align: center; overflow-wrap: break-word; }
+.dva-event-art { display: block; width: 112px; height: 112px; object-fit: contain; }
+.dva-event-photo { border-radius: 6px; object-fit: cover; border: 2px solid var(--dva-gold); }
+.dva-event-lamp { width: 52px; margin-bottom: 6px; }
+.dva-aside { font-size: calc(14px * var(--dva-fs)); color: var(--w-muted); }
+.dva-event > .dva-pill { margin-top: 8px; }
+.dva-more { width: 100%; }
+.dva-more summary { min-height: 44px; padding-block: 10px; font-weight: 600; font-size: calc(14px * var(--dva-fs)); color: var(--w-accent); cursor: pointer; }
+.dva-more dl div { display: flex; gap: 12px; justify-content: center; }
+.dva-more dt { font-weight: 600; white-space: nowrap; }
+
+/* the ceremonies: a gold thread with a lamp and a number at each */
+.dva-steps { position: relative; display: grid; gap: 18px; max-width: 920px; margin-inline: auto; }
+.dva-steps > li { position: relative; display: flex; gap: 14px; align-items: center; }
+.dva-node { position: relative; flex: none; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; width: 58px; }
+.dva-node::before { content: ""; position: absolute; left: 50%; top: -9px; bottom: -9px; border-left: 1.5px dashed var(--dva-gold); }
+.dva-node .dva-lamp { width: 52px; z-index: 1; }
+.dva-node b { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 400 15px / 1 var(--w-font-display); color: #2a1240; background: #ffc85c; }
+.dva-steps > li > div { flex: 1; min-width: 0; padding: 18px 16px; overflow-wrap: break-word; }
+.dva-native { font-size: calc(15px * var(--dva-fs)); color: var(--w-accent2); }
+.dva-all { margin-top: 28px; text-align: center; }
+.dva-all > summary { list-style: none; }
+.dva-all > summary::-webkit-details-marker { display: none; }
+.dva-all > ol { margin-top: 28px; text-align: left; }
+/* story: milestones along a gold thread */
+.dva-line { position: relative; display: grid; gap: 34px; max-width: 620px; margin-inline: auto; }
+.dva-line::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; border-left: 1.5px solid var(--dva-gold); }
+.dva-line > li { position: relative; padding-left: 38px; }
+.dva-point { position: absolute; left: 1px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--w-accent2); box-shadow: 0 0 0 4px var(--w-bg), 0 0 0 5px var(--dva-gold); }
+.dva-step-photos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.dva-tale { display: grid; gap: 28px; align-items: center; text-align: center; }
+
+.dva-album { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin-inline: auto; }
+.dva-shot { display: block; min-width: 0; aspect-ratio: 3 / 4; padding: 5px; background: var(--w-surface); border: 1px solid var(--dva-gold); border-radius: 6px; cursor: pointer; }
+.dva-shot img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.dva-shot:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; width: min(100%, 420px); justify-self: center; }
+
+.dva-venue { display: grid; gap: 30px; text-align: center; }
+.dva-venue .dva-btn { margin-top: 16px; }
+.dva-map-arch { position: relative; width: 100%; max-width: 460px; height: 380px; margin-inline: auto; padding: 8px; background: var(--w-surface); border: 1.5px solid var(--dva-gold); border-radius: 6px; }
+.dva-map { display: grid; place-items: center; height: 100%; overflow: hidden; border-radius: inherit; background: #1d1542; }
+.dva-map iframe { width: 100%; height: 100%; border: 0; }
+
+.dva-cards, .dva-dress, .dva-contacts, .dva-families { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px; }
+.dva-cards > li, .dva-dress > li, .dva-contacts > li, .dva-families > div { width: 100%; max-width: 320px; padding: 26px 20px; text-align: center; overflow-wrap: break-word; }
+.dva-cards .dva-bead, .dva-contacts .dva-bead { margin: 0 auto 14px; }
+.dva-colours { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; font-size: calc(13px * var(--dva-fs)); }
+.dva-colours li { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 56px; }
+.dva-inlay { width: 38px; height: 38px; border-radius: 50%; background: var(--stone); box-shadow: 0 0 0 3px var(--w-surface), 0 0 0 4.5px var(--dva-gold); }
+.dva-families .dva-frame { --fw: 220px; margin-bottom: 14px; }
+.dva-rule { display: block; width: 130px; height: auto; margin: 8px auto 12px; }
+
+.dva-form { display: grid; gap: 18px; max-width: 460px; margin-inline: auto; padding: 26px 20px; background: var(--w-surface); border: 1px solid var(--dva-gold); border-radius: 14px; }
+.dva-form label > span, .dva-form legend { display: block; margin-bottom: 6px; font-weight: 600; font-size: calc(14px * var(--dva-fs)); }
+.dva-form fieldset { min-width: 0; border: 0; }
+.dva-form :is(input, textarea) { width: 100%; min-height: 46px; padding: 9px 13px; font-size: 16px; color: var(--w-text); background: var(--w-bg); border: 1px solid var(--dva-gold); border-radius: 10px; }
+.dva-form input[hidden] { display: none; }
+.dva-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dva-chip { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--dva-gold); border-radius: 22px; font-size: calc(14px * var(--dva-fs)); color: var(--w-text); background: var(--w-surface); cursor: pointer; }
+.dva-chip:is([aria-checked="true"], [aria-pressed="true"]) { color: #2a1240; background: #ffc85c; border-color: #ffc85c; }
+.dva-stepper { display: flex; align-items: center; gap: 14px; }
+.dva-stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--dva-gold); border-radius: 50%; color: var(--w-accent); background: var(--w-surface); cursor: pointer; }
+.dva-stepper button[disabled] { opacity: .4; cursor: default; }
+.dva-stepper svg { width: 18px; height: 18px; }
+.dva-stepper output { min-width: 2em; text-align: center; font-size: 20px; }
+.dva-note { max-width: 460px; margin-inline: auto; text-align: center; font-size: calc(18px * var(--dva-fs)); }
+.dva-note svg { display: inline; width: 20px; height: 20px; vertical-align: -4px; }
+.dva-alert { text-align: center; font-weight: 600; color: var(--w-accent); }
+.dva-contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+
+.dva-closing { padding-block: 0 24px; text-align: center; }
+.dva-closing > .dva-toran { margin-bottom: 26px; }
+.dva-closing-line { font: 400 calc(22px * var(--dva-fs)) / 1.5 var(--w-font-display); color: var(--w-accent2); }
+.dva-closing .dva-names { --dva-u: 1px; --dva-z: min(calc(46px * var(--w-scale)), 58px, calc(min(100vw - 56px, 420px) / var(--fit, 4))); margin-top: 24px; }
+.dva-tag { margin-top: 16px; color: var(--w-muted); overflow-wrap: break-word; }
+.dva-made { margin-top: 18px; font-size: 12px; color: var(--w-muted); }
+
+.dva-dock { position: fixed; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 40; display: grid; gap: 12px; }
+.dva-dock-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #c9933f; color: #ffc85c; background: #2a1f55; box-shadow: 0 0 0 3px #2a1f55, 0 6px 14px rgba(5, 0, 20, .5); cursor: pointer; }
+.dva-dock-btn svg { width: 22px; height: 22px; }
+
+@media (min-width: 700px) {
+  .dva { font-size: calc(17px * var(--dva-fs)); }
+  .dva h2 { font-size: calc(44px * var(--dva-fs) * var(--w-scale)); }
+  .dva-section { padding-block: 88px; }
+  .dva-invitation { padding-top: 0; }
+  .dva-closing { padding-block: 0 30px; }
+  .dva-divider { margin: 58px auto -40px; }
+  .dva-couple { flex-direction: row; justify-content: center; align-items: flex-start; }
+  .dva-and { align-self: center; }
+  .dva-steps > li { width: calc(50% + 32px); gap: 22px; }
+  .dva-steps > li:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+  .dva-steps > li:nth-child(even) { margin-left: calc(50% - 32px); }
+  .dva-album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dva-shot:first-child { grid-column: span 2; grid-row: span 2; width: 100%; aspect-ratio: auto; }
+}
+@media (min-width: 900px) {
+  .dva-venue { grid-template-columns: 1fr 1fr; align-items: center; }
+  .dva-tale { grid-template-columns: auto 1fr; text-align: left; }
+}
+
+/* ═════════════ 5. movement ═════════════ */
+
+.dva [data-rise="wait"] { opacity: 0; transform: translateY(18px); }
+.dva [data-rise="in"] { animation: dva-rise .7s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes dva-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .dva [data-rise] { opacity: 1; transform: none; animation: none; }
+}
+/* the lamps of a celebration catch when its card comes near */
+.dva :is(.dva-events, .dva-steps) li[data-rise="wait"] .dva-fire { opacity: 0; }
+.dva :is(.dva-events, .dva-steps) li[data-rise="in"] .dva-fire { animation: dva-catch .7s ease-out .45s both; }
+/* flames waver while they are on screen */
+.dva-veil .dva-flame, .dva [data-seen] .dva-flame { animation: dva-flicker 1.7s ease-in-out infinite alternate; }
+.dva [data-seen] .dva-lamp:nth-of-type(3n) .dva-flame { animation-duration: 1.3s; }
+.dva [data-seen] .dva-lamp:nth-of-type(3n + 1) .dva-flame { animation-duration: 2.1s; }
+@keyframes dva-flicker { from { transform: scale(1, 1) rotate(-1.5deg); } 50% { transform: scale(.95, 1.06) rotate(1deg); } to { transform: scale(1.03, .96) rotate(-.5deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .dva .dva-flame { animation: none !important; }
+  .dva :is(.dva-events, .dva-steps) li .dva-fire { opacity: 1; animation: none; }
+}
