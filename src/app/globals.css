@@ -37,6 +37,7 @@
 @import "../templates/sections/saptapadi/saptapadi.css";
 @import "../templates/sections/mandvo/mandvo.css";
 @import "../templates/sections/kankavati/kankavati.css";
+@import "../templates/sections/varghodo/varghodo.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

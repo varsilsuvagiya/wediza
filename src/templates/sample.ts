@@ -1090,6 +1090,51 @@ export const sampleKankavati: WeddingData = {
   hashtag: "#MansiNoJaimin",
 };
 
+/** Varghodo: the sample wedding of the design; the groom's procession is one of its celebrations. */
+export const sampleVarghodo: WeddingData = {
+  ...sampleKankavati,
+  bride: { name: { en: "Riddhi", gu: "રિદ્ધિ", hi: "रिद्धि" }, parents: { en: "Smt. Hetal & Shri Mehul Desai", gu: "શ્રીમતી હેતલ અને શ્રી મેહુલ દેસાઈ", hi: "श्रीमती हेतल एवं श्री मेहुल देसाई" }, photo: "/templates/velvetbox/couple/bride.webp" },
+  groom: { name: { en: "Parth", gu: "પાર્થ", hi: "पार्थ" }, parents: { en: "Smt. Bina & Shri Ashok Shah", gu: "શ્રીમતી બીના અને શ્રી અશોક શાહ", hi: "श्रीमती बीना एवं श्री अशोक शाह" }, photo: "/templates/velvetbox/couple/groom.webp" },
+  date: "2028-12-12",
+  city: { en: "Vadodara", gu: "વડોદરા", hi: "वडोदरा" },
+  grandparents: { en: "Smt. Kantaben &\nShri Ramanlal Desai", gu: "શ્રીમતી કાંતાબેન અને\nશ્રી રમણલાલ દેસાઈ", hi: "श्रीमती कांताबेन एवं\nश्री रमणलाल देसाई" },
+  invitation: { en: "request the honour of your presence at the wedding of their granddaughter Riddhi with Parth.", gu: "અમારી પૌત્રી ચિ. રિદ્ધિના શુભ લગ્ન ચિ. પાર્થ સાથે નિર્ધાર્યા છે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારી અમારા આનંદમાં વધારો કરશો.", hi: "हमारी पौत्री सौ. रिद्धि का शुभ विवाह चि. पार्थ के साथ निश्चित हुआ है। इस मंगल अवसर पर आप सपरिवार पधारकर हमारा आनंद बढ़ाएँ।" },
+  welcome: { en: "The drum has started. Come and walk with us.", gu: "ઢોલ વાગ્યો છે. આવો, અમારી સાથે જોડાવ.", hi: "ढोल बज उठा है। आइए, हमारे साथ चलिए।" },
+  story: { en: "They met at a cousin's procession, where neither of them knew the steps and both danced anyway.", gu: "એક પિતરાઈના વરઘોડામાં બંને મળ્યાં, જ્યાં કોઈને સ્ટેપ આવડતા નહોતાં તોય બંને નાચ્યાં.", hi: "एक चचेरे भाई की बारात में दोनों मिले, जहाँ किसी को क़दम नहीं आते थे, फिर भी दोनों नाचे।" },
+  events: [
+    { id: "v1", kind: "custom", name: { en: "Ganesh Puja", gu: "ગણેશ પૂજા", hi: "गणेश पूजा" }, startsAt: "2028-12-10T09:00:00+05:30", endsAt: "2028-12-10T11:00:00+05:30", venue: "Desai Residence", address: "Sama-Savli Road, Vadodara", mapsUrl: null, dressCode: "traditional", colors: [{ name: "Vermilion", hex: "#c0301f" }], description: {} },
+    { id: "v2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2028-12-10T16:00:00+05:30", endsAt: "2028-12-10T19:00:00+05:30", venue: "Desai Residence", address: "Sama-Savli Road, Vadodara", mapsUrl: null, dressCode: null, colors: [{ name: "Henna green", hex: "#5f7d2a" }], description: {} },
+    { id: "v3", kind: "haldi", name: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2028-12-11T09:00:00+05:30", endsAt: "2028-12-11T11:30:00+05:30", venue: "Desai Residence", address: "Sama-Savli Road, Vadodara", mapsUrl: null, dressCode: "yellow", colors: [{ name: "Turmeric", hex: "#eaa912" }], description: {} },
+    { id: "v4", kind: "garba", name: { en: "Raas Garba", gu: "રાસ ગરબા", hi: "रास गरबा" }, startsAt: "2028-12-11T19:30:00+05:30", endsAt: "2028-12-11T23:30:00+05:30", venue: "Shreeji Farm", address: "Sama-Savli Road, Vadodara", mapsUrl: null, dressCode: "festive", colors: [{ name: "Rose", hex: "#dd4f7c" }], description: {} },
+    { id: "v5", kind: "custom", name: { en: "Varghodo", gu: "વરઘોડો", hi: "बारात" }, startsAt: "2028-12-12T09:30:00+05:30", endsAt: "2028-12-12T11:00:00+05:30", venue: "Shah Residence", address: "Sama-Savli Road, Vadodara", mapsUrl: null, dressCode: "safa and festive", colors: [{ name: "Saffron", hex: "#ee8a1c" }], description: {} },
+    { id: "v6", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્ન વિધિ", hi: "लग्न विधि" }, startsAt: "2028-12-12T11:30:00+05:30", endsAt: "2028-12-12T15:00:00+05:30", venue: "Shreeji Farm", address: "Sama-Savli Road, Vadodara", mapsUrl: null, dressCode: null, colors: [{ name: "Cream", hex: "#f8f1e2" }, { name: "Maroon", hex: "#6e1420" }], description: {} },
+    { id: "v7", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2028-12-12T19:00:00+05:30", endsAt: "2028-12-12T22:30:00+05:30", venue: "Shreeji Farm", address: "Sama-Savli Road, Vadodara", mapsUrl: null, dressCode: "formal", colors: [{ name: "Night blue", hex: "#1b2457" }], description: {} },
+  ],
+  venue: { name: "Shreeji Farm", address: "Sama-Savli Road, Vadodara", mapsUrl: null },
+  families: [
+    { title: { en: "Desai family", gu: "દેસાઈ પરિવાર", hi: "देसाई परिवार" }, members: ["Smt. Kantaben & Shri Ramanlal Desai", "Smt. Hetal & Shri Mehul Desai", "Krupa & Dhaval Desai"] },
+    { title: { en: "Shah family", gu: "શાહ પરિવાર", hi: "शाह परिवार" }, members: ["Smt. Savitaben & Shri Mansukhlal Shah", "Smt. Bina & Shri Ashok Shah", "Pooja Shah"] },
+  ],
+  rituals: [
+    { title: { en: "Ganesh Sthapana", gu: "ગણેશ સ્થાપના", hi: "गणेश स्थापना" }, native: "गणेश स्थापना", text: { en: "Ganesha is welcomed home, so that all goes well.", gu: "સઘળું નિર્વિઘ્ને પાર પડે તે માટે ગણપતિની સ્થાપના.", hi: "सब कुछ निर्विघ्न हो, इसलिए गणपति की स्थापना।" } },
+    { title: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, native: "पीठी", text: { en: "Turmeric is applied with songs and laughter.", gu: "ગીતો અને હાસ્ય સાથે પીઠી ચોળવામાં આવે છે.", hi: "गीतों और हँसी के साथ हल्दी लगाई जाती है।" } },
+    { title: { en: "Jaan Prasthan", gu: "જાન પ્રસ્થાન", hi: "बारात प्रस्थान" }, native: "वर यात्रा", text: { en: "The groom sets out on the mare, with drum and shehnai.", gu: "ઢોલ અને શરણાઈ સાથે વરરાજા ઘોડીએ ચડે છે.", hi: "ढोल और शहनाई के साथ दूल्हा घोड़ी पर चढ़ता है।" } },
+    { title: { en: "Pokhvu", gu: "પોંખવું", hi: "द्वार पूजा" }, native: "पोंखणुं", text: { en: "The bride's mother welcomes the groom at the door.", gu: "કન્યાની માતા વરરાજાને બારણે પોંખે છે.", hi: "कन्या की माँ द्वार पर दूल्हे का स्वागत करती हैं।" } },
+    { title: { en: "Hast Melap", gu: "હસ્તમેળાપ", hi: "हस्त मिलाप" }, native: "पाणिग्रहण", text: { en: "The hands of the bride and groom are joined before the elders.", gu: "વડીલોની સાક્ષીએ વર-કન્યાના હાથ મળે છે.", hi: "बड़ों की साक्षी में वर-वधू के हाथ मिलाए जाते हैं।" } },
+    { title: { en: "Vidai", gu: "કન્યા વિદાય", hi: "विदाई" }, native: "विदाई", text: { en: "The bride leaves with the blessings of her home.", gu: "ઘરના આશીર્વાદ સાથે કન્યાની વિદાય.", hi: "घर के आशीर्वाद के साथ कन्या की विदाई।" } },
+  ],
+  travel: [
+    { icon: "train", title: { en: "By train", gu: "રેલ માર્ગે", hi: "रेल मार्ग से" }, text: { en: "Vadodara junction is about 25 minutes away by car.", gu: "વડોદરા જંક્શન કારથી આશરે ૨૫ મિનિટ દૂર છે.", hi: "वडोदरा जंक्शन कार से लगभग 25 मिनट दूर है।" } },
+    { icon: "car", title: { en: "Parking", gu: "પાર્કિંગ", hi: "पार्किंग" }, text: { en: "Parking is available at the farm.", gu: "ફાર્મ ખાતે પાર્કિંગની વ્યવસ્થા છે.", hi: "फ़ार्म पर पार्किंग की व्यवस्था है।" } },
+  ],
+  contacts: [
+    { name: "Dhaval Desai", phone: "+919800000015", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Pooja Shah", phone: "+919800000016", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  rsvp: { enabled: true, deadline: "2028-11-25" },
+  hashtag: "#ParthNiJaan",
+};
+
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   switch (key) {
@@ -1110,6 +1155,7 @@ export function sampleForTheme(key: string): WeddingData {
     case "saptapadi": return sampleSaptapadi;
     case "mandvo": return sampleMandvo;
     case "kankavati": return sampleKankavati;
+    case "varghodo": return sampleVarghodo;
     default: return sampleWedding;
   }
 }

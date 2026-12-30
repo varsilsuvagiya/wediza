@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "varghodo": {
+        "name": "Varghodo",
+        "style": "Night procession, gates and marigolds",
+        "tagline": "Your invitation arrives with the baraat: a tap swings the gates open, the groom rides in on a decorated mare with drum and shehnai, petals fall and your names appear above the road of ceremonies.",
+        "suits": "Hindu and Gujarati weddings and families who love a lively, festive procession"
+      },
       "kankavati": {
         "name": "Kankavati",
         "style": "A letter tied with red thread, kumkum and rice",
