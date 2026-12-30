@@ -1181,6 +1181,50 @@ export const sampleMameru: WeddingData = {
   hashtag: "#KrishaNeDev",
 };
 
+/** Mehndi: the sample wedding of the design. */
+export const sampleMehndi: WeddingData = {
+  ...sampleMameru,
+  bride: { name: { en: "Tanvi", gu: "તન્વી", hi: "तन्वी" }, parents: { en: "Smt. Amisha & Shri Rajesh Mehta", gu: "શ્રીમતી અમિષા અને શ્રી રાજેશ મહેતા", hi: "श्रीमती अमिषा एवं श्री राजेश मेहता" }, photo: "/templates/velvetbox/couple/bride.webp" },
+  groom: { name: { en: "Neel", gu: "નીલ", hi: "नील" }, parents: { en: "Smt. Falguni & Shri Sanjay Vora", gu: "શ્રીમતી ફાલ્ગુની અને શ્રી સંજય વોરા", hi: "श्रीमती फाल्गुनी एवं श्री संजय वोरा" }, photo: "/templates/velvetbox/couple/groom.webp" },
+  date: "2029-02-14",
+  city: { en: "Jamnagar", gu: "જામનગર", hi: "जामनगर" },
+  grandparents: { en: "Smt. Pushpaben &\nShri Kantilal Mehta", gu: "શ્રીમતી પુષ્પાબેન અને\nશ્રી કાંતિલાલ મહેતા", hi: "श्रीमती पुष्पाबेन एवं\nश्री कांतिलाल मेहता" },
+  invitation: { en: "request the honour of your presence at the wedding of their granddaughter Tanvi with Neel.", gu: "અમારી પૌત્રી ચિ. તન્વીના શુભ લગ્ન ચિ. નીલ સાથે નિર્ધાર્યા છે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારી અમારા આનંદમાં વધારો કરશો.", hi: "हमारी पौत्री सौ. तन्वी का शुभ विवाह चि. नील के साथ निश्चित हुआ है। इस मंगल अवसर पर आप सपरिवार पधारकर हमारा आनंद बढ़ाएँ।" },
+  welcome: { en: "The henna is mixed and the songs have begun.", gu: "મહેંદી પલળી ગઈ છે અને ગીતો શરૂ થઈ ગયાં છે.", hi: "मेहंदी घुल चुकी है और गीत शुरू हो गए हैं।" },
+  story: { en: "Neel still says he found his initial in under a minute. Tanvi says it was nearer ten.", gu: "નીલ કહે છે કે એક મિનિટમાં પોતાનો અક્ષર શોધી લીધો. તન્વી કહે છે કે દસ મિનિટ લાગી હતી.", hi: "नील कहता है कि उसने एक मिनट में अपना अक्षर ढूँढ लिया। तन्वी कहती है कि दस मिनट लगे थे।" },
+  events: [
+    { id: "h1", kind: "custom", name: { en: "Ganesh Puja", gu: "ગણેશ પૂજા", hi: "गणेश पूजा" }, startsAt: "2029-02-12T09:00:00+05:30", endsAt: "2029-02-12T11:00:00+05:30", venue: "Mehta Residence", address: "Park Colony, Jamnagar", mapsUrl: null, dressCode: "traditional", colors: [{ name: "Vermilion", hex: "#c0301f" }], description: {} },
+    { id: "h2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2029-02-12T15:00:00+05:30", endsAt: "2029-02-12T19:00:00+05:30", venue: "Mehta Residence", address: "Park Colony, Jamnagar", mapsUrl: null, dressCode: "shades of green", colors: [{ name: "Henna green", hex: "#5f7d2a" }, { name: "Mustard", hex: "#d9a21f" }], description: {} },
+    { id: "h3", kind: "haldi", name: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, startsAt: "2029-02-13T09:00:00+05:30", endsAt: "2029-02-13T11:30:00+05:30", venue: "Mehta Residence", address: "Park Colony, Jamnagar", mapsUrl: null, dressCode: "yellow", colors: [{ name: "Turmeric", hex: "#eaa912" }], description: {} },
+    { id: "h4", kind: "garba", name: { en: "Raas Garba", gu: "રાસ ગરબા", hi: "रास गरबा" }, startsAt: "2029-02-13T19:30:00+05:30", endsAt: "2029-02-13T23:30:00+05:30", venue: "Lotus Party Plot", address: "Park Colony, Jamnagar", mapsUrl: null, dressCode: "festive", colors: [{ name: "Peacock", hex: "#157f7a" }], description: {} },
+    { id: "h5", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્ન વિધિ", hi: "लग्न विधि" }, startsAt: "2029-02-14T10:00:00+05:30", endsAt: "2029-02-14T14:00:00+05:30", venue: "Lotus Party Plot", address: "Park Colony, Jamnagar", mapsUrl: null, dressCode: null, colors: [{ name: "Cream", hex: "#f8f1e2" }, { name: "Henna", hex: "#7a2e14" }], description: {} },
+    { id: "h6", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2029-02-14T19:00:00+05:30", endsAt: "2029-02-14T22:30:00+05:30", venue: "Lotus Party Plot", address: "Park Colony, Jamnagar", mapsUrl: null, dressCode: "formal", colors: [{ name: "Gold", hex: "#b8872f" }], description: {} },
+  ],
+  venue: { name: "Lotus Party Plot", address: "Park Colony, Jamnagar", mapsUrl: null },
+  families: [
+    { title: { en: "Mehta family", gu: "મહેતા પરિવાર", hi: "मेहता परिवार" }, members: ["Smt. Pushpaben & Shri Kantilal Mehta", "Smt. Amisha & Shri Rajesh Mehta", "Hiral & Jigar Mehta"] },
+    { title: { en: "Vora family", gu: "વોરા પરિવાર", hi: "वोरा परिवार" }, members: ["Smt. Lilaben & Shri Chandulal Vora", "Smt. Falguni & Shri Sanjay Vora", "Disha Vora"] },
+  ],
+  rituals: [
+    { title: { en: "Ganesh Sthapana", gu: "ગણેશ સ્થાપના", hi: "गणेश स्थापना" }, native: "गणेश स्थापना", text: { en: "Ganesha is welcomed home, so that all goes well.", gu: "સઘળું નિર્વિઘ્ને પાર પડે તે માટે ગણપતિની સ્થાપના.", hi: "सब कुछ निर्विघ्न हो, इसलिए गणपति की स्थापना।" } },
+    { title: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, native: "मेहंदी", text: { en: "Henna is drawn on the bride's hands, with the groom's initial hidden in it.", gu: "કન્યાના હાથમાં મહેંદી મૂકાય છે, તેમાં વરનો પહેલો અક્ષર સંતાડેલો હોય છે.", hi: "वधू के हाथों में मेहंदी रचाई जाती है, जिसमें वर का पहला अक्षर छिपा होता है।" } },
+    { title: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, native: "पीठी", text: { en: "Turmeric is applied with songs and laughter.", gu: "ગીતો અને હાસ્ય સાથે પીઠી ચોળવામાં આવે છે.", hi: "गीतों और हँसी के साथ हल्दी लगाई जाती है।" } },
+    { title: { en: "Hast Melap", gu: "હસ્તમેળાપ", hi: "हस्त मिलाप" }, native: "पाणिग्रहण", text: { en: "The hands of the bride and groom are joined before the elders.", gu: "વડીલોની સાક્ષીએ વર-કન્યાના હાથ મળે છે.", hi: "बड़ों की साक्षी में वर-वधू के हाथ मिलाए जाते हैं।" } },
+    { title: { en: "Mangal Phera", gu: "મંગળ ફેરા", hi: "मंगल फेरे" }, native: "मंगल फेरे", text: { en: "Four rounds around the sacred fire.", gu: "પવિત્ર અગ્નિની ફરતે ચાર મંગળ ફેરા.", hi: "पवित्र अग्नि के चारों ओर चार मंगल फेरे।" } },
+    { title: { en: "Vidai", gu: "કન્યા વિદાય", hi: "विदाई" }, native: "विदाई", text: { en: "The bride leaves with the blessings of her home.", gu: "ઘરના આશીર્વાદ સાથે કન્યાની વિદાય.", hi: "घर के आशीर्वाद के साथ कन्या की विदाई।" } },
+  ],
+  travel: [
+    { icon: "train", title: { en: "By train", gu: "રેલ માર્ગે", hi: "रेल मार्ग से" }, text: { en: "Jamnagar station is about 15 minutes away by car.", gu: "જામનગર સ્ટેશન કારથી આશરે ૧૫ મિનિટ દૂર છે.", hi: "जामनगर स्टेशन कार से लगभग 15 मिनट दूर है।" } },
+    { icon: "car", title: { en: "Parking", gu: "પાર્કિંગ", hi: "पार्किंग" }, text: { en: "Parking is available at the party plot.", gu: "પાર્ટી પ્લોટ ખાતે પાર્કિંગની વ્યવસ્થા છે.", hi: "पार्टी प्लॉट पर पार्किंग की व्यवस्था है।" } },
+  ],
+  contacts: [
+    { name: "Jigar Mehta", phone: "+919800000019", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Disha Vora", phone: "+919800000020", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  rsvp: { enabled: true, deadline: "2029-01-28" },
+  hashtag: "#NeelNiTanvi",
+};
+
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   switch (key) {
@@ -1203,6 +1247,7 @@ export function sampleForTheme(key: string): WeddingData {
     case "kankavati": return sampleKankavati;
     case "varghodo": return sampleVarghodo;
     case "mameru": return sampleMameru;
+    case "mehndi": return sampleMehndi;
     default: return sampleWedding;
   }
 }

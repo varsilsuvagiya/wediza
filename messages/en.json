@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "mehndi": {
+        "name": "Mehndi",
+        "style": "Henna that draws itself",
+        "tagline": "Your invitation is drawn in mehndi: a tap, and fine henna lines spread out into a medallion that holds your names, with each partner's initial hidden in the other's palm.",
+        "suits": "Hindu and Gujarati weddings and couples who love the mehndi evening"
+      },
       "mameru": {
         "name": "Mameru",
         "style": "Gift trunk, silk and bangles",

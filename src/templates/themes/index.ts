@@ -28,6 +28,7 @@ import { mandvoMeta, mandvoTheme } from "../sections/mandvo/theme";
 import { kankavatiMeta, kankavatiTheme } from "../sections/kankavati/theme";
 import { varghodoMeta, varghodoTheme } from "../sections/varghodo/theme";
 import { mameruMeta, mameruTheme } from "../sections/mameru/theme";
+import { mehndiMeta, mehndiTheme } from "../sections/mehndi/theme";
 import { retiredThemes } from "./retired";
 import type { KnownThemeKey, ThemeKey, SectionConfig, SectionKey, TemplateConfig, VariantKey } from "../engine/types";
 
@@ -48,6 +49,7 @@ export const builtInThemes: Record<KnownThemeKey, TemplateConfig> = {
   kankavati: kankavatiTheme,
   varghodo: varghodoTheme,
   mameru: mameruTheme,
+  mehndi: mehndiTheme,
   safedrann: safedrannTheme,
   sheeshmahal: sheeshmahalTheme,
   velvetbox: velvetboxTheme,
@@ -153,6 +155,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   kankavati: kankavatiMeta,
   varghodo: varghodoMeta,
   mameru: mameruMeta,
+  mehndi: mehndiMeta,
   safedrann: safedrannMeta,
   sheeshmahal: sheeshmahalMeta,
   velvetbox: velvetboxMeta,
