@@ -38,6 +38,7 @@
 @import "../templates/sections/mandvo/mandvo.css";
 @import "../templates/sections/kankavati/kankavati.css";
 @import "../templates/sections/varghodo/varghodo.css";
+@import "../templates/sections/mameru/mameru.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

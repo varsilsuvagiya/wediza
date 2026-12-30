@@ -170,6 +170,12 @@
     "styleLabel": "Style",
     "suitsLabel": "Suits",
     "items": {
+      "mameru": {
+        "name": "Mameru",
+        "style": "Gift trunk, silk and bangles",
+        "tagline": "Your invitation arrives with the maternal uncle's gifts: a tap drops the latch, the carved trunk opens on saris, sweets and bangles, and your names appear above it.",
+        "suits": "Hindu and Gujarati weddings and families for whom the Mameru is a celebration of its own"
+      },
       "varghodo": {
         "name": "Varghodo",
         "style": "Night procession, gates and marigolds",

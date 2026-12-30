@@ -1135,6 +1135,52 @@ export const sampleVarghodo: WeddingData = {
   hashtag: "#ParthNiJaan",
 };
 
+/** Mameru: the sample wedding of the design; the gifts of the mother's brother have their own day. */
+export const sampleMameru: WeddingData = {
+  ...sampleVarghodo,
+  bride: { name: { en: "Krisha", gu: "ક્રિશા", hi: "क्रिशा" }, parents: { en: "Smt. Jalpa & Shri Ketan Bhatt", gu: "શ્રીમતી જલ્પા અને શ્રી કેતન ભટ્ટ", hi: "श्रीमती जल्पा एवं श्री केतन भट्ट" }, photo: "/templates/velvetbox/couple/bride.webp" },
+  groom: { name: { en: "Dev", gu: "દેવ", hi: "देव" }, parents: { en: "Smt. Nisha & Shri Hiren Pandya", gu: "શ્રીમતી નિશા અને શ્રી હિરેન પંડ્યા", hi: "श्रीमती निशा एवं श्री हिरेन पंड्या" }, photo: "/templates/velvetbox/couple/groom.webp" },
+  date: "2029-01-22",
+  city: { en: "Bhavnagar", gu: "ભાવનગર", hi: "भावनगर" },
+  grandparents: { en: "Smt. Shardaben &\nShri Jayantilal Bhatt", gu: "શ્રીમતી શારદાબેન અને\nશ્રી જયંતિલાલ ભટ્ટ", hi: "श्रीमती शारदाबेन एवं\nश्री जयंतिलाल भट्ट" },
+  invitation: { en: "request the honour of your presence at the wedding of their granddaughter Krisha with Dev.", gu: "અમારી પૌત્રી ચિ. ક્રિશાના શુભ લગ્ન ચિ. દેવ સાથે નિર્ધાર્યા છે. આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારી અમારા આનંદમાં વધારો કરશો.", hi: "हमारी पौत्री सौ. क्रिशा का शुभ विवाह चि. देव के साथ निश्चित हुआ है। इस मंगल अवसर पर आप सपरिवार पधारकर हमारा आनंद बढ़ाएँ।" },
+  welcome: { en: "Mama is on the way, and the trunk is full.", gu: "મામા આવી રહ્યા છે, અને પટારો ભરેલો છે.", hi: "मामा आ रहे हैं, और पिटारा भरा है।" },
+  story: { en: "Their grandmothers met at a bangle stall and had settled the matter before either of them was told.", gu: "બંનેની દાદીઓ બંગડીની દુકાને મળી, અને બંનેને કહે તે પહેલાં વાત પાકી કરી નાખી.", hi: "दोनों की दादियाँ चूड़ी की दुकान पर मिलीं, और दोनों को बताने से पहले बात पक्की कर ली।" },
+  events: [
+    { id: "u1", kind: "custom", name: { en: "Ganesh Puja", gu: "ગણેશ પૂજા", hi: "गणेश पूजा" }, startsAt: "2029-01-20T09:00:00+05:30", endsAt: "2029-01-20T11:00:00+05:30", venue: "Bhatt Residence", address: "Waghawadi Road, Bhavnagar", mapsUrl: null, dressCode: "traditional", colors: [{ name: "Vermilion", hex: "#c0301f" }], description: {} },
+    { id: "u2", kind: "mehndi", name: { en: "Mehndi", gu: "મહેંદી", hi: "मेहंदी" }, startsAt: "2029-01-20T16:00:00+05:30", endsAt: "2029-01-20T19:00:00+05:30", venue: "Bhatt Residence", address: "Waghawadi Road, Bhavnagar", mapsUrl: null, dressCode: null, colors: [{ name: "Parrot green", hex: "#2f8a3c" }], description: {} },
+    { id: "u3", kind: "custom", name: { en: "Mameru", gu: "મામેરું", hi: "मामेरा" }, startsAt: "2029-01-21T10:00:00+05:30", endsAt: "2029-01-21T12:30:00+05:30", venue: "Bhatt Residence", address: "Waghawadi Road, Bhavnagar", mapsUrl: null, dressCode: "sari and safa", colors: [{ name: "Rani pink", hex: "#a81a5b" }, { name: "Green", hex: "#0f6b47" }], description: {} },
+    { id: "u4", kind: "sangeet", name: { en: "Sangeet", gu: "સંગીત સંધ્યા", hi: "संगीत संध्या" }, startsAt: "2029-01-21T19:30:00+05:30", endsAt: "2029-01-21T23:00:00+05:30", venue: "Shubham Party Plot", address: "Waghawadi Road, Bhavnagar", mapsUrl: null, dressCode: "festive", colors: [{ name: "Peacock", hex: "#157f7a" }], description: {} },
+    { id: "u5", kind: "ceremony", name: { en: "Lagna Vidhi", gu: "લગ્ન વિધિ", hi: "लग्न विधि" }, startsAt: "2029-01-22T10:30:00+05:30", endsAt: "2029-01-22T14:00:00+05:30", venue: "Shubham Party Plot", address: "Waghawadi Road, Bhavnagar", mapsUrl: null, dressCode: null, colors: [{ name: "Ivory", hex: "#f8f1e2" }, { name: "Red", hex: "#c0301f" }], description: {} },
+    { id: "u6", kind: "reception", name: { en: "Reception", gu: "રિસેપ્શન", hi: "रिसेप्शन" }, startsAt: "2029-01-22T19:00:00+05:30", endsAt: "2029-01-22T22:30:00+05:30", venue: "Shubham Party Plot", address: "Waghawadi Road, Bhavnagar", mapsUrl: null, dressCode: "formal", colors: [{ name: "Gold", hex: "#bf953d" }], description: {} },
+  ],
+  venue: { name: "Shubham Party Plot", address: "Waghawadi Road, Bhavnagar", mapsUrl: null },
+  families: [
+    { title: { en: "Bhatt family", gu: "ભટ્ટ પરિવાર", hi: "भट्ट परिवार" }, members: ["Smt. Shardaben & Shri Jayantilal Bhatt", "Smt. Jalpa & Shri Ketan Bhatt", "Mira & Om Bhatt"] },
+    { title: { en: "Mosal family", gu: "મોસાળ પરિવાર", hi: "ननिहाल परिवार" }, members: ["Smt. Kokilaben & Shri Dhirajlal Joshi", "Smt. Sonal & Shri Vipul Joshi"] },
+    { title: { en: "Pandya family", gu: "પંડ્યા પરિવાર", hi: "पंड्या परिवार" }, members: ["Smt. Nisha & Shri Hiren Pandya", "Kavya Pandya"] },
+  ],
+  rituals: [
+    { title: { en: "Ganesh Sthapana", gu: "ગણેશ સ્થાપના", hi: "गणेश स्थापना" }, native: "गणेश स्थापना", text: { en: "Ganesha is welcomed home, so that all goes well.", gu: "સઘળું નિર્વિઘ્ને પાર પડે તે માટે ગણપતિની સ્થાપના.", hi: "सब कुछ निर्विघ्न हो, इसलिए गणपति की स्थापना।" } },
+    { title: { en: "Matli", gu: "માટલી", hi: "माटली" }, native: "घट स्थापना", text: { en: "Painted pots of sweets are kept for blessing.", gu: "મીઠાઈ ભરેલી શણગારેલી માટલી શુકન માટે મૂકાય છે.", hi: "मिठाई से भरी सजी हुई मटकी शगुन के लिए रखी जाती है।" } },
+    { title: { en: "Mameru", gu: "મામેરું", hi: "मामेरा" }, native: "मामेरा", text: { en: "The mother's brother arrives with saris, gifts and blessings.", gu: "મોસાળ પક્ષ તરફથી પાનેતર, ભેટ અને આશીર્વાદ લઈને મામા પધારે છે.", hi: "ननिहाल से मामा साड़ी, उपहार और आशीर्वाद लेकर पधारते हैं।" } },
+    { title: { en: "Pithi", gu: "પીઠી", hi: "हल्दी" }, native: "पीठी", text: { en: "Turmeric is applied with songs and laughter.", gu: "ગીતો અને હાસ્ય સાથે પીઠી ચોળવામાં આવે છે.", hi: "गीतों और हँसी के साथ हल्दी लगाई जाती है।" } },
+    { title: { en: "Hast Melap", gu: "હસ્તમેળાપ", hi: "हस्त मिलाप" }, native: "पाणिग्रहण", text: { en: "The hands of the bride and groom are joined before the elders.", gu: "વડીલોની સાક્ષીએ વર-કન્યાના હાથ મળે છે.", hi: "बड़ों की साक्षी में वर-वधू के हाथ मिलाए जाते हैं।" } },
+    { title: { en: "Mangal Phera", gu: "મંગળ ફેરા", hi: "मंगल फेरे" }, native: "मंगल फेरे", text: { en: "Four rounds around the sacred fire.", gu: "પવિત્ર અગ્નિની ફરતે ચાર મંગળ ફેરા.", hi: "पवित्र अग्नि के चारों ओर चार मंगल फेरे।" } },
+    { title: { en: "Vidai", gu: "કન્યા વિદાય", hi: "विदाई" }, native: "विदाई", text: { en: "The bride leaves with the blessings of her home.", gu: "ઘરના આશીર્વાદ સાથે કન્યાની વિદાય.", hi: "घर के आशीर्वाद के साथ कन्या की विदाई।" } },
+  ],
+  travel: [
+    { icon: "train", title: { en: "By train", gu: "રેલ માર્ગે", hi: "रेल मार्ग से" }, text: { en: "Bhavnagar terminus is about 15 minutes away by car.", gu: "ભાવનગર ટર્મિનસ કારથી આશરે ૧૫ મિનિટ દૂર છે.", hi: "भावनगर टर्मिनस कार से लगभग 15 मिनट दूर है।" } },
+    { icon: "car", title: { en: "Parking", gu: "પાર્કિંગ", hi: "पार्किंग" }, text: { en: "Parking is available at the party plot.", gu: "પાર્ટી પ્લોટ ખાતે પાર્કિંગની વ્યવસ્થા છે.", hi: "पार्टी प्लॉट पर पार्किंग की व्यवस्था है।" } },
+  ],
+  contacts: [
+    { name: "Om Bhatt", phone: "+919800000017", role: { en: "Bride's brother", gu: "કન્યાના ભાઈ", hi: "वधू के भाई" } },
+    { name: "Kavya Pandya", phone: "+919800000018", role: { en: "Groom's sister", gu: "વરની બહેન", hi: "वर की बहन" } },
+  ],
+  rsvp: { enabled: true, deadline: "2029-01-05" },
+  hashtag: "#KrishaNeDev",
+};
+
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   switch (key) {
@@ -1156,6 +1202,7 @@ export function sampleForTheme(key: string): WeddingData {
     case "mandvo": return sampleMandvo;
     case "kankavati": return sampleKankavati;
     case "varghodo": return sampleVarghodo;
+    case "mameru": return sampleMameru;
     default: return sampleWedding;
   }
 }
