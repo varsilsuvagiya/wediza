@@ -8,7 +8,6 @@ import { builtInThemes } from "@/templates/themes";
 import { sampleWedding } from "@/templates/sample";
 import { terraTheme } from "@/templates/sections/terra/theme";
 import { terraSections } from "@/templates/sections/terra/registry";
-import { terraKankotri } from "@/templates/sections/terra/kankotri";
 import type { SectionProps } from "@/templates/sections/shared";
 
 const lookup = (k: keyof typeof builtInThemes) => builtInThemes[k];
@@ -27,11 +26,6 @@ describe("Terra Modern", () => {
   it("has a valid config with Young Serif and Figtree", () => {
     expect(templateConfigSchema.safeParse(terraTheme).success).toBe(true);
     expect(config).toMatchObject({ typography: { display: "young-serif", body: "figtree" } });
-  });
-
-  it("switches the Kankotri style only for Terra Modern", () => {
-    expect(terraKankotri.match(config)).toBe(true);
-    expect(terraKankotri.match(resolveConfig("minimal", {}, lookup))).toBe(false);
   });
 
   it("renders data-driven sections with ids equal to their keys", () => {

@@ -8,7 +8,6 @@ import { builtInThemes } from "@/templates/themes";
 import { sampleWedding } from "@/templates/sample";
 import { monoTheme } from "@/templates/sections/mono/theme";
 import { monoSections } from "@/templates/sections/mono/registry";
-import { monoKankotri } from "@/templates/sections/mono/kankotri";
 import type { SectionProps } from "@/templates/sections/shared";
 
 const lookup = (k: keyof typeof builtInThemes) => builtInThemes[k];
@@ -27,11 +26,6 @@ describe("Monochrome Love", () => {
   it("has a valid config with Antic Didone and Hanken Grotesk", () => {
     expect(templateConfigSchema.safeParse(monoTheme).success).toBe(true);
     expect(config).toMatchObject({ typography: { display: "antic-didone", body: "hanken-grotesk" } });
-  });
-
-  it("switches the Kankotri style only for Monochrome Love", () => {
-    expect(monoKankotri.match(config)).toBe(true);
-    expect(monoKankotri.match(resolveConfig("terra", {}, lookup))).toBe(false);
   });
 
   it("renders data-driven sections with ids equal to their keys", () => {

@@ -59,11 +59,8 @@ export const kankotriStrings: Record<
   },
 };
 
-/**
- * "full": the same pages as the website, one or more print pages per website section (templates that define `Pages`; others fall back to the booklet).
- * "traditional": the Gujarati digital kankotri (cover, વિવાહ સંસ્કાર, અનેરા ઉત્સવો, family lists, free pages) in the template's skin.
- */
-export const kankotriFormats = ["traditional", "single", "two", "booklet", "full"] as const;
+/** "traditional": the Gujarati digital kankotri (cover, વિવાહ સંસ્કાર, અનેરા ઉત્સવો, family lists, free pages) in the template's skin. */
+export const kankotriFormats = ["traditional"] as const;
 export type KankotriFormat = (typeof kankotriFormats)[number];
 
 export const kankotriSizes = {

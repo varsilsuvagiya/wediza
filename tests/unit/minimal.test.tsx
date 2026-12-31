@@ -8,7 +8,6 @@ import { builtInThemes } from "@/templates/themes";
 import { sampleWedding } from "@/templates/sample";
 import { minimalTheme } from "@/templates/sections/minimal/theme";
 import { minimalSections } from "@/templates/sections/minimal/registry";
-import { minimalKankotri } from "@/templates/sections/minimal/kankotri";
 import type { SectionProps } from "@/templates/sections/shared";
 
 const lookup = (k: keyof typeof builtInThemes) => builtInThemes[k];
@@ -27,11 +26,6 @@ describe("The Minimal Edit", () => {
   it("has a valid config with Noto Serif Display and Inter", () => {
     expect(templateConfigSchema.safeParse(minimalTheme).success).toBe(true);
     expect(config).toMatchObject({ typography: { display: "noto-serif-display", body: "inter" } });
-  });
-
-  it("switches the Kankotri style only for The Minimal Edit", () => {
-    expect(minimalKankotri.match(config)).toBe(true);
-    expect(minimalKankotri.match(resolveConfig("lavender", {}, lookup))).toBe(false);
   });
 
   it("renders data-driven sections with ids equal to their keys", () => {

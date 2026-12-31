@@ -13,17 +13,18 @@ import { previewWeddingData } from "@/templates/data.server";
 import { builtInThemes } from "@/templates/themes";
 import { sampleForTheme } from "@/templates/sample";
 import { siteLocales, themeKeys, type ResolvedConfig, type SiteLocale, type ThemeKey, type WeddingData } from "@/templates/engine/types";
-import { kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
+import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
 import { sampleKankotri, sampleSajode } from "@/templates/kankotri/traditional/sample";
 import { venueMapUrl } from "@/templates/kankotri/traditional/resolve";
+import { withFaithOpening } from "@/templates/kankotri/traditional/faith";
 
 const MUSLIM_DESIGNS = new Set<ThemeKey>(["andaaz", "jannatbagh"] as ThemeKey[]);
 
 export type KankotriOptions = { format: KankotriFormat; size: KankotriSize; locale: SiteLocale };
 
 export const optionsSchema = z.object({
-  // Only the traditional kankotri is offered; an older or unknown format in a request becomes it.
-  format: z.enum(["traditional"]).catch("traditional"),
+  // An older or unknown format in a request becomes the traditional one.
+  format: z.enum(kankotriFormats).catch("traditional"),
   size: z.enum(Object.keys(kankotriSizes) as [KankotriSize, ...KankotriSize[]]).catch("a5"),
   locale: z.enum(siteLocales).catch("gu"),
 });
@@ -61,7 +62,7 @@ export async function loadKankotri(
   if (!project) return null;
   const [custom, lookup] = await Promise.all([getCustomization(id), themeLookup()]);
   const config = custom ? resolveCustomization(custom, lookup) : resolveConfig("rajwada", {}, lookup);
-  const data = await previewWeddingData(project);
+  const data = withFaithOpening(config.base, await previewWeddingData(project));
   return { config, data, qrSvg: project.slug ? await qr(`${site.url}/w/${project.slug}`) : null, mapQrSvg: await mapQr(data) };
 }
 

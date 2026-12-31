@@ -8,7 +8,6 @@ import { builtInThemes } from "@/templates/themes";
 import { sampleWedding } from "@/templates/sample";
 import { sageTheme } from "@/templates/sections/sage/theme";
 import { sageSections } from "@/templates/sections/sage/registry";
-import { sageKankotri } from "@/templates/sections/sage/kankotri";
 import type { SectionProps } from "@/templates/sections/shared";
 
 const lookup = (k: keyof typeof builtInThemes) => builtInThemes[k];
@@ -27,11 +26,6 @@ describe("Sage & Silk", () => {
   it("has a valid config with Lora and Manrope", () => {
     expect(templateConfigSchema.safeParse(sageTheme).success).toBe(true);
     expect(config).toMatchObject({ typography: { display: "lora", body: "manrope" } });
-  });
-
-  it("switches the Kankotri style only for Sage & Silk", () => {
-    expect(sageKankotri.match(config)).toBe(true);
-    expect(sageKankotri.match(resolveConfig("terra", {}, lookup))).toBe(false);
   });
 
   it("renders data-driven sections with ids equal to their keys", () => {

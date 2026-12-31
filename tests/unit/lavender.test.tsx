@@ -8,7 +8,6 @@ import { builtInThemes } from "@/templates/themes";
 import { sampleWedding } from "@/templates/sample";
 import { lavenderTheme } from "@/templates/sections/lavender/theme";
 import { lavenderSections } from "@/templates/sections/lavender/registry";
-import { lavenderKankotri } from "@/templates/sections/lavender/kankotri";
 import type { SectionProps } from "@/templates/sections/shared";
 
 const lookup = (k: keyof typeof builtInThemes) => builtInThemes[k];
@@ -31,13 +30,6 @@ describe("Lavender Dreams", () => {
   it("has a valid config with Castoro display", () => {
     expect(templateConfigSchema.safeParse(lavenderTheme).success).toBe(true);
     expect(config).toMatchObject({ typography: { display: "castoro" } });
-  });
-
-  it("switches the Kankotri style only for Lavender Dreams designs", () => {
-    expect(lavenderKankotri.match(config)).toBe(true);
-    expect(lavenderKankotri.match(resolveConfig("peony", {}, lookup))).toBe(
-      false,
-    );
   });
 
   it("renders data-driven sections with ids equal to their keys", () => {

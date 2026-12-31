@@ -8,7 +8,6 @@ import { builtInThemes } from "@/templates/themes";
 import { sampleWedding } from "@/templates/sample";
 import { glasshouseTheme } from "@/templates/sections/glasshouse/theme";
 import { glasshouseSections } from "@/templates/sections/glasshouse/registry";
-import { glasshouseKankotri } from "@/templates/sections/glasshouse/kankotri";
 import type { SectionProps } from "@/templates/sections/shared";
 
 const lookup = (k: keyof typeof builtInThemes) => builtInThemes[k];
@@ -31,13 +30,6 @@ describe("Garden Romance", () => {
   it("has a valid config with Newsreader display", () => {
     expect(templateConfigSchema.safeParse(glasshouseTheme).success).toBe(true);
     expect(config).toMatchObject({ typography: { display: "newsreader" } });
-  });
-
-  it("switches the Kankotri style only for Garden Romance designs", () => {
-    expect(glasshouseKankotri.match(config)).toBe(true);
-    expect(glasshouseKankotri.match(resolveConfig("peony", {}, lookup))).toBe(
-      false,
-    );
   });
 
   it("renders data-driven sections with ids equal to their keys", () => {
