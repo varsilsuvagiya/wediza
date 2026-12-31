@@ -4,6 +4,7 @@ import { dateText } from "../dsi/format";
 import { JANNAT_ART } from "./art";
 import { jannatPages } from "./kankotri-pages";
 import { jannatCopy } from "./strings";
+import { jannatbaghTraditional } from "./traditional";
 
 /**
  * Jannat Bagh Kankotri. The cover is the website hero rebuilt for print: the dawn garden painting with the names
@@ -130,4 +131,5 @@ export const jannatKankotri: KankotriStyle = {
   Invocation,
   Marker,
   nameClass: "k-display",
+  Traditional: jannatbaghTraditional,
 };

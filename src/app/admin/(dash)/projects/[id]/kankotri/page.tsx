@@ -73,7 +73,7 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
     ...data.gallery.map((g, i) => ({ url: g.url, label: g.alt || `Gallery ${i + 1}` })),
   ].filter((p, i, all) => all.findIndex((q) => q.url === p.url) === i);
   const langName: Record<string, string> = { gu: "Gujarati", hi: "Hindi", en: "English" };
-  const formatName: Record<string, string> = { single: "Single page", two: "Two page", booklet: "Booklet", full: "Full invitation" };
+  const formatName: Record<string, string> = { traditional: "Traditional kankotri", single: "Single page", two: "Two page", booklet: "Booklet", full: "Full invitation" };
 
   return (
     <AdminPage wide>
@@ -90,7 +90,7 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
       />
       <Card title={`Generated PDFs${pdfs?.length ? ` (${pdfs.length})` : ""}`} icon={<FileText />} className="mt-6">
         {!pdfs?.length ? (
-          <EmptyState compact icon={<FileText />} title="No PDFs generated yet" description="Choose a format and size in the panel above and press Generate PDF." />
+          <EmptyState compact icon={<FileText />} title="No PDFs generated yet" description="Choose a size in the panel above and press Generate PDF." />
         ) : (
           <Table minWidth="min-w-[640px]">
             <THead>

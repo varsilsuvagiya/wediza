@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { rajwadaTraditional } from "../sections/rajwada/traditional";
 import { fullPages } from "./full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
 import { siteStrings } from "../engine/strings";
@@ -93,7 +94,7 @@ function Frame({ page }: { page: number }) {
   return (
     <div aria-hidden style={{ position: "absolute", inset: 0, background: `${JAALI}, var(--w-bg)` }}>
       {/* `w-accent-text` (the Ganesh mark) reads --w-accent-strong, which only the website's root defines. The page's `:lang(gu|hi)` rule gives every element its own font, so the fonts are set on `.k-inner *`. */}
-      <style>{`.k-root{--w-accent-strong:${ACCENT_TEXT}}.k-inner *{font-family:var(--w-font-body)}.k-inner .k-display{font-family:var(--w-font-display)}.k-inner .k-script{font-family:var(--w-font-script)}.k-inner{inset:${inset}}.k-accent{color:${ACCENT_TEXT}}.k-rule{background:linear-gradient(90deg,transparent,var(--w-accent),transparent);opacity:1;width:46%}`}</style>
+      <style>{`.k-root{--w-accent-strong:${ACCENT_TEXT}}.k-inner *{font-family:var(--w-font-body)}.k-inner .k-display{font-family:var(--w-font-display)}.k-inner .k-script{font-family:var(--w-font-script)}.k-inner:has(.k-events):not(:has(.k-rule)){font-size:.96em}.k-inner{inset:${inset}}.k-accent{color:${ACCENT_TEXT}}.k-rule{background:linear-gradient(90deg,transparent,var(--w-accent),transparent);opacity:1;width:46%}`}</style>
       <Arch squat style={{ left: "2.5%", top: "2.5%", width: "95%", height: "95%" }} />
     </div>
   );
@@ -126,6 +127,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 }
 
 export const rajwadaKankotri: KankotriStyle = {
+  Traditional: rajwadaTraditional,
   match: (c) => c.base === "rajwada",
   Cover,
   Pages: (p) => fullPages(p, <Cover {...p} />, rajwadaKankotri),

@@ -4,9 +4,13 @@ import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { fullPages } from "../kankotri-full";
 import { C, Corner, Divider, Painted, Rose, Bud, Leaf, Rosebud } from "./art";
 import { roseStrings } from "./strings";
+import { siteStrings } from "../../engine/strings";
+import { tr } from "../../engine/style";
 
 /** `n` CSS px of the 559 px wide reference page, scaled to the real page. */
 const u = (n: number) => `calc(${n} * var(--k-u))`;
+/** `max` px, shrunk for long names so they stay on the page. */
+const fit = (name: string, max: number) => Math.round(max * Math.max(0.5, Math.min(1, 11 / Math.max(1, Array.from(name).length))));
 const ink = (stroke: string, width = 1): CSSProperties => ({ fill: "none", stroke, strokeWidth: width, strokeLinecap: "round", strokeLinejoin: "round" });
 
 /** The website's hero arrangement, flat (no watercolour filter) so it prints cleanly. */
@@ -44,36 +48,36 @@ function Arrangement({ className }: { className?: string }) {
   );
 }
 
-/** The website hero for print: ivory paper, the rose arrangement from the top-right, names, rule, date, families. */
+/** The website hero for print: ivory paper, the rose arrangement from the top-right, names, rule, date, family names. */
 function Cover(p: KankotriCoverProps) {
   const s = roseStrings[p.locale];
   const [first, second] = p.brideFirst ? [p.bride, p.groom] : [p.groom, p.bride];
-  const families = [p.groomParents, p.brideParents].filter(Boolean);
+  const families = p.data.families.map((f) => tr(f.title, p.locale)).filter(Boolean);
+  const t = siteStrings(p.locale);
   const abs = (o: CSSProperties): CSSProperties => ({ position: "absolute", ...o });
-  const name: CSSProperties = { display: "block", fontSize: u(60), lineHeight: 0.92, fontWeight: 300, wordBreak: "break-word" };
+  const name = (n: string): CSSProperties => ({ display: "block", fontSize: `calc(${fit(n, 70)} * var(--w-scale) * var(--k-u))`, lineHeight: 0.95, fontWeight: 300, overflowWrap: "anywhere" });
   return (
-    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "var(--w-bg)", color: "var(--w-text)", fontFamily: "var(--w-font-body)" }}>
-      <div style={abs({ right: u(-40), top: u(10), width: u(330) })}>
+    <div className="wzr-paper" style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: "var(--w-bg)", color: "var(--w-text)", fontFamily: "var(--w-font-body)" }}>
+      <div style={abs({ right: u(-30), top: u(16), width: u(380) })}>
         <Arrangement className="w-full" />
       </div>
-      <Corner flat kind={3} style={{ position: "absolute", left: 0, bottom: 0, width: u(112), transform: "scaleY(-1)", opacity: 0.8 }} />
-      <div style={abs({ left: u(40), right: u(40), top: u(300) })}>
+      <div style={abs({ left: u(32), right: u(32), top: u(350), bottom: u(24), display: "flex", flexDirection: "column", justifyContent: "center" })}>
         <p style={{ fontSize: u(11.5), fontWeight: 600, color: "var(--w-muted)", textTransform: p.locale === "en" ? "uppercase" : undefined, letterSpacing: p.locale === "en" ? "0.22em" : undefined }}>{s.youAreInvited}</p>
-        <h1 className="w-display" style={{ margin: `${u(14)} 0 0`, fontWeight: 300 }}>
-          <span style={name}>{first}</span>
-          <span style={{ display: "block", margin: `${u(6)} 0`, fontSize: u(26), fontStyle: "italic", color: "color-mix(in oklab, var(--w-accent) 45%, var(--w-text))" }}>&amp;</span>
-          <span style={name}>{second}</span>
+        <h1 className="w-display" style={{ margin: `${u(16)} 0 0`, fontWeight: 300 }}>
+          <span style={name(first)}>{first}</span>
+          <span style={{ display: "block", margin: `${u(4)} 0`, fontSize: u(26), fontStyle: "italic", color: "color-mix(in oklab, var(--w-accent) 45%, var(--w-text))" }}>&amp;</span>
+          <span style={name(second)}>{second}</span>
         </h1>
-        <span style={{ display: "block", marginTop: u(22), width: u(128), height: 1, background: "var(--w-line)" }} />
+        <span style={{ display: "block", marginTop: u(24), width: u(128), height: 1, background: "var(--w-line)", flex: "none" }} />
         {p.date && (
-          <p className="w-display" style={{ marginTop: u(16), fontSize: u(22), lineHeight: 1.2 }}>
+          <p className="w-display" style={{ marginTop: u(18), fontSize: u(23), lineHeight: 1.25 }}>
             {p.date}
             {p.city ? ` · ${p.city}` : ""}
           </p>
         )}
-        <p style={{ marginTop: u(10), fontSize: u(14), color: "var(--w-muted)" }}>{p.title}</p>
+        <p style={{ marginTop: u(12), fontSize: u(14), color: "var(--w-muted)" }}>{t.ourWedding}</p>
         {families.length > 0 && (
-          <p className="w-display" style={{ marginTop: u(12), fontSize: u(14), fontStyle: "italic", color: "var(--w-muted)", lineHeight: 1.35 }}>
+          <p className="w-display" style={{ marginTop: u(18), fontSize: u(17), fontStyle: "italic", color: "var(--w-muted)", lineHeight: 1.35 }}>
             {s.togetherWith}: {families.join(" · ")}
           </p>
         )}
@@ -108,7 +112,7 @@ function Frame() {
       style={{ position: "absolute", inset: 0, background: "var(--w-bg)" }}
     >
       {/* Dusty rose is too light for printed text (≈2.8:1): accent text uses a rose deepened toward rosewood. */}
-      <style>{`.k-accent{color:color-mix(in oklab,var(--w-accent) 45%,var(--w-text))}`}</style>
+      <style>{`.k-accent{color:color-mix(in oklab,var(--w-accent) 45%,var(--w-text))}.k-inner{top:7.5%;bottom:7.5%}.k-events td{padding-block:.3em}.k-inner .k-rule{margin-block:.6em}`}</style>
       <div
         style={{
           position: "absolute",
@@ -131,7 +135,7 @@ function Invocation({ text }: { text: string; groom: string; bride: string }) {
       <Painted
         flat
         viewBox="0 0 200 90"
-        style={{ width: "9em", height: "4em", margin: "0 auto" }}
+        style={{ width: "6.3em", height: "2.8em", margin: "0 auto", flex: "none" }}
         wash={
           <>
             <Leaf x={100} y={55} s={50} rot={195} />
@@ -164,7 +168,7 @@ function Marker() {
 
 function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
   return (
-    <div style={{ position: "relative" }}>
+    <div style={{ position: "relative", marginBottom: "3mm" }}>
       <div
         style={{
           border: "0.3mm solid var(--w-line)",

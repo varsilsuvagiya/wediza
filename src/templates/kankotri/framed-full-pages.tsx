@@ -324,7 +324,7 @@ export function framedFullPages(p: Pp, cover: ReactNode, st: FullStyle): ReactNo
             <div className="grid">
               {g.map((u, i) => (
                 // eslint-disable-next-line @next/next/no-img-element -- the couple's photos
-                <img key={i} className="photo" src={u} alt="" style={{ height: g.length <= 2 ? 250 : 175 }} />
+                <img key={i} className="photo" src={u} alt="" style={{ height: g.length <= 2 ? 250 : g.length <= 4 ? 175 : 132 }} />
               ))}
             </div>
           </>,

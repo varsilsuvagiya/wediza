@@ -138,7 +138,7 @@ function Frame() {
       <style>{`
         .k-inner{font-weight:500}
         .k-script{color:${INK}}
-        .k-inner{inset:${u(EDGE + RING + 14)};font-size:1.06em}
+        .k-inner:has(.k-events):not(:has(.k-rule)){font-size:1.02em}.k-inner{inset:${u(EDGE + RING + 14)};font-size:1.06em}
         .k-root:not(:has(.k-page + .k-page)) .k-inner{font-size:1em}
         .k-muted{color:#6a4a3a}
         .k-rule{background:linear-gradient(90deg,transparent,${GOLD},transparent);opacity:1;height:0.3mm}

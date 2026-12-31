@@ -4,6 +4,7 @@ import { fullPages } from "../../kankotri/full-pages";
 import { dateText } from "../dsi/format";
 import { HAVELI_ART } from "./art";
 import { haveliCopy } from "./strings";
+import { haveliTraditional } from "./traditional";
 
 /**
  * Haveli Gramophone Kankotri. The cover is the website hero rebuilt for print: the music room in lamplight, the ceiling fan
@@ -100,7 +101,7 @@ function Frame({ page }: { page: number }) {
   const one = page === 0;
   return (
     <div aria-hidden style={{ position: "absolute", inset: 0, background: `#3E0E12 url(${A}/pattern-damask.webp) 0 0 / ${u(340)} auto repeat` }}>
-      <style>{`.k-inner{inset:13.5% 12% 13%}.k-page:has(.hv-one){font-size:calc(var(--k-w) / 148 * 3)}.k-page:has(.hv-one) .k-inner{inset:11.2% 11% 11%}.k-display{font-family:${F_D};color:${MAROON}}.k-rule{background:${GOLD}}.k-events td{border-bottom-color:rgba(168,130,62,.45)}`}</style>
+      <style>{`.k-inner:has(.k-events):not(:has(.k-rule)){font-size:.98em}.k-inner{inset:13.5% 12% 13%}.k-page:has(.hv-one){font-size:calc(var(--k-w) / 148 * 2.9)}.k-page:has(.hv-one) .k-inner{inset:11.2% 11% 11%}.k-display{font-family:${F_D};color:${MAROON}}.k-rule{background:${GOLD}}.k-events td{border-bottom-color:rgba(168,130,62,.45)}`}</style>
       <div style={{ position: "absolute", inset: m, background: `#F4EAD5 url(${A}/pattern-paper.webp) 0 0 / ${u(420)} auto repeat`, boxShadow: `0 0 0 ${mm(0.4)} #C9A45C, 0 ${mm(1)} ${mm(3)} rgba(0,0,0,.55)` }} />
       <div style={{ position: "absolute", inset: `calc(${m} + ${mm(2.2)})`, border: `${mm(0.35)} solid ${MAROON}`, opacity: 0.85 }} />
       <div style={{ position: "absolute", inset: `calc(${m} + ${mm(3.2)})`, border: `${mm(0.25)} solid ${GOLD}`, opacity: 0.8 }} />
@@ -160,4 +161,5 @@ export const haveliKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "k-display",
+  Traditional: haveliTraditional,
 };

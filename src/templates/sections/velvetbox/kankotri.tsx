@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriPagesProps, KankotriStyle } from "../extension";
+import { velvetboxTraditional } from "./traditional";
 import { fullPages } from "../../kankotri/full-pages";
 import { dateText, initial } from "../dsi/format";
 import { VELVET_ART } from "./art";
@@ -178,4 +179,5 @@ export const velvetboxKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "vb-name",
+  Traditional: velvetboxTraditional,
 };

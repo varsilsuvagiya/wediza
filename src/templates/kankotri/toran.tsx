@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { toranTraditional } from "../sections/toran/traditional";
 import type { KankotriCoverProps, KankotriStyle } from "../sections/extension";
 import { fullPages } from "./full-pages";
 import { tr } from "../engine/style";
@@ -179,6 +180,7 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
 }
 
 export const toranKankotri: KankotriStyle = {
+  Traditional: toranTraditional,
   match: (c) => c.base === "toran" || c.sections.find((s) => s.key === "hero")?.variant === "toran",
   Cover,
   Pages: (p) => fullPages(p, <Cover {...p} />, toranKankotri),

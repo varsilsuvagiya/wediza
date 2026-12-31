@@ -28,6 +28,25 @@ import { sheeshmahalKankotri } from "../sections/sheeshmahal/kankotri";
 import { timesKankotri } from "../sections/times/kankotri";
 import { velvetboxKankotri } from "../sections/velvetbox/kankotri";
 import { vrindavanKankotri } from "../sections/vrindavan/kankotri";
+import { meenakariKankotri } from "../sections/meenakari/kankotri";
+import { aarasKankotri } from "../sections/aaras/kankotri";
+import { gharcholuKankotri } from "../sections/gharcholu/kankotri";
+import { saptapadiKankotri } from "../sections/saptapadi/kankotri";
+import { mandvoKankotri } from "../sections/mandvo/kankotri";
+import { kankavatiKankotri } from "../sections/kankavati/kankotri";
+import { varghodoKankotri } from "../sections/varghodo/kankotri";
+import { mameruKankotri } from "../sections/mameru/kankotri";
+import { mehndiKankotri } from "../sections/mehndi/kankotri";
+import { pithiKankotri } from "../sections/pithi/kankotri";
+import { morKankotri } from "../sections/mor/kankotri";
+import { divaKankotri } from "../sections/diva/kankotri";
+import { kamalKankotri } from "../sections/kamal/kankotri";
+import { abhlaKankotri } from "../sections/abhla/kankotri";
+import { rangoliKankotri } from "../sections/rangoli/kankotri";
+import { patangKankotri } from "../sections/patang/kankotri";
+import { gajaKankotri } from "../sections/gaja/kankotri";
+import { mograKankotri } from "../sections/mogra/kankotri";
+import { agniKankotri } from "../sections/agni/kankotri";
 import { rajwadaKankotri } from "./rajwada";
 import { toranKankotri } from "./toran";
 import { traditionalPages } from "./traditional/pages";
@@ -35,7 +54,7 @@ import { defaultTraditionalSkin } from "./traditional/default-skin";
 import { frameSkin } from "./traditional/frame-skin";
 import { venueMapUrl } from "./traditional/resolve";
 
-const extraStyles: KankotriStyle[] = [patolaKankotri, emeraldKankotri, midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, jannatKankotri, andaazKankotri, ayodhyaKankotri, bellissimoKankotri, cathedralKankotri, dakshinKankotri, filmyKankotri, garbaKankotri, haveliKankotri, kesarKankotri, palaceKankotri, safedrannKankotri, sheeshmahalKankotri, timesKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, toranKankotri];
+const extraStyles: KankotriStyle[] = [patolaKankotri, emeraldKankotri, midnightKankotri, ivoryKankotri, velvetKankotri, roseKankotri, orchidKankotri, peonyKankotri, jannatKankotri, andaazKankotri, ayodhyaKankotri, bellissimoKankotri, cathedralKankotri, dakshinKankotri, filmyKankotri, garbaKankotri, haveliKankotri, kesarKankotri, palaceKankotri, safedrannKankotri, sheeshmahalKankotri, timesKankotri, velvetboxKankotri, vrindavanKankotri, rajwadaKankotri, toranKankotri, meenakariKankotri, aarasKankotri, gharcholuKankotri, saptapadiKankotri, mandvoKankotri, kankavatiKankotri, varghodoKankotri, mameruKankotri, mehndiKankotri, pithiKankotri, morKankotri, divaKankotri, kamalKankotri, abhlaKankotri, rangoliKankotri, patangKankotri, gajaKankotri, mograKankotri, agniKankotri];
 /** Kankotri style supplied by a self-contained template folder, if the design is one of them. */
 const extraStyle = (c: ResolvedConfig) => extraStyles.find((s) => s.match(c));
 
@@ -64,7 +83,7 @@ export function Kankotri(props: Props) {
       ? customPages({ ...coverProps(p, s, "full"), qrSvg: p.qrSvg, mapQrSvg: p.mapQrSvg ?? null })
       : null;
   // ≈ 10.5pt on A5, scaled with the page; single-page cards hold everything, so they run smaller.
-  const base = (w / 148) * (p.format === "single" ? 3.15 : 3.7);
+  const base = (w / 148) * (p.format === "single" ? 2.9 : 3.7);
 
   return (
     <div lang={p.locale} className="k-root" style={{ ...siteStyle(p.config), "--k-w": `${w}mm`, "--k-h": `${h}mm`, "--k-u": "calc(var(--k-w) / 559)", "--k-vw": "calc(var(--k-w) / 100)" } as CSSProperties}>

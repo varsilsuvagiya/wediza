@@ -59,7 +59,7 @@ function Frame() {
         .k-script{color:${ROSE}}
         .k-accent{color:${ROSE_DEEP}}
         .k-muted{color:#5d4a3d}
-        .k-inner{inset:8.5% 12.5% 10%;font-size:1.06em}
+        .k-inner:has(.k-events):not(:has(.k-rule)){font-size:1.01em}.k-inner{inset:8.5% 12.5% 10%;font-size:1.06em}
         .k-root:not(:has(.k-page + .k-page)) .k-inner{font-size:1em}
         .k-rule{background:linear-gradient(90deg,transparent,${GOLD},transparent);opacity:1;height:0.3mm}
         .k-events td{border-bottom-color:rgba(203,153,77,.5)}

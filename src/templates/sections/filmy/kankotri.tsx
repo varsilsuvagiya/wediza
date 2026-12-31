@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { TraditionalSkin } from "../../kankotri/traditional/skin";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { filmyTraditional } from "./traditional";
 import { filmyPages } from "./kankotri-pages";
 import { filmContent } from "./content";
 import { filmyCopy } from "./strings";
@@ -180,14 +180,6 @@ function Qr({ svg, caption }: { svg: string; caption: ReactNode }) {
     </div>
   );
 }
-
-/** Traditional kankotri in the cinema's look: the wine spotlight, the marquee of gold bulbs and the rating stars. */
-const filmyTraditional: TraditionalSkin = {
-  tokens: () => ({ title: GOLD, text: CREAM, name: "#FF8FB0", label: GOLD, labelInk: "#2E080D", rule: "rgba(245,197,66,.55)", fontTitle: F_DISP, fontText: F_SANS, fontName: F_DISP }),
-  Art: () => <Frame />,
-  window: () => ({ top: 92, bottom: 66, left: 66, right: 66 }),
-  base: 12.5,
-};
 
 export const filmyKankotri: KankotriStyle = {
   match: (c) => c.base === "filmy" || c.sections.find((s) => s.key === "hero")?.variant === "filmy",

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { tr } from "../../engine/style";
 import { fullPages } from "../../kankotri/full-pages";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { andaazTraditional } from "./traditional";
 
 /**
  * Andaaz Kankotri (a Muslim housewarming invitation). The cover is the website hero rebuilt for print: the still of the opening
@@ -119,4 +120,5 @@ export const andaazKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "kz-name",
+  Traditional: andaazTraditional,
 };

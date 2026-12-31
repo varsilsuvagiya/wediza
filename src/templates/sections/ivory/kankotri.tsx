@@ -4,9 +4,13 @@ import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { fullPages } from "../kankotri-full";
 import { ARCH, ArchLine, Corner, Corners, FoilDivider, Lotus, archClip } from "./art";
 import { dateNumerals, ivoryStrings } from "./strings";
+import { siteStrings } from "../../engine/strings";
 
 /** `n` CSS px of the 559 px wide reference page, scaled to the real page. */
 const u = (n: number) => `calc(${n} * var(--k-u))`;
+
+/** `max` px, shrunk for long names so they stay on the page. */
+const fit = (name: string, max: number) => Math.round(max * Math.max(0.5, Math.min(1, 11 / Math.max(1, Array.from(name).length))));
 
 /** The website hero for print: paper, corner ornaments, the arch (photo or lotus), tag, names, numeral date. */
 function Cover(p: KankotriCoverProps) {
@@ -14,11 +18,12 @@ function Cover(p: KankotriCoverProps) {
   const n = dateNumerals(p.isoDate);
   const [first, second] = p.brideFirst ? [p.bride, p.groom] : [p.groom, p.bride];
   const abs = (o: CSSProperties): CSSProperties => ({ position: "absolute", ...o });
-  const name: CSSProperties = { display: "block", fontSize: u(56), lineHeight: 0.98, wordBreak: "break-word" };
+  const name = (n: string): CSSProperties => ({ display: "block", fontSize: `calc(${fit(n, 66)} * var(--w-scale) * var(--k-u))`, lineHeight: 0.95, overflowWrap: "anywhere" });
+  const t = siteStrings(p.locale);
   return (
-    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "var(--w-bg)", color: "var(--w-text)", fontFamily: "var(--w-font-body)" }}>
+    <div className="wzi-paper" style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: "var(--w-bg)", color: "var(--w-text)", fontFamily: "var(--w-font-body)" }}>
       <Corners className="opacity-80" />
-      <div style={abs({ left: "50%", top: u(40), width: u(196), height: u(294), marginLeft: u(-98) })}>
+      <div style={abs({ left: "50%", top: u(40), width: u(220), height: u(330), marginLeft: u(-110) })}>
         <div style={{ ...abs({ inset: "5%" }), background: "var(--w-surface)", ...archClip() }}>
           {p.photo ? (
             // eslint-disable-next-line @next/next/no-img-element -- storage URL
@@ -31,25 +36,26 @@ function Cover(p: KankotriCoverProps) {
         </div>
         <ArchLine className="absolute inset-0 size-full" />
       </div>
-      <div style={abs({ left: u(40), right: u(40), top: u(354), textAlign: "center" })}>
-        <p className="wzi-k-tag" style={{ fontSize: u(11.5), fontWeight: 600, color: "var(--w-accent-strong)", textTransform: p.locale === "en" ? "uppercase" : undefined, letterSpacing: p.locale === "en" ? "0.24em" : undefined }}>
-          {p.title}
+      {/* Text ranged left under the arch, as on the website. */}
+      <div style={abs({ left: u(44), right: u(44), top: u(394), bottom: u(36), display: "flex", flexDirection: "column", justifyContent: "center" })}>
+        <p style={{ fontSize: u(11.2), fontWeight: 600, color: "var(--w-accent-strong)", textTransform: p.locale === "en" ? "uppercase" : undefined, letterSpacing: p.locale === "en" ? "0.24em" : undefined }}>
+          {t.ourWedding}
         </p>
-        <h1 className="w-display" style={{ margin: `${u(12)} 0 0`, fontWeight: 400 }}>
-          <span style={name}>{first}</span>
-          <span className="w-script" style={{ display: "block", fontSize: u(32), lineHeight: 1.1, color: "var(--w-accent-strong)", fontStyle: "italic" }}>&amp;</span>
-          <span style={name}>{second}</span>
+        <h1 className="w-display" style={{ margin: `${u(16)} 0 0`, fontWeight: 400 }}>
+          <span style={name(first)}>{first}</span>
+          <span className="w-script" style={{ display: "block", margin: `${u(2)} 0`, fontSize: u(32), lineHeight: 1.1, color: "var(--w-accent-strong)", fontStyle: "italic" }}>&amp;</span>
+          <span style={name(second)}>{second}</span>
         </h1>
         {n && (
-          <p className="w-display" style={{ marginTop: u(16), fontSize: u(34), lineHeight: 1, fontWeight: 300 }}>
+          <p className="w-display" style={{ marginTop: u(24), fontSize: u(42), lineHeight: 1, fontWeight: 300 }}>
             {n.join(" · ")}
           </p>
         )}
-        <p className="w-script" style={{ marginTop: u(12), fontSize: u(16), fontStyle: "italic" }}>
+        <p className="w-script" style={{ marginTop: u(16), fontSize: u(20), lineHeight: 1.35, fontStyle: "italic" }}>
           {s.youAreInvited}
           {p.city ? ` · ${p.city}` : ""}
         </p>
-        {p.date && <p style={{ marginTop: u(4), fontSize: u(12), color: "var(--w-muted)" }}>{p.date}</p>}
+        {p.date && <p style={{ marginTop: u(4), fontSize: u(14), color: "var(--w-muted)" }}>{p.date}</p>}
       </div>
     </div>
   );

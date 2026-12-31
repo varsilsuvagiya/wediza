@@ -13,7 +13,7 @@ import { previewWeddingData } from "@/templates/data.server";
 import { builtInThemes } from "@/templates/themes";
 import { sampleForTheme } from "@/templates/sample";
 import { siteLocales, themeKeys, type ResolvedConfig, type SiteLocale, type ThemeKey, type WeddingData } from "@/templates/engine/types";
-import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
+import { kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
 import { sampleKankotri, sampleSajode } from "@/templates/kankotri/traditional/sample";
 import { venueMapUrl } from "@/templates/kankotri/traditional/resolve";
 
@@ -22,7 +22,8 @@ const MUSLIM_DESIGNS = new Set<ThemeKey>(["andaaz", "jannatbagh"] as ThemeKey[])
 export type KankotriOptions = { format: KankotriFormat; size: KankotriSize; locale: SiteLocale };
 
 export const optionsSchema = z.object({
-  format: z.enum(kankotriFormats).catch("two"),
+  // Only the traditional kankotri is offered; an older or unknown format in a request becomes it.
+  format: z.enum(["traditional"]).catch("traditional"),
   size: z.enum(Object.keys(kankotriSizes) as [KankotriSize, ...KankotriSize[]]).catch("a5"),
   locale: z.enum(siteLocales).catch("gu"),
 });

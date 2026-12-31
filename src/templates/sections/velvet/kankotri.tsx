@@ -4,17 +4,22 @@ import type { KankotriCoverProps, KankotriStyle } from "../extension";
 import { fullPages } from "../kankotri-full";
 import { Corner, Divider, MonogramMedal } from "./art";
 import { velvetStrings } from "./strings";
+import { siteStrings } from "../../engine/strings";
 
 /** `n` CSS px of the 559 px wide reference page, scaled to the real page. */
 const u = (n: number) => `calc(${n} * var(--k-u))`;
 
-/** The website hero (the box lid) for print: burgundy velvet, foil frame, names, date, monogram medal and spray. */
+/** `max` px, shrunk for long names so they stay on the page. */
+const fit = (name: string, max: number) => Math.round(max * Math.max(0.5, Math.min(1, 11 / Math.max(1, Array.from(name).length))));
+
+/** The website hero (the box lid) for print: burgundy velvet, foil frame, monogram medal, names and date. */
 function Cover(p: KankotriCoverProps) {
   const v = velvetStrings(p.locale);
+  const t = siteStrings(p.locale);
   const [first, second] = p.brideFirst ? [p.bride, p.groom] : [p.groom, p.bride];
   const abs = (o: CSSProperties): CSSProperties => ({ position: "absolute", ...o });
   const gold = "color-mix(in srgb, var(--w-line) 60%, var(--w-surface))";
-  const name: CSSProperties = { display: "block", fontSize: u(54), lineHeight: 0.98, wordBreak: "break-word" };
+  const name = (n: string): CSSProperties => ({ display: "block", fontSize: `calc(${fit(n, 61)} * var(--w-scale) * var(--k-u))`, lineHeight: 0.98, overflowWrap: "anywhere" });
   const edge = (inset: string, o: number): CSSProperties => ({ ...abs({ inset }), border: "1px solid var(--w-line)", opacity: o });
   return (
     <div
@@ -26,10 +31,14 @@ function Cover(p: KankotriCoverProps) {
         fontFamily: "var(--w-font-body)",
         backgroundColor: "var(--w-accent2)",
         backgroundImage:
-          "radial-gradient(ellipse 80% 60% at 30% 20%, color-mix(in oklab, var(--w-accent) 70%, transparent) 0%, transparent 70%), radial-gradient(ellipse 70% 50% at 80% 90%, color-mix(in oklab, var(--w-text) 45%, transparent) 0%, transparent 70%)",
+          "radial-gradient(ellipse 80% 60% at 30% 20%, color-mix(in oklab, var(--w-accent) 70%, transparent) 0%, transparent 70%), radial-gradient(ellipse 70% 50% at 80% 90%, color-mix(in oklab, var(--w-surface) 45%, transparent) 0%, transparent 70%)",
       }}
     >
-      <div style={abs({ left: u(24), right: u(24), top: u(40), bottom: u(40) })}>
+      <div style={abs({ left: "50%", top: u(72), width: u(128), height: u(128), marginLeft: u(-64), fontSize: u(36) })}>
+        <MonogramMedal a={p.groom} b={p.bride} className="size-full" />
+      </div>
+      {/* The cover plate: foil frame with the text ranged left, as on the website. */}
+      <div style={abs({ left: u(16), right: u(16), top: u(232), bottom: u(72) })}>
         <div style={edge("0", 1)} />
         <div style={edge("6px", 0.6)} />
         {[0, 90, 180, 270].map((r) => (
@@ -48,26 +57,20 @@ function Cover(p: KankotriCoverProps) {
             }}
           />
         ))}
-      </div>
-      <div style={abs({ left: "50%", top: u(74), width: u(120), height: u(120), marginLeft: u(-60), fontSize: u(34) })}>
-        <MonogramMedal a={p.groom} b={p.bride} className="size-full" />
-      </div>
-      <div style={abs({ left: u(52), right: u(52), top: u(214), textAlign: "center" })}>
-        <p style={{ fontSize: u(11.5), color: gold, textTransform: p.locale === "en" ? "uppercase" : undefined, letterSpacing: p.locale === "en" ? "0.24em" : undefined }}>{p.title}</p>
-        <h1 className="w-display" style={{ margin: `${u(14)} 0 0`, fontWeight: 400 }}>
-          <span style={name}>{first}</span>
-          <span className="w-script" style={{ display: "block", fontSize: u(30), color: gold, margin: `${u(4)} 0` }}>&amp;</span>
-          <span style={name}>{second}</span>
-        </h1>
-        <div style={{ marginTop: u(20), display: "flex", alignItems: "center", justifyContent: "center", gap: u(12) }}>
-          <span style={{ width: u(40), height: 1, background: "var(--w-line)" }} />
-          {p.date && <p style={{ fontSize: u(17), lineHeight: 1.2 }}>{p.date}</p>}
+        <div style={abs({ left: u(28), right: u(28), top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center" })}>
+          <p style={{ fontSize: u(11.5), color: gold, textTransform: p.locale === "en" ? "uppercase" : undefined, letterSpacing: p.locale === "en" ? "0.24em" : undefined }}>{t.ourWedding}</p>
+          <h1 className="w-display" style={{ margin: `${u(24)} 0 0`, fontWeight: 400 }}>
+            <span style={name(first)}>{first}</span>
+            <span className="w-script" style={{ display: "block", paddingLeft: "12%", fontSize: u(33), color: gold, margin: `${u(4)} 0` }}>{t.and}</span>
+            <span style={{ ...name(second), paddingLeft: "6%" }}>{second}</span>
+          </h1>
+          <div style={{ marginTop: u(32), display: "flex", alignItems: "center", gap: u(16) }}>
+            <span style={{ width: u(56), height: 1, background: "var(--w-line)", flex: "none" }} />
+            {p.date && <p style={{ fontSize: u(20), lineHeight: 1.2, fontFamily: "var(--wf-marcellus), var(--w-font-display), serif" }}>{p.date}</p>}
+          </div>
+          {p.city && <p style={{ marginTop: u(8), fontSize: u(14), color: gold }}>{p.city}</p>}
+          <p style={{ marginTop: u(24), maxWidth: u(448), fontSize: u(16), lineHeight: 1.6 }}>{v.invited}</p>
         </div>
-        {p.city && <p style={{ marginTop: u(6), fontSize: u(13), color: gold }}>{p.city}</p>}
-        <p style={{ marginTop: u(14), fontSize: u(14), lineHeight: 1.5 }}>{v.invited}</p>
-      </div>
-      <div style={abs({ left: "50%", bottom: u(60), width: u(120), marginLeft: u(-60), display: "flex", justifyContent: "center" })}>
-        <Divider className="w-[120px]" />
       </div>
     </div>
   );

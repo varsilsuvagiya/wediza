@@ -362,7 +362,7 @@ function galleryPages(e: Env): ReactNode[] {
   return chunk(photos, 4).map((g, gi) => (
     <Sheet e={e} key={`ga${gi}`}>
       <Head title={t.gallery} />
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.7em", width: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.7em", width: "92%" }}>
         {g.map((u, i) => (
           <Photo key={i} src={u} ratio="4 / 5" />
         ))}

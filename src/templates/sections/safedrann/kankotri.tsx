@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriStyle } from "../extension";
+import { safedrannTraditional } from "./traditional";
 import { dateText } from "../dsi/format";
 import { SAFED_ART } from "./art";
 import { safedPages } from "./kankotri-pages";
@@ -96,7 +97,7 @@ function Frame({ page }: { page: number }) {
   const rule: CSSProperties = { position: "absolute", top: u(70), bottom: "5.4%", width: 0, borderLeft: `${mm(0.4)} solid ${RED}` };
   return (
     <div aria-hidden style={{ position: "absolute", inset: 0, background: `linear-gradient(rgba(247,244,236,.86),rgba(247,244,236,.86)), #F7F4EC url(${A}/pattern-salt.webp) 0 0 / ${u(420)} auto repeat` }}>
-      <style>{`.k-inner{inset:13.2% 12.5% 11.8%}.k-page:has(.sr-one){font-size:calc(var(--k-w) / 148 * 3)}.k-page:has(.sr-one) .k-inner{inset:12% 11% 11%}.k-display{font-family:${F_D}}.sr-name{font-family:${F_D};font-size:2.15em!important;line-height:1.12;letter-spacing:.05em;text-transform:uppercase;color:${INDIGO}}.k-events td{padding:.36em .3em}.k-rule{background:${RED}}.k-events td{border-bottom-color:rgba(179,38,30,.28)}`}</style>
+      <style>{`.k-inner:has(.k-events):not(:has(.k-rule)){font-size:.88em}.k-inner{inset:13.2% 12.5% 11.8%}.k-page:has(.sr-one){font-size:calc(var(--k-w) / 148 * 2.75)}.k-page:has(.sr-one) .k-inner{inset:12% 11% 11%}.k-display{font-family:${F_D}}.sr-name{font-family:${F_D};font-size:2.15em!important;line-height:1.12;letter-spacing:.05em;text-transform:uppercase;color:${INDIGO}}.k-events td{padding:.36em .3em}.k-rule{background:${RED}}.k-events td{border-bottom-color:rgba(179,38,30,.28)}`}</style>
       <div style={{ ...rule, left: "5.6%" }} />
       <div style={{ ...rule, left: "6.4%", borderLeftWidth: mm(0.2), borderColor: "#D4A64A" }} />
       <div style={{ ...rule, right: "5.6%" }} />
@@ -149,4 +150,5 @@ export const safedrannKankotri: KankotriStyle = {
   Marker,
   Qr,
   nameClass: "sr-name",
+  Traditional: safedrannTraditional,
 };

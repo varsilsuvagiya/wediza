@@ -1,5 +1,6 @@
 import type { WeddingData } from "./engine/types";
 import { ritualPresets } from "@/features/site/rituals";
+import { kankotriContentOf } from "./kankotri/traditional/content";
 
 /**
  * Sample wedding used for template previews and the design gallery.
@@ -74,6 +75,8 @@ export const sampleWedding: WeddingData = {
 /** Original content captured with the Andaaz housewarming design, kept as its own editable sample. */
 export const sampleAndaaz: WeddingData = {
   ...sampleWedding,
+  // Muslim design: the traditional kankotri opens with Bismillah and prints no deity.
+  kankotri: kankotriContentOf({"invocations":[{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"}],"invitation":{"invocation":{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"},"lead":{"en":"With the grace and blessings of Allah, we joyfully announce the wedding of our beloved daughter","gu":"અલ્લાહ તઆલાની રહેમત અને કરમથી, સહર્ષ ખુશાલી સાથ જણાવવાનું કે અમારી લાડલી સુપુત્રી","hi":"अल्लाह तआला की रहमत और करम से, सहर्ष सूचित करते हैं कि हमारी लाडली सुपुत्री"}},"events":{"invocation":{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"}},"family":{"invocation":{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"}},"deity":{"kind":"none"}}),
   bride: {
     ...sampleWedding.bride,
     name: { en: "Reena Begum" },
@@ -382,6 +385,8 @@ export const sampleHaveli: WeddingData = {
 
 export const sampleJannatBagh: WeddingData = {
   ...sampleWedding,
+  // Muslim design: the traditional kankotri opens with Bismillah and prints no deity.
+  kankotri: kankotriContentOf({"invocations":[{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"}],"invitation":{"invocation":{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"},"lead":{"en":"With the grace and blessings of Allah, we joyfully announce the wedding of our beloved daughter","gu":"અલ્લાહ તઆલાની રહેમત અને કરમથી, સહર્ષ ખુશાલી સાથ જણાવવાનું કે અમારી લાડલી સુપુત્રી","hi":"अल्लाह तआला की रहमत और करम से, सहर्ष सूचित करते हैं कि हमारी लाडली सुपुत्री"}},"events":{"invocation":{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"}},"family":{"invocation":{"en":"Bismillah ir-Rahman ir-Rahim","gu":"બિસ્મિલ્લાહિર રહમાનિર રહીમ","hi":"बिस्मिल्लाहिर रहमानिर रहीम"}},"deity":{"kind":"none"}}),
   bride: {
     name: { en: "Inaaya", gu: "ઇનાયા", hi: "इनाया" },
     parents: { en: "Mr. Javed & Mrs. Nazia Qureshi" },
@@ -837,6 +842,8 @@ export const sampleAaras: WeddingData = {
     parents: { en: "Smt. Jigishaben & Shri Bhaveshbhai Mehta", gu: "શ્રીમતી જિગીષાબેન અને શ્રી ભાવેશભાઈ મહેતા", hi: "श्रीमती जिगीषाबेन एवं श्री भावेशभाई महेता" },
     photo: "/templates/velvetbox/couple/groom.webp",
   },
+  // Jain: the traditional kankotri opens with Jai Jinendra and prints no deity.
+  kankotri: kankotriContentOf({ invocations: [{ en: "|| Jai Jinendra ||", gu: "॥ જય જિનેન્દ્ર ॥", hi: "॥ जय जिनेन्द्र ॥" }], invitation: { invocation: { en: "|| Jai Jinendra ||", gu: "॥ જય જિનેન્દ્ર ॥", hi: "॥ जय जिनेन्द्र ॥" } }, events: { invocation: { en: "|| Jai Jinendra ||", gu: "॥ જય જિનેન્દ્ર ॥", hi: "॥ जय जिनेन्द्र ॥" } }, family: { invocation: { en: "|| Jai Jinendra ||", gu: "॥ જય જિનેન્દ્ર ॥", hi: "॥ जय जिनेन्द्र ॥" } }, deity: { kind: "none" } }),
   brideFirst: true,
   date: "2028-02-18",
   city: { en: "Palitana", gu: "પાલીતાણા", hi: "पालीताणा" },

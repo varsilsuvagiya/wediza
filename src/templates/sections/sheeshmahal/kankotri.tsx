@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { KankotriCoverProps, KankotriPagesProps, KankotriStyle } from "../extension";
+import { sheeshmahalTraditional } from "./traditional";
 import { fullPages } from "../../kankotri/full-pages";
 import { dateText } from "../dsi/format";
 import { SHEESH_ART } from "./art";
@@ -99,7 +100,7 @@ function Frame({ page }: { page: number }) {
   const edge: CSSProperties = { position: "absolute", top: 0, bottom: 0, width: "3.2%", background: `#0B1026 url(${A}/pattern-night.webp) 0 0 / ${u(240)} auto repeat` };
   return (
     <div aria-hidden style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%,#FCF6E9,#EFE3CC)" }}>
-      <style>{`.k-inner{inset:14.2% 11.5% 14%}.k-page:has(.sm-one){font-size:calc(var(--k-w) / 148 * 3)}.k-page:has(.sm-one) .k-inner{inset:12.4% 10.5% 12.2%}.k-script{font-family:${F_S};color:${RUBY}}.k-display{font-family:${F_B}}.k-accent.k-display{font-family:${F_K};letter-spacing:.14em;text-transform:uppercase}.k-rule{background:${GOLD_2}}.k-events td{border-bottom-color:rgba(184,137,47,.45)}`}</style>
+      <style>{`.k-inner:has(.k-events):not(:has(.k-rule)){font-size:.95em}.k-inner{inset:14.2% 11.5% 14%}.k-page:has(.sm-one){font-size:calc(var(--k-w) / 148 * 2.78)}.k-page:has(.sm-one) .k-inner{inset:12.4% 10.5% 12.2%}.k-script{font-family:${F_S};color:${RUBY}}.k-display{font-family:${F_B}}.k-accent.k-display{font-family:${F_K};letter-spacing:.14em;text-transform:uppercase}.k-rule{background:${GOLD_2}}.k-events td{border-bottom-color:rgba(184,137,47,.45)}`}</style>
       <div style={{ ...edge, left: 0, borderRight: `${mm(0.5)} solid ${GOLD_2}` }} />
       <div style={{ ...edge, right: 0, borderLeft: `${mm(0.5)} solid ${GOLD_2}` }} />
       <div style={band(true)} />
@@ -157,4 +158,5 @@ export const sheeshmahalKankotri: KankotriStyle = {
   Invocation,
   Marker,
   Qr,
+  Traditional: sheeshmahalTraditional,
 };

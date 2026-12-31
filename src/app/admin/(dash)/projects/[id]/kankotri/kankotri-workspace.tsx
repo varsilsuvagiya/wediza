@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { Download, ExternalLink, FileText, RotateCw } from "lucide-react";
-import { kankotriFormats, kankotriSizes, type KankotriFormat, type KankotriSize } from "@/templates/kankotri/strings";
+import { kankotriSizes, type KankotriSize } from "@/templates/kankotri/strings";
 import { Button, labelClass, Notice, selectClass } from "@/components/admin/ui";
 import { Modal, Tip, toast, useConfirm } from "@/components/admin/overlays";
 import { KankotriContentEditor, type KankotriContentEditorProps, type Lang } from "./kankotri-content-editor";
@@ -18,14 +18,6 @@ import { cn } from "@/lib/utils";
  * it changed.
  */
 
-const formatNames: Record<KankotriFormat, string> = { traditional: "Traditional kankotri", single: "Single page", two: "Two page", booklet: "Booklet", full: "Full invitation" };
-const formatHints: Record<KankotriFormat, string> = {
-  traditional: "Cover, invitation, functions, family and extra pages.",
-  single: "Everything on one page.",
-  two: "Two pages.",
-  booklet: "Multi-page booklet.",
-  full: "The same pages as the website.",
-};
 const langNames: Record<Lang, string> = { gu: "Gujarati", hi: "Hindi", en: "English" };
 
 const desktopQuery = "(min-width: 1024px)";
@@ -55,7 +47,6 @@ export function KankotriWorkspace({ defaultLocale, ...editor }: Omit<KankotriCon
   const [dirty, setDirty] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
 
-  const [format, setFormat] = useState<KankotriFormat>("traditional");
   const [size, setSize] = useState<KankotriSize>("a4");
   const [pdfLang, setPdfLang] = useState<Lang | null>(null); // null: follow the editing language
   const locale = pdfLang ?? lang;
@@ -64,6 +55,7 @@ export function KankotriWorkspace({ defaultLocale, ...editor }: Omit<KankotriCon
   const [elapsed, setElapsed] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
 
+  const format = "traditional"; // the only format offered
   const previewUrl = `/print/kankotri/${weddingId}?${new URLSearchParams({ format, size, lang })}`;
 
   useEffect(() => {
@@ -91,7 +83,7 @@ export function KankotriWorkspace({ defaultLocale, ...editor }: Omit<KankotriCon
       const cut: number[] = json.overflowingPages ?? [];
       const kb = Math.round((json.bytes ?? 0) / 1024);
       if (cut.length) {
-        const text = `PDF ready (${kb} KB), but content is cut off on page ${cut.join(", ")}. Try a larger size or the two-page or booklet format.`;
+        const text = `PDF ready (${kb} KB), but content is cut off on page ${cut.join(", ")}. Try a larger size or shorten the texts.`;
         setResult({ kind: "warning", text, url: json.url });
         toast("PDF ready, with a warning", { type: "info", description: `Content is cut off on page ${cut.join(", ")}.` });
       } else {
@@ -130,17 +122,6 @@ export function KankotriWorkspace({ defaultLocale, ...editor }: Omit<KankotriCon
           </div>
         </div>
         <div className="space-y-3 p-4">
-          <label className="block">
-            <span className={labelClass}>Format</span>
-            <select value={format} onChange={(e) => setFormat(e.target.value as KankotriFormat)} className={cn(selectClass, "mt-1.5")} disabled={generating}>
-              {kankotriFormats.map((f) => (
-                <option key={f} value={f}>
-                  {formatNames[f]}
-                </option>
-              ))}
-            </select>
-            <span className="mt-1 block text-xs text-fg-subtle">{formatHints[format]}</span>
-          </label>
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className={labelClass}>Size</span>

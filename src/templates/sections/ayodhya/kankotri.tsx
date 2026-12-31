@@ -155,7 +155,7 @@ function Frame() {
         .k-display{font-family:${F_K};font-weight:500}
         .k-display[lang="sa"]{font-family:${F_H};font-weight:400;letter-spacing:0}
         .k-ay-name{font-family:${F_S};font-weight:700;line-height:1;font-size:3em!important;color:${MAROON}}
-        .k-inner{inset:13.4% 10% 12.2%;font-size:1.04em}
+        .k-inner:has(.k-events):not(:has(.k-rule)){font-size:1.02em}.k-inner{inset:13.4% 10% 12.2%;font-size:1.04em}
         .k-root:not(:has(.k-page + .k-page)) .k-inner{font-size:.99em}
         .k-root:not(:has(.k-page + .k-page)) .k-ay-name{font-size:2.75em!important}
         .k-root:not(:has(.k-page + .k-page)) .k-ay-diya{width:3.8em!important}
