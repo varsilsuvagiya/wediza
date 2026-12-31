@@ -33,13 +33,18 @@ import { KankavatiMock } from "@/templates/sections/kankavati/mock";
 import { VarghodoMock } from "@/templates/sections/varghodo/mock";
 import { MameruMock } from "@/templates/sections/mameru/mock";
 import { MehndiMock } from "@/templates/sections/mehndi/mock";
+import { RangoliMock } from "@/templates/sections/rangoli/mock";
+import { PatangMock } from "@/templates/sections/patang/mock";
+import { GajaMock } from "@/templates/sections/gaja/mock";
+import { MograMock } from "@/templates/sections/mogra/mock";
+import { AgniMock } from "@/templates/sections/agni/mock";
 import { PithiMock } from "@/templates/sections/pithi/mock";
 import { MorMock } from "@/templates/sections/mor/mock";
 import { DivaMock } from "@/templates/sections/diva/mock";
 import { KamalMock } from "@/templates/sections/kamal/mock";
 import { AbhlaMock } from "@/templates/sections/abhla/mock";
 
-export const designKeys = ["pithi", "mor", "diva", "kamal", "abhla", "mehndi", "mameru", "varghodo", "kankavati", "mandvo", "saptapadi", "gharcholu", "aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
+export const designKeys = ["rangoli", "patang", "gaja", "mogra", "agni", "pithi", "mor", "diva", "kamal", "abhla", "mehndi", "mameru", "varghodo", "kankavati", "mandvo", "saptapadi", "gharcholu", "aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
 /**
@@ -47,7 +52,7 @@ export type DesignKey = (typeof designKeys)[number];
  * Sample couples and dates are illustrative.
  */
 export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { pithi: PithiMock, mor: MorMock, diva: DivaMock, kamal: KamalMock, abhla: AbhlaMock, mehndi: MehndiMock, mameru: MameruMock, varghodo: VarghodoMock, kankavati: KankavatiMock, mandvo: MandvoMock, saptapadi: SaptapadiMock, gharcholu: GharcholuMock, aaras: AarasMock, meenakari: MeenakariMock, filmy: FilmyMock, safedrann: SafedrannMock, sheeshmahal: SheeshmahalMock, velvetbox: VelvetboxMock, ayodhya: AyodhyaMock, jannatbagh: JannatbagMock, haveli: HaveliMock, times: TimesMock, garba: GarbaMock, palace: PalaceMock, kesar: KesarMock, vrindavan: VrindavanMock, dakshin: DakshinMock, cathedral: CathedralMock, bellissimo: BellissimoMock, andaaz: AndaazMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, rajwada: Rajwada }[design];
+  const Comp = { rangoli: RangoliMock, patang: PatangMock, gaja: GajaMock, mogra: MograMock, agni: AgniMock, pithi: PithiMock, mor: MorMock, diva: DivaMock, kamal: KamalMock, abhla: AbhlaMock, mehndi: MehndiMock, mameru: MameruMock, varghodo: VarghodoMock, kankavati: KankavatiMock, mandvo: MandvoMock, saptapadi: SaptapadiMock, gharcholu: GharcholuMock, aaras: AarasMock, meenakari: MeenakariMock, filmy: FilmyMock, safedrann: SafedrannMock, sheeshmahal: SheeshmahalMock, velvetbox: VelvetboxMock, ayodhya: AyodhyaMock, jannatbagh: JannatbagMock, haveli: HaveliMock, times: TimesMock, garba: GarbaMock, palace: PalaceMock, kesar: KesarMock, vrindavan: VrindavanMock, dakshin: DakshinMock, cathedral: CathedralMock, bellissimo: BellissimoMock, andaaz: AndaazMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, rajwada: Rajwada }[design];
   return (
     <div data-artwork role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}

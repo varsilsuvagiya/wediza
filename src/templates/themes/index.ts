@@ -29,6 +29,11 @@ import { kankavatiMeta, kankavatiTheme } from "../sections/kankavati/theme";
 import { varghodoMeta, varghodoTheme } from "../sections/varghodo/theme";
 import { mameruMeta, mameruTheme } from "../sections/mameru/theme";
 import { mehndiMeta, mehndiTheme } from "../sections/mehndi/theme";
+import { rangoliMeta, rangoliTheme } from "../sections/rangoli/theme";
+import { patangMeta, patangTheme } from "../sections/patang/theme";
+import { gajaMeta, gajaTheme } from "../sections/gaja/theme";
+import { mograMeta, mograTheme } from "../sections/mogra/theme";
+import { agniMeta, agniTheme } from "../sections/agni/theme";
 import { pithiMeta, pithiTheme } from "../sections/pithi/theme";
 import { morMeta, morTheme } from "../sections/mor/theme";
 import { divaMeta, divaTheme } from "../sections/diva/theme";
@@ -55,6 +60,11 @@ export const builtInThemes: Record<KnownThemeKey, TemplateConfig> = {
   varghodo: varghodoTheme,
   mameru: mameruTheme,
   mehndi: mehndiTheme,
+  rangoli: rangoliTheme,
+  patang: patangTheme,
+  gaja: gajaTheme,
+  mogra: mograTheme,
+  agni: agniTheme,
   pithi: pithiTheme,
   mor: morTheme,
   diva: divaTheme,
@@ -166,6 +176,11 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   varghodo: varghodoMeta,
   mameru: mameruMeta,
   mehndi: mehndiMeta,
+  rangoli: rangoliMeta,
+  patang: patangMeta,
+  gaja: gajaMeta,
+  mogra: mograMeta,
+  agni: agniMeta,
   pithi: pithiMeta,
   mor: morMeta,
   diva: divaMeta,

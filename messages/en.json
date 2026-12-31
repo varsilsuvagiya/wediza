@@ -200,6 +200,36 @@
         "tagline": "Two embroidered curtains hang closed. A tap, the little mirrors glint and the cloth parts to show your names.",
         "suits": "Hindu, Gujarati and Kutchi weddings that love colour and mirror work"
       },
+      "rangoli": {
+        "name": "Rangoli",
+        "style": "Powder colours draw your names in",
+        "tagline": "A tap, and coloured powder draws a rangoli ring by ring around your names; the celebrations follow as medallions along a dotted path.",
+        "suits": "Hindu and Gujarati weddings full of colour"
+      },
+      "patang": {
+        "name": "Patang",
+        "style": "Kites over the old city",
+        "tagline": "A tap, and two kites with your initials lift your names into the winter sky; every celebration is a kite on one string.",
+        "suits": "Hindu and Gujarati weddings around Uttarayan and couples who love the kite season"
+      },
+      "gaja": {
+        "name": "Gaja",
+        "style": "Elephants raise the garlands",
+        "tagline": "Two decorated elephants lift their trunks and their garlands meet in an arch over your names; the celebrations walk past as a procession.",
+        "suits": "Hindu weddings that want a royal welcome"
+      },
+      "mogra": {
+        "name": "Mogra",
+        "style": "Jasmine under a full moon",
+        "tagline": "A curtain of jasmine hangs closed. A tap, and it parts to show the moon with your names; the celebrations hang from jasmine strings.",
+        "suits": "Hindu evening weddings and couples who love white flowers"
+      },
+      "agni": {
+        "name": "Agni",
+        "style": "The sacred fire and seven vows",
+        "tagline": "A tap lights the sacred fire, seven sparks rise and your names appear; the seven vows run down the page as one line of flame.",
+        "suits": "Traditional Hindu weddings and families who hold the pheras at the centre"
+      },
       "mehndi": {
         "name": "Mehndi",
         "style": "Henna that draws itself",

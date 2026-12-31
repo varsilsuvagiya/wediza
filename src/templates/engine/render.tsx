@@ -54,6 +54,11 @@ import { kankavatiSections } from "../sections/kankavati/registry";
 import { varghodoSections } from "../sections/varghodo/registry";
 import { mameruSections } from "../sections/mameru/registry";
 import { mehndiSections } from "../sections/mehndi/registry";
+import { rangoliSections } from "../sections/rangoli/registry";
+import { patangSections } from "../sections/patang/registry";
+import { gajaSections } from "../sections/gaja/registry";
+import { mograSections } from "../sections/mogra/registry";
+import { agniSections } from "../sections/agni/registry";
 import { pithiSections } from "../sections/pithi/registry";
 import { morSections } from "../sections/mor/registry";
 import { divaSections } from "../sections/diva/registry";
@@ -142,6 +147,11 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   varghodo: { sections: varghodoSections, fallback: "shwet", ownChrome: true },
   mameru: { sections: mameruSections, fallback: "shwet", ownChrome: true },
   mehndi: { sections: mehndiSections, fallback: "shwet", ownChrome: true },
+  rangoli: { sections: rangoliSections, fallback: "shwet", ownChrome: true },
+  patang: { sections: patangSections, fallback: "shwet", ownChrome: true },
+  gaja: { sections: gajaSections, fallback: "shwet", ownChrome: true },
+  mogra: { sections: mograSections, fallback: "shwet", ownChrome: true },
+  agni: { sections: agniSections, fallback: "shwet", ownChrome: true },
   pithi: { sections: pithiSections, fallback: "shwet", ownChrome: true },
   mor: { sections: morSections, fallback: "shwet", ownChrome: true },
   diva: { sections: divaSections, fallback: "shwet", ownChrome: true },
