@@ -18,7 +18,7 @@ export function LotusMark({ className, gold = "#b8935a" }: { className?: string;
 }
 
 /**
- * Full logo as on the brand sheet: lotus, "Wediza", and a gold rule + "DIGITAL SOLUTIONS" under the name.
+ * Full logo as on the brand sheet: lotus, "Wediza", and a gold rule + "DESIGN STUDIO" under the name.
  * Sized by the parent's font size (the size of "Wediza").
  */
 export function BrandLogo({ className }: { className?: string }) {
@@ -29,7 +29,7 @@ export function BrandLogo({ className }: { className?: string }) {
         <span className="font-display text-ink">Wediza</span>
         <span className="mt-[0.16em] flex items-center gap-[0.35em] text-[0.3em] font-medium tracking-[0.3em] text-[#9b2a26] uppercase">
           <span aria-hidden className="h-px w-[1.6em] bg-[#b8935a]" />
-          Digital Solutions
+          Design Studio
         </span>
       </span>
     </span>
