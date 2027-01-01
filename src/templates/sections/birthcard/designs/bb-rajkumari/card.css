@@ -1,0 +1,53 @@
+/* Rajkumari: the text column widens as the tulle falls open. Art: scripts/render/birthcard/bb-rajkumari.mjs and .py */
+[data-card="bb-rajkumari"] {
+  .rjk { position: absolute; inset: 0; overflow: hidden; font-family: var(--w-font-body); font-weight: 600; color: var(--w-text); text-align: center; text-wrap: balance; font-variant-numeric: lining-nums; }
+  .rjk :where(div, p, b, small, span) { font-family: inherit; }
+  .rjk-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .rjk-in { position: absolute; left: 17cqw; right: 17cqw; top: 53cqw; bottom: 8cqw; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3.8cqw; font-size: 4.4cqw; line-height: 1.24; }
+  .rjk small { display: block; font-size: 3.7cqw; font-weight: 600; line-height: 1.25; color: #7d5411; }
+  .rjk-photo { flex: none; width: 29cqw; height: 35.5cqw; margin-top: -13cqw; border-radius: 50%; overflow: hidden; border: 0.9cqw solid #fffaf5; box-shadow: 0 0 0 0.45cqw #b98a3c, 0 2.4cqw 4cqw rgb(110 45 60 / 0.38); }
+  .rjk-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .rjk-kicker { font-size: 4.8cqw; color: #7d5411; }
+  .rjk-name { margin-top: 3cqw; font-family: var(--w-font-display); font-weight: 400; font-size: 20.5cqw; line-height: 0.98; }
+  .rjk-born { font-size: 6.6cqw; line-height: 1.15; }
+  .rjk-facts { display: flex; justify-content: center; }
+  .rjk-facts p { padding: 0 4.4cqw; font-size: 4.7cqw; line-height: 1.2; }
+  .rjk-facts p + p { border-left: 0.25cqw solid #c79a9f; }
+  .rjk-message { max-width: 60cqw; font-style: italic; font-size: 4.9cqw; line-height: 1.22; }
+  .rjk-parents { font-size: 4.9cqw; }
+  .rjk-title { font-family: var(--w-font-display); font-weight: 400; font-size: 7.6cqw; line-height: 1.15; }
+  .rjk-event b { font-weight: 700; font-size: 5.2cqw; }
+  .rjk-event span { display: block; }
+  .rjk-hem { margin-top: auto; max-width: 48cqw; font-size: 4cqw; }
+
+  .rjk[data-photo] .rjk-in { top: 46cqw; bottom: 6cqw; gap: 1.8cqw; font-size: 4.2cqw; line-height: 1.16; }
+  .rjk[data-photo] .rjk-name { margin-top: 2cqw; }
+  .rjk[data-photo] .rjk-photo { width: 27cqw; height: 33cqw; }
+  .rjk[data-photo] .rjk-name { font-size: 15.6cqw; white-space: nowrap; }
+  .rjk[data-sparse] .rjk-in { top: 72cqw; gap: 9cqw; }
+  .rjk[data-sparse] .rjk-name { font-size: 23cqw; }
+  .rjk[data-sparse] .rjk-born { font-size: 7.4cqw; }
+
+  .rjk:is(:lang(gu), :lang(hi)) { font-weight: 500; }
+  .rjk:is(:lang(gu), :lang(hi)) .rjk-in { font-size: 4.2cqw; line-height: 1.34; gap: 5cqw; }
+  .rjk:is(:lang(gu), :lang(hi))[data-photo] .rjk-in { gap: 2.2cqw; font-size: 3.9cqw; line-height: 1.3; }
+  .rjk:is(:lang(gu), :lang(hi)) small { font-size: 3.4cqw; font-weight: 500; }
+  .rjk:is(:lang(gu), :lang(hi)) .rjk-name { font-weight: 600; font-size: 12.4cqw; line-height: 1.3; margin-top: 0; white-space: nowrap; }
+  .rjk:is(:lang(gu), :lang(hi)):not([data-photo], [data-long]) .rjk-name { max-width: 4em; margin-inline: auto; font-size: 15.5cqw; line-height: 1.25; white-space: normal; }
+  .rjk:is(:lang(gu), :lang(hi)):not([data-photo], [data-sparse]) .rjk-in { gap: 3.8cqw; }
+  .rjk:is(:lang(gu), :lang(hi)) .rjk-title { font-weight: 600; font-size: 4.9cqw; line-height: 1.3; }
+  .rjk:is(:lang(gu), :lang(hi)) .rjk-born { font-size: 5.6cqw; line-height: 1.3; }
+  .rjk:is(:lang(gu), :lang(hi)) .rjk-message { font-style: normal; font-size: 4.2cqw; line-height: 1.34; }
+  .rjk:is(:lang(gu), :lang(hi)) :is(.rjk-facts p, .rjk-parents) { font-size: 4.2cqw; line-height: 1.3; }
+
+  .rjk:lang(gu) small { font-size: 3.8cqw; }
+  .rjk:lang(gu):not([data-photo]) .rjk-in { font-size: 4.6cqw; }
+  .rjk[data-long] .rjk-in { left: 15cqw; right: 15cqw; gap: 1.5cqw; font-size: 3.9cqw; line-height: 1.12; }
+  .rjk[data-long] .rjk-photo { width: 22cqw; height: 25.5cqw; }
+  .rjk[data-long] .rjk-name { font-size: 15.6cqw; white-space: nowrap; line-height: 1; margin-top: 2.4cqw; }
+  .rjk[data-long] .rjk-message { max-width: 58cqw; font-size: 4.1cqw; line-height: 1.14; }
+  .rjk[data-long] .rjk-parents { font-size: 4.2cqw; }
+  .rjk[data-long] .rjk-born { font-size: 5.6cqw; }
+  .rjk[data-long] .rjk-title { font-size: 6.4cqw; }
+  .rjk[data-long] small { font-size: 3.5cqw; line-height: 1.15; }
+}

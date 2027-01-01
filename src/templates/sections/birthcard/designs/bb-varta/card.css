@@ -1,0 +1,58 @@
+/* Varta: text is printed on the front page of the pop-up book. Art: scripts/render/birthcard/bb-varta.mjs */
+[data-card="bb-varta"] {
+  .vrt { position: absolute; inset: 0; color: var(--w-text); text-align: center; text-wrap: balance; }
+  .vrt-book { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .vrt-bless { position: absolute; left: 12cqw; right: 12cqw; top: 7cqw; font-size: 3.6cqw; line-height: 1.3; }
+  .vrt-page { position: absolute; left: 9cqw; right: 9cqw; top: 93cqw; height: 99cqw; display: flex; flex-direction: column; justify-content: space-evenly; font-size: 3.7cqw; line-height: 1.38; }
+  .vrt-once { font-size: 4.2cqw; font-style: italic; line-height: 1.3; color: #2b6443; }
+  .vrt-name { font-family: var(--w-font-display); font-weight: 400; font-size: 20cqw; line-height: 1.08; color: #a83a26; }
+  .vrt-kicker { font-size: 4.6cqw; line-height: 1.3; }
+  .vrt-born { font-size: 5.3cqw; line-height: 1.3; }
+  .vrt :is(b, dd) { font-weight: 400; }
+  .vrt-born b { color: #a83a26; }
+  .vrt-msg { padding: 0 4cqw; font-style: italic; }
+  .vrt-cols { display: flex; justify-content: center; align-items: center; gap: 4.5cqw; }
+  .vrt-cols dl { display: grid; gap: 0.5cqw; text-align: left; }
+  .vrt-cols dl div { display: grid; grid-template-columns: 13.5cqw auto; align-items: baseline; }
+  .vrt-cols dt { color: #2b6443; font-size: 3.5cqw; }
+  .vrt-cols dd { font-size: 4.3cqw; white-space: nowrap; }
+  .vrt-kin { display: grid; gap: 1.2cqw; }
+  .vrt-kin:not(:only-child) { padding-right: 4.5cqw; border-right: 0.25cqw solid #cdb58a; text-align: right; }
+  .vrt-kin :is(span, b) { display: block; line-height: 1.3; }
+  .vrt-kin span { font-size: 3.5cqw; color: #2b6443; }
+  .vrt-kin b { font-size: 4cqw; }
+  .vrt-party { padding-top: 1.4cqw; border-top: 0.25cqw solid #cdb58a; }
+  .vrt-party h2 { font-family: var(--w-font-display); font-weight: 400; font-size: 5.8cqw; line-height: 1.25; color: #235c80; }
+  .vrt-party b { color: #7e2a1b; }
+  .vrt[data-short] .vrt-page { justify-content: center; }
+  .vrt[data-short] .vrt-head { display: grid; gap: 2.4cqw; }
+  .vrt[data-short] .vrt-once { font-size: 5cqw; }
+  .vrt:lang(gu) :is(.vrt-once, .vrt-msg), .vrt:lang(hi) :is(.vrt-once, .vrt-msg) { font-style: normal; }
+  .vrt:lang(gu) .vrt-name, .vrt:lang(hi) .vrt-name { font-size: 12.4cqw; line-height: 1.26; }
+  .vrt:lang(gu) :is(.vrt-name, h2, b, dd) { font-weight: 600; }
+  .vrt:lang(gu) .vrt-party h2, .vrt:lang(hi) .vrt-party h2 { font-size: 5cqw; }
+  .vrt[data-long] .vrt-name { font-size: 15cqw; line-height: 1; }
+  .vrt[data-long] .vrt-page { left: 8cqw; right: 8cqw; top: 92cqw; height: 99.5cqw; font-size: 3.4cqw; line-height: 1.25; }
+  .vrt[data-long] .vrt-kin { gap: 0.6cqw; }
+  .vrt[data-long] :is(.vrt-kin b, .vrt-kicker, .vrt-once) { font-size: 3.7cqw; }
+  .vrt[data-long] .vrt-party h2 { font-size: 4.9cqw; }
+  .vrt[data-long] .vrt-msg { padding: 0; }
+  .vrt-kicker { margin-top: 1.2cqw; }
+  .vrt:lang(gu) .vrt-page { font-size: 4.1cqw; }
+  .vrt:lang(gu) :is(.vrt-once, .vrt-kicker) { font-size: 4.7cqw; }
+  .vrt:lang(gu) :is(.vrt-kin span, dt) { font-size: 3.9cqw; }
+  .vrt:lang(gu) .vrt-cols { gap: 3.5cqw; }
+  .vrt:lang(gu) .vrt-kin:not(:only-child) { padding-right: 3.5cqw; }
+  .vrt[data-long] .vrt-name { font-size: 13.6cqw; }
+  /* with grandparents: families side by side, the facts in one line below them */
+  .vrt[data-full] .vrt-cols { flex-direction: column; gap: 1.6cqw; margin: 0 4cqw; }
+  .vrt[data-full] .vrt-kin { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3cqw; width: 100%; padding: 0; border: 0; text-align: center; }
+  .vrt[data-full] .vrt-kin b { font-size: 3.7cqw; }
+  .vrt[data-full] dl { grid-auto-flow: column; gap: 4cqw; }
+  .vrt[data-full] dl div { grid-template-columns: auto auto; gap: 1.2cqw; }
+  .vrt[data-full] dd { font-size: 4cqw; }
+  .vrt[data-long] .vrt-kin b { font-size: 3.5cqw; }
+  .vrt[data-long] .vrt-born { font-size: 4.7cqw; }
+  .vrt[data-long][data-full] .vrt-cols { margin: 0; }
+  .vrt[data-long][data-full] .vrt-kin { grid-auto-flow: row; grid-template-columns: 44cqw 33cqw; justify-content: center; }
+}

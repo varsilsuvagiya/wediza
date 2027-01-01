@@ -1,0 +1,44 @@
+/* Meghdhanush: a wooden rainbow on a cream table. Lettering radii match the rendered arches. Art: scripts/render/birthcard/bb-meghdhanush.mjs */
+[data-card="bb-meghdhanush"] {
+  .mgh { position: absolute; inset: 0; font-size: 3.9cqw; line-height: 1.38; color: var(--w-text); text-align: center; }
+  .mgh :where(h1, h2) { font-weight: 400; }
+  .mgh-bg, .mgh-arcs { position: absolute; inset: 0; width: 100cqw; height: 200cqw; max-width: none; }
+  .mgh-top { position: absolute; left: 6cqw; right: 6cqw; top: 6cqw; height: 87cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6cqw; }
+  .mgh-kick { font-size: 4.6cqw; color: #9a4d17; font-weight: 500; }
+  .mgh h1 { margin: -1cqw 0 0; white-space: nowrap; font-family: var(--w-font-display); font-size: 22.4cqw; line-height: 1.02; -webkit-text-stroke: 0.22cqw; letter-spacing: -0.03em; }
+  .mgh-born { font-family: var(--w-font-display); font-size: 8.4cqw; line-height: 1.15; }
+  .mgh-born span, .mgh-kin span { display: block; font-family: var(--w-font-body); font-size: 3.7cqw; line-height: 1.35; color: #9a4d17; }
+  .mgh-note { margin-top: 0.6cqw; max-width: 78cqw; font-size: 4.2cqw; text-wrap: balance; }
+  .mgh-kin { display: flex; justify-content: center; gap: 6cqw; text-wrap: balance; }
+  .mgh-kin p { font-weight: 500; }
+  .mgh-kin p:not(:only-child) { max-width: 41cqw; }
+  .mgh-arcs text { font-size: 4.5px; font-weight: 500; letter-spacing: 0.01em; }
+  .mgh-arcs textPath { dominant-baseline: auto; }
+  .mgh-arc span { position: absolute; left: 50cqw; top: 142cqw; transform-origin: 0 0; white-space: nowrap; font-size: 4.3cqw; font-weight: 500; line-height: 1.3; }
+  .mgh-arc [data-value] { font-weight: 700; }
+  .mgh-sun { position: absolute; left: 34.5cqw; top: 128.3cqw; width: 31cqw; height: auto; }
+  .mgh-photo { position: absolute; left: 36.6cqw; top: 128.9cqw; width: 26.8cqw; height: 22.4cqw; object-fit: cover; border: 1.1cqw solid #fdf7ec; border-radius: 13.4cqw 13.4cqw 0.6cqw 0.6cqw; box-shadow: 0.6cqw 0.5cqw 1.4cqw rgb(50 30 10 / 0.45); }
+  .mgh section { position: absolute; left: 8cqw; right: 8cqw; top: 157cqw; height: 37cqw; display: flex; flex-direction: column; justify-content: center; gap: 1.8cqw; }
+  .mgh h2 { font-family: var(--w-font-display); font-size: 7.2cqw; line-height: 1.15; color: #9a4d17; }
+  .mgh section div { display: flex; justify-content: center; gap: 7cqw; text-align: left; }
+  .mgh section p:first-child:not(:only-child) { flex: none; }
+  .mgh section b { display: block; font-weight: 600; font-size: 4.3cqw; }
+  .mgh[data-open] .mgh-top { gap: 5cqw; }
+  .mgh[data-open] .mgh-born { font-size: 10cqw; }
+  .mgh[data-both] .mgh-top { top: 5cqw; height: 86cqw; gap: 1.9cqw; }
+  .mgh[data-both] h1 { font-size: 20cqw; }
+  .mgh[data-long] { font-size: 3.6cqw; line-height: 1.32; }
+  .mgh[data-long] .mgh-top { top: 4.6cqw; height: 87cqw; gap: 1.6cqw; }
+  .mgh[data-long] .mgh-kin { gap: 3cqw; }
+  .mgh[data-long] .mgh-kin p { max-width: 52cqw; }
+  .mgh[data-long] h1 { font-size: 17cqw; }
+  .mgh[data-long] .mgh-note { max-width: none; font-size: 3.7cqw; }
+  .mgh[data-long] h2 { font-size: 6cqw; }
+  .mgh:is(:lang(gu), :lang(hi)) :is(h1, h2, .mgh-born) { letter-spacing: 0; line-height: 1.26; -webkit-text-stroke: 0; }
+  .mgh:lang(gu) :is(h1, h2) { font-weight: 600; }
+  .mgh:lang(hi) :is(h1, h2) { font-weight: 600; }
+  .mgh:lang(gu) h1 { font-size: 14cqw; }
+  .mgh:lang(hi) h1 { font-size: 13.4cqw; }
+  .mgh:is(:lang(gu), :lang(hi)) h2 { font-size: 5.4cqw; }
+  .mgh:is(:lang(gu), :lang(hi)) .mgh-born { font-size: 7.4cqw; }
+}

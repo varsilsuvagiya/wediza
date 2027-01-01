@@ -1,0 +1,57 @@
+/* Udaan: a boarding pass. Ticket, perforation and pattern are baked; the grid rules and every word are live. Art: scripts/render/birthcard/bb-udaan.mjs */
+[data-card="bb-udaan"] {
+  .udn { position: absolute; inset: 0; font-size: 3.7cqw; line-height: 1.34; color: var(--w-text); text-align: left; }
+  .udn-bg { position: absolute; inset: 0; width: 100cqw; height: 200cqw; max-width: none; }
+  .udn :where(h1, h2, b) { font-weight: 600; }
+  .udn :is(main, section) span { display: block; font-size: 3.3cqw; line-height: 1.3; color: #a8330f; }
+  .udn header { position: absolute; left: 9.6cqw; right: 9.6cqw; top: 8cqw; height: 20cqw; display: grid; grid-template-columns: auto 1fr; align-content: space-between; color: #fff6e6; }
+  .udn-pass { font-family: var(--w-font-display); font-weight: 600; font-size: 7.9cqw; line-height: 1.1; letter-spacing: -0.03em; }
+  .udn header:not(:has(.udn-bless)) { align-content: center; }
+  .udn-trip { text-align: right; align-self: center; font-size: 3.5cqw; letter-spacing: -0.02em; white-space: nowrap; }
+  .udn-bless { grid-column: 1 / -1; font-size: 3.9cqw; }
+  .udn-mark { position: absolute; right: 7cqw; top: 58cqw; width: 30cqw; height: auto; transform: rotate(-9deg); opacity: 0.85; }
+  .udn main { position: absolute; left: 9.6cqw; right: 9.6cqw; top: 33.8cqw; height: 103.6cqw; display: flex; flex-direction: column; }
+  .udn-kick { font-size: 4cqw; color: #245866; font-weight: 500; }
+  .udn h1 { max-width: 66cqw; margin: 0.4cqw 0 3.8cqw -1.2cqw; font-family: var(--w-font-display); font-size: 21cqw; line-height: 0.88; letter-spacing: -0.055em; }
+  .udn main > :is(.udn-born, .udn-facts, .udn-kin) { border-top: 0.35cqw solid var(--w-text); padding: 1.3cqw 0 2cqw; }
+  .udn-born { font-family: var(--w-font-display); font-weight: 600; font-size: 8.6cqw; line-height: 1.08; letter-spacing: -0.03em; }
+  .udn-born span { font-weight: 500; letter-spacing: 0; }
+  .udn-facts { display: flex; }
+  .udn-facts p { flex: 1 1 auto; font-family: var(--w-font-display); font-weight: 600; font-size: 5.4cqw; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+  .udn-facts p + p { border-left: 0.25cqw solid rgb(29 42 53 / 0.45); padding-left: 2.6cqw; }
+  .udn-facts span { font-weight: 500; letter-spacing: 0; }
+  .udn-kin { display: flex; gap: 3cqw; }
+  .udn-kin p { flex: 1 1 0; text-wrap: balance; }
+  .udn :is(.udn-kin p, .udn-note) { font-family: var(--w-font-display); font-weight: 500; }
+  .udn-kin span { font-weight: 500; }
+  .udn-note { margin-top: auto; text-wrap: balance; }
+  .udn-stub { position: absolute; left: 9.6cqw; right: 9.6cqw; top: 148cqw; height: 43cqw; display: flex; align-items: center; gap: 4.4cqw; }
+  .udn-photo { flex: none; width: 31cqw; height: 40cqw; object-fit: cover; border: 1.1cqw solid #fff; box-shadow: 0 0.3cqw 0.9cqw rgb(20 35 45 / 0.45); }
+  .udn-plane { flex: none; width: 33cqw; height: auto; margin-left: -2.6cqw; }
+  .udn section { flex: 1; min-width: 0; }
+  .udn h2 { margin: 0.4cqw 0 1.4cqw; font-family: var(--w-font-display); font-size: 5.8cqw; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+  .udn section b { display: inline-block; margin-right: 1cqw; }
+  .udn-when { margin-bottom: 1cqw; }
+  .udn-stub:not([data-event]) { justify-content: space-between; }
+  .udn-stub:not([data-event]) .udn-plane { order: 2; width: 46cqw; margin: -3cqw -2cqw 0 0; }
+  .udn-route { flex: 1; min-width: 0; fill: none; stroke: #c8401c; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 0.01 2; }
+  .udn-route circle { stroke-dasharray: none; stroke-width: 0.8; }
+  .udn[data-bare] h1 { max-width: 80cqw; font-size: 25.4cqw; margin-bottom: 8cqw; }
+  .udn[data-bare] .udn-mark { top: 66cqw; right: 6.4cqw; width: 27cqw; }
+  .udn[data-bare] .udn-born { padding-top: 2.4cqw; font-size: 10.3cqw; white-space: nowrap; }
+  .udn[data-bare] .udn-born b { display: block; font-size: 24cqw; line-height: 0.95; }
+  .udn[data-long] { font-size: 3.4cqw; line-height: 1.26; }
+  .udn[data-long] h1 { max-width: 56cqw; font-size: 17cqw; margin-bottom: 2.6cqw; }
+  .udn[data-long] .udn-mark { top: 51cqw; width: 26cqw; }
+  .udn[data-long] .udn-born { font-size: 7.4cqw; }
+  .udn[data-long] main > :is(.udn-born, .udn-facts, .udn-kin) { padding: 0.9cqw 0 1.3cqw; }
+  .udn[data-long] h2 { font-size: 4.8cqw; }
+  .udn[data-long] .udn-photo { width: 27cqw; height: 36cqw; }
+  .udn[data-long] .udn-plane { width: 26cqw; }
+  .udn:is(:lang(gu), :lang(hi)) :is(h1, h2, .udn-pass, .udn-born, .udn-facts p) { letter-spacing: 0; line-height: 1.25; }
+  .udn:is(:lang(gu), :lang(hi)) h1 { margin: 0 0 2cqw; max-width: 62cqw; font-size: 16cqw; line-height: 1.16; font-weight: 700; }
+  .udn:is(:lang(gu), :lang(hi)) .udn-born { font-size: 7.6cqw; }
+  .udn:is(:lang(gu), :lang(hi))[data-long] h1 { font-size: 15.4cqw; }
+  .udn:is(:lang(gu), :lang(hi))[data-bare] h1 { font-size: 17.4cqw; max-width: none; width: 62cqw; }
+  .udn:is(:lang(gu), :lang(hi))[data-bare] .udn-born { font-size: 11cqw; }
+}

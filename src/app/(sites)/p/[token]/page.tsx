@@ -8,6 +8,7 @@ import { connection } from "next/server";
 import { loadPreview } from "@/features/previews/public";
 import { WeddingSite } from "@/templates/engine/render";
 import { siteLocales, type SiteLocale } from "@/templates/engine/types";
+import { isBirthcard } from "@/templates/sections/birthcard/keys";
 import { isBizcard } from "@/templates/sections/bizcard/keys";
 import { ReviewBar } from "./review-bar";
 import { BrandLockup } from "@/components/brand/lotus-mark";
@@ -54,7 +55,7 @@ async function Preview({ params, searchParams }: PageProps<"/p/[token]">) {
     <>
       <ReviewBar
         token={token}
-        business={isBizcard(p.config.base)}
+        noCouple={isBizcard(p.config.base) || isBirthcard(p.config.base)}
         number={p.number}
         status={p.status}
         message={p.message}

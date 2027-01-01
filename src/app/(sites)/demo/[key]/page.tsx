@@ -6,6 +6,7 @@ import { WeddingSite } from "@/templates/engine/render";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { looks, siteLocales, themeKeys, type Look, type SiteLocale, type ThemeKey } from "@/templates/engine/types";
 import { hiddenBabycards, isBabycard } from "@/templates/sections/babycard/keys";
+import { hiddenBirthcards, isBirthcard } from "@/templates/sections/birthcard/keys";
 import { hiddenBizcards, isBizcard } from "@/templates/sections/bizcard/keys";
 import { hiddenEcards, isEcard } from "@/templates/sections/ecard/keys";
 import { getAdmin } from "@/lib/auth";
@@ -13,7 +14,7 @@ import { themeLookup } from "@/templates/registry.server";
 import { themeMeta } from "@/templates/themes";
 import { sampleForTheme } from "@/templates/sample";
 
-const isHidden = (key: string) => hiddenEcards.includes(key) || hiddenBabycards.includes(key) || hiddenBizcards.includes(key);
+const isHidden = (key: string) => hiddenEcards.includes(key) || hiddenBabycards.includes(key) || hiddenBizcards.includes(key) || hiddenBirthcards.includes(key);
 
 function demoThemeKey(key: string): string {
   return key === "andaaz-" ? "andaaz" : key;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/demo/[key]">): Pr
   const meta = isHidden(key) ? undefined : themeMeta[demoThemeKey(key) as ThemeKey];
   return {
     title: meta ? `${meta.name} · Sample invitation · Wediza` : "Wediza",
-    description: meta ? `A live sample of the ${meta.name} (${meta.style}) ${isEcard(key) ? "engagement eCard by Wediza, with sample names" : isBabycard(key) ? "baby shower eCard by Wediza, with sample names" : isBizcard(key) ? "grand opening eCard by Wediza, with a sample business" : "wedding invitation website by Wediza, with sample names and functions"}.` : undefined,
+    description: meta ? `A live sample of the ${meta.name} (${meta.style}) ${isEcard(key) ? "engagement eCard by Wediza, with sample names" : isBabycard(key) ? "baby shower eCard by Wediza, with sample names" : isBizcard(key) ? "grand opening eCard by Wediza, with a sample business" : isBirthcard(key) ? "birth announcement eCard by Wediza, with sample names" : "wedding invitation website by Wediza, with sample names and functions"}.` : undefined,
     robots: { index: false, follow: true },
   };
 }

@@ -1,0 +1,52 @@
+/* Akashganga: beads on plum velvet. Art: scripts/render/birthcard/bb-akashganga.mjs */
+[data-card="bb-akashganga"] {
+  .akg { position: absolute; inset: 0; font-variant-numeric: lining-nums; color: var(--w-text); text-align: left; text-wrap: balance; font-size: 3.8cqw; line-height: 1.38; }
+  .akg-velvet { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .akg-up { position: absolute; left: 7cqw; top: 9cqw; width: 62cqw; height: 90cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .akg-bless { font-size: 3.5cqw; }
+  .akg-kicker { font-size: 4.4cqw; font-weight: 500; color: #f0bfd1; }
+  .akg-title { font-family: var(--w-font-display); font-size: 25cqw; font-weight: 400; line-height: 0.92; margin-left: -0.6cqw; white-space: nowrap; text-shadow: 0 0.5cqw 1.6cqw rgb(16 4 24 / 0.6); }
+  .akg-born span { display: block; }
+  .akg-born b { display: block; font-size: 5.7cqw; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  /* the facts step down where the band leaves room */
+  .akg-facts div { display: grid; grid-template-columns: 14cqw 1fr; align-items: baseline; }
+  .akg-facts dt { font-size: 3.6cqw; line-height: 1.3; }
+  .akg-facts dd { font-size: 4.7cqw; font-weight: 600; line-height: 1.28; white-space: nowrap; }
+  .akg-low { position: absolute; right: 7cqw; bottom: 9cqw; width: 72cqw; display: flex; flex-direction: column; gap: 4.4cqw; text-align: right; }
+  .akg-msg { align-self: flex-end; max-width: 40cqw; font-size: 4.1cqw; }
+  .akg-kin { display: grid; gap: 2cqw; }
+  .akg-kin span { display: block; font-size: 3.5cqw; line-height: 1.3; }
+  .akg-kin b { display: block; font-size: 4.6cqw; font-weight: 600; line-height: 1.28; }
+  .akg-party h2 { font-family: var(--w-font-display); font-size: 6.4cqw; font-weight: 400; line-height: 1.25; color: #ebc27c; text-wrap: wrap; }
+  .akg-party b { display: block; }
+  .akg-party i { display: none; font-style: normal; }
+  .akg[data-dense] .akg-party b, .akg[data-dense] .akg-party i { display: inline; }
+  .akg-party b { font-weight: 600; }
+  .akg-when { margin: 0.4cqw 0; font-size: 4.6cqw; font-weight: 600; }
+  .akg:has([data-solo]) .akg-up { justify-content: flex-start; gap: 3cqw; }
+  .akg-up:not(:has(.akg-facts)) { justify-content: flex-start; gap: 3cqw; }
+  .akg-low[data-solo] { bottom: 24cqw; }
+  .akg-low[data-solo] .akg-born { font-size: 4.4cqw; }
+  .akg-low[data-solo] .akg-born b { font-size: 9.4cqw; line-height: 1.15; white-space: normal; }
+  .akg:lang(gu) .akg-title, .akg:lang(hi) .akg-title { font-size: 17.5cqw; font-weight: 600; line-height: 1.24; }
+  .akg:lang(gu) .akg-title { font-size: 16.5cqw; }
+  .akg:lang(gu) .akg-born b, .akg:lang(hi) .akg-born b { font-size: 6cqw; font-weight: 600; line-height: 1.35; }
+  .akg:lang(gu) [data-solo] .akg-born b, .akg:lang(hi) [data-solo] .akg-born b { font-size: 9cqw; }
+  .akg-party p { text-wrap: balance; }
+  .akg:lang(gu) .akg-party h2, .akg:lang(hi) .akg-party h2 { font-size: 5cqw; font-weight: 600; line-height: 1.35; }
+  .akg:has(.akg-bless) .akg-up { top: 7cqw; height: 92cqw; }
+  .akg:has(.akg-kin p + p) .akg-low { bottom: 7cqw; gap: 3.2cqw; }
+  .akg:has(.akg-kin p + p) .akg-kin b { font-size: 4.1cqw; }
+  .akg:not([data-dense]):has(.akg-kin p + p) .akg-msg { max-width: 34cqw; font-size: 3.7cqw; }
+  /* long texts run along the lower edge of the band */
+  .akg[data-dense] .akg-low { display: block; left: 7cqw; right: 6cqw; top: 110cqw; bottom: auto; width: auto; font-size: 3.5cqw; line-height: 1.32; text-wrap: wrap; }
+  .akg[data-dense] .akg-low::before { content: ""; float: left; width: 66cqw; height: 57cqw; shape-outside: polygon(0 0, 66cqw 0, 61cqw 4cqw, 54cqw 9cqw, 47cqw 14cqw, 42cqw 19cqw, 41cqw 25cqw, 23cqw 37cqw, 17cqw 57cqw, 0 57cqw); }
+  .akg[data-dense] .akg-msg { max-width: none; font-size: 3.35cqw; line-height: 1.32; margin-bottom: 1.8cqw; }
+  .akg[data-dense] .akg-kin { display: block; margin-bottom: 2cqw; }
+  .akg[data-dense] .akg-party p { text-wrap: wrap; }
+  .akg[data-dense] .akg-party h2 { clear: both; }
+  .akg[data-dense] .akg-kin span, .akg[data-dense] .akg-kin b { display: inline; font-size: 3.5cqw; line-height: 1.25; }
+  .akg[data-dense] .akg-kin span::after { content: " "; }
+  .akg[data-dense] .akg-party h2 { font-size: 5.4cqw; }
+  .akg[data-dense] .akg-when { font-size: 4cqw; margin: 0; }
+}

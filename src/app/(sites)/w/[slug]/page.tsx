@@ -7,6 +7,8 @@ import { getPublishedSite, isExpired, isUnlocked, type PublishedSite } from "@/f
 import { siteDataForRender } from "@/features/site/render-data";
 import { WeddingSite } from "@/templates/engine/render";
 import { longDate, siteStyle, tr } from "@/templates/engine/style";
+import { isBirthcard } from "@/templates/sections/birthcard/keys";
+import { birthcardStrings } from "@/templates/sections/birthcard/strings";
 import { siteStrings } from "@/templates/engine/strings";
 import { siteLocales, type SiteLocale } from "@/templates/engine/types";
 import { site as siteConfig } from "@/lib/site";
@@ -16,8 +18,10 @@ export async function generateMetadata({ params }: PageProps<"/w/[slug]">): Prom
   const { slug } = await params;
   const site = await getPublishedSite(slug);
   if (!site) return { title: "Wediza", robots: { index: false } };
-  const { data, primary } = site.snapshot;
-  const title = [tr(data.groom.name, primary), tr(data.bride.name, primary)].filter(Boolean).join(" & ") || "Wediza";
+  const { data, primary, config } = site.snapshot;
+  const title = isBirthcard(config.base)
+    ? birthcardStrings[primary].card // the baby's name is never shown
+    : [tr(data.groom.name, primary), tr(data.bride.name, primary)].filter(Boolean).join(" & ") || "Wediza";
   // Password-protected sites reveal nothing beyond the names in link previews.
   const description = site.visibility === "password" ? siteStrings(primary).invite : `${longDate(data.date, primary)} · ${tr(data.city, primary)}`;
   return {

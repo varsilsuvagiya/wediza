@@ -1,0 +1,48 @@
+/* Chhabi: one tall photo, a wide margin, hairlines and a folio number made from the birth day. Art: scripts/render/birthcard/bb-chhabi.mjs */
+[data-card="bb-chhabi"] {
+  .chb { --hair: 0.25cqw solid rgb(31 27 26 / 0.45); position: absolute; inset: 0; background: var(--w-bg); color: var(--w-text); text-align: left; font-size: 3.6cqw; line-height: 1.38; text-wrap: pretty; }
+  .chb-photo { position: absolute; right: 0; top: 0; width: 58cqw; height: 200cqw; object-fit: cover; }
+  .chb-margin { position: absolute; left: 5cqw; width: 33cqw; top: 8cqw; bottom: 8cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .chb-bless { margin-bottom: 1.6cqw; font-size: 3.3cqw; white-space: nowrap; }
+  .chb-kicker { font-size: 4.2cqw; line-height: 1.26; color: var(--w-accent); text-wrap: balance; }
+  .chb-title { align-self: flex-end; margin-right: -1.4cqw; font-family: var(--w-font-display); font-size: 21cqw; font-weight: 400; line-height: 0.9; letter-spacing: -0.02em; white-space: nowrap; }
+  .chb:lang(en) .chb-title { writing-mode: vertical-rl; text-orientation: sideways; rotate: 180deg; }
+  .chb-notes { display: flex; flex-direction: column; gap: 3.4cqw; }
+  .chb-notes span { display: block; }
+  .chb-born b { display: block; margin-left: -0.6cqw; font-family: var(--w-font-display); font-size: 17cqw; font-weight: 400; line-height: 1.12; font-variant-numeric: lining-nums; }
+  .chb-notes dl { border-bottom: var(--hair); }
+  .chb-notes dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; padding: 0.9cqw 0; border-top: var(--hair); }
+  .chb-notes dt { font-size: 3.3cqw; }
+  .chb-notes dd { font-size: 4.1cqw; font-weight: 500; }
+  .chb-kin { font-weight: 500; }
+  .chb-kin span { font-weight: 400; color: var(--w-accent); }
+  .chb-msg { padding-top: 2.6cqw; border-top: var(--hair); font-family: var(--w-font-display); font-size: 4.2cqw; line-height: 1.34; }
+  .chb-party { position: absolute; left: 47cqw; right: 5cqw; bottom: 8cqw; padding: 4cqw 4.4cqw 4.2cqw; background: var(--w-bg); box-shadow: 0 0 0 0.25cqw rgb(110 52 44 / 0.45), 0 1cqw 4cqw rgb(60 24 20 / 0.35); font-size: 3.5cqw; line-height: 1.4; }
+  .chb-party h2 { margin-bottom: 1.4cqw; font-family: var(--w-font-display); font-size: 5.8cqw; line-height: 1.16; color: var(--w-accent); text-wrap: balance; }
+  .chb-party b { font-weight: 600; }
+  .chb[data-size="rich"] .chb-title { font-size: 17cqw; }
+  .chb[data-size="rich"] .chb-notes { gap: 2.6cqw; }
+  .chb[data-size="open"] .chb-title { font-size: 30cqw; }
+  .chb[data-size="open"] .chb-kicker { font-size: 4.8cqw; }
+  .chb[data-size="open"] .chb-notes { font-size: 4.6cqw; }
+  .chb[data-size="open"] .chb-born b { font-size: 25cqw; }
+  .chb[data-size="open"] .chb-notes dd { font-size: 4.6cqw; }
+  .chb:is(:lang(gu), :lang(hi)) :is(.chb-title, .chb-party h2) { line-height: 1.3; letter-spacing: 0; font-weight: 700; }
+  .chb:is(:lang(gu), :lang(hi)) .chb-margin { justify-content: flex-start; gap: 5cqw; }
+  .chb:is(:lang(gu), :lang(hi)) .chb-notes { margin-top: auto; }
+  .chb:is(:lang(gu), :lang(hi)) .chb-title { align-self: flex-start; font-size: 10.4cqw; white-space: normal; color: var(--w-text); }
+  .chb:is(:lang(gu), :lang(hi)) .chb-party h2 { font-size: 4.8cqw; }
+  .chb:lang(gu) { font-size: 4cqw; }
+  .chb:lang(gu) .chb-title { font-size: 11.4cqw; }
+  .chb:lang(gu) :is(.chb-kicker, .chb-msg) { font-size: 4.6cqw; }
+  .chb:lang(gu) .chb-notes dt { font-size: 3.8cqw; }
+  .chb:lang(gu) .chb-kin { font-weight: 600; }
+  .chb[data-size="long"] { font-size: 3.4cqw; line-height: 1.3; }
+  .chb[data-size="long"] .chb-title { font-size: 14cqw; }
+  .chb[data-size="long"] .chb-notes { gap: 2.2cqw; }
+  .chb[data-size="long"] .chb-born { display: flex; flex-wrap: wrap; align-items: center; column-gap: 2cqw; }
+  .chb[data-size="long"] .chb-born span:first-child { width: 100%; }
+  .chb[data-size="long"] .chb-born span:last-child { width: 16cqw; }
+  .chb[data-size="long"] .chb-born b { font-size: 12cqw; }
+  .chb[data-size="long"] .chb-msg { padding-top: 1.8cqw; font-size: 3.7cqw; line-height: 1.28; }
+}

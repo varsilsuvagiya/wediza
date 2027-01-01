@@ -1,0 +1,43 @@
+/* Sasli: a cut through a meadow. card.tsx digs one room for each fact (SVG walls + text on top). Art: scripts/render/birthcard/bb-sasli.mjs */
+[data-card="bb-sasli"] {
+  .ssl { position: absolute; inset: 0; font-size: 3.7cqw; line-height: 1.34; color: var(--w-text); text-align: center; font-variant-numeric: lining-nums; }
+  .ssl :where(h1, h2, b) { font-weight: 400; }
+  .ssl-bg, .ssl-dig { position: absolute; inset: 0; width: 100cqw; height: 200cqw; max-width: none; }
+  .ssl-bless { position: absolute; left: 20cqw; right: 20cqw; top: 5cqw; font-size: 3.8cqw; }
+  .ssl-room { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--w) * 1cqw); height: calc(var(--h) * 1cqw); padding: 1cqw 4cqw 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-wrap: balance; }
+  .ssl-lamp { position: absolute; height: auto; }
+  .ssl-kick { font-size: 4.3cqw; font-weight: 500; color: #94431f; }
+  .ssl-name { font-family: var(--w-font-display); font-size: 15cqw; line-height: 1.06; letter-spacing: -0.02em; }
+  .ssl-lab, .ssl-room small { display: block; font-size: 3.4cqw; font-weight: 500; color: #94431f; }
+  .ssl-date { display: flex; align-items: center; gap: 2cqw; text-align: left; font-family: var(--w-font-display); font-size: 4.3cqw; line-height: 1.2; }
+  .ssl-date span { max-width: 24cqw; }
+  .ssl-date b { font-size: 14cqw; line-height: 1.1; }
+  .ssl-title { padding-inline: 0; padding-top: 1.6cqw; }
+  .ssl-nest { padding: 0; justify-content: flex-end; }
+  .ssl-kit { width: 90%; max-width: none; height: auto; margin-bottom: 2.2cqw; }
+  .ssl-photo { position: absolute; inset: 2.3cqw 2cqw 1.7cqw; width: calc(100% - 4cqw); height: calc(100% - 4cqw); border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 0.9cqw #b0764a, 0 0 0 1.2cqw #8a5530; }
+  .ssl-fact { font-family: var(--w-font-display); font-size: calc(5.3cqw * var(--fit)); line-height: 1.25; }
+  .ssl-time, .ssl-weight, .ssl-length { padding-inline: 1cqw; }
+  .ssl-pantry { padding: 0; }
+  .ssl-carrots { width: 22cqw; height: auto; }
+  .ssl-family { gap: 0.8cqw; }
+  .ssl-family b { display: block; font-family: var(--w-font-display); font-size: 4.7cqw; line-height: 1.16; }
+  .ssl-family small { line-height: 1.3; }
+  .ssl-party h2 { font-family: var(--w-font-display); font-size: 5.3cqw; line-height: 1.2; color: #94431f; }
+  .ssl-party b { display: block; font-weight: 600; }
+  .ssl-when { font-family: var(--w-font-display); font-size: 4.6cqw; }
+  .ssl[data-bare] .ssl-date { font-size: 5.4cqw; }
+  .ssl[data-bare] .ssl-date b { font-size: 19cqw; }
+  .ssl[data-bare] .ssl-kit { width: 78%; margin-bottom: 3.6cqw; }
+  .ssl[data-long] { font-size: 3.5cqw; line-height: 1.3; }
+  .ssl[data-long] .ssl-name { font-size: 11.8cqw; line-height: 1.02; }
+  .ssl[data-long] .ssl-date { font-size: 4.3cqw; }
+  .ssl[data-long] .ssl-date b { font-size: 13cqw; }
+  .ssl[data-long] .ssl-party h2 { font-size: 4.7cqw; }
+  .ssl[data-long] .ssl-family b { font-size: 4.1cqw; }
+  .ssl[data-long] .ssl-room small { font-size: 3.2cqw; }
+  .ssl:is(:lang(gu), :lang(hi)) :is(.ssl-name, .ssl-date, .ssl-fact, .ssl-family b, .ssl-party h2, .ssl-when) { letter-spacing: 0; line-height: 1.3; }
+  .ssl:lang(gu) :is(.ssl-name, .ssl-date, .ssl-fact, .ssl-family b, .ssl-party h2, .ssl-when) { font-weight: 600; }
+  .ssl:is(:lang(gu), :lang(hi)) .ssl-name { font-size: 12cqw; }
+  .ssl:is(:lang(gu), :lang(hi)) .ssl-party h2 { font-size: 4.7cqw; }
+}

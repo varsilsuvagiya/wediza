@@ -1,0 +1,61 @@
+/* Chandrika: backdrop, moon (or the photo inside it), then a sheer veil in front; the name lies across the lower rim. Art: scripts/render/birthcard/bb-chandrika.mjs */
+[data-card="bb-chandrika"] {
+  .cdk { position: absolute; inset: 0; overflow: hidden; font-size: 3.8cqw; line-height: 1.45; color: var(--w-text); text-align: left; }
+  .cdk :where(b) { font-weight: 600; }
+  .cdk > img { position: absolute; max-width: none; }
+  .cdk-bg { inset: 0; width: 100cqw; height: 200cqw; }
+  .cdk-moon { left: 26cqw; top: 7cqw; width: 86cqw; height: 86cqw; }
+  .cdk-veil { left: 0; top: 55.5cqw; width: 100cqw; height: 150cqw; }
+  /* the photo sits inside the pearl: a bright rim stays around it and the moon's own light falls over it */
+  .cdk-photo { position: absolute; left: 34.5cqw; top: 15.5cqw; width: 69cqw; height: 69cqw; border-radius: 50%; overflow: hidden; }
+  .cdk-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .cdk-photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgb(255 252 244 / 0.28), transparent 34%), radial-gradient(circle at 42% 40%, transparent 52%, rgb(120 104 168 / 0.42) 92%); box-shadow: inset 0 0 3.4cqw 1cqw rgb(250 244 240 / 0.95); }
+  .cdk-top { position: absolute; left: 8cqw; top: 7cqw; width: 42cqw; }
+  .cdk-bless { margin-bottom: 1.6cqw; font-size: 3.6cqw; }
+  .cdk-kicker { font-family: var(--w-font-display); font-size: 6.8cqw; line-height: 1.14; text-wrap: balance; }
+  .cdk-top:has(.cdk-bless) { top: 4.6cqw; }
+  .cdk-top:has(.cdk-bless) .cdk-kicker { font-size: 6cqw; }
+  .cdk-hour { position: absolute; left: 8cqw; top: 40cqw; }
+  .cdk-hour :is(span, b) { display: block; }
+  .cdk-hour b { font-size: 4.6cqw; line-height: 1.3; }
+  .cdk-text { position: absolute; left: 8cqw; right: 8cqw; top: 78cqw; bottom: 8cqw; display: flex; flex-direction: column; gap: 3.6cqw; }
+  .cdk-name { margin-left: -1cqw; font-family: var(--w-font-display); font-size: 20.6cqw; line-height: 1; white-space: nowrap; text-shadow: 0 0 2cqw rgb(247 242 250 / 0.9); }
+  .cdk-born { margin-top: -1.6cqw; font-size: 4.9cqw; line-height: 1.35; }
+  .cdk-facts { display: flex; gap: 8cqw; }
+  .cdk-facts > div { display: flex; align-items: baseline; gap: 2cqw; }
+  .cdk dd { font-size: 4.6cqw; font-weight: 600; }
+  .cdk-kin { display: flex; gap: 5cqw; text-wrap: balance; }
+  .cdk-kin :is(span, b) { display: block; }
+  .cdk-kin b { font-size: 4.2cqw; line-height: 1.36; }
+  .cdk-msg { max-width: 72cqw; font-size: 4cqw; text-wrap: balance; }
+  .cdk-party { margin-top: auto; max-width: 74cqw; }
+  .cdk-party h2 { margin-bottom: 1cqw; font-family: var(--w-font-display); font-size: 6.9cqw; line-height: 1.14; margin-right: -12cqw; }
+  .cdk:not(:lang(gu), :lang(hi)) :is(.cdk-kicker, .cdk-party h2) { -webkit-text-stroke: 0.14cqw currentColor; }
+  .cdk[data-full] .cdk-text { gap: 2.8cqw; }
+  .cdk[data-full] .cdk-kin > p { flex: 1 1 0; }
+  .cdk[data-full] .cdk-kin b { font-size: 3.8cqw; }
+  /* only the birth: the moon hangs lower and the words follow it */
+  .cdk[data-open] .cdk-moon { top: 32cqw; }
+  .cdk[data-open] .cdk-photo { top: 40.5cqw; }
+  .cdk[data-open] .cdk-veil { top: 80.5cqw; }
+  .cdk[data-open] .cdk-hour { top: 65cqw; }
+  .cdk[data-open] .cdk-text { top: 109cqw; }
+  .cdk[data-open] .cdk-born { margin-top: 1cqw; }
+  .cdk[data-open] .cdk-born :is(span, b) { display: block; }
+  .cdk[data-open] .cdk-born b { font-size: 7cqw; line-height: 1.3; }
+  .cdk:is(:lang(gu), :lang(hi)) .cdk-name { font-weight: 600; font-size: 15cqw; line-height: 1.4; }
+  .cdk:lang(gu) .cdk-name { font-size: 14.1cqw; }
+  .cdk:is(:lang(gu), :lang(hi)) .cdk-kicker { font-weight: 600; font-size: 5.6cqw; line-height: 1.34; }
+  .cdk:is(:lang(gu), :lang(hi)) .cdk-party h2 { font-weight: 600; font-size: 5cqw; line-height: 1.35; }
+  .cdk:is(:lang(gu), :lang(hi)) .cdk-text { gap: 2.8cqw; top: 76cqw; }
+  .cdk:is(:lang(gu), :lang(hi)) .cdk-top:has(.cdk-bless) .cdk-kicker { font-size: 5.1cqw; }
+  .cdk[data-open]:is(:lang(gu), :lang(hi)) .cdk-text { top: 107cqw; }
+  .cdk[data-long] { font-size: 3.5cqw; line-height: 1.36; }
+  .cdk[data-long] .cdk-text { gap: 2cqw; bottom: 7cqw; }
+  .cdk[data-long] .cdk-born { margin-top: 0; font-size: 4.3cqw; }
+  .cdk[data-long] .cdk-kin > p:first-child { flex-grow: 1.5; }
+  .cdk[data-long] .cdk-kin b { font-size: 3.5cqw; }
+  .cdk[data-long] .cdk-msg { max-width: none; font-size: 3.6cqw; }
+  .cdk[data-long] .cdk-party { max-width: none; }
+  .cdk[data-long] .cdk-party h2 { font-size: 6.5cqw; margin-bottom: 0.4cqw; }
+}

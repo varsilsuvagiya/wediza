@@ -1,0 +1,63 @@
+/* Savaari: a cut paper procession in three bands, text in the spaces between them. Art: scripts/render/birthcard/bb-savaari.mjs */
+[data-card="bb-savaari"] {
+  .svr { position: absolute; inset: 0; font-size: 3.8cqw; line-height: 1.36; color: var(--w-text); text-align: left; font-variant-numeric: lining-nums; }
+  .svr :where(h1, h2, b) { font-weight: 400; }
+  .svr-bg { position: absolute; inset: 0; width: 100cqw; height: 200cqw; max-width: none; }
+  .svr-sky { position: absolute; left: 7cqw; top: 5.4cqw; display: flex; flex-direction: column; gap: 1cqw; }
+  .svr-bless { font-size: 3.8cqw; font-weight: 500; }
+  .svr-cloth { position: absolute; left: 43.6cqw; top: 20.8cqw; width: 20.6cqw; height: 18.4cqw; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-1deg); }
+  .svr-cloth p { font-weight: 600; font-size: 3.5cqw; line-height: 1.2; text-wrap: balance; }
+  .svr-cloth small { display: block; margin-bottom: 0.3cqw; font-size: 3.2cqw; font-weight: 500; color: #9c3313; }
+  .svr-cloth svg { width: 19cqw; }
+  .svr-kick { font-family: var(--w-font-display); font-size: 6.6cqw; line-height: 1.2; color: #8a2c0f; }
+  .svr-name { position: absolute; left: 6.4cqw; right: 4cqw; top: 64cqw; white-space: nowrap; font-family: var(--w-font-display); font-size: 15.8cqw; line-height: 1.05; letter-spacing: -0.03em; }
+  .svr-born { position: absolute; left: 54.4cqw; top: 82.8cqw; padding-left: 15.6cqw; font-weight: 500; font-size: 3.9cqw; line-height: 1.25; }
+  .svr-born span { display: block; font-size: 3.5cqw; color: #8a2c0f; }
+  .svr-born b { position: absolute; left: 0; bottom: 0; font-family: var(--w-font-display); font-size: 13.2cqw; line-height: 0.95; }
+  .svr-news { position: absolute; left: 7cqw; right: 7cqw; top: 121cqw; height: 61cqw; display: flex; flex-direction: column; justify-content: center; gap: 2.6cqw; }
+  .svr-news dl { display: flex; gap: 7cqw; }
+  .svr-news dt { font-size: 3.5cqw; line-height: 1.3; color: #8a2c0f; font-weight: 500; }
+  .svr-news dd { font-family: var(--w-font-display); font-size: 6.2cqw; line-height: 1.15; white-space: nowrap; }
+  .svr-news > p { text-wrap: balance; }
+  .svr-news > p > span { color: #8a2c0f; font-weight: 500; }
+  .svr-note { font-size: 4.2cqw; font-weight: 500; text-wrap: balance; }
+  .svr-news section { padding: 3cqw 4cqw 3.2cqw; background: #f8ebca; clip-path: polygon(0 1.5%, 20% 0, 52% 1.2%, 80% 0.2%, 100% 1.4%, 99.5% 50%, 100% 98.6%, 70% 100%, 35% 98.8%, 0.3% 100%, 0.6% 60%); }
+  .svr-slip { filter: drop-shadow(0.5cqw 0.8cqw 0.8cqw rgb(70 35 5 / 0.35)); }
+  .svr-news h2 { font-family: var(--w-font-display); font-size: 5.6cqw; line-height: 1.2; color: #a33a18; }
+  .svr-news section div { margin-top: 1cqw; display: flex; gap: 6cqw; }
+  .svr-news section b { display: block; font-weight: 600; font-size: 4.2cqw; }
+  .svr-bless + .svr-kick { font-size: 5cqw; }
+  .svr[data-rich] .svr-news { top: 122.4cqw; gap: 1.9cqw; font-size: 3.7cqw; line-height: 1.3; }
+  .svr[data-rich] .svr-news dd { font-size: 5.4cqw; }
+  .svr[data-rich] .svr-note { font-size: 3.9cqw; }
+  .svr[data-rich] .svr-news section { padding: 2.2cqw 4cqw 2.5cqw; }
+  .svr[data-bare] .svr-born { position: relative; left: 0; top: 0; align-self: flex-start; padding-left: 42cqw; font-family: var(--w-font-display); font-size: 7.5cqw; line-height: 1.14; }
+  .svr[data-bare] .svr-born span { font-family: var(--w-font-body); font-size: 4.4cqw; }
+  .svr[data-bare] .svr-born b { font-size: 37cqw; line-height: 0.82; }
+  .svr[data-long] { font-size: 3.5cqw; line-height: 1.3; }
+  .svr[data-long] .svr-news { top: 121cqw; height: 60.4cqw; gap: 0.8cqw; font-size: 3.3cqw; line-height: 1.22; }
+  .svr[data-long] .svr-news dl > div { display: flex; align-items: baseline; gap: 1.6cqw; }
+  .svr[data-long] .svr-news dl { gap: 4cqw; }
+  .svr[data-long] .svr-news dd { font-size: 4.3cqw; }
+  .svr[data-long] .svr-note { font-size: 3.4cqw; text-wrap: pretty; }
+  .svr[data-long] .svr-news h2 { font-size: 4.5cqw; }
+  .svr[data-long] .svr-news section { padding: 1.2cqw 3.4cqw 1.4cqw; }
+  .svr[data-long] .svr-news section b { font-size: 3.7cqw; }
+  .svr[data-long] .svr-news section div { gap: 3.4cqw; margin-top: 0.2cqw; }
+  .svr[data-long] .svr-news section p { flex: none; }
+  .svr[data-long] .svr-news section p:last-child { flex: 1; }
+  .svr:is(:lang(gu), :lang(hi)) :is(.svr-name, .svr-news h2, .svr-news dd, .svr-born b) { letter-spacing: 0; line-height: 1.26; }
+  .svr:lang(gu) { font-size: 4cqw; font-weight: 500; }
+  .svr:lang(gu) :is(.svr-name, .svr-kick, .svr-news h2, .svr-cloth p, .svr-note) { font-weight: 700; }
+  .svr:is(:lang(gu), :lang(hi)) .svr-kick { font-size: 5cqw; }
+  .svr:is(:lang(gu), :lang(hi)) .svr-name { top: 63.6cqw; font-size: 14cqw; }
+  .svr:lang(hi) .svr-name { font-size: 13cqw; }
+  .svr:is(:lang(gu), :lang(hi)) .svr-news h2 { font-size: 5cqw; }
+  .svr:is(:lang(gu), :lang(hi)) .svr-born b { line-height: 1; }
+  .svr:lang(gu) :is(.svr-news dt, .svr-born span) { font-size: 4.1cqw; }
+  .svr:lang(gu):not([data-bare]) .svr-born { top: 80.4cqw; font-size: 4.5cqw; }
+  .svr:is(:lang(gu), :lang(hi)):not([data-bare]) .svr-born b { bottom: 1cqw; }
+  .svr:lang(gu)[data-bare] .svr-born { font-size: 9.4cqw; }
+  .svr:lang(gu) .svr-cloth p { font-size: 4.1cqw; }
+  .svr:lang(gu) .svr-cloth small { font-size: 3.7cqw; }
+}

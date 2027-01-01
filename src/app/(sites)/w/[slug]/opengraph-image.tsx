@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getPublishedSite } from "@/features/site/published";
 import { isBabycard } from "@/templates/sections/babycard/keys";
+import { genderOf, isBirthcard } from "@/templates/sections/birthcard/keys";
+import { birthcardStrings } from "@/templates/sections/birthcard/strings";
 import { isBizcard } from "@/templates/sections/bizcard/keys";
 import { isEcard } from "@/templates/sections/ecard/keys";
 
@@ -19,9 +21,10 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
   const d = site?.snapshot.data;
   const groom = d?.groom.name.en ?? "";
   const bride = d?.bride.name.en ?? "";
-  const names = [groom, bride].filter(Boolean).join(" & ");
   const base = site?.snapshot.config.base ?? "";
-  const label = isBizcard(base) ? "Grand opening invitation" : isBabycard(base) ? "Baby shower invitation" : isEcard(base) ? "Engagement invitation" : "Wedding invitation";
+  // A birth card never shows the baby's name.
+  const names = !isBirthcard(base) ? [groom, bride].filter(Boolean).join(" & ") : site?.visibility !== "password" ? birthcardStrings.en[d?.birth?.gender ?? genderOf(base)] : "";
+  const label = isBirthcard(base) ? "Birth announcement" : isBizcard(base) ? "Grand opening invitation" : isBabycard(base) ? "Baby shower invitation" : isEcard(base) ? "Engagement invitation" : "Wedding invitation";
   const date =
     d?.date && site?.visibility !== "password"
       ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))

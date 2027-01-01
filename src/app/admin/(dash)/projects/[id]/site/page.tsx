@@ -9,11 +9,11 @@ import { requireAdmin } from "@/lib/auth";
 import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
-import { businessFromForm, siteContentOf } from "@/templates/data.server";
+import { birthFromForm, businessFromForm, grandparentsFromForm, siteContentOf } from "@/templates/data.server";
 import type { SiteContentInput } from "@/features/site/schema";
 import { signedUrls } from "@/lib/storage";
 import { formatDate } from "@/lib/format";
-import { BUSINESS_OCCASION } from "@/lib/occasions";
+import { BIRTH_OCCASION, BUSINESS_OCCASION } from "@/lib/occasions";
 import { weddingSlug } from "@/lib/slug";
 import { toE164 } from "@/lib/phone";
 import { site as siteConfig } from "@/lib/site";
@@ -50,6 +50,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
 
   const saved = siteContentOf(project);
   const business = project.occasion === BUSINESS_OCCASION;
+  const birth = project.occasion === BIRTH_OCCASION;
   const initial: SiteContentInput = saved ?? {
     names: { bride: { en: project.bride_name ?? "" }, groom: { en: project.groom_name ?? "" } },
     parents: { bride: { en: c.families?.bride_parents ?? "" }, groom: { en: c.families?.groom_parents ?? "" } },
@@ -57,7 +58,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
     welcome: { en: c.message ?? "" },
     story: {},
     invitation: {},
-    blessing: business ? "none" : "ganesh",
+    blessing: business || birth ? "none" : "ganesh",
     families: [],
     contacts: c.contact?.person && c.contact.phone && toE164(c.contact.phone) ? [{ name: c.contact.person, phone: toE164(c.contact.phone)!, role: {} }] : [],
     rsvp_enabled: true,
@@ -68,6 +69,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
     gallery_upload_ids: photos.filter((u) => u.kind === "couple").map((u) => u.id),
     music_path: null,
     ...(business && { business: businessFromForm(project) }),
+    ...(birth && { birth: birthFromForm(project), grandparents: grandparentsFromForm(project) }),
   };
 
   const attending = (rsvps ?? []).filter((r) => r.status === "attending");
@@ -81,7 +83,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_440px]">
         <ContentEditor
           weddingId={id}
-          business={business}
+          business={business} birth={birth}
           initial={initial}
           languages={project.languages}
           photos={photos.map((u) => ({ id: u.id, kind: u.kind, url: urls.get(u.path) ?? null }))}
@@ -92,7 +94,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
           <PublishPanel
             weddingId={id}
             hasDesign={(designs ?? 0) > 0}
-            initialSlug={pub?.slug ?? weddingSlug(project.groom_name ?? "", project.bride_name ?? "", project.occasion)}
+            initialSlug={pub?.slug ?? weddingSlug((birth ? c.families?.groom_parents : project.groom_name) ?? "", project.bride_name ?? "", project.occasion)}
             visibility={pub?.visibility ?? "unlisted"}
             hasPassword={!!pub?.password_hash}
             publishedAt={pub?.published_at ?? null}

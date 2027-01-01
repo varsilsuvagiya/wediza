@@ -10,6 +10,8 @@ import { z } from "zod";
 export const DEFAULT_OCCASION = "wedding";
 /** Shop, office or clinic openings: the first person is the business, and its details are `content.site.business`. */
 export const BUSINESS_OCCASION = "grand-opening";
+/** Birth announcements: the first person is only the project's label for the admin (the card never prints a name), the date is the birth date, the facts are `content.site.birth`. */
+export const BIRTH_OCCASION = "birth-announcement";
 
 const required = (max: number) => z.string().trim().min(1, "Required").max(max);
 /** English is required; Gujarati and Hindi fall back to it. */

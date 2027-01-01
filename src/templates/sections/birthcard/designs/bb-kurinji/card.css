@@ -1,0 +1,48 @@
+/* Kurinji: everything hangs on the right margin; the flowers own the lower left. Art: scripts/render/birthcard/bb-kurinji.mjs */
+[data-card="bb-kurinji"] {
+  .krj { position: absolute; inset: 0; overflow: hidden; font-family: var(--w-font-body); color: #2c3566; text-align: right; text-wrap: balance; }
+  .krj :where(div, p, b, small) { font-family: inherit; }
+  .krj-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .krj small { display: block; font-size: 3.5cqw; line-height: 1.35; color: #4a5a9c; }
+  .krj-head { position: absolute; right: 8cqw; top: 9cqw; width: 84cqw; }
+  .krj-bless { position: absolute; left: 0; top: 0.4cqw; max-width: 32cqw; text-align: left; font-size: 3.6cqw; line-height: 1.35; }
+  .krj-kicker { font-size: 4.6cqw; font-style: italic; line-height: 1.3; color: #47674a; }
+  .krj-title { margin: 3.6cqw -0.4cqw 0 auto; max-width: 3em; font-family: var(--w-font-display); font-weight: 500; font-size: 27.5cqw; line-height: 0.8; letter-spacing: -0.03em; }
+  .krj-born { margin-top: 9.6cqw; font-family: var(--w-font-display); font-weight: 600; font-size: 6.4cqw; line-height: 1.15; }
+  .krj-born small { font-family: var(--w-font-body); font-weight: 400; }
+  .krj-facts { margin-top: 2.6cqw; display: flex; justify-content: flex-end; gap: 5.5cqw; font-size: 4.3cqw; line-height: 1.3; }
+  .krj-low { position: absolute; right: 8cqw; bottom: 8cqw; width: 38.5cqw; display: flex; flex-direction: column; align-items: flex-end; gap: 3cqw; font-size: 3.8cqw; line-height: 1.36; }
+  .krj-message { width: 50cqw; font-style: italic; font-size: 4.3cqw; line-height: 1.34; }
+  .krj-sub { font-family: var(--w-font-display); font-weight: 600; font-size: 5.6cqw; line-height: 1.1; color: #3f5f43; }
+  .krj-event { padding-top: 3cqw; border-top: 0.25cqw solid #8793cf; }
+  .krj-event b { font-weight: 600; font-size: 4.6cqw; }
+
+  .krj[data-sparse] .krj-title { font-size: 32cqw; }
+  /* nothing else to say: the date stands large beside the flowers */
+  .krj[data-sparse] .krj-born { position: absolute; right: 0; top: 112cqw; width: 48cqw; margin: 0; font-size: 8.8cqw; line-height: 1.08; }
+  .krj[data-sparse] .krj-born small { font-size: 4.4cqw; }
+  .krj[data-sparse] .krj-facts { margin-top: 11cqw; }
+
+  .krj:is(:lang(gu), :lang(hi)) .krj-title { max-width: none; font-weight: 700; font-size: 18.5cqw; line-height: 1.24; letter-spacing: 0; margin-top: 2cqw; }
+  .krj:is(:lang(gu), :lang(hi)) .krj-title { max-width: 5em; }
+  .krj:is(:lang(gu), :lang(hi)) :is(.krj-kicker, .krj-message) { font-style: normal; font-size: 4cqw; line-height: 1.42; }
+  .krj:is(:lang(gu), :lang(hi)) .krj-born { font-size: 6cqw; line-height: 1.3; margin-top: 7cqw; }
+  .krj[data-sparse]:is(:lang(gu), :lang(hi)) .krj-title { font-size: 20cqw; }
+  .krj[data-sparse]:is(:lang(gu), :lang(hi)) .krj-born { margin: 0; font-size: 8.6cqw; line-height: 1.24; }
+  .krj:is(:lang(gu), :lang(hi)) .krj-facts { margin-top: 5cqw; gap: 5cqw; font-size: 4.3cqw; }
+  .krj:is(:lang(gu), :lang(hi)) .krj-low { gap: 4cqw; }
+  .krj:is(:lang(gu), :lang(hi)) .krj-message { width: 42cqw; }
+  .krj:is(:lang(gu), :lang(hi)) .krj-sub { font-size: 4.4cqw; line-height: 1.32; }
+
+  /* four blocks below: the head gives way; two or three: they spread out */
+  .krj:has(.krj-low > :nth-child(4)):not([data-long], :lang(gu), :lang(hi)) .krj-title { font-size: 24.5cqw; }
+  .krj:is(:lang(gu), :lang(hi)):not(:has(.krj-low > :nth-child(4)), [data-long]) .krj-low { gap: 5.4cqw; }
+  .krj:is(:lang(gu), :lang(hi)):not(:has(.krj-low > :nth-child(4)), [data-long]) .krj-message { font-size: 4.7cqw; }
+
+  .krj[data-long] .krj-title { font-size: 20.5cqw; }
+  .krj[data-long] .krj-born { margin-top: 6.4cqw; }
+  .krj[data-long] .krj-low { gap: 1.8cqw; font-size: 3.4cqw; line-height: 1.24; bottom: 5.5cqw; }
+  .krj[data-long] .krj-message { width: 52cqw; font-size: 3.6cqw; line-height: 1.24; }
+  .krj[data-long] .krj-event { padding-top: 1.8cqw; }
+  .krj[data-long] .krj-sub { font-size: 5cqw; }
+}

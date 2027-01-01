@@ -961,6 +961,171 @@
         "name": "Chashma",
         "style": "City lights through lenses"
       }
+    },
+    "birthTitle": "Birth announcement eCards",
+    "birthLede": "Share the happy news with one beautiful card, ready for WhatsApp. 20 for a baby boy and 20 for a baby girl, in English, Gujarati or Hindi, with the date, time, weight, parents' names and, if you like, an invitation to meet the baby.",
+    "birthAlt": "Sample birth announcement card in the {name} design",
+    "birthCards": {
+      "bb-neelambar": {
+        "name": "Neelambar",
+        "style": "Royal blue silk swaddle"
+      },
+      "bb-rui": {
+        "name": "Rui",
+        "style": "Felt teddy on cotton clouds"
+      },
+      "bb-yuvraj": {
+        "name": "Yuvraj",
+        "style": "Engraved royal proclamation"
+      },
+      "bb-jhumar": {
+        "name": "Jhumar",
+        "style": "Brass moon and star mobile"
+      },
+      "bb-savaari": {
+        "name": "Savaari",
+        "style": "Cut paper animal procession"
+      },
+      "bb-gubbaro": {
+        "name": "Gubbaro",
+        "style": "Striped balloon in the sky"
+      },
+      "bb-kurinji": {
+        "name": "Kurinji",
+        "style": "Blue hill flowers in watercolour"
+      },
+      "bb-dori": {
+        "name": "Dori",
+        "style": "One blue thread on linen"
+      },
+      "bb-orado": {
+        "name": "Orado",
+        "style": "Nursery at bedtime"
+      },
+      "bb-jhablu": {
+        "name": "Jhablu",
+        "style": "Hand-knitted clothes and labels"
+      },
+      "bb-meghdhanush": {
+        "name": "Meghdhanush",
+        "style": "Wooden stacking rainbow"
+      },
+      "bb-nakshatra": {
+        "name": "Nakshatra",
+        "style": "Engraved star chart"
+      },
+      "bb-timi": {
+        "name": "Timi",
+        "style": "Whale and calf in deep water"
+      },
+      "bb-udaan": {
+        "name": "Udaan",
+        "style": "Boarding pass, tin aeroplane"
+      },
+      "bb-varta": {
+        "name": "Varta",
+        "style": "Pop-up paper village"
+      },
+      "bb-akshar": {
+        "name": "Akshar",
+        "style": "Silver foil letters on black"
+      },
+      "bb-pagla": {
+        "name": "Pagla",
+        "style": "Inked footprints, hospital record"
+      },
+      "bb-chokdi": {
+        "name": "Chokdi",
+        "style": "Embroidered patch on gingham"
+      },
+      "bb-limdo": {
+        "name": "Limdo",
+        "style": "Neem toran in watercolour"
+      },
+      "bb-pehlo-ank": {
+        "name": "Pehlo Ank",
+        "style": "Magazine cover on blue knit"
+      },
+      "bb-boganvel": {
+        "name": "Boganvel",
+        "style": "Bougainvillea on a sunlit wall"
+      },
+      "bb-rajkumari": {
+        "name": "Rajkumari",
+        "style": "Gold crown and tulle canopy"
+      },
+      "bb-phugga": {
+        "name": "Phugga",
+        "style": "Teddy bear and glossy balloons"
+      },
+      "bb-patangiyu": {
+        "name": "Patangiyu",
+        "style": "Paper butterflies over a garden"
+      },
+      "bb-chandrika": {
+        "name": "Chandrika",
+        "style": "Pearl moon behind organza"
+      },
+      "bb-satrangi": {
+        "name": "Satrangi",
+        "style": "Satin rainbow ribbons, cotton cloud"
+      },
+      "bb-hansini": {
+        "name": "Hansini",
+        "style": "Cygnet between white wings"
+      },
+      "bb-sasli": {
+        "name": "Sasli",
+        "style": "Gouache rabbit burrow"
+      },
+      "bb-kusum": {
+        "name": "Kusum",
+        "style": "Giant coral watercolour flower"
+      },
+      "bb-swapna": {
+        "name": "Swapna",
+        "style": "Lavender rows at dusk"
+      },
+      "bb-komal": {
+        "name": "Komal",
+        "style": "Torn blush paper hills"
+      },
+      "bb-ramtu-ghar": {
+        "name": "Ramtu Ghar",
+        "style": "Painted doll house front"
+      },
+      "bb-vihar": {
+        "name": "Vihar",
+        "style": "Dawn balloons over white desert"
+      },
+      "bb-kumkum": {
+        "name": "Kumkum",
+        "style": "Kumkum footprints at the door"
+      },
+      "bb-padmak": {
+        "name": "Padmak",
+        "style": "Ink cherry branch, vertical title"
+      },
+      "bb-parikatha": {
+        "name": "Parikatha",
+        "style": "Painted page from old tales"
+      },
+      "bb-gulistan": {
+        "name": "Gulistan",
+        "style": "Rose garden from the sky"
+      },
+      "bb-namaste": {
+        "name": "Namaste",
+        "style": "Bold greeting poster, words only"
+      },
+      "bb-akashganga": {
+        "name": "Akashganga",
+        "style": "Beaded Milky Way on velvet"
+      },
+      "bb-chhabi": {
+        "name": "Chhabi",
+        "style": "Quiet fashion book page"
+      }
     }
   },
   "pricing": {

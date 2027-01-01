@@ -7,6 +7,7 @@ import { publicOccasions } from "@/features/occasions/public";
 import { PageHeader } from "@/components/marketing/page-header";
 import { designKeys, InvitationMock } from "@/components/marketing/invitation-mock";
 import { isBabycard, publicBabycards } from "@/templates/sections/babycard/keys";
+import { isBirthcard, publicBirthcards } from "@/templates/sections/birthcard/keys";
 import { isBizcard, publicBizcards } from "@/templates/sections/bizcard/keys";
 import { isEcard, publicEcards } from "@/templates/sections/ecard/keys";
 import { Section } from "@/components/marketing/ui";
@@ -25,7 +26,7 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
   const tc = await getTranslations("common");
   const demo = (key: string) => `/demo/${key}${locale === "en" ? "" : `?lang=${locale}`}`;
   const occasions = (await publicOccasions())
-    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k) || (isEcard(k) && publicEcards.includes(k)) || (isBabycard(k) && publicBabycards.includes(k)) || (isBizcard(k) && publicBizcards.includes(k))) }))
+    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k) || (isEcard(k) && publicEcards.includes(k)) || (isBabycard(k) && publicBabycards.includes(k)) || (isBizcard(k) && publicBizcards.includes(k)) || (isBirthcard(k) && publicBirthcards.includes(k))) }))
     .filter((o) => o.designs.length > 0);
 
   return (
@@ -49,6 +50,13 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
               cards: publicBabycards.map((key) => {
                 const name = t(`babyCards.${key}.name`);
                 return { key, name, style: t(`babyCards.${key}.style`), alt: t("babyAlt", { name }), href: demo(key), thumb: `/templates/babycard/${key}/thumb.webp` };
+              }),
+            },
+            {
+              id: "birth-ecards", title: t("birthTitle"), lede: t("birthLede"),
+              cards: publicBirthcards.map((key) => {
+                const name = t(`birthCards.${key}.name`);
+                return { key, name, style: t(`birthCards.${key}.style`), alt: t("birthAlt", { name }), href: demo(key), thumb: `/templates/birthcard/${key}/thumb.webp` };
               }),
             },
             {

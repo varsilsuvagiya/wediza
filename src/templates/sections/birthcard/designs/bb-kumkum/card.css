@@ -1,0 +1,52 @@
+/* Kumkum: footprints in red powder on a lime floor. Art: scripts/render/birthcard/bb-kumkum.mjs */
+[data-card="bb-kumkum"] {
+  .kku { position: absolute; inset: 0; font-variant-numeric: lining-nums; color: var(--w-text); text-align: left; text-wrap: balance; font-size: 4.1cqw; line-height: 1.34; }
+  .kku-floor { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .kku-top { position: absolute; left: 7cqw; right: 6cqw; top: 8cqw; height: 74cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .kku-bless { font-size: 3.6cqw; }
+  .kku-kicker { font-size: 5cqw; font-style: italic; }
+  .kku-title { font-family: var(--w-font-display); font-weight: 700; font-size: 18.6cqw; line-height: 1; color: #a31217; white-space: nowrap; margin-left: -0.6cqw; }
+  .kku-born { display: flex; align-items: baseline; gap: 2.4cqw; }
+  .kku-born b { font-weight: 400; font-size: 7.8cqw; line-height: 1.15; }
+  .kku-facts { display: flex; gap: 8cqw; }
+  .kku-facts dt { font-size: 3.8cqw; line-height: 1.25; }
+  .kku-facts dd { font-size: 5.8cqw; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+  .kku-msg { max-width: 74cqw; font-size: 4.5cqw; font-style: italic; line-height: 1.3; }
+  .kku-side { position: absolute; left: 47.5cqw; right: 5cqw; top: 91cqw; height: 70cqw; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .kku-kin span { display: block; font-size: 3.8cqw; line-height: 1.3; }
+  .kku-kin b { display: block; font-size: 4.7cqw; font-weight: 500; line-height: 1.26; }
+  .kku-party h2 { font-family: var(--w-font-display); font-weight: 700; font-size: 6.3cqw; line-height: 1.14; color: #a31217; margin-bottom: 1.2cqw; }
+  .kku-party b { font-weight: 500; }
+  .kku-when { font-size: 5cqw; }
+  .kku-party > p:last-child b { display: block; font-size: 4.5cqw; }
+  .kku-party i { display: none; }
+  .kku[data-dense] .kku-party i { display: inline; font-style: normal; }
+  .kku:lang(gu), .kku:lang(hi) { font-size: 3.9cqw; line-height: 1.38; }
+  .kku:lang(gu) .kku-title, .kku:lang(hi) .kku-title { font-size: 14.4cqw; line-height: 1.26; }
+  .kku:lang(hi) .kku-title { font-size: 15cqw; font-weight: 400; }
+  .kku:lang(gu) .kku-title { font-weight: 600; }
+  .kku:lang(gu) .kku-kicker, .kku:lang(hi) .kku-kicker, .kku:lang(gu) .kku-msg, .kku:lang(hi) .kku-msg { font-style: normal; font-size: 4.3cqw; line-height: 1.4; }
+  .kku:lang(gu) .kku-born b, .kku:lang(hi) .kku-born b { font-size: 6.4cqw; line-height: 1.3; }
+  .kku:lang(gu) .kku-born b, .kku:lang(gu) .kku-kin b { font-weight: 600; }
+  .kku:lang(gu) .kku-kin b, .kku:lang(hi) .kku-kin b { font-size: 4.3cqw; line-height: 1.34; }
+  .kku:lang(gu) .kku-party h2, .kku:lang(hi) .kku-party h2 { font-size: 5.2cqw; line-height: 1.32; }
+  .kku:lang(gu) .kku-party h2 { font-weight: 600; font-size: 4.8cqw; }
+  .kku[data-dense] { font-size: 3.45cqw; line-height: 1.26; }
+  .kku[data-dense] .kku-msg { max-width: none; font-size: 4cqw; }
+  .kku[data-dense] .kku-kin b { font-size: 3.8cqw; line-height: 1.2; }
+  .kku[data-dense] .kku-kin span { font-size: 3.4cqw; line-height: 1.2; }
+  .kku[data-dense] .kku-side { top: 88.5cqw; height: 74cqw; }
+  .kku[data-dense] .kku-party h2 { font-size: 5cqw; margin-bottom: 0.4cqw; }
+  .kku[data-dense] .kku-when { font-size: 4.1cqw; }
+  .kku[data-dense] .kku-party > p:last-child b { display: inline; font-size: 3.5cqw; }
+  .kku[data-bare] .kku-top { justify-content: flex-start; gap: 3cqw; }
+  .kku[data-bare] .kku-born { display: block; margin-top: 3cqw; }
+  .kku[data-bare] .kku-born b { display: block; font-size: 9.6cqw; white-space: nowrap; }
+  /* only the date: a large title, and the date beside the trail */
+  .kku[data-solo] .kku-top { gap: 2cqw; }
+  .kku[data-solo] .kku-title { font-size: 31cqw; line-height: 0.96; white-space: normal; width: min-content; min-width: 75cqw; }
+  .kku[data-solo]:lang(gu) .kku-title, .kku[data-solo]:lang(hi) .kku-title { font-size: 22cqw; line-height: 1.22; }
+  .kku[data-solo] .kku-side { justify-content: center; }
+  .kku[data-solo] .kku-born { margin: 0; font-size: 4.6cqw; }
+  .kku[data-solo] .kku-born b { font-size: 7.8cqw; white-space: normal; }
+}

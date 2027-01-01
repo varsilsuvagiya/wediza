@@ -1,0 +1,38 @@
+/* Swapna: lavender rows at dusk. The foreground is dimmed only when words stand on it. Art: scripts/render/birthcard/bb-swapna.mjs */
+[data-card="bb-swapna"] {
+  .swp { position: absolute; inset: 0; color: var(--w-text); font-size: 4.3cqw; font-weight: 600; line-height: 1.22; text-wrap: balance; font-variant-numeric: lining-nums; }
+  .swp b { font-weight: 700; }
+  .swp-bg { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .swp-sky { position: absolute; left: 5cqw; right: 5cqw; top: 9cqw; height: 58cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .swp-bless { margin-bottom: 2.4cqw; font-size: 3.7cqw; }
+  .swp-kicker { font-size: 5.8cqw; line-height: 1.2; color: var(--w-accent); }
+  .swp-name { margin-top: 1cqw; font-family: var(--w-font-display); font-size: 17cqw; font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; }
+  .swp-born { margin-top: 1.6cqw; font-size: 5.2cqw; }
+  .swp-msg { margin-top: 2.4cqw; max-width: 74cqw; font-size: 4.9cqw; line-height: 1.2; }
+  .swp-kin { position: absolute; left: 6cqw; right: 6cqw; bottom: 113.4cqw; font-size: 4.7cqw; line-height: 1.24; color: #2c1f50; }
+  .swp-front { position: absolute; inset: auto 0 0; padding: 22cqw 7cqw 7cqw; background: linear-gradient(transparent, rgb(38 27 74 / 0.62) 20cqw, rgb(38 27 74 / 0.82) 40cqw); }
+  .swp-facts { display: flex; justify-content: center; gap: 9cqw; }
+  .swp-facts b { display: block; font-size: 7.6cqw; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+  .swp-facts span { color: #ded0f7; }
+  .swp-party:not(:first-child) { margin-top: 4.4cqw; }
+  .swp-party h2 { margin-bottom: 0.8cqw; font-family: var(--w-font-display); font-size: 5.2cqw; font-weight: 500; line-height: 1.16; color: var(--w-accent); }
+  .swp[data-open] .swp-sky { top: 12cqw; height: 66cqw; }
+  .swp[data-open] .swp-kicker { font-size: 6.6cqw; }
+  .swp[data-open] .swp-name { margin: 2.4cqw 0; font-size: 17.4cqw; }
+  .swp[data-open] .swp-born { font-size: 6cqw; }
+  .swp:is(:lang(gu), :lang(hi)) { font-size: 3.8cqw; font-weight: 400; line-height: 1.34; }
+  .swp:is(:lang(gu), :lang(hi)) b { font-weight: 600; }
+  .swp:is(:lang(gu), :lang(hi)) :is(.swp-name, .swp-party h2) { line-height: 1.3; letter-spacing: 0; font-weight: 600; }
+  .swp:is(:lang(gu), :lang(hi)) .swp-name { font-size: 14.2cqw; }
+  .swp:is(:lang(gu), :lang(hi)) .swp-party h2 { font-size: 4.8cqw; }
+  .swp:is(:lang(gu), :lang(hi)) .swp-facts b { font-size: 6cqw; }
+  .swp:is(:lang(gu), :lang(hi)) :is(.swp-kicker, .swp-born) { font-size: 4.6cqw; line-height: 1.3; }
+  .swp:is(:lang(gu), :lang(hi)) .swp-msg { font-size: 4.2cqw; line-height: 1.34; }
+  .swp:is(:lang(gu), :lang(hi)) .swp-kin { font-size: 3.7cqw; line-height: 1.34; }
+  .swp:has(.swp-bless) .swp-sky { top: 6cqw; height: 59cqw; }
+  .swp[data-long] { font-size: 4cqw; }
+  .swp[data-long] .swp-sky { top: 6cqw; height: 60cqw; }
+  .swp[data-long] .swp-name { font-size: 14cqw; line-height: 1.08; }
+  .swp[data-long] .swp-msg { max-width: none; font-size: 4.3cqw; }
+  .swp[data-long] .swp-kin { font-size: 4.1cqw; line-height: 1.16; }
+}

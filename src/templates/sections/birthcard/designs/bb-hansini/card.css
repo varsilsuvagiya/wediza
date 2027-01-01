@@ -1,0 +1,36 @@
+/* Hansini: words in pale air, wings from below. The wings rise when there is less to read. Art: scripts/render/birthcard/bb-hansini.mjs */
+[data-card="bb-hansini"] {
+  .hns { --wing: 109cqw; position: absolute; inset: 0; overflow: hidden; color: var(--w-text); font-size: 3.8cqw; line-height: 1.36; text-wrap: balance; background: radial-gradient(90cqw 60cqw at 50% calc(var(--wing) + 34cqw), #fbeee9, rgb(246 227 223 / 0.7) 45%, transparent), linear-gradient(#ccd6dc, #dfe5e8 60%, #ece9e9); }
+  .hns b { font-weight: 500; }
+  .hns-wings { position: absolute; left: 0; top: var(--wing); width: 100cqw; height: auto; }
+  .hns-air { position: absolute; left: 8cqw; right: 8cqw; top: 8cqw; height: calc(var(--wing) - 8cqw); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .hns-bless { margin-bottom: 2.4cqw; font-size: 3.5cqw; }
+  .hns-kicker { font-size: 4.8cqw; color: #8c4843; }
+  .hns-name { font-family: var(--w-font-display); font-size: 21.5cqw; font-weight: 500; line-height: 0.98; letter-spacing: -0.02em; }
+  .hns-born { margin-top: 1.6cqw; font-size: 4.5cqw; }
+  .hns-msg { margin-top: 2.2cqw; max-width: 70cqw; font-family: var(--w-font-display); font-size: 5cqw; font-weight: 500; line-height: 1.2; }
+  .hns-kin { margin-top: 3cqw; }
+  .hns-pearls { width: 66cqw; height: auto; margin: 0 0 1.8cqw; filter: drop-shadow(0 0.9cqw 0.8cqw rgb(52 66 75 / 0.3)); }
+  .hns-facts { display: flex; justify-content: center; gap: 8cqw; }
+  .hns-facts b { display: block; font-family: var(--w-font-display); font-size: 6.6cqw; line-height: 1.1; white-space: nowrap; font-variant-numeric: lining-nums; }
+  .hns-facts span { font-size: 3.5cqw; }
+  .hns-party { margin-top: 2.6cqw; }
+  .hns-party h2 { font-family: var(--w-font-display); font-size: 6.6cqw; font-weight: 600; line-height: 1.12; color: #8c4843; }
+  .hns[data-size="rich"] { --wing: 124cqw; }
+  .hns[data-size="long"] { --wing: 129cqw; font-size: 3.6cqw; line-height: 1.32; }
+  .hns[data-size="open"] { --wing: 85cqw; }
+  .hns[data-size="open"] .hns-air { top: 9cqw; }
+  .hns[data-size="open"] .hns-kicker { font-size: 5.6cqw; }
+  .hns[data-size="open"] .hns-name { font-size: 22cqw; }
+  .hns[data-size="open"] .hns-born { margin-top: 4cqw; font-size: 5.4cqw; }
+  .hns:is(:lang(gu), :lang(hi)) :is(.hns-name, .hns-party h2) { line-height: 1.3; letter-spacing: 0; font-weight: 600; }
+  .hns:is(:lang(gu), :lang(hi)) .hns-name { font-size: 14.4cqw; }
+  .hns:is(:lang(gu), :lang(hi)) .hns-party h2 { font-size: 5cqw; }
+  .hns:is(:lang(gu), :lang(hi)) :is(.hns-msg, .hns-facts b) { font-size: 4.3cqw; line-height: 1.35; }
+  .hns:is(:lang(gu), :lang(hi)) .hns-facts b { font-size: 5cqw; }
+  .hns:lang(hi) :is(.hns-name, .hns-party h2) { font-weight: 400; }
+  .hns[data-size="long"] .hns-name { font-size: 18cqw; }
+  .hns[data-size="long"] .hns-msg { max-width: 84cqw; font-size: 4.3cqw; }
+  .hns[data-size="long"] .hns-pearls { margin: -1cqw 0 0.6cqw; }
+  .hns[data-size="long"] .hns-party { margin-top: 2cqw; }
+}

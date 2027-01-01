@@ -3,6 +3,7 @@ import { buildOverrides } from "@/templates/engine/diff";
 import { normalizeSections, resolveConfig } from "@/templates/engine/resolve";
 import { overridesSchema, sectionKeys, templateConfigSchema, themeKeys, type KnownThemeKey } from "@/templates/engine/types";
 import { isBabycard } from "@/templates/sections/babycard/keys";
+import { isBirthcard } from "@/templates/sections/birthcard/keys";
 import { isBizcard } from "@/templates/sections/bizcard/keys";
 import { isEcard } from "@/templates/sections/ecard/keys";
 import { builtInThemes } from "@/templates/themes";
@@ -20,7 +21,7 @@ describe("built-in themes", () => {
 
   it("scrolling themes differ in more than colour", () => {
     // eCards are one section, so order and hero variant say nothing about them (see ecard.test.tsx).
-    const sites = themeKeys.filter((k) => !isEcard(k) && !isBabycard(k) && !isBizcard(k));
+    const sites = themeKeys.filter((k) => !isEcard(k) && !isBabycard(k) && !isBizcard(k) && !isBirthcard(k));
     const scroll = sites.filter((k) => (builtInThemes[k].layout ?? "scroll") === "scroll");
     const heroes = new Set(scroll.map((k) => builtInThemes[k].sections.find((s) => s.key === "hero")!.variant));
     // A typeface may be shared (Bellissimo keeps its source Cormorant Garamond), the pairing may not.

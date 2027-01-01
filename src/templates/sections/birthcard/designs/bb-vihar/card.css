@@ -1,0 +1,39 @@
+/* Vihar: words run down the left of the sky; each large balloon on the right carries a fact. Art: scripts/render/birthcard/bb-vihar.mjs */
+[data-card="bb-vihar"] {
+  .vhr { position: absolute; inset: 0; color: #4c2439; text-align: left; font-size: 3.7cqw; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+  .vhr b { font-weight: 700; }
+  .vhr-bg { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .vhr-sky { position: absolute; left: 7cqw; width: 57cqw; top: 8cqw; height: 105cqw; display: flex; flex-direction: column; justify-content: center; gap: 4cqw; }
+  .vhr-kicker { font-size: 4.4cqw; font-weight: 600; color: #7c1b3a; }
+  .vhr-name { margin: -2cqw 0 0 -0.8cqw; font-family: var(--w-font-display); font-size: 26cqw; font-weight: 500; line-height: 0.98; letter-spacing: -0.03em; }
+  .vhr :is(.vhr-born, .vhr-kin) b { display: block; }
+  .vhr-born b { font-size: 4.9cqw; line-height: 1.3; }
+  .vhr-msg { font-family: var(--w-font-display); font-style: italic; font-size: 4.9cqw; line-height: 1.32; }
+  .vhr-kin p + p { margin-top: 1.4cqw; }
+  .vhr-fact { position: absolute; width: 30cqw; text-align: center; line-height: 1.25; }
+  .vhr-fact b { display: block; font-family: var(--w-font-display); font-size: 6cqw; font-weight: 600; line-height: 1.15; white-space: nowrap; font-variant-numeric: lining-nums; }
+  .vhr-fact[data-at="0"] { left: 65cqw; top: 46cqw; }
+  .vhr-fact[data-at="1"] { left: 68cqw; top: 91.5cqw; }
+  .vhr-fact[data-at="2"] { left: 59cqw; top: 125cqw; }
+  .vhr-party { position: absolute; left: 7cqw; right: 7cqw; top: 153cqw; bottom: 7cqw; display: flex; flex-direction: column; justify-content: center; }
+  .vhr-party h2 { margin-bottom: 1cqw; font-family: var(--w-font-display); font-size: 7cqw; font-weight: 600; line-height: 1.18; color: #96274a; }
+  .vhr[data-open] .vhr-sky { gap: 7cqw; }
+  .vhr[data-open] .vhr-kicker { margin-bottom: -2cqw; font-size: 5cqw; }
+  .vhr[data-open] .vhr-born b { font-size: 6cqw; }
+  .vhr[data-rich] .vhr-sky { top: 6cqw; height: 108cqw; gap: 2.2cqw; }
+  .vhr[data-rich] .vhr-name { margin-top: -1cqw; font-size: 18cqw; }
+  .vhr:is(:lang(gu), :lang(hi)) :is(.vhr-name, .vhr-party h2) { line-height: 1.25; letter-spacing: 0; font-weight: 700; }
+  .vhr:is(:lang(gu), :lang(hi)) .vhr-name { margin-left: 0; font-size: 18cqw; }
+  .vhr:is(:lang(gu), :lang(hi)) .vhr-msg { font-style: normal; }
+  .vhr:is(:lang(gu), :lang(hi)) .vhr-party h2 { font-size: 6cqw; }
+  .vhr:lang(gu) { font-size: 4cqw; }
+  .vhr:lang(gu) .vhr-msg { font-size: 5.2cqw; }
+  .vhr:lang(hi) .vhr-msg { font-size: 4.4cqw; }
+  .vhr[data-rich]:is(:lang(gu), :lang(hi)) .vhr-name { font-size: 15.5cqw; }
+  .vhr[data-long] .vhr-sky { top: 5cqw; gap: 1.5cqw; }
+  .vhr[data-long] .vhr-name { margin-top: -0.5cqw; font-size: 14.5cqw; }
+  .vhr[data-long] .vhr-msg { font-size: 3.9cqw; line-height: 1.24; }
+  .vhr[data-long] .vhr-kin { font-size: 3.4cqw; line-height: 1.26; }
+  .vhr[data-long] .vhr-kin p + p { margin-top: 0.8cqw; }
+  .vhr[data-long] .vhr-party h2 { font-size: 6cqw; }
+}

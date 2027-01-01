@@ -1,0 +1,38 @@
+/* Parikatha: a manuscript page, painted on two sides; names, dates and measures in red ink. Art: scripts/render/birthcard/bb-parikatha.mjs */
+[data-card="bb-parikatha"] {
+  .pkt { position: absolute; inset: 0; color: var(--w-text); text-align: left; font-size: 5cqw; font-weight: 600; line-height: 1.24; text-wrap: pretty; font-variant-numeric: lining-nums; }
+  .pkt b { font-weight: 700; color: var(--w-accent); }
+  .pkt-page { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .pkt-head { position: absolute; left: 15.5cqw; right: 5cqw; top: 8cqw; height: 42cqw; display: flex; align-items: center; gap: 4cqw; }
+  .pkt-square { flex: none; width: 40cqw; height: 40cqw; box-shadow: 0 0.3cqw 1cqw rgb(61 36 24 / 0.35); }
+  .pkt-whole { white-space: nowrap; }
+  .pkt-bless { margin-bottom: 1.6cqw; font-size: 3.4cqw; white-space: nowrap; }
+  .pkt-kicker { font-size: 5cqw; line-height: 1.12; color: var(--w-accent2); text-wrap: balance; }
+  .pkt-title { margin-top: 1.6cqw; font-family: var(--w-font-display); font-size: 17cqw; font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: var(--w-accent); }
+  .pkt-text { position: absolute; left: 15.5cqw; right: 6cqw; top: 54cqw; bottom: 20cqw; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .pkt-tale { font-size: 7cqw; line-height: 1.2; }
+  .pkt-msg { font-family: var(--w-font-display); font-style: italic; font-weight: 400; font-size: 5.3cqw; line-height: 1.3; color: var(--w-accent2); text-wrap: balance; }
+  .pkt-party h2 { margin-bottom: 0.8cqw; font-family: var(--w-font-display); font-size: 6.6cqw; font-weight: 400; line-height: 1.16; color: var(--w-accent2); }
+  .pkt-party::before { content: ""; display: block; width: 19cqw; height: 1.4cqw; margin-bottom: 3cqw; background: radial-gradient(circle 0.55cqw at 50% 50%, #e9bd55 55%, #94601c 92%, transparent) 0 0 / 1.9cqw 1.4cqw; }
+  .pkt[data-open] .pkt-head { top: 12cqw; right: 8cqw; height: auto; flex-direction: column; align-items: flex-start; gap: 7cqw; }
+  .pkt[data-open] .pkt-square { width: 76.5cqw; height: 76.5cqw; }
+  .pkt[data-open] .pkt-kicker { font-size: 6.4cqw; }
+  .pkt[data-open] .pkt-title { font-size: 17.4cqw; }
+  .pkt[data-open] .pkt-text { top: 130cqw; justify-content: flex-start; }
+  .pkt:is(:lang(gu), :lang(hi)) { font-size: 4.3cqw; line-height: 1.45; }
+  .pkt:is(:lang(gu), :lang(hi)) :is(.pkt-title, .pkt-party h2) { line-height: 1.3; letter-spacing: 0; }
+  .pkt:is(:lang(gu), :lang(hi)) .pkt-kicker { font-size: 4.1cqw; line-height: 1.35; }
+  .pkt:is(:lang(gu), :lang(hi)) .pkt-title { font-size: 11cqw; font-weight: 700; }
+  .pkt:is(:lang(gu), :lang(hi)) .pkt-tale { font-size: 6cqw; line-height: 1.45; }
+  .pkt:is(:lang(gu), :lang(hi)) .pkt-msg { font-style: normal; font-size: 5.1cqw; line-height: 1.45; }
+  .pkt:is(:lang(gu), :lang(hi)) .pkt-party h2 { font-size: 5.2cqw; font-weight: 700; }
+  .pkt:lang(hi) :is(.pkt-title, .pkt-party h2, b) { font-weight: 400; }
+  .pkt:lang(hi) .pkt-title { font-size: 12.4cqw; }
+  .pkt:lang(en):has(.pkt-bless) .pkt-title { font-size: 15.4cqw; }
+  .pkt:lang(en):has(.pkt-bless) .pkt-tale { font-size: 6.3cqw; }
+  .pkt[data-long] { font-size: 4.6cqw; }
+  .pkt[data-long]:lang(en) .pkt-tale { font-size: 5.2cqw; line-height: 1.16; }
+  .pkt[data-long] .pkt-msg { font-size: 4.1cqw; }
+  .pkt[data-long] .pkt-party h2 { font-size: 5.8cqw; }
+  .pkt[data-long] .pkt-party::before { margin-bottom: 1.8cqw; }
+}

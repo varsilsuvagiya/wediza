@@ -23,6 +23,9 @@ export function mapSubmissionToWedding(data: SubmissionData, eventNames: Localiz
     inauguration: str(data.inauguration), offer: str(data.opening_offer), website: str(data.website), social: str(data.social_link),
   };
 
+  // Asked only by the birth announcement form. The time of birth is the form's wedding_time.
+  const birth = { gender: str(data.baby_gender), weight: str(data.birth_weight), length: str(data.birth_length), grandparents: str(data.baby_grandparents) };
+
   const wedding = {
     bride_name: str(data.bride_name),
     groom_name: str(data.groom_name),
@@ -39,6 +42,7 @@ export function mapSubmissionToWedding(data: SubmissionData, eventNames: Localiz
       message: str(data.special_message),
       requirements: str(data.custom_requirements),
       ...(Object.values(business).some(Boolean) && { business }),
+      ...(Object.values(birth).some(Boolean) && { birth }),
     },
   };
 

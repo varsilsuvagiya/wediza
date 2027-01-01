@@ -65,6 +65,7 @@ import { divaSections } from "../sections/diva/registry";
 import { kamalSections } from "../sections/kamal/registry";
 import { abhlaSections } from "../sections/abhla/registry";
 import { babycardSections } from "../sections/babycard/registry";
+import { birthcardSections } from "../sections/birthcard/registry";
 import { bizcardSections } from "../sections/bizcard/registry";
 import { ecardSections } from "../sections/ecard/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
@@ -163,6 +164,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   ecard: { sections: ecardSections, fallback: "shwet" },
   babycard: { sections: babycardSections, fallback: "shwet" },
   bizcard: { sections: bizcardSections, fallback: "shwet" },
+  birthcard: { sections: birthcardSections, fallback: "shwet" },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },

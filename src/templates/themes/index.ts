@@ -40,6 +40,7 @@ import { divaMeta, divaTheme } from "../sections/diva/theme";
 import { kamalMeta, kamalTheme } from "../sections/kamal/theme";
 import { abhlaMeta, abhlaTheme } from "../sections/abhla/theme";
 import { babycardMeta, babycardThemes } from "../sections/babycard/themes";
+import { birthcardMeta, birthcardThemes } from "../sections/birthcard/themes";
 import { bizcardMeta, bizcardThemes } from "../sections/bizcard/themes";
 import { ecardMeta, ecardThemes } from "../sections/ecard/themes";
 import { retiredThemes } from "./retired";
@@ -56,6 +57,7 @@ export const builtInThemes: Record<KnownThemeKey, TemplateConfig> = {
   ...ecardThemes,
   ...babycardThemes,
   ...bizcardThemes,
+  ...birthcardThemes,
   filmy: filmyTheme,
   meenakari: meenakariTheme,
   aaras: aarasTheme,
@@ -175,6 +177,7 @@ export const themeMeta: Record<ThemeKey, { name: string; style: string }> = {
   ...ecardMeta,
   ...babycardMeta,
   ...bizcardMeta,
+  ...birthcardMeta,
   filmy: filmyMeta,
   meenakari: meenakariMeta,
   aaras: aarasMeta,

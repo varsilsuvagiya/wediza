@@ -1,0 +1,44 @@
+/* Rui: felt bear on cotton clouds, pale air above. Art: scripts/render/birthcard/bb-rui.mjs */
+[data-card="bb-rui"] {
+  .rui { position: absolute; inset: 0; font-size: 3.8cqw; line-height: 1.38; color: var(--w-text); text-align: center; text-wrap: balance; }
+  .rui :where(h1, h2, b) { font-weight: 500; }
+  .rui-bg { position: absolute; inset: 0; width: 100cqw; height: 200cqw; max-width: none; }
+  .rui-top { position: absolute; left: 6cqw; right: 6cqw; top: 7cqw; height: 89cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2cqw; }
+  .rui-bless { font-size: 3.7cqw; }
+  .rui-kick { font-family: var(--w-font-display); font-style: italic; font-size: 6cqw; line-height: 1.2; color: #8a4f22; }
+  .rui-name { margin: -1cqw 0 1cqw; font-family: var(--w-font-display); white-space: nowrap; font-size: 20cqw; line-height: 1; letter-spacing: -0.035em; }
+  .rui-born b { display: block; font-family: var(--w-font-display); font-size: 6.6cqw; line-height: 1.2; }
+  .rui :is(.rui-born, .rui-kin, .rui-star) span { color: #8a4f22; }
+  .rui-born span { display: block; }
+  .rui-facts { display: flex; gap: 6cqw; margin-top: -1.2cqw; font-size: 4cqw; }
+  .rui-facts b { font-weight: 600; }
+  .rui-note { max-width: 74cqw; font-family: var(--w-font-display); font-size: 4.5cqw; line-height: 1.32; }
+  .rui-kin { display: flex; gap: 5cqw; }
+  .rui-kin p:not(:only-child) { max-width: 42cqw; }
+  .rui-kin span { display: block; font-size: 3.5cqw; line-height: 1.3; }
+  .rui-star { position: absolute; left: 66cqw; top: 94cqw; width: 33cqw; transform: rotate(7deg); }
+  .rui-star img { width: 33cqw; max-width: none; height: auto; }
+  .rui-star p { position: absolute; left: 7cqw; right: 8cqw; top: 13.4cqw; line-height: 1.15; }
+  .rui-star span { display: block; font-size: 3.3cqw; font-weight: 500; }
+  .rui-star b { display: block; font-family: var(--w-font-display); font-size: calc(5.3cqw * var(--fit)); white-space: nowrap; }
+  .rui-party { position: absolute; left: 7cqw; right: 7cqw; top: 163cqw; height: 32cqw; display: flex; flex-direction: column; justify-content: center; gap: 0.6cqw; }
+  .rui-party h2 { font-family: var(--w-font-display); font-size: 6.4cqw; line-height: 1.2; color: #8a4f22; }
+  .rui-party b { font-weight: 600; font-size: 4.2cqw; }
+  .rui[data-both] .rui-top { gap: 1.5cqw; height: 86cqw; }
+  .rui[data-both] .rui-name { font-size: 19cqw; }
+  .rui[data-both] .rui-star { top: 96.5cqw; }
+  .rui[data-open] .rui-top { gap: 4cqw; }
+  .rui[data-open] .rui-born b { font-size: 8cqw; }
+  .rui[data-long] .rui-top { top: 7cqw; gap: 1.3cqw; font-size: 3.6cqw; line-height: 1.32; }
+  .rui[data-long] .rui-name { margin: -0.4cqw 0 0.4cqw; font-size: 14cqw; }
+  .rui[data-long] .rui-kick { font-size: 5cqw; }
+  .rui[data-long] .rui-note { max-width: none; font-size: 3.8cqw; text-wrap: pretty; }
+  .rui[data-long] .rui-party { font-size: 3.6cqw; line-height: 1.3; }
+  .rui[data-long] .rui-party h2 { font-size: 5.4cqw; text-wrap: nowrap; }
+  .rui:is(:lang(gu), :lang(hi)) :is(.rui-name, .rui-kick, .rui-party h2, .rui-born b, .rui-star b) { font-weight: 600; font-style: normal; letter-spacing: 0; line-height: 1.28; }
+  .rui:is(:lang(gu), :lang(hi)) .rui-name { font-size: 14cqw; }
+  .rui:is(:lang(gu), :lang(hi)) .rui-kick { font-size: 5cqw; }
+  .rui:is(:lang(gu), :lang(hi)) .rui-party h2 { font-size: 5cqw; }
+  .rui:is(:lang(gu), :lang(hi)) .rui-note { font-size: 4.1cqw; }
+  .rui:is(:lang(gu), :lang(hi)) .rui-star b { font-size: calc(4.5cqw * var(--fit)); }
+}

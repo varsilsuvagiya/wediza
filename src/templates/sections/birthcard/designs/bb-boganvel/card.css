@@ -1,0 +1,44 @@
+/* Boganvel: words on a lime-washed wall, under bougainvillea. Art: scripts/render/birthcard/bb-boganvel.mjs */
+[data-card="bb-boganvel"] {
+  .bgv { position: absolute; inset: 0; font-variant-numeric: lining-nums; color: var(--w-text); text-align: left; font-size: 3.8cqw; line-height: 1.4; }
+  .bgv-wall { position: absolute; inset: 0; width: 100cqw; height: 246cqw; }
+  /* the picture is longer than the card: more text pulls the branch up */
+  .bgv:not([data-bare]) .bgv-wall { top: -22cqw; }
+  .bgv[data-up]:not([data-bare]) .bgv-wall { top: -27cqw; }
+  .bgv[data-long]:not([data-bare]) .bgv-wall { top: -45cqw; }
+  .bgv-bless { position: absolute; left: 7cqw; top: 7cqw; max-width: 27cqw; font-size: 3.5cqw; }
+  .bgv-text { position: absolute; left: 7cqw; right: 7cqw; bottom: 9cqw; text-wrap: balance; }
+  .bgv-kicker { font-size: 5cqw; font-weight: 500; font-style: italic; line-height: 1.3; color: #960a43; }
+  .bgv-name { width: 78cqw; font-family: var(--w-font-display); font-weight: 700; font-size: 21cqw; line-height: 0.92; margin: 0.6cqw 0 1.6cqw -0.8cqw; }
+  .bgv-born b { display: block; font-size: 7cqw; font-weight: 400; line-height: 1.2; }
+  .bgv-facts { display: flex; gap: 7cqw; margin-top: 3.4cqw; }
+  .bgv-facts dt { font-size: 3.5cqw; line-height: 1.3; }
+  .bgv-facts dd { font-size: 5.2cqw; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+  .bgv-msg { max-width: 66cqw; margin-top: 3.8cqw; font-style: italic; font-size: 4.3cqw; line-height: 1.36; }
+  .bgv-kin { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5cqw; margin-top: 3.8cqw; }
+  .bgv-kin span { display: block; font-size: 3.5cqw; line-height: 1.3; }
+  .bgv-kin b { display: block; font-size: 4.5cqw; font-weight: 600; line-height: 1.3; }
+  .bgv-party { margin-top: 6cqw; padding-left: 4cqw; border-left: 0.9cqw solid #4f7d4a; }
+  .bgv-party h2 { font-family: var(--w-font-display); font-weight: 700; font-size: 6cqw; line-height: 1.2; color: #960a43; }
+  .bgv-party b { font-weight: 600; }
+  .bgv-when { font-size: 4.6cqw; font-weight: 600; }
+  .bgv:lang(gu) .bgv-kicker, .bgv:lang(hi) .bgv-kicker, .bgv:lang(gu) .bgv-msg, .bgv:lang(hi) .bgv-msg { font-style: normal; }
+  .bgv:lang(gu) .bgv-name, .bgv:lang(hi) .bgv-name { font-size: 16.5cqw; font-weight: 600; line-height: 1.24; margin-bottom: 0; }
+  .bgv:lang(gu) .bgv-born b, .bgv:lang(hi) .bgv-born b { font-size: 6.2cqw; font-weight: 600; line-height: 1.35; }
+  .bgv:lang(gu) .bgv-party h2, .bgv:lang(hi) .bgv-party h2 { font-size: 4.9cqw; font-weight: 600; line-height: 1.35; }
+  .bgv[data-full] .bgv-text { bottom: 7cqw; }
+  .bgv[data-full] .bgv-facts { margin-top: 2.4cqw; }
+  .bgv[data-full] .bgv-msg, .bgv[data-full] .bgv-kin { margin-top: 2.6cqw; }
+  .bgv[data-full] .bgv-msg { font-size: 3.9cqw; }
+  .bgv[data-full] .bgv-kin b { font-size: 3.9cqw; }
+  .bgv[data-full] .bgv-party { margin-top: 3.6cqw; }
+  .bgv[data-long] .bgv-name { width: auto; font-size: 14cqw; line-height: 1.08; }
+  .bgv[data-long] .bgv-born b { font-size: 6.2cqw; }
+  .bgv[data-long] .bgv-msg { max-width: 80cqw; }
+  .bgv[data-long] .bgv-bless { max-width: 50cqw; }
+  .bgv[data-bare] .bgv-text { bottom: 30cqw; }
+  .bgv[data-bare] .bgv-name { margin-top: 2cqw; font-size: 28cqw; }
+  .bgv[data-bare]:lang(gu) .bgv-name, .bgv[data-bare]:lang(hi) .bgv-name { font-size: 20cqw; }
+  .bgv[data-bare] .bgv-born { margin-top: 3cqw; }
+  .bgv[data-bare] .bgv-born b { font-size: 8.8cqw; }
+}

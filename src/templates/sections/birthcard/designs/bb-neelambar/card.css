@@ -1,0 +1,54 @@
+/* Neelambar: text lies on the broad lower fold, left aligned. Art: scripts/render/birthcard/bb-neelambar.mjs */
+[data-card="bb-neelambar"] {
+  .nlb { position: absolute; inset: 0; overflow: hidden; font-family: var(--w-font-body); color: #fff6df; text-align: left; font-variant-numeric: lining-nums; }
+  .nlb :where(div, p, b, small, span) { font-family: inherit; }
+  .nlb-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .nlb-open { position: absolute; left: 47.2cqw; top: 10.7cqw; width: 52.6cqw; height: 52.6cqw; }
+  .nlb-open::after { content: ""; position: absolute; inset: 10.6%; border-radius: 50%; box-shadow: inset 2.6cqw 3.4cqw 4.4cqw rgb(6 14 52 / 0.72), inset 0 0 1.6cqw rgb(6 14 52 / 0.8); }
+  .nlb-baby { position: absolute; inset: 10%; width: 80%; height: 80%; border-radius: 50%; object-fit: cover; }
+  .nlb-rim { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .nlb-bless { position: absolute; left: 7cqw; top: 8cqw; max-width: 44cqw; font-size: 3.8cqw; line-height: 1.4; }
+
+  /* woven label, sewn to the hem and hanging over the fold */
+  .nlb-label { position: absolute; left: 64cqw; top: 77.4cqw; min-width: 25cqw; padding: 2.6cqw 3.4cqw 2cqw; transform: rotate(-9deg); font-size: 3.5cqw; line-height: 1.4; color: #1c2f6c; background: repeating-linear-gradient(0deg, rgb(120 96 40 / 0.09) 0 0.14cqw, transparent 0.14cqw 0.42cqw), linear-gradient(174deg, #e6d9b6, #fff6df 14% 80%, #efe2c1); box-shadow: 0.5cqw 1.3cqw 1.6cqw rgb(5 12 46 / 0.55), 0 0.15cqw 0.3cqw rgb(5 12 46 / 0.6); }
+  .nlb-label::before { content: ""; position: absolute; left: 1.2cqw; right: 1.2cqw; top: 1cqw; border-top: 0.32cqw dashed #c49a45; }
+  .nlb-label p { display: flex; justify-content: space-between; gap: 2.4cqw; white-space: nowrap; }
+  .nlb-label b { font-weight: 700; font-size: 4cqw; }
+
+  .nlb-text { position: absolute; left: 8cqw; right: 7cqw; top: 102cqw; bottom: 6cqw; display: flex; flex-direction: column; gap: 3cqw; font-size: 3.7cqw; line-height: 1.4; text-wrap: balance; text-shadow: 0 0.2cqw 0.7cqw rgb(12 24 82 / 0.7); }
+  .nlb-kicker { font-size: 4.4cqw; line-height: 1.3; color: #f5d68f; }
+  .nlb-name { margin-left: -0.6cqw; font-family: var(--w-font-display); font-size: 17.4cqw; line-height: 1.12; }
+  .nlb small { display: block; font-size: 3.5cqw; line-height: 1.35; color: #f5d68f; }
+  .nlb-born { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 1.6cqw 4.6cqw; font-family: var(--w-font-display); font-size: 5.2cqw; line-height: 1.2; }
+  .nlb-born > :first-child { font-weight: 600; font-size: 7.1cqw; line-height: 1.1; }
+  .nlb-born small { font-family: var(--w-font-body); font-weight: 400; }
+  .nlb-message { max-width: 80cqw; font-family: var(--w-font-display); font-style: italic; font-size: 4.3cqw; line-height: 1.34; }
+  .nlb-cols { margin-top: auto; display: grid; gap: 4cqw; text-wrap: wrap; }
+  .nlb-cols:has(> :nth-child(2)) { grid-template-columns: 37cqw 1fr; }
+  .nlb-cols > div { display: flex; flex-direction: column; }
+  .nlb-cols p + p:has(small) { margin-top: 1.4cqw; }
+  .nlb-cols b { font-family: var(--w-font-display); font-weight: 400; font-size: 4.7cqw; line-height: 1.3; }
+
+  .nlb[data-sparse] .nlb-text { top: 112cqw; gap: 7cqw; }
+  .nlb[data-sparse] .nlb-name { font-size: 18cqw; }
+  .nlb[data-sparse] .nlb-born > :first-child { font-size: 8.4cqw; }
+  .nlb:is(:lang(gu), :lang(hi)) :is(.nlb-name, .nlb-born, .nlb-message) { font-weight: 600; line-height: 1.28; }
+  .nlb:is(:lang(gu), :lang(hi)) .nlb-name { font-size: 12.8cqw; }
+  .nlb:is(:lang(gu), :lang(hi)) .nlb-message { font-style: normal; font-weight: 500; font-size: 4.1cqw; line-height: 1.38; }
+  .nlb:is(:lang(gu), :lang(hi)) .nlb-born { font-size: 5cqw; }
+  .nlb:is(:lang(gu), :lang(hi)) .nlb-born > :first-child { font-weight: 700; font-size: 6.8cqw; }
+  .nlb:is(:lang(gu), :lang(hi)) .nlb-cols b { font-weight: 500; font-size: 4.5cqw; }
+  .nlb:is(:lang(gu), :lang(hi)) .nlb-text { gap: 2.6cqw; }
+
+  .nlb[data-long] .nlb-text { top: 101cqw; bottom: 5.5cqw; gap: 1.8cqw; font-size: 3.35cqw; line-height: 1.28; text-wrap: wrap; }
+  .nlb[data-long] .nlb-name { font-size: 14.5cqw; line-height: 1.06; }
+  .nlb[data-long] .nlb-born { font-size: 4.6cqw; }
+  .nlb[data-long] .nlb-born > :first-child { font-size: 6.2cqw; }
+  .nlb[data-long] .nlb-message { max-width: none; font-size: 3.7cqw; line-height: 1.26; }
+  .nlb[data-long] .nlb-cols { gap: 3.4cqw; }
+  .nlb[data-long] .nlb-cols:has(> :nth-child(2)) { grid-template-columns: 34cqw 1fr; }
+  .nlb[data-long] .nlb-cols small { line-height: 1.25; }
+  .nlb[data-long] .nlb-cols p + p:has(small) { margin-top: 0.8cqw; }
+  .nlb[data-long] .nlb-kicker { font-size: 4cqw; }
+  .nlb[data-long] small { font-size: 3.35cqw; }
+}

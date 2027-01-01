@@ -1,0 +1,47 @@
+/* Kusum: one flower, one quiet block of text. With few words the flower grows, with many it sinks a little. Art: scripts/render/birthcard/bb-kusum.mjs */
+[data-card="bb-kusum"] {
+  .ksm { position: absolute; inset: 0; overflow: hidden; background: #fdf7f1; font-size: 3.8cqw; line-height: 1.42; color: var(--w-text); text-align: left; }
+  .ksm :where(b) { font-weight: 600; }
+  .ksm-bg { position: absolute; inset: 0; width: 100cqw; height: 200cqw; max-width: none; transform-origin: 100% 100%; }
+  .ksm-text { position: absolute; left: 8cqw; right: 8cqw; top: 9cqw; }
+  .ksm-text > * + * { margin-top: 3cqw; }
+  .ksm-bless { font-size: 3.6cqw; }
+  .ksm-kicker { font-family: var(--w-font-display); font-style: italic; font-size: 6.2cqw; line-height: 1.2; color: #b5301c; }
+  .ksm .ksm-title { margin-top: 0; margin-left: -0.6cqw; font-family: var(--w-font-display); font-weight: 400; font-size: 22.6cqw; line-height: 1.02; letter-spacing: -0.035em; white-space: nowrap; }
+  .ksm .ksm-born { margin-top: 1.4cqw; font-size: 4.9cqw; }
+  .ksm .ksm-facts { margin-top: 1cqw; display: flex; flex-wrap: wrap; gap: 0 5cqw; }
+  .ksm-facts b { font-size: 4.2cqw; }
+  .ksm-kin { display: flex; gap: 6cqw; text-wrap: pretty; }
+  .ksm-kin > p:first-child { flex: none; max-width: 42cqw; }
+  .ksm-kin :is(span, b) { display: block; }
+  .ksm-kin b { font-size: 4.1cqw; line-height: 1.34; }
+  .ksm-note { max-width: 70cqw; font-family: var(--w-font-display); font-size: 4.5cqw; line-height: 1.34; text-wrap: balance; }
+  .ksm-party { width: fit-content; max-width: 72cqw; text-wrap: pretty; }
+  .ksm-party h2 { margin-bottom: 0.6cqw; font-family: var(--w-font-display); font-style: italic; font-size: 5.8cqw; line-height: 1.2; color: #b5301c; }
+  /* only the birth: the flower takes the card */
+  .ksm[data-open] .ksm-bg { transform: scale(1.4); }
+  .ksm[data-open] .ksm-text { top: 12cqw; }
+  .ksm[data-open] .ksm-born { font-size: 5.6cqw; }
+  .ksm[data-full] .ksm-text > * + * { margin-top: 2.4cqw; }
+  .ksm[data-full] .ksm-text > .ksm-title { margin-top: 0; }
+  .ksm[data-full] .ksm-text > :is(.ksm-born, .ksm-facts) { margin-top: 0.8cqw; }
+  .ksm[data-full] .ksm-kin > p:last-child { max-width: 42cqw; }
+  .ksm[data-full] .ksm-kin b { font-size: 3.8cqw; }
+  .ksm[data-full] .ksm-text { top: 7cqw; }
+  .ksm:is(:lang(gu), :lang(hi)) .ksm-kicker { font-style: normal; font-weight: 600; font-size: 5.2cqw; line-height: 1.35; }
+  .ksm:is(:lang(gu), :lang(hi)) .ksm-title { font-weight: 600; font-size: 14.8cqw; line-height: 1.42; letter-spacing: 0; }
+  .ksm:is(:lang(gu), :lang(hi)) .ksm-party h2 { font-style: normal; font-weight: 600; font-size: 4.6cqw; line-height: 1.36; }
+  .ksm:is(:lang(gu), :lang(hi)) .ksm-note { font-size: 4.1cqw; line-height: 1.45; }
+  .ksm[data-dense] { font-size: 3.5cqw; line-height: 1.34; }
+  .ksm[data-full] .ksm-bg { top: 5cqw; -webkit-mask: linear-gradient(transparent, #000 12cqw); mask: linear-gradient(transparent, #000 12cqw); }
+  .ksm[data-dense] .ksm-bg { top: 14cqw; -webkit-mask: linear-gradient(transparent, #000 12cqw); mask: linear-gradient(transparent, #000 12cqw); }
+  .ksm[data-dense] .ksm-text > * + * { margin-top: 1.8cqw; }
+  .ksm[data-dense] .ksm-title { font-size: 19cqw; line-height: 0.96; }
+  .ksm[data-dense] .ksm-kicker { font-size: 5.2cqw; }
+  .ksm[data-dense] .ksm-born { font-size: 4.3cqw; }
+  .ksm[data-dense] .ksm-kin b { font-size: 3.5cqw; }
+  .ksm[data-dense] .ksm-kin > p:first-child { max-width: 48cqw; }
+  .ksm[data-dense] .ksm-note { max-width: none; font-size: 3.8cqw; line-height: 1.28; }
+  .ksm[data-dense] .ksm-party { max-width: 76cqw; }
+  .ksm[data-dense] .ksm-party h2 { font-size: 5cqw; }
+}

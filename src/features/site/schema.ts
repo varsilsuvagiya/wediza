@@ -55,6 +55,16 @@ export const siteContentSchema = z.object({
   photo_treatments: z.record(uuid, z.enum(photoTreatments)).optional(),
   /** Short caption per gallery photo (keyed by upload id); shown by templates that caption photos and used as the image's alt text. */
   photo_captions: z.record(uuid, z.string().trim().max(80)).optional(),
+  /** Birth announcement only: facts of the birth. The parents are parents.groom; no name is printed. */
+  birth: z
+    .object({
+      gender: z.enum(["boy", "girl"]).nullable().optional(),
+      time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM").or(z.literal("")).optional(),
+      weight: l10n(40).optional(),
+      length: l10n(40).optional(),
+      photo_position: z.enum(["top", "middle", "bottom"]).optional(),
+    })
+    .optional(),
   /** Grand opening only: details of the business. Its name is names.groom. */
   business: z
     .object({

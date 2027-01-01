@@ -1,0 +1,70 @@
+/* Ramtu Ghar: a doll's house seen straight on. Windows, wall text and door are stacked, so the house always closes up around what is there. Art: scripts/render/birthcard/bb-ramtu-ghar.mjs */
+[data-card="bb-ramtu-ghar"] {
+  .rgh { position: absolute; inset: 0; overflow: hidden; font-size: 3.7cqw; line-height: 1.38; color: var(--w-text); text-align: center; text-wrap: balance; }
+  .rgh :where(b) { font-weight: 600; }
+  .rgh-bg { position: absolute; inset: 0; width: 100cqw; height: 200cqw; max-width: none; }
+  .rgh-attic { position: absolute; left: 37cqw; top: 19cqw; width: 26cqw; height: 28.3cqw; }
+  .rgh-photo { object-fit: cover; border-radius: 13cqw 13cqw 0 0; }
+  .rgh-house { position: absolute; left: 11.4cqw; right: 11.4cqw; top: 55.4cqw; bottom: 13.2cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2.4cqw; }
+  .rgh-sign { position: relative; width: 84cqw; margin-inline: -4cqw; padding: 2.2cqw 2cqw 2.4cqw; border: 0.9cqw solid #fffdf6; border-radius: 1.6cqw; background: #b0424e; color: #fffaf0; box-shadow: 0 0 0 0.5cqw #4f8e92, 0 1.4cqw 1.4cqw rgb(75 46 58 / 0.28); }
+  .rgh-bless { font-size: 3.5cqw; }
+  .rgh-title { font-family: var(--w-font-display); font-size: 15.6cqw; line-height: 1.08; white-space: nowrap; }
+  .rgh-kicker { font-size: 4.3cqw; font-weight: 500; }
+  .rgh-windows { width: 100%; display: grid; gap: 2.8cqw; }
+  .rgh-date { position: relative; display: flex; justify-content: center; align-items: stretch; height: 19cqw; }
+  .rgh-date::after { content: ""; position: absolute; left: 9cqw; right: 9cqw; bottom: -1.5cqw; height: 1.5cqw; border-radius: 0.3cqw; background: #f2dfc3; box-shadow: 0 0.5cqw 0.6cqw rgb(75 46 58 / 0.3); }
+  .rgh-shutter { width: 8.6cqw; height: 19cqw; filter: drop-shadow(0.3cqw 0.5cqw 0.4cqw rgb(75 46 58 / 0.28)); }
+  .rgh-shutter[data-right] { transform: scaleX(-1); }
+  .rgh-pane { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1cqw solid #4f8e92; background: linear-gradient(168deg, #fff6d9 48%, #ffefc4 48.3% 70%, #fff6d9 70.3%); box-shadow: inset 0 0.8cqw 0.8cqw rgb(75 46 58 / 0.18); }
+  .rgh-date .rgh-pane { width: 58cqw; flex-direction: row; gap: 2.8cqw; white-space: nowrap; font-size: 4.6cqw; font-weight: 600; line-height: 1.26; text-align: left; }
+  .rgh-date b { font-family: var(--w-font-display); font-weight: 400; font-size: 15cqw; line-height: 1; color: #a93b47; }
+  .rgh-date small { display: block; font-size: 3.9cqw; font-weight: 400; }
+  .rgh-cat { position: absolute; left: 69cqw; top: 40.4cqw; width: 8.6cqw; }
+  .rgh-row { display: flex; justify-content: center; gap: 3cqw; }
+  .rgh-fact { flex: 0 1 30cqw; min-width: 0; filter: drop-shadow(0 0.5cqw 0.5cqw rgb(75 46 58 / 0.2)); }
+  .rgh-fact .rgh-pane { padding: 1.3cqw 0.4cqw 2.6cqw; line-height: 1.3; }
+  .rgh-fact .rgh-pane b { font-size: 4.9cqw; white-space: nowrap; }
+  .rgh-box { width: calc(100% + 1.4cqw); max-width: none; height: auto; margin: -3.4cqw -0.7cqw 0; position: relative; }
+  .rgh-wall { display: grid; gap: 1.4cqw; }
+  .rgh-wall :is(span, b) { display: block; }
+  .rgh-wall b { font-size: 4.3cqw; line-height: 1.32; }
+  .rgh-msg { font-size: 3.9cqw; }
+  .rgh-door { position: relative; width: 70cqw; padding: 3.2cqw 2.4cqw 3.2cqw; margin-bottom: -2.5cqw; border: 1.3cqw solid #fffdf6; border-bottom: 0; border-radius: 4cqw 4cqw 0 0; background: #376a70; color: #fffaf0; outline: 0.3cqw solid rgb(75 46 58 / 0.25); box-shadow: inset 0 0 0 1cqw #376a70, inset 0 0 0 1.35cqw #6fa5a6; }
+  .rgh-door h2 { font-family: var(--w-font-display); font-size: 5cqw; line-height: 1.16; }
+  .rgh-door p > :is(b, span) { display: block; text-wrap: balance; }
+  .rgh-when { margin-top: 0.8cqw; font-size: 4.3cqw; font-weight: 600; color: #ffe2a0; }
+  .rgh-shut { width: 36cqw; height: 52cqw; display: flex; justify-content: center; padding-top: 7cqw; }
+  .rgh-shut img { width: 22cqw; height: 26.4cqw; }
+  .rgh-shut::after { content: ""; position: absolute; right: 3.6cqw; top: 32cqw; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #f3c766; box-shadow: 0 0.4cqw 0.4cqw rgb(20 40 44 / 0.5); }
+  .rgh[data-facts="0"] :is(.rgh-date, .rgh-shutter) { height: 27cqw; }
+  .rgh[data-facts="0"] .rgh-shutter { width: 9.4cqw; }
+  .rgh[data-facts="0"] .rgh-date b { font-size: 16.4cqw; }
+  .rgh:is(:lang(gu), :lang(hi)) .rgh-title { font-size: 12.6cqw; line-height: 1.34; }
+  .rgh:lang(gu) .rgh-title { font-weight: 600; font-size: 11.7cqw; }
+  .rgh:is(:lang(gu), :lang(hi)) .rgh-door h2 { font-size: 4.3cqw; line-height: 1.34; }
+  .rgh:lang(gu) .rgh-door h2 { font-weight: 600; }
+  /* everything given: lower windows and the two families side by side */
+  .rgh[data-full] .rgh-house { gap: 1.6cqw; top: 55cqw; }
+  .rgh[data-full] .rgh-sign { padding-block: 1.2cqw 1.4cqw; }
+  .rgh[data-full] .rgh-title { font-size: 13.4cqw; }
+  .rgh[data-full]:is(:lang(gu), :lang(hi)) .rgh-title { font-size: 11.6cqw; line-height: 1.3; }
+  .rgh[data-full] :is(.rgh-date, .rgh-shutter) { height: 16.4cqw; }
+  .rgh[data-full] .rgh-date b { font-size: 13cqw; }
+  .rgh[data-full] .rgh-wall { grid-template-columns: 1fr 1fr; gap: 0.8cqw 3cqw; }
+  .rgh[data-full] .rgh-wall b { font-size: 3.7cqw; }
+  .rgh[data-full] .rgh-msg { grid-column: 1 / -1; }
+  .rgh[data-full] .rgh-door { padding-block: 2.6cqw; }
+  .rgh[data-dense] { font-size: 3.4cqw; line-height: 1.28; }
+  .rgh[data-dense] :is(.rgh-date, .rgh-shutter) { height: 14cqw; }
+  .rgh[data-dense] .rgh-date b { font-size: 11cqw; }
+  .rgh[data-dense] .rgh-date .rgh-pane { font-size: 4.4cqw; line-height: 1.2; }
+  .rgh[data-dense] .rgh-date small { font-size: 3.5cqw; }
+  .rgh[data-dense] .rgh-wall { grid-template-columns: 1.36fr 1fr; gap: 0.8cqw 2cqw; padding-inline: 2cqw; }
+  .rgh[data-dense] .rgh-bless { line-height: 1.2; }
+  .rgh[data-dense] .rgh-title { line-height: 1; }
+  .rgh[data-dense] .rgh-title { font-size: 12cqw; }
+  .rgh[data-dense] :is(.rgh-wall b, .rgh-msg) { font-size: 3.3cqw; line-height: 1.28; }
+  .rgh[data-dense] .rgh-door { width: 78cqw; padding-block: 1.9cqw; }
+  .rgh[data-dense] .rgh-door h2 { font-size: 4.9cqw; }
+  .rgh[data-dense] .rgh-when { margin-top: 0; font-size: 3.8cqw; }
+}

@@ -1,0 +1,55 @@
+/* Padmak: the branch owns the upper right, the title the left edge, the news the mist below. Art: scripts/render/birthcard/bb-padmak.mjs */
+[data-card="bb-padmak"] {
+  .pdk { position: absolute; inset: 0; overflow: hidden; background: #e7ebe6; font-size: 4.2cqw; line-height: 1.36; color: var(--w-text); text-align: left; }
+  .pdk :where(b) { font-weight: 400; }
+  .pdk-bg { position: absolute; left: 0; top: 0; width: 100cqw; height: 200cqw; max-width: none; }
+  .pdk-fall { position: absolute; left: 0; top: 106cqw; width: 30cqw; height: 85cqw; }
+  .pdk-head { position: absolute; left: 5cqw; top: 8cqw; display: flex; gap: 3cqw; }
+  .pdk-title { writing-mode: vertical-rl; text-orientation: sideways; font-family: var(--w-font-display); font-size: 23cqw; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+  .pdk:not(:lang(gu), :lang(hi)) .pdk-bless + .pdk-head .pdk-title { margin-top: 1.6cqw; }
+  .pdk-head > div { padding-top: 1cqw; }
+  .pdk-bless { position: absolute; left: 8cqw; top: 3.5cqw; font-size: 3.6cqw; white-space: nowrap; }
+  .pdk-kicker { max-width: 20cqw; font-family: var(--w-font-display); font-size: 4.7cqw; line-height: 1.22; color: #a2375a; text-wrap: balance; }
+  .pdk-seal { margin-top: 2.6cqw; width: 11cqw; height: 11cqw; }
+  .pdk-text { position: absolute; left: 30cqw; right: 7cqw; bottom: 7cqw; top: 115cqw; display: flex; flex-direction: column; gap: 2.5cqw; }
+  .pdk span { color: #56625c; }
+  .pdk-born :is(span, b) { display: block; }
+  .pdk-born b { font-family: var(--w-font-display); font-size: 7.4cqw; line-height: 1.16; white-space: nowrap; }
+  .pdk-facts { display: flex; gap: 4cqw; justify-content: space-between; font-size: 4.8cqw; line-height: 1.3; }
+  .pdk-facts:not(:has(> :nth-child(3))) { justify-content: flex-start; gap: 11cqw; }
+  .pdk-facts span { display: block; font-size: 3.8cqw; }
+  .pdk-kin { display: flex; gap: 5cqw; font-size: 4.5cqw; line-height: 1.3; }
+  .pdk-kin span { display: block; font-size: 3.8cqw; }
+  .pdk-msg { font-style: italic; font-size: 4.5cqw; line-height: 1.3; text-wrap: balance; }
+  .pdk-party { margin-top: auto; text-wrap: pretty; }
+  .pdk-party h2 { margin-bottom: 0.4cqw; font-family: var(--w-font-display); font-size: 5.3cqw; line-height: 1.2; color: #a2375a; }
+  .pdk[data-open] .pdk-text { top: 138cqw; left: 27cqw; }
+  .pdk[data-open] .pdk-born b { font-size: 7.5cqw; }
+  .pdk:is(:lang(gu), :lang(hi)) .pdk-head { left: 8cqw; flex-direction: column; gap: 1cqw; }
+  .pdk:is(:lang(gu), :lang(hi)) .pdk-title { writing-mode: horizontal-tb; width: min-content; white-space: normal; font-weight: 600; font-size: 13.6cqw; line-height: 1.24; letter-spacing: 0; }
+  .pdk:lang(hi) .pdk-title { width: 42cqw; }
+  .pdk:is(:lang(gu), :lang(hi)) .pdk-kicker { max-width: 31cqw; font-weight: 600; font-size: 4.5cqw; line-height: 1.36; }
+  .pdk:is(:lang(gu), :lang(hi)) .pdk-party h2 { font-weight: 600; font-size: 4.7cqw; line-height: 1.36; }
+  .pdk:is(:lang(gu), :lang(hi)) .pdk-born b { font-weight: 600; font-size: 6.4cqw; line-height: 1.3; }
+  .pdk:is(:lang(gu), :lang(hi)) .pdk-msg { font-style: normal; font-size: 4.2cqw; line-height: 1.42; }
+  /* everything given: the branch moves up a little and the words use the full width */
+  .pdk[data-full] .pdk-bg { top: -7cqw; height: 207cqw; }
+  .pdk[data-dense] .pdk-bg { top: -10cqw; height: 210cqw; }
+  .pdk[data-full] .pdk-text { left: 8cqw; top: 112cqw; gap: 2.4cqw; }
+  .pdk[data-full] .pdk-title { font-size: 21.6cqw; }
+  .pdk[data-full]:is(:lang(gu), :lang(hi)) .pdk-title { font-size: 13.2cqw; }
+  .pdk:is(:lang(gu), :lang(hi)) .pdk-bless + .pdk-head .pdk-title { margin-top: 1.8cqw; font-size: 12.5cqw; }
+  .pdk[data-full]:is(:lang(gu), :lang(hi)) .pdk-kicker { font-size: 4.3cqw; }
+  .pdk[data-full] .pdk-facts { justify-content: flex-start; gap: 9cqw; }
+  .pdk[data-full] .pdk-kin { font-size: 4.1cqw; text-wrap: pretty; }
+  .pdk[data-full] .pdk-kin > p:first-child { flex: none; max-width: 42cqw; }
+  .pdk[data-dense] { font-size: 3.8cqw; line-height: 1.28; }
+  .pdk[data-dense] .pdk-text { top: 107cqw; bottom: 6cqw; gap: 1.6cqw; }
+  .pdk[data-dense] .pdk-born b { font-size: 6.2cqw; }
+  .pdk[data-dense] .pdk-facts { font-size: 4.3cqw; line-height: 1.2; }
+  .pdk[data-dense] .pdk-kin { font-size: 3.8cqw; line-height: 1.24; }
+  .pdk[data-dense] .pdk-kin > p:first-child { max-width: 47cqw; }
+  .pdk[data-dense] :is(.pdk-kin, .pdk-facts) span { font-size: 3.6cqw; }
+  .pdk[data-dense] .pdk-msg { font-size: 4cqw; line-height: 1.24; text-wrap: pretty; }
+  .pdk[data-dense] .pdk-party h2 { font-size: 5cqw; }
+}

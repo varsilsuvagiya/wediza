@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BUSINESS_OCCASION, DEFAULT_OCCASION, personColumns, type Occasion, type OccasionText } from "@/lib/occasions";
+import { BIRTH_OCCASION, BUSINESS_OCCASION, DEFAULT_OCCASION, personColumns, type Occasion, type OccasionText } from "@/lib/occasions";
 
 /**
  * Inquiry form definition.
@@ -177,15 +177,37 @@ const businessSection: SectionDef = {
   ],
 };
 
+/** Asked only for a birth announcement. */
+const birthSection: SectionDef = {
+  key: "birth",
+  title: L("About the baby", "બાળક વિશે", "शिशु के बारे में"),
+  fields: [
+    f("baby_gender", "select", L("Boy or girl?", "દીકરો કે દીકરી?", "बेटा या बेटी?"), {
+      required: true,
+      options: [
+        { value: "boy", label: L("Boy", "દીકરો", "बेटा") },
+        { value: "girl", label: L("Girl", "દીકરી", "बेटी") },
+      ],
+    }),
+    f("birth_weight", "text", L("Weight", "વજન", "वज़न"), { help: L("For example: 3.1 kg. Leave it empty if you would rather not share it.", "જેમ કે: 3.1 કિલો. ન જણાવવું હોય તો ખાલી રાખો.", "जैसे: 3.1 किलो। न बताना हो तो खाली छोड़ दें।") }),
+    f("birth_length", "text", L("Length", "લંબાઈ", "लंबाई"), { help: L("For example: 50 cm.", "જેમ કે: 50 સેમી.", "जैसे: 50 सेमी।") }),
+    f("baby_grandparents", "text", L("Grandparents' names", "દાદા-દાદી, નાના-નાનીનાં નામ", "दादा-दादी, नाना-नानी के नाम")),
+  ],
+};
+/** A birth announcement has no venue of its own: a party, if any, is added under "events". */
+const notForBirth = ["venue_name", "venue_address", "maps_url"];
+
 /** The default form worded for an occasion. The wedding keeps the original form unchanged. */
 export function formForOccasion(o: Occasion): FormSchema {
   if (o.slug === DEFAULT_OCCASION) return defaultFormSchema;
   const full = (t: OccasionText): Localized => L(t.en, t.gu || t.en, t.hi || t.en);
   const join = (t: OccasionText, en: string, gu: string, hi: string) => L(`${t.en}: ${en}`, `${t.gu || t.en}: ${gu}`, `${t.hi || t.en}: ${hi}`);
   const business = o.slug === BUSINESS_OCCASION;
-  const people = o.people.map((p, i) => f(personColumns[i], "text", business ? full(p) : join(p, "full name", "પૂરું નામ", "पूरा नाम"), { required: true }));
+  const birth = o.slug === BIRTH_OCCASION;
+  // A birth announcement never prints the baby's name, so the form does not ask for it.
+  const people = birth ? [] : o.people.map((p, i) => f(personColumns[i], "text", business ? full(p) : join(p, "full name", "પૂરું નામ", "पूरा नाम"), { required: true }));
   const parentKeys = ["groom_parents", "bride_parents"];
-  const parents = o.people.map((p, i) => f(parentKeys[i], "text", join(p, "parents' names", "માતા-પિતાનાં નામ", "माता-पिता के नाम")));
+  const parents = o.people.map((p, i) => f(parentKeys[i], "text", birth ? L("Parents' names", "માતા-પિતાનાં નામ", "माता-पिता के नाम") : join(p, "parents' names", "માતા-પિતાનાં નામ", "माता-पिता के नाम")));
   const own = new Set<string>([...personColumns, ...parentKeys]);
   const titles: Record<string, Localized> = {
     personal: business ? L("Business and contact", "વ્યવસાય અને સંપર્ક", "व्यवसाय और संपर्क") : L("People & families", "વ્યક્તિ અને પરિવાર", "व्यक्ति और परिवार"),
@@ -200,16 +222,21 @@ export function formForOccasion(o: Occasion): FormSchema {
       eventNames: o.functions.map(full),
     },
   };
+  if (birth) {
+    labels.wedding_time = { label: L("Time of birth", "જન્મનો સમય", "जन्म का समय") };
+    labels.couple_photos = { label: L("Baby's photo", "બાળકનો ફોટો", "शिशु की तस्वीर") };
+    labels.events = { ...labels.events, label: L("Celebration", "ઉજવણી", "उत्सव"), help: L("Only if you are inviting guests. Otherwise leave it empty.", "મહેમાનોને આમંત્રણ આપવાનું હોય તો જ ભરો, નહીં તો ખાલી રાખો.", "मेहमानों को बुलाना हो तभी भरें, नहीं तो खाली छोड़ दें।") };
+  }
   const sections = defaultFormSchema.sections.map((s) => ({
       ...s,
       title: titles[s.key] ?? s.title,
-      fields: [...(s.key === "personal" ? [...people, ...parents] : []), ...s.fields.filter((x) => !own.has(x.key))].map((x) => ({
+      fields: [...(s.key === "personal" ? [...people, ...parents] : []), ...s.fields.filter((x) => !own.has(x.key) && !(birth && notForBirth.includes(x.key)))].map((x) => ({
         ...x,
         ...labels[x.key],
         enabled: !(o.hidden_fields as string[]).includes(x.key),
       })),
     }));
-  return { version: 1, sections: business ? [sections[0], businessSection, ...sections.slice(1)] : sections };
+  return { version: 1, sections: business || birth ? [sections[0], business ? businessSection : birthSection, ...sections.slice(1)] : sections };
 }
 
 /** Suggested functions of a form, or undefined for a wedding form (which uses `eventKinds`). */

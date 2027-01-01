@@ -2,7 +2,7 @@ import { previewMusicUrl } from "@/features/site/media";
 import "server-only";
 import type { ProjectDetail } from "@/features/projects/queries";
 import { blessingText, siteContentSchema, type SiteContent } from "@/features/site/schema";
-import { BUSINESS_OCCASION } from "@/lib/occasions";
+import { BIRTH_OCCASION, BUSINESS_OCCASION } from "@/lib/occasions";
 import { signedUrls } from "@/lib/storage";
 import { toE164 } from "@/lib/phone";
 import type { L10n, WeddingData } from "./engine/types";
@@ -12,9 +12,10 @@ type FormContent = {
   kankotri?: unknown;
   families?: { bride_parents?: string | null; groom_parents?: string | null };
   contact?: { person?: string | null; phone?: string | null };
-  venue?: { name?: string | null; address?: string | null; maps_url?: string | null };
+  venue?: { name?: string | null; address?: string | null; maps_url?: string | null; time?: string | null };
   message?: string | null;
   business?: BusinessAnswers | null;
+  birth?: { gender?: string | null; weight?: string | null; length?: string | null; grandparents?: string | null } | null;
   site?: unknown;
 };
 
@@ -31,6 +32,16 @@ export function businessFromForm(p: Pick<ProjectDetail, "content" | "uploads">):
   };
 }
 
+/** Starting value of the birth details: the customer's answers. */
+export function birthFromForm(p: Pick<ProjectDetail, "content">): NonNullable<SiteContent["birth"]> {
+  const c = (p.content ?? {}) as FormContent;
+  const g = c.birth?.gender;
+  return { gender: g === "boy" || g === "girl" ? g : null, time: c.venue?.time ?? "", weight: l(c.birth?.weight), length: l(c.birth?.length) };
+}
+
+/** Grandparents named in the birth form, until the admin saves the site content. */
+export const grandparentsFromForm = (p: Pick<ProjectDetail, "content">): L10n => l(((p.content ?? {}) as FormContent).birth?.grandparents);
+
 const l = (s: string | null | undefined): L10n => (s ? { en: s } : {});
 const merge = (fallback: L10n, override: L10n | undefined): L10n => ({ ...fallback, ...(override ?? {}) });
 
@@ -42,6 +53,9 @@ export function siteContentOf(p: ProjectDetail): SiteContent | null {
 
 /** Only a grand opening has business details; every other occasion gets none. */
 const businessOf = (p: ProjectDetail, site: SiteContent | null) => (p.occasion === BUSINESS_OCCASION ? (site ? site.business : businessFromForm(p)) : undefined);
+
+/** Only a birth announcement has birth details. */
+const birthOf = (p: ProjectDetail, site: SiteContent | null) => (p.occasion === BIRTH_OCCASION ? (site ? site.birth ?? {} : birthFromForm(p)) : undefined);
 
 /** Upload ids used by the site, in display roles. Falls back to upload order when not chosen. */
 export function photoPlan(p: ProjectDetail, site: SiteContent | null) {
@@ -74,6 +88,7 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);
   const business = businessOf(p, site);
+  const birth = birthOf(p, site);
   const photos_ = new Set(p.uploads.filter((u) => u.bucket === "customer-private").map((u) => u.id));
 
   return {
@@ -122,7 +137,8 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     travel: site?.travel ?? [],
     closing: site?.closing ?? {},
     blessedBy: site?.blessed_by ?? {},
-    grandparents: site?.grandparents ?? {},
+    grandparents: site?.grandparents ?? (birth && !site ? grandparentsFromForm(p) : {}),
+    ...(birth && { birth: { gender: birth.gender, time: birth.time || null, weight: birth.weight, length: birth.length, photoPosition: birth.photo_position } }),
     ...(business && {
       business: {
         category: business.category, tagline: business.tagline, owner: business.owner, chiefGuest: business.chief_guest, inauguration: business.inauguration,

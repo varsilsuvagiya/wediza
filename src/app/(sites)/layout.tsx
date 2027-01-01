@@ -7,6 +7,7 @@ import "@/fonts/templates.css";
 import "../globals.css";
 import "@/templates/sections/babycard/babycard.css";
 import "@/templates/sections/bizcard/bizcard.css";
+import "@/templates/sections/birthcard/birthcard.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 

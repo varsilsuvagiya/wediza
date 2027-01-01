@@ -18,7 +18,7 @@ const langNames: Record<Lang, string> = { en: "English", gu: "Gujarati", hi: "Hi
 
 
 const treatmentNames: Record<PhotoTreatment, string> = { original: "Original colour", bw: "Black & white", contrast: "High contrast", soft: "Soft monochrome" };
-export function ContentEditor({ weddingId, business = false, initial, languages, photos, musicUrl, library: initialLibrary }: { weddingId: string; /** Grand opening: business details instead of bride and groom. */ business?: boolean; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null; library: MusicTrack[] }) {
+export function ContentEditor({ weddingId, business = false, birth = false, initial, languages, photos, musicUrl, library: initialLibrary }: { weddingId: string; /** Grand opening: business details instead of bride and groom. */ business?: boolean; /** Birth announcement: the baby instead of bride and groom. */ birth?: boolean; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null; library: MusicTrack[] }) {
   const [c, setC] = useState<SiteContentInput>(initial);
   const [lang, setLang] = useState<Lang>((languages.includes("gu") ? "gu" : languages[0] ?? "en") as Lang);
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -117,7 +117,7 @@ export function ContentEditor({ weddingId, business = false, initial, languages,
       </div>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
 
-      {business ? <BusinessCard c={c} set={set} l10n={l10n} photos={photos} language={langNames[lang]} /> : (
+      {business ? <BusinessCard c={c} set={set} l10n={l10n} photos={photos} language={langNames[lang]} /> : birth ? <BirthCard c={c} set={set} l10n={l10n} language={langNames[lang]} /> : (
       <Card title={`Names & families (${langNames[lang]})`}>
         <div className="grid gap-4 p-5 sm:grid-cols-2">
           <Labeled label="Groom">{l10n(c.names.groom, (v) => set("names", { ...c.names, groom: v }))}</Labeled>
@@ -442,6 +442,40 @@ function Labeled({ label, hint, children }: { label: string; hint?: string; chil
 }
 
 type L10nField = (value: L10n | undefined, onChange: (v: L10n) => void, opts?: { multiline?: boolean; rows?: number; placeholder?: string }) => React.ReactNode;
+
+/** Birth announcement. The card never prints the baby's name. Empty fields are left off the card. */
+function BirthCard({ c, set, l10n, language }: { c: SiteContentInput; set: <K extends keyof SiteContentInput>(k: K, v: SiteContentInput[K]) => void; l10n: L10nField; language: string }) {
+  const b = c.birth ?? {};
+  const upd = (patch: Partial<typeof b>) => set("birth", { ...b, ...patch });
+  return (
+    <Card title={`Baby (${language})`}>
+      <div className="grid gap-4 p-5 sm:grid-cols-2">
+        <Labeled label="Boy or girl" hint="The card says “It's a Boy!” or “It's a Girl!”. The baby's name is not shown.">
+          <select value={b.gender ?? ""} onChange={(e) => upd({ gender: e.target.value === "boy" || e.target.value === "girl" ? e.target.value : null })} className={inputClass} aria-label="Boy or girl">
+            <option value="">As the design</option>
+            <option value="boy">Boy</option>
+            <option value="girl">Girl</option>
+          </select>
+        </Labeled>
+        <Labeled label="Parents">{l10n(c.parents.groom, (v) => set("parents", { ...c.parents, groom: v }))}</Labeled>
+        <Labeled label="Time of birth" hint="The birth date is the project's date (Overview).">
+          <input type="time" value={b.time ?? ""} onChange={(e) => upd({ time: e.target.value })} className={inputClass} aria-label="Time of birth" />
+        </Labeled>
+        <Labeled label="Weight">{l10n(b.weight, (v) => upd({ weight: v }), { placeholder: "3.1 kg" })}</Labeled>
+        <Labeled label="Length">{l10n(b.length, (v) => upd({ length: v }), { placeholder: "50 cm" })}</Labeled>
+        <Labeled label="Photo crop" hint="Which part of the main photo to keep.">
+          <select value={b.photo_position ?? "middle"} onChange={(e) => upd({ photo_position: e.target.value as "top" | "middle" | "bottom" })} className={inputClass} aria-label="Photo crop">
+            <option value="top">Top</option>
+            <option value="middle">Middle</option>
+            <option value="bottom">Bottom</option>
+          </select>
+        </Labeled>
+        <Labeled label="City">{l10n(c.city, (v) => set("city", v))}</Labeled>
+      </div>
+      <p className="px-5 pb-5 text-xs text-fg-subtle">A welcome party is the project&apos;s first function (Overview). Without one, the card shows no party, directions or phone numbers.</p>
+    </Card>
+  );
+}
 
 /** Grand opening: the business is stored as the first person, everything else in `business`. Empty fields are left off the card. */
 function BusinessCard({ c, set, l10n, photos, language }: { c: SiteContentInput; set: <K extends keyof SiteContentInput>(k: K, v: SiteContentInput[K]) => void; l10n: L10nField; photos: Photo[]; language: string }) {

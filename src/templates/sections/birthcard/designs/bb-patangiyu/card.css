@@ -1,0 +1,50 @@
+/* Patangiyu: an S of paper butterflies; text in its two curves. Art: scripts/render/birthcard/bb-patangiyu.mjs */
+[data-card="bb-patangiyu"] {
+  .ptg { position: absolute; inset: 0; color: var(--w-text); text-align: left; text-wrap: balance; font-size: 3.7cqw; line-height: 1.38; }
+  .ptg-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ptg-up { position: absolute; left: 32cqw; right: 5cqw; top: 26cqw; height: 60cqw; display: flex; flex-direction: column; justify-content: center; }
+  .ptg-bless { font-size: 3.5cqw; }
+  .ptg-kicker { font-size: 4.7cqw; font-weight: 500; line-height: 1.35; color: #8f2a50; }
+  .ptg-name { font-family: var(--w-font-display); font-size: 14.6cqw; font-weight: 400; line-height: 1.12; margin: 0 0 1cqw -0.5cqw; }
+  .ptg-born span { display: block; font-size: 3.6cqw; }
+  .ptg-born b { font-family: var(--w-font-display); font-size: 6.4cqw; font-weight: 400; line-height: 1.2; }
+  .ptg-facts { display: flex; gap: 5cqw; margin-top: 3cqw; }
+  .ptg-facts dt { font-size: 3.4cqw; line-height: 1.3; }
+  .ptg-facts dd { font-size: 4.5cqw; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .ptg-low { position: absolute; left: 7cqw; top: 107cqw; width: 68cqw; height: 64cqw; display: flex; flex-direction: column; justify-content: center; gap: 4cqw; }
+  .ptg-msg { max-width: 42cqw; font-style: italic; font-size: 4.3cqw; line-height: 1.36; }
+  .ptg-kin { display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: start; gap: 6cqw; }
+  .ptg-kin span { display: block; font-size: 3.4cqw; line-height: 1.35; }
+  .ptg-kin b { display: block; font-size: 4.3cqw; font-weight: 600; line-height: 1.3; }
+  .ptg-party p { text-wrap: pretty; }
+  .ptg-party h2 { font-family: var(--w-font-display); font-size: 6.2cqw; font-weight: 400; line-height: 1.2; color: #8f2a50; }
+  .ptg-party b { font-weight: 600; }
+  .ptg-party b { display: block; }
+  .ptg-party i { display: none; }
+  .ptg[data-long] .ptg-party b, .ptg[data-long] .ptg-party i { display: inline; font-style: normal; }
+  .ptg-when { font-size: 4.5cqw; font-weight: 600; }
+  .ptg:lang(gu) .ptg-name, .ptg:lang(hi) .ptg-name { font-size: 13cqw; font-weight: 600; line-height: 1.2; }
+  .ptg:lang(gu) .ptg-born b, .ptg:lang(hi) .ptg-born b { font-size: 5.6cqw; font-weight: 600; line-height: 1.35; }
+  .ptg:lang(gu) .ptg-party h2, .ptg:lang(hi) .ptg-party h2 { font-size: 5cqw; font-weight: 600; line-height: 1.35; }
+  .ptg:lang(gu) .ptg-msg, .ptg:lang(hi) .ptg-msg { font-style: normal; font-size: 4cqw; }
+  .ptg:lang(gu) .ptg-facts, .ptg:lang(hi) .ptg-facts { margin-top: 1.4cqw; }
+  .ptg:lang(gu) .ptg-kicker { margin-bottom: 1cqw; }
+  .ptg[data-up]:lang(gu) .ptg-name, .ptg[data-up]:lang(hi) .ptg-name { font-size: 11.4cqw; line-height: 1.16; }
+  .ptg[data-up]:lang(gu) .ptg-born b, .ptg[data-up]:lang(hi) .ptg-born b { font-size: 5.2cqw; line-height: 1.25; }
+  .ptg[data-full] .ptg-low { gap: 2.4cqw; }
+  .ptg[data-full] .ptg-msg { font-size: 3.9cqw; }
+  .ptg[data-full] .ptg-kin b { font-size: 3.7cqw; }
+  .ptg[data-long] .ptg-born b { font-size: 5.6cqw; }
+  .ptg[data-long] .ptg-facts { margin-top: 1cqw; }
+  .ptg[data-long] .ptg-born b { line-height: 1.1; }
+  .ptg[data-long] .ptg-low { gap: 1.6cqw; font-size: 3.3cqw; line-height: 1.3; }
+  .ptg[data-long] .ptg-msg { max-width: 48cqw; font-size: 3.3cqw; line-height: 1.3; }
+  .ptg[data-long] .ptg-party h2 { font-size: 4.8cqw; }
+  .ptg[data-long] .ptg-when { font-size: 3.9cqw; }
+  .ptg[data-full] .ptg-kin { grid-auto-columns: auto; grid-template-columns: 1fr 1.25fr; gap: 4cqw; }
+  .ptg[data-long] .ptg-kin { display: block; }
+  .ptg[data-long] .ptg-kin span, .ptg[data-long] .ptg-kin b { display: inline; font-size: 3.4cqw; }
+  .ptg[data-long] .ptg-kin span::after { content: " "; }
+  .ptg[data-bare] .ptg-born b { font-size: 9cqw; }
+  .ptg[data-bare] .ptg-born span { font-size: 4.4cqw; }
+}

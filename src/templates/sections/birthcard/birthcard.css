@@ -1,0 +1,45 @@
+/* Birth announcement eCards. The stage and the card box (.ec-stage, .ec-card) come from ../ecard/ecard.css.
+   Imported by the (sites) and admin layouts only, so marketing pages and the customer form do not load it. */
+@import "./designs/bb-neelambar/card.css";
+@import "./designs/bb-rui/card.css";
+@import "./designs/bb-yuvraj/card.css";
+@import "./designs/bb-jhumar/card.css";
+@import "./designs/bb-savaari/card.css";
+@import "./designs/bb-gubbaro/card.css";
+@import "./designs/bb-kurinji/card.css";
+@import "./designs/bb-dori/card.css";
+@import "./designs/bb-orado/card.css";
+@import "./designs/bb-jhablu/card.css";
+@import "./designs/bb-meghdhanush/card.css";
+@import "./designs/bb-nakshatra/card.css";
+@import "./designs/bb-timi/card.css";
+@import "./designs/bb-udaan/card.css";
+@import "./designs/bb-varta/card.css";
+@import "./designs/bb-akshar/card.css";
+@import "./designs/bb-pagla/card.css";
+@import "./designs/bb-chokdi/card.css";
+@import "./designs/bb-limdo/card.css";
+@import "./designs/bb-pehlo-ank/card.css";
+@import "./designs/bb-boganvel/card.css";
+@import "./designs/bb-rajkumari/card.css";
+@import "./designs/bb-phugga/card.css";
+@import "./designs/bb-patangiyu/card.css";
+@import "./designs/bb-chandrika/card.css";
+@import "./designs/bb-satrangi/card.css";
+@import "./designs/bb-hansini/card.css";
+@import "./designs/bb-sasli/card.css";
+@import "./designs/bb-kusum/card.css";
+@import "./designs/bb-swapna/card.css";
+@import "./designs/bb-komal/card.css";
+@import "./designs/bb-ramtu-ghar/card.css";
+@import "./designs/bb-vihar/card.css";
+@import "./designs/bb-kumkum/card.css";
+@import "./designs/bb-padmak/card.css";
+@import "./designs/bb-parikatha/card.css";
+@import "./designs/bb-gulistan/card.css";
+@import "./designs/bb-namaste/card.css";
+@import "./designs/bb-akashganga/card.css";
+@import "./designs/bb-chhabi/card.css";
+
+/* Several display fonts have one weight; a bold made up by the browser clogs Gujarati and Hindi letters. */
+.ec-card[data-card^="bb-"] { font-synthesis: none; }
