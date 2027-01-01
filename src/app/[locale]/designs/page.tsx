@@ -7,6 +7,7 @@ import { publicOccasions } from "@/features/occasions/public";
 import { PageHeader } from "@/components/marketing/page-header";
 import { designKeys, InvitationMock } from "@/components/marketing/invitation-mock";
 import { isBabycard, publicBabycards } from "@/templates/sections/babycard/keys";
+import { isBizcard, publicBizcards } from "@/templates/sections/bizcard/keys";
 import { isEcard, publicEcards } from "@/templates/sections/ecard/keys";
 import { Section } from "@/components/marketing/ui";
 import { CtaBand } from "@/components/marketing/cta-band";
@@ -24,7 +25,7 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
   const tc = await getTranslations("common");
   const demo = (key: string) => `/demo/${key}${locale === "en" ? "" : `?lang=${locale}`}`;
   const occasions = (await publicOccasions())
-    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k) || (isEcard(k) && publicEcards.includes(k)) || (isBabycard(k) && publicBabycards.includes(k))) }))
+    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k) || (isEcard(k) && publicEcards.includes(k)) || (isBabycard(k) && publicBabycards.includes(k)) || (isBizcard(k) && publicBizcards.includes(k))) }))
     .filter((o) => o.designs.length > 0);
 
   return (
@@ -48,6 +49,13 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
               cards: publicBabycards.map((key) => {
                 const name = t(`babyCards.${key}.name`);
                 return { key, name, style: t(`babyCards.${key}.style`), alt: t("babyAlt", { name }), href: demo(key), thumb: `/templates/babycard/${key}/thumb.webp` };
+              }),
+            },
+            {
+              id: "grand-opening-ecards", title: t("openingTitle"), lede: t("openingLede"),
+              cards: publicBizcards.map((key) => {
+                const name = t(`openingCards.${key}.name`);
+                return { key, name, style: t(`openingCards.${key}.style`), alt: t("openingAlt", { name }), href: demo(key), thumb: `/templates/bizcard/${key}/thumb.webp` };
               }),
             },
           ]}

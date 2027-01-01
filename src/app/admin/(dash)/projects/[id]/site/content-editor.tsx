@@ -18,7 +18,7 @@ const langNames: Record<Lang, string> = { en: "English", gu: "Gujarati", hi: "Hi
 
 
 const treatmentNames: Record<PhotoTreatment, string> = { original: "Original colour", bw: "Black & white", contrast: "High contrast", soft: "Soft monochrome" };
-export function ContentEditor({ weddingId, initial, languages, photos, musicUrl, library: initialLibrary }: { weddingId: string; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null; library: MusicTrack[] }) {
+export function ContentEditor({ weddingId, business = false, initial, languages, photos, musicUrl, library: initialLibrary }: { weddingId: string; /** Grand opening: business details instead of bride and groom. */ business?: boolean; initial: SiteContentInput; languages: string[]; photos: Photo[]; musicUrl: string | null; library: MusicTrack[] }) {
   const [c, setC] = useState<SiteContentInput>(initial);
   const [lang, setLang] = useState<Lang>((languages.includes("gu") ? "gu" : languages[0] ?? "en") as Lang);
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -117,6 +117,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl,
       </div>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
 
+      {business ? <BusinessCard c={c} set={set} l10n={l10n} photos={photos} language={langNames[lang]} /> : (
       <Card title={`Names & families (${langNames[lang]})`}>
         <div className="grid gap-4 p-5 sm:grid-cols-2">
           <Labeled label="Groom">{l10n(c.names.groom, (v) => set("names", { ...c.names, groom: v }))}</Labeled>
@@ -129,6 +130,7 @@ export function ContentEditor({ weddingId, initial, languages, photos, musicUrl,
           </Labeled>
         </div>
       </Card>
+      )}
 
       <Card title={`Words (${langNames[lang]})`}>
         <div className="space-y-4 p-5">
@@ -436,5 +438,52 @@ function Labeled({ label, hint, children }: { label: string; hint?: string; chil
       {hint && <p className="text-xs text-fg-subtle">{hint}</p>}
       <div className="mt-1.5">{children}</div>
     </div>
+  );
+}
+
+type L10nField = (value: L10n | undefined, onChange: (v: L10n) => void, opts?: { multiline?: boolean; rows?: number; placeholder?: string }) => React.ReactNode;
+
+/** Grand opening: the business is stored as the first person, everything else in `business`. Empty fields are left off the card. */
+function BusinessCard({ c, set, l10n, photos, language }: { c: SiteContentInput; set: <K extends keyof SiteContentInput>(k: K, v: SiteContentInput[K]) => void; l10n: L10nField; photos: Photo[]; language: string }) {
+  const b = c.business ?? {};
+  const upd = (patch: Partial<typeof b>) => set("business", { ...b, ...patch });
+  const socials = b.socials ?? [];
+  return (
+    <Card title={`Business (${language})`}>
+      <div className="grid gap-4 p-5 sm:grid-cols-2">
+        <Labeled label="Business name">{l10n(c.names.groom, (v) => set("names", { ...c.names, groom: v }))}</Labeled>
+        <Labeled label="Business type">{l10n(b.category, (v) => upd({ category: v }), { placeholder: "Jewellery showroom" })}</Labeled>
+        <Labeled label="Tagline" hint="Printed instead of the invitation wording.">{l10n(b.tagline, (v) => upd({ tagline: v }))}</Labeled>
+        <Labeled label="Invited by">{l10n(b.owner, (v) => upd({ owner: v }), { placeholder: "Owner or family" })}</Labeled>
+        <Labeled label="Chief guest">{l10n(b.chief_guest, (v) => upd({ chief_guest: v }))}</Labeled>
+        <Labeled label="Inauguration">{l10n(b.inauguration, (v) => upd({ inauguration: v }), { placeholder: "Ribbon cutting at 11:00 am by …" })}</Labeled>
+        <Labeled label="Opening offer">{l10n(b.offer, (v) => upd({ offer: v }), { placeholder: "20% off for the first week" })}</Labeled>
+        <Labeled label="City">{l10n(c.city, (v) => set("city", v))}</Labeled>
+        <Labeled label="Website" hint="A button under the card.">
+          <input type="url" value={b.website ?? ""} onChange={(e) => upd({ website: e.target.value.trim() })} placeholder="https://" maxLength={300} className={inputClass} />
+        </Labeled>
+        <Labeled label="Instagram, Facebook or other link" hint="A button under the card.">
+          <input type="url" value={socials[0] ?? ""} onChange={(e) => upd({ socials: [e.target.value.trim(), ...socials.slice(1)] })} placeholder="https://" maxLength={300} className={inputClass} />
+        </Labeled>
+        <div className="sm:col-span-2">
+          <p className="text-sm font-medium">Logo</p>
+          {photos.length === 0 ? (
+            <p className="text-xs text-fg-subtle">No pictures uploaded for this project yet.</p>
+          ) : (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {photos.map((p) => {
+                const on = b.logo_upload_id === p.id;
+                return (
+                  <button key={p.id} type="button" onClick={() => upd({ logo_upload_id: on ? null : p.id })} aria-pressed={on} aria-label="Use as logo" className={cn("size-16 overflow-hidden rounded border-2 bg-white", on ? "border-kumkum" : "border-line")}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- signed URL */}
+                    {p.url && <img src={p.url} alt="" className="size-full object-contain" />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </Card>
   );
 }

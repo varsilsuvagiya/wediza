@@ -824,6 +824,143 @@
         "name": "Yashoda",
         "style": "Kadamb tree and butter pot"
       }
+    },
+    "openingTitle": "Grand opening eCards",
+    "openingLede": "A card for your new shop, office, clinic or restaurant, ready to share on WhatsApp. In English, Gujarati or Hindi, with your business name, logo, date and address.",
+    "openingAlt": "Sample grand opening card in the {name} design",
+    "openingCards": {
+      "go-shutter": {
+        "name": "Shutter",
+        "style": "Shop front at first light"
+      },
+      "go-shubh-labh": {
+        "name": "Shubh Labh",
+        "style": "Painted Gujarati shop door"
+      },
+      "go-jhalar": {
+        "name": "Jhalar",
+        "style": "Bulb strings over a market lane"
+      },
+      "go-anavaran": {
+        "name": "Anavaran",
+        "style": "Gold silk on black stone"
+      },
+      "go-nagada": {
+        "name": "Nagada",
+        "style": "Festive drum poster"
+      },
+      "go-jajam": {
+        "name": "Jajam",
+        "style": "Block-printed runner, open doors"
+      },
+      "go-atishbaji": {
+        "name": "Atishbaji",
+        "style": "Gold fireworks over the city"
+      },
+      "go-pagdi": {
+        "name": "Pagdi",
+        "style": "Leheriya turban on green"
+      },
+      "go-sikko": {
+        "name": "Sikko",
+        "style": "Struck gold coin"
+      },
+      "go-genda": {
+        "name": "Genda",
+        "style": "Marigold garland on carved wood"
+      },
+      "go-addo": {
+        "name": "Addo",
+        "style": "Line-drawn chai counter"
+      },
+      "go-kaatar": {
+        "name": "Kaatar",
+        "style": "Tailor's shears, paper and wool"
+      },
+      "go-rajnigandha": {
+        "name": "Rajnigandha",
+        "style": "Botanical tuberose stems"
+      },
+      "go-aaino": {
+        "name": "Aaino",
+        "style": "Round mirror, plum and brass"
+      },
+      "go-hansdi": {
+        "name": "Hansdi",
+        "style": "Gold necklace on green velvet"
+      },
+      "go-dukaan": {
+        "name": "Dukaan",
+        "style": "Carved pol shopfront"
+      },
+      "go-sarnamu": {
+        "name": "Sarnamu",
+        "style": "City map with a route"
+      },
+      "go-thali": {
+        "name": "Thali",
+        "style": "Brass thali from above"
+      },
+      "go-tamba": {
+        "name": "Tamba",
+        "style": "One copper line, open door"
+      },
+      "go-bhatti": {
+        "name": "Bhatti",
+        "style": "Glowing brick oven"
+      },
+      "go-smit": {
+        "name": "Smit",
+        "style": "One white smile on mint"
+      },
+      "go-safar": {
+        "name": "Safar",
+        "style": "Filling station at dusk"
+      },
+      "go-vijli": {
+        "name": "Vijli",
+        "style": "Charging line in the dark"
+      },
+      "go-aarogya": {
+        "name": "Aarogya",
+        "style": "Hospital porch at dawn"
+      },
+      "go-thaan": {
+        "name": "Thaan",
+        "style": "Stacked fabric bolts"
+      },
+      "go-najar": {
+        "name": "Najar",
+        "style": "Eye-test chart"
+      },
+      "go-mithai": {
+        "name": "Mithai",
+        "style": "Opened sweet box"
+      },
+      "go-ghau": {
+        "name": "Ghau",
+        "style": "Engraved gold wheat"
+      },
+      "go-nankhatai": {
+        "name": "Nankhatai",
+        "style": "Biscuits and rubber stamps"
+      },
+      "go-bandhej": {
+        "name": "Bandhej",
+        "style": "Draped bandhani saree"
+      },
+      "go-dava": {
+        "name": "Dava",
+        "style": "Apothecary chest of drawers"
+      },
+      "go-dhingli": {
+        "name": "Dhingli",
+        "style": "Paper-doll clothes"
+      },
+      "go-chashma": {
+        "name": "Chashma",
+        "style": "City lights through lenses"
+      }
     }
   },
   "pricing": {

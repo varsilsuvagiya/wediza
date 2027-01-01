@@ -1,0 +1,48 @@
+/* Kaatar: ink on pattern paper above the cut, chalk on wool below it. Art: scripts/render/bizcard/go-kaatar.mjs */
+[data-card="go-kaatar"] {
+  .ktr { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .ktr :where(div, p, span, b) { font-family: inherit; }
+  .ktr-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ktr { text-align: left; font-variant-numeric: lining-nums; }
+  .ktr-paper { position: absolute; left: 7cqw; top: 7cqw; width: 84cqw; height: 64cqw; }
+  .ktr-bless { margin-bottom: 1.6cqw; font-size: 3.5cqw; line-height: 1.3; }
+  /* A white woven label, stitched on */
+  .ktr-logo { display: block; width: 28cqw; height: 13cqw; margin-bottom: 2cqw; padding: 1.6cqw 2.4cqw; background: #fff; outline: 0.25cqw dashed #9c2a1e; outline-offset: -0.8cqw; box-shadow: 0.3cqw 0.6cqw 1cqw rgb(60 40 10 / 0.35); }
+  .ktr-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .ktr-ceremony { font-family: var(--w-font-display); font-style: italic; font-weight: 500; font-size: calc(7cqw * var(--fit)); line-height: 1.2; color: var(--w-accent); }
+  .ktr-name { margin: 1cqw 0 0 -0.4cqw; max-width: 76cqw; font-family: var(--w-font-display); font-weight: 700; font-size: calc(19cqw * max(var(--fit), 0.56)); line-height: 0.96; letter-spacing: -0.025em; text-wrap: balance; }
+  .ktr-what { margin-top: 2.4cqw; font-weight: 500; font-size: 4.6cqw; line-height: 1.3; }
+  .ktr-line { font-size: 4cqw; line-height: 1.4; color: var(--w-muted); }
+
+  .ktr-wool { position: absolute; left: 7cqw; right: 7cqw; top: 148cqw; height: 46cqw; display: flex; flex-direction: column; justify-content: center; gap: 3.6cqw; font-size: 3.9cqw; line-height: 1.34; color: #f2eee2; }
+  .ktr-facts { display: grid; grid-template-columns: 34cqw 1fr; gap: 4cqw; }
+  .ktr-big { margin-bottom: 0.6cqw; font-family: var(--w-font-display); font-weight: 600; font-size: 5.6cqw; line-height: 1.16; }
+  .ktr-people { display: grid; grid-template-columns: 34cqw 1fr; gap: 1.6cqw 4cqw; }
+  .ktr-people > :only-child { grid-column: 1 / -1; }
+  .ktr-people :is(b, span) { display: block; }
+  .ktr-people b { font-weight: 500; font-size: 3.5cqw; color: #f0c98a; }
+
+  .ktr:has(.ktr-logo) .ktr-name { margin-top: 0; font-size: calc(14cqw * max(var(--fit), 0.56)); }
+  .ktr:has(.ktr-logo) .ktr-ceremony { font-size: calc(6cqw * var(--fit)); }
+  .ktr:has(.ktr-logo) .ktr-what { margin-top: 1.2cqw; font-size: 4.2cqw; }
+  .ktr[data-rich] .ktr-wool { top: 145cqw; height: 49cqw; gap: 2.4cqw; font-size: 3.7cqw; line-height: 1.28; }
+  .ktr[data-rich] .ktr-big { font-size: 5.6cqw; }
+  .ktr:lang(gu) :is(.ktr-name, .ktr-ceremony, .ktr-big), .ktr:lang(hi) :is(.ktr-name, .ktr-ceremony, .ktr-big) { font-style: normal; font-weight: 600; letter-spacing: 0; line-height: 1.24; }
+  .ktr:lang(gu) .ktr-name, .ktr:lang(hi) .ktr-name { font-size: calc(13.5cqw * max(var(--fit), 0.56)); }
+  .ktr:lang(gu) .ktr-big, .ktr:lang(hi) .ktr-big { font-size: 5cqw; }
+  .ktr:lang(gu):has(.ktr-logo) .ktr-name, .ktr:lang(hi):has(.ktr-logo) .ktr-name { font-size: calc(11.6cqw * max(var(--fit), 0.56)); }
+  .ktr[data-long] .ktr-name { max-width: 84cqw; font-size: 7.2cqw; line-height: 1.04; }
+  .ktr[data-long] .ktr-logo { width: 24cqw; height: 10cqw; padding: 1.3cqw 2cqw; margin-bottom: 1.2cqw; }
+  .ktr[data-long] .ktr-paper { top: 6cqw; }
+  .ktr[data-long] .ktr-what { max-width: 70cqw; font-size: 3.9cqw; }
+  .ktr[data-long] .ktr-wool { top: 142cqw; height: 53cqw; gap: 1.6cqw; font-size: 3.5cqw; line-height: 1.24; }
+  .ktr[data-long] .ktr-big { font-size: 4.3cqw; }
+  .ktr[data-long] .ktr-people b { font-size: 3.3cqw; }
+  .ktr[data-long][data-rich] .ktr-people :is(b, span) { display: inline; }
+  .ktr-facts p:not(.ktr-big), .ktr-people p { text-wrap: pretty; }
+  .ktr-soon { margin: auto; max-width: 62cqw; text-align: center; text-wrap: balance; }
+  /* Long texts: one wide column, labels in the line */
+  .ktr[data-long][data-long] :is(.ktr-facts, .ktr-people) { display: block; text-align: left; }
+  .ktr[data-long] .ktr-facts > div:first-child:not(:only-child) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.4cqw; }
+  .ktr[data-long] .ktr-facts .ktr-big { text-wrap: pretty; }
+}

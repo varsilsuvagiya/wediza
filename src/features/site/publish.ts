@@ -59,7 +59,7 @@ export async function buildSnapshot(p: ProjectDetail, gateway?: { epoch: number 
 
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);
-  const ids = [plan.hero, plan.bride, plan.groom, ...plan.gallery, ...plan.extra].filter((x): x is string => !!x);
+  const ids = [plan.hero, plan.bride, plan.groom, plan.logo, ...plan.gallery, ...plan.extra].filter((x): x is string => !!x);
 
   const languages = (p.languages.filter((l) => (siteLocales as readonly string[]).includes(l)) as SiteLocale[]) || ["en"];
   const primary = (siteLocales as readonly string[]).includes(p.primary_language) ? (p.primary_language as SiteLocale) : languages[0] ?? "en";

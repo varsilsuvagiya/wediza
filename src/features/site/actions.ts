@@ -33,7 +33,7 @@ export const saveSiteContent = withLogging("action.site.saveSiteContent", async 
   if (!row) return { error: "Project not found." };
 
   // Photo ids must belong to this project.
-  const ids = [parsed.data.hero_upload_id, parsed.data.bride_photo_id, parsed.data.groom_photo_id, ...parsed.data.gallery_upload_ids, ...(parsed.data.story_milestones ?? []).flatMap((m) => m.photo_ids)].filter((x): x is string => !!x);
+  const ids = [parsed.data.hero_upload_id, parsed.data.bride_photo_id, parsed.data.groom_photo_id, parsed.data.business?.logo_upload_id, ...parsed.data.gallery_upload_ids, ...(parsed.data.story_milestones ?? []).flatMap((m) => m.photo_ids)].filter((x): x is string => !!x);
   if (ids.length) {
     const owned = await sql`select id from uploads where wedding_id = ${weddingId} and id = any(${ids}::uuid[])`;
     if (owned.length !== new Set(ids).size) return { error: "Some selected photos don't belong to this project." };

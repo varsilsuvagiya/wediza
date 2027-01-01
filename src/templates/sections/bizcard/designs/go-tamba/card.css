@@ -1,0 +1,34 @@
+/* Tamba: everything stands inside the doorway; a plate on the open leaf takes the logo. Art: scripts/render/bizcard/go-tamba.mjs */
+[data-card="go-tamba"] {
+  .tmb { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .tmb :where(div, p, span, b) { font-family: inherit; }
+  .tmb-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .tmb { text-align: left; }
+  .tmb-logo { position: absolute; left: 11.4cqw; top: 79cqw; width: 17.2cqw; height: 12cqw; padding: 1cqw; background: #fff; box-shadow: 0.5cqw 0.8cqw 1.6cqw rgb(10 0 8 / 0.5); }
+  .tmb-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .tmb-door { position: absolute; left: 37cqw; width: 51cqw; top: 30cqw; height: 115cqw; display: flex; flex-direction: column; }
+  .tmb-bless { margin-bottom: 2cqw; font-size: 3.5cqw; line-height: 1.3; color: var(--w-muted); }
+  .tmb-ceremony { font-size: calc(4.4cqw * var(--fit)); font-weight: 500; line-height: 1.3; color: var(--w-accent); }
+  .tmb-name { margin-top: 3cqw; font-family: var(--w-font-display); font-size: calc(17cqw * max(var(--fit), 0.84)); line-height: 0.98; letter-spacing: -0.015em; }
+  .tmb-what { margin-top: 4cqw; font-size: 4cqw; line-height: 1.4; }
+  .tmb-line { margin-top: 0.6cqw; font-size: 3.7cqw; line-height: 1.4; color: var(--w-muted); }
+  .tmb-facts { margin-top: auto; font-size: 3.7cqw; line-height: 1.4; }
+  .tmb-facts > div + div { margin-top: 3cqw; }
+  .tmb-big { font-family: var(--w-font-display); font-size: 6.4cqw; line-height: 1.16; }
+  .tmb-people { position: absolute; left: 9cqw; right: 7cqw; top: 170cqw; height: 22cqw; display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 1.2cqw 4cqw; font-size: 3.5cqw; line-height: 1.28; }
+  .tmb-people b { font-weight: 500; color: var(--w-accent); }
+  .tmb-people > :only-child { grid-column: 1 / -1; font-size: 4cqw; }
+  .tmb[data-rich] .tmb-people { top: 168.5cqw; height: 26cqw; grid-template-columns: 35cqw 1fr; }
+  .tmb[data-rich] .tmb-people :is(b, span) { display: block; }
+  .tmb:lang(gu) :is(.tmb-name, .tmb-big), .tmb:lang(hi) :is(.tmb-name, .tmb-big) { letter-spacing: 0; line-height: 1.26; }
+  .tmb:lang(gu) .tmb-name, .tmb:lang(hi) .tmb-name { font-size: calc(13.6cqw * max(var(--fit), 0.8)); line-height: 1.2; }
+  .tmb:lang(gu) .tmb-big, .tmb:lang(hi) .tmb-big { font-size: 5.4cqw; }
+  .tmb[data-long] .tmb-door { top: 28cqw; height: 119cqw; }
+  .tmb[data-long] .tmb-name { margin-top: 1.6cqw; font-size: 8.8cqw; line-height: 1.04; }
+  .tmb[data-long] .tmb-what { margin-top: 2cqw; font-size: 3.7cqw; line-height: 1.32; }
+  .tmb[data-long] .tmb-big { font-size: 4.9cqw; }
+  .tmb[data-long] .tmb-facts { font-size: 3.5cqw; line-height: 1.32; }
+  .tmb[data-long][data-long] .tmb-people { display: flex; flex-direction: column; justify-content: center; gap: 0.3cqw; font-size: 3.3cqw; line-height: 1.22; }
+  .tmb[data-long][data-rich] .tmb-people :is(b, span) { display: inline; }
+  .tmb-facts p:not(.tmb-big), .tmb-people p { text-wrap: pretty; }
+}

@@ -1,0 +1,42 @@
+/* Najar: an eye-test chart whose lines get smaller, down to a size that is still easy to read. Art: scripts/render/bizcard/go-najar.mjs */
+[data-card="go-najar"] {
+  .njr { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); font-size: 3.5cqw; line-height: 1.34; text-wrap: balance; }
+  .njr-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .njr-chart { position: absolute; left: 12cqw; right: 12cqw; top: 16cqw; height: 166cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .njr-top { display: flex; align-items: center; justify-content: center; gap: 4cqw; font-size: 3.5cqw; }
+  .njr-top img { width: 30cqw; height: 11cqw; object-fit: contain; mix-blend-mode: multiply; }
+  .njr-name { font-weight: 800; }
+  .njr-name span { display: block; font-size: calc(23cqw * var(--fit)); line-height: 0.98; }
+  .njr-name span:nth-child(2) { font-size: calc(18.5cqw * var(--fit)); margin-top: 1cqw; }
+  .njr-name span:nth-child(3) { font-size: calc(14.5cqw * var(--fit)); margin-top: 1.4cqw; }
+  .njr-cat { font-size: 5cqw; font-weight: 600; line-height: 1.25; }
+  .njr-bar { width: 76cqw; height: 2cqw; background: linear-gradient(90deg, #c9202c 50%, #12824a 50%); }
+  .njr-ceremony { font-size: calc(9.6cqw * var(--fit)); font-weight: 700; line-height: 1.1; }
+  .njr-day { font-size: 19cqw; font-weight: 800; line-height: 0.86; color: var(--w-accent); }
+  .njr-rows { display: flex; flex-direction: column; align-items: center; gap: 2.2cqw; font-weight: 600; line-height: 1.24; }
+  .njr-rows p { font-size: 4cqw; }
+  .njr-rows p:nth-child(1) { font-size: 7cqw; }
+  .njr-rows p:nth-child(2) { font-size: 5.8cqw; }
+  .njr-rows p:nth-child(3) { font-size: 5cqw; }
+  .njr-rows p:nth-child(4) { font-size: 4.4cqw; }
+  .njr dl { display: grid; gap: 0.8cqw; }
+  .njr :is(dt, dd) { display: inline; }
+  .njr dt { color: var(--w-accent2); font-weight: 700; }
+
+  .njr[data-full] { font-size: 3.4cqw; line-height: 1.28; }
+  .njr[data-full] .njr-chart { top: 14.5cqw; height: 170cqw; }
+  .njr[data-full] .njr-name span:nth-child(1) { font-size: calc(19cqw * var(--fit)); }
+  .njr[data-full] .njr-name span:nth-child(2) { font-size: calc(15cqw * var(--fit)); }
+  .njr[data-full] .njr-name span:nth-child(3) { font-size: calc(12cqw * var(--fit)); }
+  .njr[data-full] .njr-day { font-size: 14cqw; }
+  .njr[data-full] .njr-ceremony { font-size: calc(8cqw * var(--fit)); }
+  .njr[data-full] .njr-rows { gap: 1cqw; }
+  .njr:lang(gu) .njr-name span, .njr:lang(hi) .njr-name span { line-height: 1.16; margin-top: 0; }
+  .njr:lang(gu) .njr-ceremony, .njr:lang(hi) .njr-ceremony { line-height: 1.25; }
+  .njr[data-long] .njr-name span, .njr[data-long][data-full] .njr-name span { font-size: 9cqw; line-height: 1.02; }
+  .njr[data-long] .njr-cat { font-size: 4.2cqw; }
+  .njr[data-long] .njr-rows p:nth-child(3) { font-size: 4.4cqw; }
+  .njr[data-long] .njr-rows p:nth-child(4) { font-size: 3.8cqw; }
+  .njr[data-long] .njr-rows p:nth-child(5) { font-size: 3.6cqw; }
+  .njr:not(:has(.njr-day, .njr-rows)) .njr-chart { justify-content: center; gap: 9cqw; }
+}

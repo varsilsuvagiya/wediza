@@ -4,6 +4,7 @@ import { NavProgress } from "@/components/ui/nav-progress";
 import "@/fonts/app.css";
 import "../globals.css";
 import "@/templates/sections/babycard/babycard.css";
+import "@/templates/sections/bizcard/bizcard.css";
 
 
 export const metadata: Metadata = {

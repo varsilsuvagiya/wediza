@@ -1,0 +1,49 @@
+/* Jhalar: words in the sky, in the lit window and on the wet lane. Art: scripts/render/bizcard/go-jhalar.mjs */
+[data-card="go-jhalar"] {
+  .jhl { position: absolute; inset: 0; font-family: var(--w-font-body); color: #fff1d6; text-wrap: balance; }
+  .jhl i { display: block; font-style: normal; }
+  .jhl-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .jhl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 54cqw; background: radial-gradient(60cqw 32cqw at 50% 58%, rgb(18 11 14 / 0.72) 40%, transparent); }
+  .jhl-lane { z-index: 1; }
+  .jhl-sky { position: absolute; left: 14cqw; right: 14cqw; top: 8cqw; height: 62cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .jhl-top { display: flex; flex-direction: column; align-items: center; gap: 2cqw; margin-bottom: 3cqw; font-size: 3.6cqw; }
+  .jhl-logo { width: 24cqw; height: 12cqw; object-fit: contain; padding: 1cqw; background: #fff; border-radius: 1cqw; box-shadow: 0 0 5cqw rgb(255 190 100 / 0.5); }
+  .jhl-ceremony { font-size: 5.6cqw; font-weight: 500; line-height: 1.25; color: #ffc46b; }
+  .jhl-name { margin-top: 1.6cqw; font-family: var(--w-font-display); font-size: calc(18.5cqw * max(var(--fit), 0.5)); font-weight: 400; line-height: 1; text-shadow: 0 0 4cqw rgb(255 176 84 / 0.55); }
+  .jhl-category { margin-top: 2.4cqw; font-size: 4.2cqw; font-weight: 500; line-height: 1.3; }
+  .jhl-window { position: absolute; left: 30cqw; right: 30cqw; top: 114cqw; height: 32.5cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #4a1c10; }
+  .jhl-week, .jhl-time { font-size: 4.2cqw; font-weight: 600; line-height: 1.25; }
+  .jhl-day { display: flex; align-items: center; gap: 2cqw; text-align: left; font-size: 4cqw; font-weight: 600; line-height: 1.16; }
+  .jhl-day b { font-family: var(--w-font-display); font-size: 17cqw; font-weight: 400; line-height: 1.05; }
+  .jhl-open { font-family: var(--w-font-display); font-size: 7.6cqw; line-height: 1.15; }
+  .jhl-lane { position: absolute; left: 12cqw; right: 12cqw; top: 154cqw; height: 40cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 4.1cqw; line-height: 1.34; text-shadow: 0 0 1.4cqw #120c12, 0 0 3cqw #120c12; }
+  .jhl-venue { font-size: 6.4cqw; font-weight: 700; line-height: 1.2; color: #ffd48f; }
+  .jhl-offer { margin-top: 1.2cqw; font-weight: 700; color: #ffc46b; }
+  .jhl-people { display: flex; justify-content: center; gap: 5cqw; margin-top: 2.6cqw; font-weight: 600; }
+  .jhl-people i { font-size: 3.4cqw; font-weight: 400; color: #ffd9a3; }
+  .jhl-line { margin-top: 2.2cqw; }
+
+  .jhl:is(:lang(gu), :lang(hi)) :is(.jhl-name, .jhl-venue, .jhl-open) { font-weight: 700; line-height: 1.2; }
+  .jhl:is(:lang(gu), :lang(hi)) .jhl-name { font-size: calc(15cqw * max(var(--fit), 0.5)); }
+  .jhl[data-full] .jhl-lane { left: 8cqw; right: 8cqw; top: 151.5cqw; height: 46cqw; font-size: 3.4cqw; line-height: 1.26; }
+  .jhl[data-full] .jhl-venue { font-size: 5cqw; }
+  .jhl[data-full] .jhl-name { font-size: calc(16cqw * max(var(--fit), 0.5)); }
+  .jhl[data-full]:is(:lang(gu), :lang(hi)) .jhl-name { font-size: calc(10cqw * max(var(--fit), 0.5)); }
+  .jhl[data-full] .jhl-people { gap: 3.5cqw; margin-top: 1.8cqw; }
+  .jhl[data-full] .jhl-people p { flex: 1; }
+  .jhl[data-full] .jhl-people i { font-size: 3.2cqw; }
+  .jhl[data-full] .jhl-line { margin-top: 1.4cqw; }
+  .jhl[data-full] .jhl-top { margin-bottom: 1.6cqw; gap: 1.2cqw; }
+  .jhl[data-full] .jhl-logo { height: 10.5cqw; }
+  .jhl[data-full] .jhl-sky { top: 5cqw; height: 68cqw; }
+  .jhl[data-long] .jhl-name { font-size: 5.7cqw; line-height: 1.08; }
+  .jhl[data-long] .jhl-ceremony { font-size: 4.6cqw; }
+  .jhl[data-long] .jhl-category { font-size: 3.7cqw; margin-top: 1.4cqw; }
+  .jhl[data-long] .jhl-lane { font-size: 3.25cqw; line-height: 1.22; }
+  .jhl[data-long] .jhl-venue { font-size: 4.3cqw; }
+  .jhl[data-long] .jhl-lane { left: 6cqw; right: 6cqw; top: 149.5cqw; height: 46cqw; font-size: 3.2cqw; line-height: 1.17; }
+  .jhl[data-long] .jhl-offer { margin-top: 0.6cqw; }
+  .jhl[data-long] .jhl-people { align-self: stretch; gap: 2.5cqw; margin-top: 1cqw; }
+  .jhl[data-long] .jhl-people i { white-space: nowrap; }
+  .jhl[data-long] .jhl-line { margin-top: 0.8cqw; }
+}

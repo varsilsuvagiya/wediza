@@ -1,0 +1,38 @@
+/* Smit: type above and below one glazed line. Art: scripts/render/bizcard/go-smit.mjs */
+[data-card="go-smit"] {
+  .smt { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .smt :where(div, p, span, b) { font-family: inherit; }
+  .smt-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .smt { font-weight: 500; text-wrap: balance; }
+  .smt-top { position: absolute; left: 7cqw; right: 7cqw; top: 9cqw; height: 62cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .smt-bless { margin-bottom: 1.6cqw; font-size: 3.5cqw; line-height: 1.3; }
+  .smt-logo { width: 32cqw; height: 14cqw; margin-bottom: 2.4cqw; padding: 1.6cqw 3.4cqw; border-radius: 7cqw; background: #fff; box-shadow: 0 1cqw 2.4cqw rgb(6 58 49 / 0.18); }
+  .smt-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .smt-ceremony { font-weight: 600; font-size: calc(5.4cqw * var(--fit)); line-height: 1.25; }
+  .smt-name { margin-top: 2cqw; font-weight: 700; font-size: calc(19cqw * max(var(--fit), 0.66)); line-height: 0.98; letter-spacing: -0.05em; color: #05332b; }
+  .smt-what { margin-top: 3cqw; font-weight: 600; font-size: 4.3cqw; line-height: 1.3; }
+  .smt-line { margin-top: 0.6cqw; font-size: 3.9cqw; line-height: 1.4; }
+  .smt-foot { position: absolute; left: 9cqw; right: 9cqw; top: 124cqw; height: 66cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 3.9cqw; line-height: 1.38; }
+  .smt-facts { display: flex; flex-direction: column; gap: 4cqw; }
+  .smt-big { font-weight: 700; font-size: 7.4cqw; line-height: 1.16; letter-spacing: -0.035em; color: #05332b; }
+  .smt-people b { font-weight: 700; }
+  .smt[data-rich] .smt-foot { top: 116cqw; height: 78cqw; }
+  .smt[data-rich] .smt-facts { gap: 2.6cqw; }
+  .smt[data-rich] .smt-big { font-size: 6.4cqw; }
+  .smt[data-rich] .smt-people { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw 5cqw; width: 82cqw; padding-top: 3cqw; border-top: 0.5cqw solid #fff; font-size: 3.6cqw; line-height: 1.3; text-align: left; }
+  .smt[data-rich] .smt-people :is(b, span) { display: block; }
+  .smt:has(.smt-logo) .smt-top { top: 6cqw; height: 68cqw; }
+  .smt:has(.smt-logo) .smt-name { margin-top: 1cqw; font-size: calc(15.6cqw * max(var(--fit), 0.66)); }
+  .smt:has(.smt-logo) .smt-what { margin-top: 1.8cqw; }
+  .smt:lang(gu) :is(.smt-name, .smt-big), .smt:lang(hi) :is(.smt-name, .smt-big) { letter-spacing: 0; line-height: 1.22; }
+  .smt:lang(gu) .smt-name, .smt:lang(hi) .smt-name { font-size: calc(15cqw * max(var(--fit), 0.66)); }
+  .smt:lang(gu):has(.smt-logo) .smt-name, .smt:lang(hi):has(.smt-logo) .smt-name { font-size: calc(12.4cqw * max(var(--fit), 0.66)); }
+  .smt:lang(gu) .smt-big, .smt:lang(hi) .smt-big { font-size: 6cqw; }
+  .smt[data-long] .smt-name { font-size: 8cqw; line-height: 1.04; letter-spacing: -0.04em; }
+  .smt[data-long] .smt-logo { height: 11.5cqw; margin-bottom: 1.4cqw; }
+  .smt[data-long] .smt-what { font-size: 3.9cqw; }
+  .smt[data-long] .smt-big { font-size: 5.2cqw; }
+  .smt[data-long] .smt-foot { font-size: 3.6cqw; }
+  .smt[data-long] .smt-people { padding-top: 2.2cqw; font-size: 3.5cqw; }
+  .smt-soon { margin: auto; max-width: 62cqw; text-align: center; text-wrap: balance; }
+}

@@ -1,0 +1,45 @@
+/* Aaino: the name is in the mirror, the facts are on the drawer front. Art: scripts/render/bizcard/go-aaino.mjs */
+[data-card="go-aaino"] {
+  .ano { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .ano :where(div, p, span, b) { font-family: inherit; }
+  .ano-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ano { text-wrap: balance; }
+  .ano-glass { position: absolute; left: 16cqw; right: 16cqw; top: 20cqw; height: 77cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ano-bless { margin-bottom: 1.4cqw; font-size: 3.5cqw; line-height: 1.3; }
+  .ano-logo { width: 27cqw; height: 11.5cqw; margin-bottom: 1.6cqw; mix-blend-mode: multiply; }
+  .ano-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .ano-ceremony { font-family: var(--w-font-display); font-size: calc(6.6cqw * var(--fit)); line-height: 1.2; color: var(--w-accent); -webkit-text-stroke: 0.08cqw currentColor; }
+  .ano-name { margin-top: 1.6cqw; font-family: var(--w-font-display); font-size: calc(18.4cqw * max(var(--fit), 0.66)); line-height: 0.96; letter-spacing: -0.02em; -webkit-text-stroke: 0.1cqw currentColor; }
+  .ano-what { margin-top: 2.6cqw; font-weight: 500; font-size: 4.4cqw; line-height: 1.3; }
+  .ano-line { margin-top: 0.8cqw; max-width: 54cqw; font-size: 3.9cqw; line-height: 1.34; color: var(--w-muted); }
+
+  .ano-drawer { position: absolute; left: 10.5cqw; right: 9cqw; top: 154.5cqw; height: 40cqw; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; font-size: 3.8cqw; line-height: 1.32; color: #f8e3dc; text-align: left; }
+  .ano-facts { display: grid; grid-template-columns: 33cqw 1fr; gap: 3cqw; }
+  .ano-big { margin-bottom: 0.5cqw; font-family: var(--w-font-display); font-size: 5.5cqw; line-height: 1.14; color: #f3c78c; -webkit-text-stroke: 0.06cqw currentColor; }
+  .ano-people { display: grid; grid-template-columns: 33cqw 1fr; gap: 1.2cqw 3cqw; }
+  .ano-people > :only-child { grid-column: 1 / -1; }
+  .ano-people b { font-weight: 500; color: #f3c78c; }
+  .ano[data-rich] .ano-drawer { gap: 1.5cqw; font-size: 3.5cqw; line-height: 1.22; }
+  .ano[data-rich] .ano-big { margin-bottom: 0; font-size: 5.2cqw; }
+  .ano[data-rich] .ano-people :is(b, span) { display: block; }
+  .ano:has(.ano-logo) .ano-name { margin-top: 0.4cqw; font-size: calc(15cqw * max(var(--fit), 0.66)); }
+  .ano:has(.ano-logo) .ano-what { margin-top: 1.2cqw; }
+  .ano:lang(gu) :is(.ano-name, .ano-ceremony, .ano-big), .ano:lang(hi) :is(.ano-name, .ano-ceremony, .ano-big) { font-weight: 600; letter-spacing: 0; line-height: 1.24; -webkit-text-stroke: 0; }
+  .ano:lang(gu) .ano-name, .ano:lang(hi) .ano-name { font-size: calc(14cqw * max(var(--fit), 0.66)); }
+  .ano:lang(gu):has(.ano-logo) .ano-name, .ano:lang(hi):has(.ano-logo) .ano-name { font-size: calc(11.5cqw * max(var(--fit), 0.66)); }
+  .ano:lang(gu) .ano-big, .ano:lang(hi) .ano-big { font-size: 4.8cqw; }
+  .ano[data-long] .ano-name { max-width: 64cqw; font-size: 6.8cqw; line-height: 1.06; }
+  .ano[data-long] .ano-logo { width: 22cqw; height: 9.5cqw; margin-bottom: 0.6cqw; }
+  .ano[data-long] .ano-ceremony { font-size: 5cqw; }
+  .ano[data-long] .ano-what { font-size: 3.8cqw; }
+  .ano[data-long] .ano-drawer { top: 154cqw; height: 41cqw; left: 9cqw; right: 8cqw; gap: 0.5cqw; font-size: 3.25cqw; line-height: 1.16; }
+  .ano[data-long] .ano-big { font-size: 4cqw; }
+  .ano[data-long] :is(.ano-facts, .ano-people) { grid-template-columns: 30cqw 1fr; gap: 0.6cqw 3cqw; }
+  .ano[data-long][data-rich] .ano-people :is(b, span) { display: inline; }
+  .ano-facts p:not(.ano-big), .ano-people p { text-wrap: pretty; }
+  .ano-soon { margin: auto; max-width: 62cqw; text-align: center; text-wrap: balance; }
+  /* Long texts: one wide column, labels in the line */
+  .ano[data-long][data-long] :is(.ano-facts, .ano-people) { display: block; text-align: left; }
+  .ano[data-long] .ano-facts > div:first-child:not(:only-child) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.4cqw; }
+  .ano[data-long] .ano-facts .ano-big { text-wrap: pretty; }
+}

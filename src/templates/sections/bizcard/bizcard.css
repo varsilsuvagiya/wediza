@@ -1,0 +1,38 @@
+/* Grand opening eCards. The stage and the card box (.ec-stage, .ec-card) come from ../ecard/ecard.css.
+   Imported by the (sites) and admin layouts only, so marketing pages and the customer form do not load it. */
+@import "./designs/go-shutter/card.css";
+@import "./designs/go-shubh-labh/card.css";
+@import "./designs/go-jhalar/card.css";
+@import "./designs/go-anavaran/card.css";
+@import "./designs/go-nagada/card.css";
+@import "./designs/go-jajam/card.css";
+@import "./designs/go-atishbaji/card.css";
+@import "./designs/go-pagdi/card.css";
+@import "./designs/go-sikko/card.css";
+@import "./designs/go-genda/card.css";
+@import "./designs/go-addo/card.css";
+@import "./designs/go-kaatar/card.css";
+@import "./designs/go-rajnigandha/card.css";
+@import "./designs/go-aaino/card.css";
+@import "./designs/go-hansdi/card.css";
+@import "./designs/go-dukaan/card.css";
+@import "./designs/go-sarnamu/card.css";
+@import "./designs/go-thali/card.css";
+@import "./designs/go-tamba/card.css";
+@import "./designs/go-bhatti/card.css";
+@import "./designs/go-smit/card.css";
+@import "./designs/go-safar/card.css";
+@import "./designs/go-vijli/card.css";
+@import "./designs/go-aarogya/card.css";
+@import "./designs/go-thaan/card.css";
+@import "./designs/go-najar/card.css";
+@import "./designs/go-mithai/card.css";
+@import "./designs/go-ghau/card.css";
+@import "./designs/go-nankhatai/card.css";
+@import "./designs/go-bandhej/card.css";
+@import "./designs/go-dava/card.css";
+@import "./designs/go-dhingli/card.css";
+@import "./designs/go-chashma/card.css";
+
+/* Several display fonts have one weight; a bold made up by the browser clogs Gujarati and Hindi letters. */
+.ec-card[data-card^="go-"] { font-synthesis: none; }

@@ -1,0 +1,71 @@
+/* Nankhatai: a grid of biscuits on brown paper with rubber-stamped details. Art: scripts/render/bizcard/go-nankhatai.mjs */
+[data-card="go-nankhatai"] {
+  .nkt { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); font-size: 3.6cqw; line-height: 1.38; font-weight: 500; text-align: left; }
+  .nkt i { font-style: normal; }
+  .nkt-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+
+  /* Stamp over rows 2 and 3 */
+  .nkt-name {
+    position: absolute; left: 4.5cqw; top: 31cqw; width: 67cqw; height: 44cqw; rotate: -1.4deg; display: flex; flex-direction: column; justify-content: space-between; padding: 3cqw 3.4cqw;
+    border: 0.65cqw solid var(--w-accent); border-radius: 2cqw; outline: 0.25cqw solid var(--w-accent); outline-offset: -1.6cqw; color: var(--w-accent);
+  }
+  .nkt-name h1 { font-family: var(--w-font-display); font-size: calc(12.6cqw * var(--fit)); line-height: 1; text-wrap: balance; }
+  .nkt-name p { font-weight: 600; line-height: 1.25; }
+  .nkt-name p:first-child { font-size: 4.5cqw; }
+
+  /* Round date stamp over rows 4 and 5 */
+  .nkt-when { position: absolute; left: 30cqw; right: 4.5cqw; top: 79cqw; height: 41cqw; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+  .nkt-when > div:first-child { flex: 1; font-size: 4.2cqw; line-height: 1.4; }
+  .nkt-when > div:first-child b { font-weight: 700; }
+  .nkt-bless { white-space: nowrap; word-spacing: -0.3em; font-size: 3.2cqw; margin-bottom: 2cqw; }
+  .nkt-round {
+    flex: none; width: 37cqw; height: 37cqw; border-radius: 50%; border: 0.65cqw solid var(--w-accent); outline: 0.25cqw solid var(--w-accent); outline-offset: -1.9cqw; rotate: 5deg; color: var(--w-accent);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 600; font-size: 4.3cqw; line-height: 1.15; text-align: center;
+  }
+  .nkt-round b { font-family: var(--w-font-display); font-weight: 400; font-size: 16cqw; line-height: 0.95; }
+
+  .nkt-foot { position: absolute; left: 5cqw; right: 5cqw; top: 129cqw; height: 39cqw; display: grid; gap: 4cqw; align-content: center; align-items: center; }
+  .nkt[data-full] .nkt-foot { grid-template-columns: 1fr 1.05fr; }
+  .nkt-venue { font-family: var(--w-font-display); font-size: 7cqw; line-height: 1.14; color: var(--w-accent); margin-bottom: 1cqw; text-wrap: balance; }
+  .nkt-line { margin-top: 1.6cqw; padding-top: 1.6cqw; border-top: 0.25cqw dashed var(--w-accent); }
+  .nkt-foot dt { display: inline; }
+  .nkt-foot dd { display: inline; margin-left: 1.5cqw; }
+  .nkt[data-full] .nkt-foot :is(dt, dd) { display: block; margin: 0; }
+  .nkt-foot dt { font-weight: 700; color: var(--w-accent2); }
+
+  .nkt-tag {
+    position: absolute; left: 31cqw; top: 9cqw; width: 38cqw; height: 18.5cqw; rotate: -2.5deg; display: grid; place-items: center; padding: 1.4cqw 2cqw; border-radius: 1cqw; background: #fff;
+    box-shadow: 0.3cqw 0.7cqw 1.4cqw rgb(60 25 5 / 0.5);
+  }
+  .nkt-tag img { width: 100%; height: 100%; object-fit: contain; }
+  .nkt-offer {
+    position: absolute; right: 3cqw; top: 174.6cqw; width: 45cqw; min-height: 17cqw; rotate: -2deg; display: flex; flex-direction: column; justify-content: center; padding: 1.6cqw 3cqw; border-radius: 1cqw;
+    background: #f7e7cd; box-shadow: 0.3cqw 0.7cqw 1.4cqw rgb(60 25 5 / 0.5); outline: 0.3cqw solid var(--w-accent2); outline-offset: -1.1cqw; color: #2f3b0e; font-size: 4cqw; font-weight: 700; line-height: 1.25;
+  }
+  .nkt-offer i { font-size: 3.3cqw; font-weight: 500; }
+
+  /* Nothing to print there: the tray is simply full of biscuits. */
+  .nkt-tray {
+    position: absolute; left: 0; top: 146.2cqw; width: 100cqw; height: 24.6cqw; background: url("/templates/bizcard/go-nankhatai/scene.webp") 0 -169.4cqw / 100cqw 200cqw;
+    mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent), linear-gradient(90deg, transparent, #000 4%); mask-composite: intersect;
+  }
+  .nkt-tray-a { left: 26cqw; width: 74cqw; top: 75.8cqw; background-position: -26cqw -5.6cqw; }
+  .nkt-tray-c { left: 26cqw; width: 74cqw; top: 99cqw; background-position: -26cqw -169.2cqw; }
+
+  .nkt[data-full] .nkt-foot { font-size: 3.4cqw; line-height: 1.3; gap: 3cqw; }
+  .nkt[data-full] .nkt-foot dl { align-self: center; font-size: 3.25cqw; line-height: 1.2; }
+  .nkt[data-full] .nkt-foot { top: 135cqw; height: 37.5cqw; } /* below the bow of the twine */
+  .nkt[data-full] .nkt-venue { font-size: 5cqw; }
+  .nkt:lang(gu), .nkt:lang(hi) { word-spacing: -0.25em; }
+  .nkt:lang(gu) .nkt-venue, .nkt:lang(hi) .nkt-venue { font-family: var(--w-font-body); font-size: 5cqw; }
+  .nkt:lang(gu) :is(h1, .nkt-venue), .nkt:lang(hi) :is(h1, .nkt-venue) { font-weight: 800; line-height: 1.22; }
+  .nkt:lang(gu) h1, .nkt:lang(hi) h1 { font-size: calc(11.5cqw * var(--fit)); }
+  .nkt[data-long] h1 { font-size: 5.6cqw; line-height: 1.04; }
+  .nkt[data-long] .nkt-name p { font-size: 3.3cqw; line-height: 1.2; }
+  .nkt[data-long] .nkt-foot { font-size: 3.2cqw; line-height: 1.2; column-gap: 2.4cqw; }
+  .nkt[data-long] .nkt-foot dl { font-size: 3.2cqw; line-height: 1.2; }
+  .nkt[data-long][data-full] .nkt-foot :is(dt, dd) { display: inline; }
+  .nkt[data-long][data-full] .nkt-foot dt { margin-right: 1cqw; }
+  .nkt[data-long][data-full] .nkt-foot > :first-child { translate: 0 -4cqw; }
+  .nkt[data-long] .nkt-venue { font-size: 3.8cqw; }
+}

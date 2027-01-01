@@ -1,0 +1,42 @@
+/* Genda: letters on carved wood, the ceremony's names on the stone step. Art: scripts/render/bizcard/go-genda.mjs */
+[data-card="go-genda"] {
+  .gnd { position: absolute; inset: 0; font-family: var(--w-font-body); color: #ffe9c4; text-wrap: balance; }
+  .gnd i { font-style: normal; }
+  .gnd-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .gnd-panel { position: absolute; left: 14cqw; right: 14cqw; top: 14cqw; height: 66cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-shadow: 0 0.35cqw 0.3cqw rgb(20 6 0 / 0.75); }
+  .gnd-top { display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; margin-bottom: 2cqw; font-size: 3.6cqw; }
+  .gnd-logo { width: 25cqw; height: 13cqw; object-fit: contain; padding: 1cqw; background: #fff; box-shadow: 0 0 0 0.6cqw #d99a3c, 0 1cqw 2cqw rgb(0 0 0 / 0.5); }
+  .gnd-ceremony { font-family: var(--w-font-display); font-size: calc(7.8cqw * var(--fit)); line-height: 1.2; color: #ffb52e; }
+  .gnd-name { margin-top: 1.6cqw; font-family: var(--w-font-display); font-size: calc(17cqw * max(var(--fit), 0.84)); font-weight: 400; line-height: 0.98; }
+  .gnd-category { margin-top: 3cqw; font-size: 4.4cqw; font-weight: 600; line-height: 1.3; }
+  .gnd-line { margin-top: 1.6cqw; font-size: 4cqw; line-height: 1.35; }
+  .gnd-offer { position: absolute; left: 22cqw; right: 22cqw; top: 90.5cqw; padding: 1.2cqw 2cqw; background: #fff3d9; color: #9c0f1e; font-size: 3.7cqw; font-weight: 700; line-height: 1.25; box-shadow: 0 0.8cqw 1.6cqw rgb(0 0 0 / 0.5); }
+  .gnd-offer i { font-weight: 500; color: #4a2412; }
+  .gnd-low { position: absolute; left: 15cqw; right: 15cqw; top: 131cqw; height: 27cqw; display: flex; align-items: center; justify-content: space-between; gap: 4cqw; text-align: left; text-wrap: pretty; font-size: 3.9cqw; line-height: 1.34; text-shadow: 0 0.3cqw 0.3cqw rgb(20 6 0 / 0.75); }
+  .gnd-low > div { flex: 1; }
+  .gnd-big { font-family: var(--w-font-display); font-size: 5.8cqw; line-height: 1.16; color: #ffc650; }
+  .gnd-step { position: absolute; left: 6cqw; width: 41cqw; top: 171cqw; bottom: 5cqw; display: flex; flex-direction: column; justify-content: center; gap: 1.2cqw; text-align: left; text-wrap: pretty; color: #351507; font-size: 4.5cqw; font-weight: 700; line-height: 1.24; text-shadow: 0 0 1cqw #cdb89b, 0 0 2cqw #cdb89b; }
+  .gnd-step i { display: block; font-size: 3.6cqw; font-weight: 600; color: #8c0f1b; }
+  .gnd-owner { margin-top: 0.8cqw; font-size: 3.6cqw; line-height: 1.3; }
+  .gnd-welcome { flex: 1; text-align: center; font-size: 5cqw; line-height: 1.3; }
+
+  .gnd:is(:lang(gu), :lang(hi)) :is(.gnd-name, .gnd-ceremony, .gnd-big) { line-height: 1.28; }
+  .gnd:lang(gu) :is(.gnd-name, .gnd-ceremony, .gnd-big) { font-weight: 700; }
+  .gnd:is(:lang(gu), :lang(hi)) .gnd-name { font-size: calc(13.4cqw * max(var(--fit), 0.84)); margin-top: 0; }
+  .gnd:is(:lang(gu), :lang(hi)) .gnd-category { margin-top: 1.4cqw; }
+  .gnd[data-full] .gnd-top { gap: 1cqw; margin-bottom: 0.8cqw; }
+  .gnd[data-full] .gnd-logo { height: 11.5cqw; }
+  .gnd[data-full] .gnd-step { width: 38cqw; top: 169cqw; bottom: 4cqw; font-size: 3.5cqw; }
+  .gnd[data-full] .gnd-step i { font-size: 3.3cqw; }
+  .gnd[data-full] .gnd-name { font-size: calc(12cqw * max(var(--fit), 0.84)); }
+  .gnd[data-full]:is(:lang(gu), :lang(hi)) .gnd-name { font-size: calc(10.6cqw * max(var(--fit), 0.84)); }
+  .gnd[data-full] .gnd-category { margin-top: 1.6cqw; }
+  .gnd[data-full] .gnd-line { margin-top: 0.8cqw; }
+  .gnd[data-long] .gnd-name { font-size: 5.8cqw; line-height: 1.06; }
+  .gnd[data-long] .gnd-ceremony { font-size: 5.4cqw; }
+  .gnd[data-long] .gnd-category { font-size: 3.6cqw; }
+  .gnd[data-long] .gnd-low { left: 13.5cqw; right: 13.5cqw; gap: 3cqw; font-size: 3.2cqw; line-height: 1.2; }
+  .gnd[data-long] .gnd-low > div:last-child { flex: 1.5; }
+  .gnd[data-long] .gnd-big { font-size: 4.2cqw; }
+  .gnd[data-long] .gnd-owner { font-size: 3.3cqw; line-height: 1.2; }
+}

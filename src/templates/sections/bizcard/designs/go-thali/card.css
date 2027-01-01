@@ -1,0 +1,51 @@
+/* Thali: text served on the plate, the offer on a slip of paper. Art: scripts/render/bizcard/go-thali.mjs */
+[data-card="go-thali"] {
+  .thl { position: absolute; inset: 0; font-family: var(--w-font-body); font-weight: 500; font-variant-numeric: lining-nums; color: var(--w-text); text-wrap: balance; }
+  .thl :where(div, p, span, b) { font-family: inherit; }
+  .thl-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .thl-plate {
+    position: absolute; left: 7cqw; right: 7cqw; top: 48cqw; height: 104cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqw;
+  }
+  .thl-bless { font-size: 3.6cqw; line-height: 1.4; }
+  .thl-logo { width: 26cqw; height: 13cqw; padding: 1.2cqw 2cqw; border-radius: 1.2cqw; background: #fff; box-shadow: 0.4cqw 0.8cqw 1.8cqw rgb(70 35 5 / 0.35); }
+  .thl-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .thl-ceremony { font-family: var(--w-font-display); font-size: calc(7.4cqw * var(--fit)); line-height: 1.2; color: var(--w-accent); }
+  /* Letters punched into the brass */
+  .thl-name { font-family: var(--w-font-display); font-size: calc(14.6cqw * max(var(--fit), 0.6)); line-height: 1.02; letter-spacing: -0.015em; text-shadow: 0 0.25cqw 0 rgb(255 240 205 / 0.75); }
+  .thl-what { margin-top: 1.8cqw; font-size: 4.4cqw; line-height: 1.35; }
+  .thl-line { max-width: 66cqw; font-size: 4cqw; line-height: 1.4; color: var(--w-muted); }
+  .thl-facts { display: flex; align-items: flex-start; gap: 3.6cqw; font-size: 3.6cqw; line-height: 1.36; text-align: left; }
+  .thl-facts > div + div { padding-left: 3.6cqw; border-left: 0.3cqw solid rgb(70 35 5 / 0.45); }
+  .thl-date, .thl-venue { font-family: var(--w-font-display); font-size: 4.8cqw; line-height: 1.24; }
+  .thl-facts > div:has(.thl-date) { white-space: nowrap; }
+  .thl-people { font-size: 3.6cqw; line-height: 1.38; }
+  .thl-people b { font-weight: 600; color: var(--w-accent); }
+  .thl-offer {
+    transform: rotate(-1.6deg); padding: 1.3cqw 4cqw 1.5cqw; background: linear-gradient(100deg, #fffdf6, #f6ecd6); box-shadow: 0.5cqw 1cqw 1.6cqw rgb(60 30 5 / 0.4);
+    clip-path: none; font-size: 3.9cqw; font-weight: 600; line-height: 1.3;
+  }
+  .thl-offer b { font-weight: 600; color: var(--w-accent); }
+
+  .thl[data-rich] .thl-plate { gap: 2.3cqw; top: 45cqw; height: 110cqw; }
+  .thl[data-rich] .thl-name { font-size: calc(12.4cqw * max(var(--fit), 0.6)); }
+  .thl[data-rich] .thl-what { margin-top: 0.8cqw; font-size: 4cqw; }
+  .thl[data-rich] .thl-ceremony { font-size: calc(6.6cqw * var(--fit)); }
+  .thl[data-rich] .thl-line { font-size: 3.7cqw; }
+
+  .thl:lang(gu) :is(.thl-name, .thl-ceremony, .thl-date, .thl-venue), .thl:lang(hi) :is(.thl-name, .thl-ceremony, .thl-date, .thl-venue) { font-weight: 600; letter-spacing: 0; line-height: 1.28; }
+  .thl:lang(gu) .thl-date, .thl:lang(hi) .thl-date, .thl:lang(gu) .thl-venue, .thl:lang(hi) .thl-venue { font-size: 4.9cqw; }
+  .thl[data-long] .thl-plate { gap: 1.5cqw; top: 47cqw; height: 108cqw; }
+  .thl[data-long] .thl-logo { height: 11cqw; }
+  .thl[data-long] .thl-what { margin-top: 0.4cqw; font-size: 3.7cqw; line-height: 1.26; }
+  .thl[data-long] .thl-ceremony { font-size: 5.4cqw; }
+  .thl[data-long] .thl-name { font-size: 6.5cqw; line-height: 1.08; }
+  .thl[data-long] .thl-facts { width: 82cqw; gap: 3cqw; font-size: 3.4cqw; line-height: 1.3; }
+  .thl[data-long] .thl-facts > div + div { padding-left: 3cqw; }
+  .thl[data-long] .thl-venue { font-size: 4cqw; }
+  .thl[data-long] .thl-facts > div:has(.thl-date) { white-space: normal; flex: none; width: 23cqw; }
+  .thl[data-long] .thl-people { width: 82cqw; text-wrap: pretty; }
+  .thl[data-long] .thl-date { font-size: 4.4cqw; }
+  .thl[data-long] .thl-people { font-size: 3.35cqw; line-height: 1.28; }
+  .thl:not(:has(.thl-facts)) .thl-plate { gap: 9cqw; }
+}

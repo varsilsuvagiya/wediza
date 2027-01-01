@@ -1,0 +1,44 @@
+/* Nagada: a three-ink poster; the name is lettered on the drum skin. Art: scripts/render/bizcard/go-nagada.mjs */
+[data-card="go-nagada"] {
+  .ngd { position: absolute; inset: 0; font-family: var(--w-font-body); color: #f8e6c0; text-wrap: balance; }
+  .ngd i { display: block; font-style: normal; }
+  .ngd-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ngd-head { position: absolute; left: 7cqw; right: 7cqw; top: 6cqw; height: 42cqw; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+  .ngd-ceremony { font-family: var(--w-font-display); line-height: 0.92; color: #fff3d6; text-shadow: 0.55cqw 0.55cqw 0 #1a2560; }
+  .ngd-ceremony span { display: block; font-size: calc(19cqw * var(--fit)); }
+  .ngd-top { display: flex; align-items: center; justify-content: space-between; gap: 4cqw; margin-bottom: 2.6cqw; font-size: 3.6cqw; font-weight: 600; }
+  .ngd-logo { width: 21cqw; height: 11cqw; object-fit: contain; padding: 1cqw; background: #fff; border: 0.5cqw solid #1a2560; border-radius: 1cqw; }
+  .ngd-head:has(.ngd-top) .ngd-ceremony span { font-size: calc(15.5cqw * var(--fit)); }
+  .ngd-skin { position: absolute; left: 13cqw; width: 64cqw; top: 76.5cqw; height: 29cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1a2560; }
+  .ngd-name { font-family: var(--w-font-display); font-size: calc(12.6cqw * var(--fit)); font-weight: 400; line-height: 0.98; color: #b3200e; }
+  .ngd-category { margin-top: 1.6cqw; font-size: 4.1cqw; font-weight: 700; line-height: 1.2; }
+  .ngd-plate { position: absolute; left: 21cqw; width: 48cqw; top: 122cqw; padding: 2cqw 1cqw 2.2cqw; background: #f4a91f; border: 0.5cqw solid #101845; border-radius: 1cqw; box-shadow: inset 0 0 0 0.5cqw #ffd989, 1cqw 1cqw 0 #101845; color: #101845; }
+  .ngd-plate p:first-child { font-family: var(--w-font-display); font-size: 5.6cqw; line-height: 1.15; white-space: nowrap; }
+  .ngd-plate p:last-child { margin-top: 0.4cqw; font-size: 3.9cqw; font-weight: 600; line-height: 1.25; }
+  .ngd-offer { position: absolute; right: 5cqw; top: 128cqw; width: 22.5cqw; padding: 1.6cqw 1cqw; background: #f8e6c0; color: #b3200e; font-size: 3.5cqw; font-weight: 800; line-height: 1.18; transform: rotate(4deg); box-shadow: 0.7cqw 0.7cqw 0 #101845; }
+  .ngd-offer i { font-size: 3.2cqw; font-weight: 600; color: #1a2560; }
+  .ngd-foot { position: absolute; left: 7cqw; right: 7cqw; top: 160cqw; bottom: 6cqw; display: flex; align-items: center; justify-content: space-between; gap: 5cqw; text-align: left; font-size: 3.8cqw; line-height: 1.34; }
+  .ngd-place { flex: 1.6; }
+  .ngd-venue { font-family: var(--w-font-display); font-size: 5.9cqw; line-height: 1.1; color: #ffbf45; margin-bottom: 0.8cqw; }
+  .ngd-line { margin-top: 1.8cqw; color: #f8e6c0; }
+  .ngd-people { flex: 1; display: grid; gap: 1.5cqw; padding-left: 4cqw; border-left: 0.5cqw solid #d93a1e; font-weight: 600; }
+  .ngd-join { flex: 1; font-family: var(--w-font-display); font-size: 8cqw; line-height: 1.16; color: #ffbf45; }
+  .ngd-line i, .ngd-people i { font-size: 3.3cqw; font-weight: 500; color: #ffbf45; }
+
+  .ngd:is(:lang(gu), :lang(hi)) :is(.ngd-ceremony, .ngd-name, .ngd-venue, .ngd-plate p:first-child) { font-weight: 700; line-height: 1.22; }
+  .ngd:is(:lang(gu), :lang(hi)) .ngd-ceremony { line-height: 1.16; }
+  .ngd:is(:lang(gu), :lang(hi)) .ngd-name { font-size: calc(10.6cqw * var(--fit)); line-height: 1.16; }
+  .ngd:is(:lang(gu), :lang(hi)) .ngd-ceremony span { font-size: calc(17.5cqw * var(--fit)); }
+  .ngd:is(:lang(gu), :lang(hi)) .ngd-head:has(.ngd-top) .ngd-ceremony span { font-size: calc(12.5cqw * var(--fit)); }
+  .ngd[data-full] .ngd-foot { font-size: 3.5cqw; line-height: 1.28; gap: 4cqw; }
+  .ngd[data-full] .ngd-people { gap: 1cqw; }
+  .ngd[data-full] .ngd-venue { font-size: 5.4cqw; }
+  .ngd[data-long] .ngd-skin { top: 79.5cqw; }
+  .ngd[data-long] .ngd-name { font-size: 5.3cqw; line-height: 1.04; }
+  .ngd[data-long] .ngd-category { margin-top: 0.8cqw; font-size: 3.3cqw; }
+  .ngd[data-long] .ngd-foot { font-size: 3.25cqw; line-height: 1.24; top: 159.5cqw; bottom: 4.5cqw; }
+  .ngd[data-long] .ngd-venue { font-size: 4.2cqw; margin-bottom: 0.4cqw; }
+  .ngd[data-long] .ngd-place { flex: 2; }
+  .ngd[data-long] .ngd-line { margin-top: 1cqw; }
+  .ngd[data-long] .ngd-foot { top: 158.5cqw; bottom: 6cqw; font-size: 3.2cqw; line-height: 1.2; }
+}

@@ -1,0 +1,43 @@
+/* Thaan: bolts of cloth with a woven label sewn on top. Art: scripts/render/bizcard/go-thaan.mjs */
+[data-card="go-thaan"] {
+  .thn { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); font-size: 3.7cqw; line-height: 1.38; text-align: left; }
+  .thn i { font-style: normal; }
+  .thn-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .thn-label { position: absolute; left: 18cqw; width: 64.5cqw; top: 61cqw; height: 100cqw; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .thn-bless { font-size: 3.4cqw; color: #7a1020; }
+  .thn-ceremony { font-size: 5cqw; font-weight: 500; line-height: 1.25; color: var(--w-accent); }
+  .thn-name { font-family: var(--w-font-display); font-weight: 600; font-size: calc(14.4cqw * var(--fit)); line-height: 0.94; margin: 1.2cqw 0 2cqw -0.4cqw; text-wrap: balance; }
+  .thn-cat { font-size: 4.2cqw; line-height: 1.3; color: var(--w-accent2); font-weight: 600; }
+  .thn-date { display: flex; align-items: center; gap: 3cqw; padding: 1.8cqw 0; border-block: 0.3cqw solid var(--w-text); font-size: 4.3cqw; font-weight: 600; line-height: 1.34; }
+  .thn-date b { font-family: var(--w-font-display); font-weight: 600; font-size: 14.5cqw; line-height: 0.9; color: var(--w-accent); }
+  .thn-venue { font-size: 4.8cqw; font-weight: 700; line-height: 1.28; }
+  .thn dt { color: var(--w-accent); font-weight: 600; }
+
+  /* Swing tags: the logo on white card, the offer on red. */
+  .thn-tag {
+    position: absolute; left: 9cqw; top: 17cqw; width: 42cqw; height: 24cqw; rotate: -3deg; display: grid; place-items: center; padding: 2cqw 3cqw; border-radius: 1.4cqw; background: #fff;
+    box-shadow: 0.5cqw 1cqw 2.2cqw rgb(0 0 0 / 0.55);
+  }
+  .thn-tag img { width: 100%; height: 100%; object-fit: contain; }
+  .thn-offer {
+    position: absolute; right: 7cqw; top: 170.5cqw; width: 52cqw; min-height: 17cqw; rotate: -2.5deg; display: flex; flex-direction: column; justify-content: center; padding: 2cqw 4cqw 2cqw 10cqw; border-radius: 1.2cqw; color: #2b2420;
+    background: radial-gradient(circle at 5cqw 50%, #3a1c12 1.1cqw, #b98a4c 1.2cqw 1.8cqw, transparent 1.9cqw), #ffd88a; box-shadow: 0.5cqw 1cqw 2.2cqw rgb(0 0 0 / 0.55); font-size: 4.4cqw; font-weight: 700; line-height: 1.22;
+  }
+  .thn-offer i { font-size: 3.4cqw; font-weight: 500; color: #7a1020; }
+
+  .thn[data-full] .thn-label { font-size: 3.4cqw; line-height: 1.28; top: 60cqw; height: 102cqw; }
+  .thn[data-full] .thn-name { font-size: calc(12cqw * var(--fit)); margin: 0.6cqw 0 1cqw; }
+  .thn[data-full] .thn-ceremony { font-size: 4.3cqw; }
+  .thn[data-full] .thn-date { padding: 1cqw 0; font-size: 3.9cqw; line-height: 1.26; }
+  .thn[data-full] .thn-date b { font-size: 11cqw; }
+  .thn[data-full] .thn-venue { font-size: 4.2cqw; }
+  .thn[data-full] dl { display: grid; gap: 0.5cqw; }
+  .thn[data-full] dl > div { display: grid; grid-template-columns: 20.5cqw 1fr; gap: 1.2cqw; }
+  .thn:lang(gu) .thn-name, .thn:lang(hi) .thn-name { font-weight: 800; line-height: 1.24; margin-block: 0.9cqw 0; }
+  .thn:lang(gu) .thn-name { font-size: calc(11.4cqw * var(--fit)); }
+  .thn[data-long] .thn-name { font-size: 6.2cqw; line-height: 1; }
+  .thn[data-long] .thn-label { font-size: 3.25cqw; line-height: 1.22; }
+  .thn[data-long] .thn-cat { font-size: 3.5cqw; line-height: 1.2; }
+  .thn[data-long] .thn-venue { font-size: 3.8cqw; line-height: 1.2; }
+  .thn:not(:has(.thn-date, .thn-venue)) .thn-name { font-size: calc(15cqw * var(--fit)); }
+}

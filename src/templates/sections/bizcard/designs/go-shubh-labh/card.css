@@ -1,0 +1,49 @@
+/* Shubh Labh: sign-board lettering over a painted door. Art: scripts/render/bizcard/go-shubh-labh.mjs */
+[data-card="go-shubh-labh"] {
+  .shl { position: absolute; inset: 0; font-family: var(--w-font-body); color: #4a150c; text-wrap: balance; }
+  .shl i { display: block; font-style: normal; }
+  .shl-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .shl-wish { position: absolute; top: 102cqw; width: 11.5cqw; font-family: var(--w-font-display); font-size: 6.6cqw; font-weight: 700; line-height: 1.3; color: #b3122c; }
+  .shl-l { left: 0.3cqw; } .shl-r { right: 0.3cqw; }
+  .shl-board { position: absolute; left: 10cqw; right: 10cqw; top: 9.5cqw; height: 29cqw; display: flex; align-items: center; justify-content: center; gap: 4cqw; }
+  .shl-logo { width: 21cqw; height: 19cqw; flex: none; object-fit: contain; mix-blend-mode: multiply; }
+  .shl-name { font-family: var(--w-font-display); font-size: calc(12.4cqw * var(--fit)); font-weight: 400; line-height: 1.02; color: #a5121f; text-shadow: 0.35cqw 0.35cqw 0 #f0b23c; }
+  .shl-category { margin-top: 1.6cqw; font-size: 4.2cqw; font-weight: 600; line-height: 1.25; color: #1b5446; }
+  .shl:not([data-long]) .shl-board:not(:has(.shl-logo)) .shl-name { white-space: nowrap; font-size: calc(11.6cqw * var(--fit)); }
+  .shl-board:has(.shl-logo) > div { text-align: left; }
+  .shl-board:has(.shl-logo) .shl-name { font-size: calc(10.6cqw * var(--fit)); }
+  .shl[data-long] .shl-board > div { flex: 1; }
+  .shl-door:not(:has(.shl-date, .shl-venue)) .shl-ceremony { font-size: calc(12cqw * var(--fit)); }
+
+  .shl-door { position: absolute; left: 26.8cqw; right: 26.6cqw; top: 68cqw; height: 88cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; font-size: 3.7cqw; font-weight: 500; line-height: 1.34; }
+  .shl-blessing { font-size: 3.5cqw; color: #a5121f; }
+  .shl-ceremony { font-family: var(--w-font-display); font-size: calc(9.6cqw * var(--fit)); line-height: 1.04; color: #1b5446; }
+  .shl-line { margin-top: 1.6cqw; }
+  .shl-date b { display: block; font-family: var(--w-font-display); font-size: 17cqw; font-weight: 400; line-height: 1; color: #a5121f; }
+  .shl-date p:nth-of-type(1) { font-family: var(--w-font-display); font-size: 5cqw; line-height: 1.2; }
+  .shl-date p:nth-of-type(2) { font-weight: 600; }
+  .shl-venue { font-size: 5cqw; font-weight: 700; line-height: 1.2; color: #1b5446; }
+  .shl-people { display: grid; gap: 1.2cqw; font-weight: 700; }
+  .shl-people i { font-size: 3.3cqw; font-weight: 500; }
+  .shl-offer { padding: 0.9cqw 2.4cqw 1.1cqw; background: #a5121f; color: #fff3d6; font-weight: 700; line-height: 1.22; }
+  .shl-offer i { font-size: 3.2cqw; font-weight: 500; }
+
+  .shl:is(:lang(gu), :lang(hi)) :is(.shl-name, .shl-ceremony, .shl-date p:nth-of-type(1)) { font-weight: 700; line-height: 1.22; }
+  .shl:lang(gu) .shl-board:not(:has(.shl-logo)) .shl-name { font-size: calc(14.4cqw * var(--fit)); line-height: 1.05; }
+  .shl:lang(gu) .shl-ceremony { font-size: calc(11.4cqw * var(--fit)); line-height: 1.05; }
+  .shl[data-full] .shl-door { left: 26.6cqw; right: 26.4cqw; top: 65cqw; height: 93.5cqw; font-size: 3.4cqw; line-height: 1.25; }
+  .shl[data-full] .shl-ceremony { font-size: calc(7.4cqw * var(--fit)); }
+  .shl[data-full] .shl-date b { font-size: 11cqw; }
+  .shl[data-full] .shl-date p:nth-of-type(1) { font-size: 4.4cqw; }
+  .shl[data-full] .shl-venue { font-size: 4.2cqw; }
+  .shl[data-full] .shl-people { gap: 0.6cqw; }
+  .shl[data-full] .shl-people i { font-size: 3.2cqw; }
+  .shl[data-full] .shl-line { margin-top: 0.8cqw; }
+  .shl[data-long] .shl-board .shl-name { text-wrap: pretty; font-size: 5cqw; line-height: 1.05; text-shadow: 0.2cqw 0.2cqw 0 #f0b23c; }
+  .shl[data-long] .shl-logo { width: 16cqw; }
+  .shl[data-long] .shl-category { margin-top: 0.8cqw; font-size: 3.4cqw; }
+  .shl[data-long] .shl-door { font-size: 3.2cqw; line-height: 1.2; }
+  .shl[data-long] .shl-venue { font-size: 3.7cqw; }
+  .shl[data-long] .shl-date { display: grid; grid-template-columns: auto auto; column-gap: 2.4cqw; align-items: center; text-align: left; }
+  .shl[data-long] .shl-date b { grid-row: span 2; font-size: 13cqw; }
+}

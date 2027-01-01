@@ -1,0 +1,42 @@
+/* Atishbaji: poster type, hard left, under gold line fireworks. Art: scripts/render/bizcard/go-atishbaji.mjs */
+[data-card="go-atishbaji"] {
+  .ats { position: absolute; inset: 0; font-family: var(--w-font-body); color: #f6efff; text-align: left; text-wrap: pretty; }
+  .ats i { font-style: normal; }
+  .ats-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ats-logo { position: absolute; left: 7cqw; top: 7cqw; width: 25cqw; height: 15cqw; object-fit: contain; padding: 1.5cqw; background: #fff; border-radius: 1.6cqw; }
+  .ats-text { position: absolute; isolation: isolate; left: 7cqw; right: 6cqw; bottom: 31cqw; display: flex; flex-direction: column; }
+  .ats-ceremony { font-size: 7.4cqw; font-weight: 500; line-height: 1.1; color: #f7d07a; }
+  .ats-name { margin: 0.6cqw 0 0 -0.6cqw; font-family: var(--w-font-display); font-size: calc(19cqw * var(--fit)); font-weight: 800; line-height: 0.94; letter-spacing: -0.035em; }
+  .ats-category { margin-top: 2.6cqw; font-size: 4.6cqw; font-weight: 500; line-height: 1.25; }
+  .ats-facts { display: grid; grid-template-columns: auto 1fr; gap: 5cqw; align-items: start; margin-top: 7cqw; font-size: 3.9cqw; line-height: 1.34; }
+  .ats-when { display: flex; align-items: flex-start; gap: 2.4cqw; }
+  .ats-when b { font-size: 17cqw; font-weight: 800; line-height: 0.86; letter-spacing: -0.04em; color: #f7d07a; }
+  .ats-where p:first-child { font-weight: 700; }
+  .ats-offer { margin-top: 4.4cqw; font-size: 4.2cqw; font-weight: 700; line-height: 1.3; color: #ffb3a6; }
+  .ats-offer i { font-weight: 500; color: #f6efff; }
+  .ats-rows { display: grid; gap: 1.4cqw; margin-top: 6cqw; font-size: 3.7cqw; line-height: 1.32; }
+  .ats-rows div { display: grid; grid-template-columns: 27cqw 1fr; gap: 2cqw; }
+  .ats-rows dt { color: #d6c6ea; }
+  .ats-rows dd { font-weight: 600; }
+  .ats-small { font-size: 3.6cqw; line-height: 1.35; }
+  .ats-line { margin-top: 3.4cqw; color: #e2d6f2; }
+
+  .ats:is(:lang(gu), :lang(hi)) :is(.ats-name, .ats-when b) { font-weight: 700; letter-spacing: 0; }
+  .ats:is(:lang(gu), :lang(hi)) .ats-name { line-height: 1.2; margin-bottom: -2cqw; font-size: calc(17cqw * var(--fit)); }
+  .ats:is(:lang(gu), :lang(hi)) .ats-ceremony { line-height: 1.3; font-weight: 600; }
+  .ats[data-full] .ats-facts { margin-top: 4.6cqw; }
+  .ats[data-full] .ats-rows { margin-top: 3.6cqw; font-size: 3.5cqw; gap: 1cqw; }
+  .ats[data-full] .ats-name { font-size: calc(16.5cqw * var(--fit)); }
+  .ats[data-full]:is(:lang(gu), :lang(hi)) .ats-name { font-size: calc(14.5cqw * var(--fit)); }
+  .ats[data-full] .ats-when b { font-size: 14cqw; }
+  .ats[data-full] .ats-line { margin-top: 2.4cqw; }
+  .ats[data-long] .ats-text { bottom: 27cqw; }
+  .ats[data-long] .ats-text::before { content: ""; position: absolute; inset: -9cqw -6cqw -2cqw -7cqw; z-index: -1; background: linear-gradient(transparent, rgb(24 14 48 / 0.86) 9cqw 70%, transparent); }
+  .ats[data-long] .ats-name { font-size: 7.6cqw; line-height: 1.02; letter-spacing: -0.025em; }
+  .ats[data-long] .ats-ceremony { font-size: 5.4cqw; }
+  .ats[data-long] .ats-category { margin-top: 1.4cqw; font-size: 3.9cqw; }
+  .ats[data-long] .ats-facts { margin-top: 3.2cqw; gap: 4cqw; font-size: 3.5cqw; line-height: 1.28; }
+  .ats[data-long] .ats-when b { font-size: 12cqw; }
+  .ats[data-long] .ats-offer { margin-top: 2.6cqw; font-size: 3.7cqw; }
+  .ats[data-long] .ats-rows { margin-top: 2.4cqw; font-size: 3.4cqw; }
+}

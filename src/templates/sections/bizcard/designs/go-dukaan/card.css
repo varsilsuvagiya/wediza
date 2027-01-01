@@ -1,0 +1,47 @@
+/* Dukaan: the name is painted on the signboard, the facts on the counter front, the logo hangs in the window. Art: scripts/render/bizcard/go-dukaan.mjs */
+[data-card="go-dukaan"] {
+  .dkn { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .dkn :where(div, p, span, b) { font-family: inherit; }
+  .dkn-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .dkn { text-wrap: balance; font-synthesis-weight: none; }
+  .dkn-logo { position: absolute; left: 38cqw; top: 20.5cqw; width: 24cqw; height: 15cqw; padding: 1.4cqw 2cqw; border: 0.6cqw solid #5c2b16; border-radius: 0.8cqw; background: #fff; box-shadow: 0.6cqw 0.9cqw 0 rgb(51 23 15 / 0.45); }
+  .dkn-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .dkn-sign { position: absolute; left: 7.5cqw; right: 7.5cqw; top: 60.8cqw; height: 28cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff3d9; }
+  .dkn-ceremony { font-family: var(--w-font-display); font-size: calc(4.8cqw * var(--fit)); line-height: 1.15; color: #ffcf57; }
+  /* Signwriter's letters with a hard red side */
+  .dkn-name { font-family: var(--w-font-display); font-size: calc(15cqw * max(var(--fit), 0.5)); line-height: 1.12; text-shadow: 0.3cqw 0.3cqw 0 #d9452b, 0.6cqw 0.6cqw 0 #a82c18; }
+  .dkn-what { margin-top: 0.2cqw; font-weight: 600; font-size: 3.9cqw; line-height: 1.25; }
+  .dkn-bless { position: absolute; left: 20cqw; right: 20cqw; top: 92.5cqw; font-size: 3.4cqw; font-weight: 500; line-height: 1.25; color: #ffdf9a; }
+  .dkn-counter { position: absolute; left: 11cqw; right: 11cqw; top: 144.5cqw; height: 45cqw; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; font-weight: 500; font-size: 3.8cqw; line-height: 1.32; }
+  .dkn-line { font-size: 4cqw; line-height: 1.3; color: var(--w-muted); }
+  .dkn-facts { display: grid; grid-template-columns: 34cqw 1fr; gap: 2.4cqw; font-size: 3.7cqw; text-align: left; }
+  .dkn-facts > :only-child { grid-column: 1 / -1; }
+  .dkn-big { margin-bottom: 0.4cqw; font-family: var(--w-font-display); font-weight: 400; font-size: 4.9cqw; line-height: 1.2; color: var(--w-accent); }
+  .dkn-people b { font-weight: 600; color: #0f605e; }
+  .dkn[data-rich] .dkn-counter { left: 11cqw; right: 11cqw; gap: 1.5cqw; font-size: 3.5cqw; line-height: 1.24; text-align: left; }
+  .dkn[data-rich] .dkn-line { font-size: 3.7cqw; }
+  .dkn[data-rich] .dkn-big { margin: 0; font-size: 5cqw; }
+  .dkn[data-rich] .dkn-facts { grid-template-columns: 34cqw 1fr; }
+  .dkn[data-rich] .dkn-people { display: grid; grid-template-columns: 34cqw 1fr; gap: 1cqw 3cqw; }
+  .dkn[data-rich] .dkn-people :is(b, span) { display: block; }
+  .dkn:lang(gu) :is(.dkn-name, .dkn-ceremony, .dkn-big), .dkn:lang(hi) :is(.dkn-name, .dkn-ceremony, .dkn-big) { font-weight: 600; line-height: 1.22; }
+  .dkn:lang(gu) .dkn-name, .dkn:lang(hi) .dkn-name { margin-top: 0.9cqw; font-size: calc(11.4cqw * max(var(--fit), 0.5)); line-height: 1.2; }
+  .dkn:lang(gu) .dkn-big, .dkn:lang(hi) .dkn-big { font-size: 4.9cqw; }
+  /* Rozha draws Devanagari itself, in one heavy weight: no added bold, and the plain Hindi face for the small lines */
+  .dkn:lang(hi) .dkn-name { font-weight: 400; }
+  .dkn:lang(hi) :is(.dkn-ceremony, .dkn-big) { font-family: var(--w-font-body); font-weight: 700; }
+  .dkn[data-long] .dkn-name { font-size: 6cqw; line-height: 1.06; text-shadow: 0.2cqw 0.2cqw 0 #d9452b, 0.35cqw 0.35cqw 0 #a82c18; }
+  .dkn[data-long] .dkn-ceremony { font-size: 3.8cqw; }
+  .dkn[data-long] .dkn-what { margin-top: 0.4cqw; font-size: 3.2cqw; }
+  .dkn[data-long] .dkn-line { display: block; font-size: 3.4cqw; }
+  .dkn[data-long] .dkn-counter { gap: 0.5cqw; font-size: 3.2cqw; line-height: 1.17; }
+  .dkn[data-long] .dkn-big { font-size: 3.5cqw; }
+  .dkn[data-long] :is(.dkn-facts, .dkn-people) { grid-template-columns: 31cqw 1fr; gap: 0.6cqw 3cqw; }
+  .dkn[data-long][data-rich] .dkn-people :is(b, span) { display: inline; }
+  .dkn-facts p:not(.dkn-big), .dkn-people p { text-wrap: pretty; }
+  .dkn-soon { margin: auto; max-width: 62cqw; text-align: center; text-wrap: balance; }
+  /* Long texts: one wide column, labels in the line */
+  .dkn[data-long][data-long] :is(.dkn-facts, .dkn-people) { display: block; text-align: left; }
+  .dkn[data-long] .dkn-facts > div:first-child:not(:only-child) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.4cqw; }
+  .dkn[data-long] .dkn-facts .dkn-big { text-wrap: pretty; }
+}

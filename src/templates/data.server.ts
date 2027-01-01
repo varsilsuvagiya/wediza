@@ -2,6 +2,7 @@ import { previewMusicUrl } from "@/features/site/media";
 import "server-only";
 import type { ProjectDetail } from "@/features/projects/queries";
 import { blessingText, siteContentSchema, type SiteContent } from "@/features/site/schema";
+import { BUSINESS_OCCASION } from "@/lib/occasions";
 import { signedUrls } from "@/lib/storage";
 import { toE164 } from "@/lib/phone";
 import type { L10n, WeddingData } from "./engine/types";
@@ -13,8 +14,22 @@ type FormContent = {
   contact?: { person?: string | null; phone?: string | null };
   venue?: { name?: string | null; address?: string | null; maps_url?: string | null };
   message?: string | null;
+  business?: BusinessAnswers | null;
   site?: unknown;
 };
+
+/** Business details from the customer form, before the admin saves the site content. */
+type BusinessAnswers = Partial<Record<"category" | "tagline" | "owner" | "chief_guest" | "inauguration" | "offer" | "website" | "social", string | null>>;
+
+/** Starting value of the site's business details: the customer's answers and the logo they sent. */
+export function businessFromForm(p: Pick<ProjectDetail, "content" | "uploads">): NonNullable<SiteContent["business"]> {
+  const b = (p.content as FormContent | null)?.business ?? {};
+  return {
+    category: l(b.category), tagline: l(b.tagline), owner: l(b.owner), chief_guest: l(b.chief_guest), inauguration: l(b.inauguration), offer: l(b.offer),
+    website: b.website ?? "", socials: b.social ? [b.social] : [],
+    logo_upload_id: p.uploads.find((u) => u.bucket === "customer-private" && u.kind === "custom")?.id ?? null,
+  };
+}
 
 const l = (s: string | null | undefined): L10n => (s ? { en: s } : {});
 const merge = (fallback: L10n, override: L10n | undefined): L10n => ({ ...fallback, ...(override ?? {}) });
@@ -25,11 +40,15 @@ export function siteContentOf(p: ProjectDetail): SiteContent | null {
   return parsed.success ? parsed.data : null;
 }
 
+/** Only a grand opening has business details; every other occasion gets none. */
+const businessOf = (p: ProjectDetail, site: SiteContent | null) => (p.occasion === BUSINESS_OCCASION ? (site ? site.business : businessFromForm(p)) : undefined);
+
 /** Upload ids used by the site, in display roles. Falls back to upload order when not chosen. */
 export function photoPlan(p: ProjectDetail, site: SiteContent | null) {
   const photos = p.uploads.filter((u) => u.bucket === "customer-private" && ["couple", "gallery", "family", "event", "custom"].includes(u.kind));
   const ids = new Set(photos.map((u) => u.id));
   const pick = (id: string | null | undefined) => (id && ids.has(id) ? id : null);
+  const business = businessOf(p, site);
   const couple = photos.filter((u) => u.kind === "couple").map((u) => u.id);
   // Photos used by event cards and story milestones (also copied to public storage on publish).
   const extra = [
@@ -41,6 +60,7 @@ export function photoPlan(p: ProjectDetail, site: SiteContent | null) {
     hero: pick(site?.hero_upload_id) ?? (site ? null : couple[0] ?? null),
     bride: pick(site?.bride_photo_id),
     groom: pick(site?.groom_photo_id),
+    logo: pick(business?.logo_upload_id),
     gallery: site ? site.gallery_upload_ids.filter((id) => ids.has(id)) : couple,
   };
 }
@@ -53,6 +73,7 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
   const c = (p.content ?? {}) as FormContent;
   const site = siteContentOf(p);
   const plan = photoPlan(p, site);
+  const business = businessOf(p, site);
   const photos_ = new Set(p.uploads.filter((u) => u.bucket === "customer-private").map((u) => u.id));
 
   return {
@@ -102,6 +123,12 @@ export function buildWeddingData(p: ProjectDetail, photoUrl: (uploadId: string |
     closing: site?.closing ?? {},
     blessedBy: site?.blessed_by ?? {},
     grandparents: site?.grandparents ?? {},
+    ...(business && {
+      business: {
+        category: business.category, tagline: business.tagline, owner: business.owner, chiefGuest: business.chief_guest, inauguration: business.inauguration,
+        offer: business.offer, logo: photoUrl(plan.logo), website: business.website || null, socials: business.socials ?? [],
+      },
+    }),
     kankotri: kankotriContentOf(c.kankotri),
     photoTreatment:
       site?.photo_treatment || site?.photo_treatments

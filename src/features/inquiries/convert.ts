@@ -17,6 +17,12 @@ export function mapSubmissionToWedding(data: SubmissionData, eventNames: Localiz
   const languages = Array.isArray(data.languages) && data.languages.length ? (data.languages as string[]) : ["en"];
   const primary = languages.includes("gu") ? "gu" : languages.includes("hi") ? "hi" : "en";
 
+  // Asked only by the grand opening form (see formForOccasion).
+  const business = {
+    category: str(data.business_category), tagline: str(data.business_tagline), owner: str(data.business_owner), chief_guest: str(data.chief_guest),
+    inauguration: str(data.inauguration), offer: str(data.opening_offer), website: str(data.website), social: str(data.social_link),
+  };
+
   const wedding = {
     bride_name: str(data.bride_name),
     groom_name: str(data.groom_name),
@@ -32,6 +38,7 @@ export function mapSubmissionToWedding(data: SubmissionData, eventNames: Localiz
       music: str(data.music),
       message: str(data.special_message),
       requirements: str(data.custom_requirements),
+      ...(Object.values(business).some(Boolean) && { business }),
     },
   };
 

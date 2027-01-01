@@ -1,0 +1,32 @@
+/* Aarogya: text in a dawn sky over a hospital porch, guests on the terrace below. Art: scripts/render/bizcard/go-aarogya.mjs */
+[data-card="go-aarogya"] {
+  .aro { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); font-size: 4cqw; line-height: 1.36; text-align: left; }
+  .aro-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .aro-sky { position: absolute; left: 8cqw; right: 8cqw; top: 9cqw; height: 77cqw; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .aro-top { display: flex; align-items: center; justify-content: space-between; gap: 4cqw; font-size: 3.5cqw; font-weight: 500; }
+  .aro-top span { width: 30cqw; height: 12cqw; padding: 1.2cqw 2cqw; border-radius: 1.4cqw; background: #fff; }
+  .aro-top img { width: 100%; height: 100%; object-fit: contain; }
+  .aro-ceremony { font-size: 5.4cqw; font-weight: 600; line-height: 1.25; color: var(--w-accent); }
+  .aro-name { font-family: var(--w-font-display); font-weight: 600; font-size: calc(14.6cqw * var(--fit)); line-height: 1; margin: 1.4cqw 0 2.4cqw -0.4cqw; }
+  .aro-cat { font-size: 4.7cqw; font-weight: 600; line-height: 1.3; }
+  .aro-line { margin-top: 0.8cqw; }
+  .aro-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 1.6cqw; padding-top: 2.6cqw; border-top: 0.3cqw solid var(--w-accent); }
+  .aro-big { font-size: 4.6cqw; font-weight: 700; line-height: 1.26; margin-bottom: 0.4cqw; }
+  .aro-stone { position: absolute; left: 8cqw; right: 8cqw; top: 173.5cqw; height: 21cqw; display: flex; flex-direction: column; justify-content: center; font-size: 4.1cqw; line-height: 1.34; }
+  .aro dt { font-weight: 700; color: var(--w-accent2); }
+
+  .aro[data-full] .aro-sky { top: 5cqw; height: 81.5cqw; font-size: 3.7cqw; line-height: 1.3; }
+  .aro[data-full] .aro-name { font-size: calc(13cqw * var(--fit)); margin: 0.6cqw 0 1.2cqw; }
+  .aro[data-full] .aro-stone { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1cqw 4cqw; align-content: center; top: 170.5cqw; height: 26cqw; font-size: 3.4cqw; line-height: 1.24; }
+  .aro[data-full] .aro-top { margin-bottom: 1.6cqw; }
+  .aro[data-full] .aro-big { font-size: 4.4cqw; }
+  .aro[data-full] .aro-ceremony { font-size: 4.9cqw; }
+  .aro:lang(gu) .aro-name, .aro:lang(hi) .aro-name { font-weight: 700; line-height: 1.2; margin-block: 0.4cqw 1cqw; }
+  .aro[data-long] .aro-name { font-size: 6.7cqw; line-height: 1.04; }
+  .aro[data-long] .aro-cat { font-size: 3.9cqw; line-height: 1.2; }
+  .aro[data-long] .aro-sky { height: 84cqw; font-size: 3.4cqw; line-height: 1.24; }
+  .aro[data-long] .aro-facts { grid-template-columns: 0.8fr 1.2fr; gap: 3cqw; padding-top: 2cqw; }
+  .aro[data-long] .aro-big { font-size: 4cqw; }
+  .aro[data-long] .aro-stone { font-size: 3.2cqw; line-height: 1.16; grid-template-columns: 1.5fr 1fr; gap: 0.5cqw 3cqw; }
+  .aro:not(:has(.aro-facts)) .aro-name { font-size: calc(17cqw * var(--fit)); }
+}

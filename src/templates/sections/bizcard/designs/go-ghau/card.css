@@ -1,0 +1,39 @@
+/* Ghau: engraved gold wheat on near-black, one narrow column of text. Art: scripts/render/bizcard/go-ghau.mjs */
+[data-card="go-ghau"] {
+  .ghu { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); font-size: 3.9cqw; line-height: 1.4; text-align: left; }
+  .ghu-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ghu-col { position: absolute; left: 8cqw; width: 54cqw; top: 15cqw; height: 168cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .ghu-bless { color: var(--w-accent); font-size: 3.6cqw; }
+  .ghu-logo { width: 34cqw; height: 15cqw; padding: 1.4cqw 2cqw; background: #fff; outline: 0.3cqw solid var(--w-accent2); outline-offset: 0.7cqw; }
+  .ghu-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .ghu-ceremony { font-size: 5.4cqw; line-height: 1.25; color: var(--w-accent); }
+  .ghu-name {
+    font-family: var(--w-font-display); font-weight: 500; font-size: calc(13.6cqw * var(--fit)); line-height: 1; margin: 2.4cqw 0 3.4cqw;
+    color: #f3d592; background: linear-gradient(168deg, #e0ae57, #ffeebb 30%, #dca951 52%, #fbe3a4 74%, #cf9a45); background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .ghu-cat { font-size: 4.4cqw; line-height: 1.3; }
+  .ghu-line { color: #dccdb0; text-wrap: balance; }
+  .ghu-date { font-size: 4.3cqw; }
+  .ghu-date p:first-child { display: flex; align-items: center; gap: 3cqw; padding-bottom: 2cqw; margin-bottom: 2cqw; border-bottom: 0.25cqw solid var(--w-accent2); width: 46cqw; line-height: 1.25; font-size: 4.9cqw; }
+  .ghu-date b { font-family: var(--w-font-display); font-weight: 400; font-size: 17cqw; line-height: 0.9; color: var(--w-accent); }
+  .ghu-venue { font-size: 5.2cqw; line-height: 1.25; color: var(--w-accent); margin-bottom: 0.6cqw; }
+  .ghu dl { display: grid; gap: 1.6cqw; }
+  .ghu dt { color: var(--w-accent); }
+
+  .ghu[data-full] { font-size: 3.5cqw; line-height: 1.3; }
+  .ghu[data-full] .ghu-col { top: 10cqw; height: 181cqw; }
+  .ghu[data-full] .ghu-name { font-size: calc(13.4cqw * var(--fit)); margin: 1.2cqw 0 1.8cqw; }
+  .ghu[data-full] .ghu-date { font-size: 3.9cqw; }
+  .ghu[data-full] .ghu-date b { font-size: 12.5cqw; }
+  .ghu[data-full] .ghu-date p:first-child { font-size: 4.3cqw; padding-bottom: 1.2cqw; margin-bottom: 1.2cqw; }
+  .ghu[data-full] .ghu-venue { font-size: 4.5cqw; }
+  .ghu[data-full] .ghu-logo { width: 28cqw; height: 12cqw; }
+  .ghu[data-full] dl { gap: 1cqw; }
+  .ghu:lang(gu) .ghu-name, .ghu:lang(hi) .ghu-name { font-weight: 700; line-height: 1.26; font-size: calc(14cqw * var(--fit)); margin-block: 1cqw; }
+  .ghu[data-long] .ghu-name { font-size: 7cqw; line-height: 1.06; }
+  .ghu[data-long] { font-size: 3.4cqw; line-height: 1.24; }
+  .ghu[data-long] .ghu-ceremony { font-size: 4.6cqw; }
+  .ghu[data-long] .ghu-cat { font-size: 3.7cqw; }
+  .ghu[data-long] .ghu-venue { font-size: 4cqw; }
+  .ghu:not(:has(.ghu-date, .ghu-venue)) .ghu-col { justify-content: center; gap: 6cqw; }
+}

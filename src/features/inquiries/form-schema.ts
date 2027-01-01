@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DEFAULT_OCCASION, personColumns, type Occasion, type OccasionText } from "@/lib/occasions";
+import { BUSINESS_OCCASION, DEFAULT_OCCASION, personColumns, type Occasion, type OccasionText } from "@/lib/occasions";
 
 /**
  * Inquiry form definition.
@@ -160,17 +160,35 @@ export function configureForm(base: FormSchema, toggles: Record<string, { enable
   };
 }
 
+/** Asked only for a grand opening. The business name itself is the occasion's first person. */
+const businessSection: SectionDef = {
+  key: "business",
+  title: L("About the business", "વ્યવસાય વિશે", "व्यवसाय के बारे में"),
+  fields: [
+    f("business_category", "text", L("What kind of business is it?", "કયા પ્રકારનો વ્યવસાય છે?", "किस तरह का व्यवसाय है?"), { help: L("For example: jewellery showroom, dental clinic.", "જેમ કે: જ્વેલરી શોરૂમ, ડેન્ટલ ક્લિનિક.", "जैसे: ज्वेलरी शोरूम, डेंटल क्लिनिक।") }),
+    f("business_tagline", "text", L("Tagline", "ટેગલાઇન", "टैगलाइन")),
+    f("business_owner", "text", L("Who invites (owner or family)", "નિમંત્રક (માલિક કે પરિવાર)", "निवेदक (मालिक या परिवार)")),
+    f("chief_guest", "text", L("Chief guest", "મુખ્ય મહેમાન", "मुख्य अतिथि")),
+    f("inauguration", "text", L("Ribbon cutting, puja or lamp lighting", "રિબન કાપવી, પૂજા કે દીપ પ્રાગટ્ય", "रिबन काटना, पूजा या दीप प्रज्वलन"), { help: L("Time and by whom, in one line.", "સમય અને કોના હસ્તે, એક લીટીમાં.", "समय और किसके हाथों, एक पंक्ति में।") }),
+    f("opening_offer", "text", L("Opening offer", "શુભારંભ ઓફર", "शुभारंभ ऑफ़र")),
+    f("website", "url", L("Website", "વેબસાઇટ", "वेबसाइट")),
+    f("social_link", "url", L("Instagram or Facebook link", "Instagram કે Facebook લિંક", "Instagram या Facebook लिंक")),
+    f("logo", "files", L("Logo", "લોગો", "लोगो"), { maxFiles: 1, uploadKind: "custom" }),
+  ],
+};
+
 /** The default form worded for an occasion. The wedding keeps the original form unchanged. */
 export function formForOccasion(o: Occasion): FormSchema {
   if (o.slug === DEFAULT_OCCASION) return defaultFormSchema;
   const full = (t: OccasionText): Localized => L(t.en, t.gu || t.en, t.hi || t.en);
   const join = (t: OccasionText, en: string, gu: string, hi: string) => L(`${t.en}: ${en}`, `${t.gu || t.en}: ${gu}`, `${t.hi || t.en}: ${hi}`);
-  const people = o.people.map((p, i) => f(personColumns[i], "text", join(p, "full name", "પૂરું નામ", "पूरा नाम"), { required: true }));
+  const business = o.slug === BUSINESS_OCCASION;
+  const people = o.people.map((p, i) => f(personColumns[i], "text", business ? full(p) : join(p, "full name", "પૂરું નામ", "पूरा नाम"), { required: true }));
   const parentKeys = ["groom_parents", "bride_parents"];
   const parents = o.people.map((p, i) => f(parentKeys[i], "text", join(p, "parents' names", "માતા-પિતાનાં નામ", "माता-पिता के नाम")));
   const own = new Set<string>([...personColumns, ...parentKeys]);
   const titles: Record<string, Localized> = {
-    personal: L("People & families", "વ્યક્તિ અને પરિવાર", "व्यक्ति और परिवार"),
+    personal: business ? L("Business and contact", "વ્યવસાય અને સંપર્ક", "व्यवसाय और संपर्क") : L("People & families", "વ્યક્તિ અને પરિવાર", "व्यक्ति और परिवार"),
     wedding: L(`${o.name.en} details`, `${o.name.gu || o.name.en}ની વિગતો`, `${o.name.hi || o.name.en} की जानकारी`),
   };
   const labels: Record<string, Partial<FieldDef>> = {
@@ -182,9 +200,7 @@ export function formForOccasion(o: Occasion): FormSchema {
       eventNames: o.functions.map(full),
     },
   };
-  return {
-    version: 1,
-    sections: defaultFormSchema.sections.map((s) => ({
+  const sections = defaultFormSchema.sections.map((s) => ({
       ...s,
       title: titles[s.key] ?? s.title,
       fields: [...(s.key === "personal" ? [...people, ...parents] : []), ...s.fields.filter((x) => !own.has(x.key))].map((x) => ({
@@ -192,8 +208,8 @@ export function formForOccasion(o: Occasion): FormSchema {
         ...labels[x.key],
         enabled: !(o.hidden_fields as string[]).includes(x.key),
       })),
-    })),
-  };
+    }));
+  return { version: 1, sections: business ? [sections[0], businessSection, ...sections.slice(1)] : sections };
 }
 
 /** Suggested functions of a form, or undefined for a wedding form (which uses `eventKinds`). */

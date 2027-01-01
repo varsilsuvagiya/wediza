@@ -1,0 +1,41 @@
+/* Addo: one line weight, one colour, type set left on the wall. Art: scripts/render/bizcard/go-addo.mjs */
+[data-card="go-addo"] {
+  .ado { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); text-align: left; }
+  .ado :where(div, p, b) { font-family: inherit; }
+  .ado-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ado-wall { position: absolute; left: 7.5cqw; top: 10cqw; width: 57cqw; }
+  .ado-bless { margin-bottom: 3cqw; font-size: 3.5cqw; line-height: 1.3; color: var(--w-muted); }
+  .ado-logo { width: 30cqw; height: 14cqw; margin-bottom: 3cqw; object-fit: contain; object-position: left center; mix-blend-mode: multiply; }
+  .ado-ceremony { font-family: var(--w-font-display); font-size: calc(6cqw * var(--fit)); line-height: 1.2; color: var(--w-accent); }
+  .ado-name { margin: 2.6cqw 0 0 -0.5cqw; width: 57cqw; font-family: var(--w-font-display); font-size: calc(21cqw * max(var(--fit), 0.58)); line-height: 0.94; letter-spacing: -0.02em; }
+  .ado-what { margin-top: 3cqw; font-size: 4.4cqw; line-height: 1.35; }
+  .ado-line { margin-top: 0.6cqw; font-size: 3.8cqw; line-height: 1.4; color: var(--w-muted); text-wrap: pretty; }
+  .ado-facts { width: 44cqw; margin-top: 5cqw; padding-top: 3.2cqw; border-top: 0.42cqw solid var(--w-text); font-size: 3.7cqw; line-height: 1.38; }
+  .ado-facts p + p { margin-top: 1.8cqw; }
+  .ado-facts b { display: block; font-weight: 600; font-size: 4.3cqw; }
+  .ado-front { position: absolute; left: 8cqw; right: 8cqw; top: 153.5cqw; height: 40cqw; display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 3cqw 5cqw; font-size: 3.7cqw; line-height: 1.34; }
+  .ado-front b { display: block; font-weight: 600; font-size: 3.4cqw; color: var(--w-accent); }
+  .ado-front[data-n="1"] { grid-template-columns: 1fr; font-size: 4.8cqw; }
+  .ado-front[data-n="1"] b { font-size: 3.7cqw; }
+
+  .ado:has(.ado-logo) .ado-wall { top: 7.5cqw; }
+  .ado:has(.ado-logo) .ado-name { margin-top: 1cqw; font-size: calc(17.6cqw * max(var(--fit), 0.58)); }
+  .ado:has(.ado-logo) .ado-what { margin-top: 1.8cqw; }
+  .ado:has(.ado-logo) .ado-facts { margin-top: 3.4cqw; padding-top: 2.4cqw; }
+  .ado:has(.ado-logo) :is(.ado-bless, .ado-logo) { margin-bottom: 2cqw; }
+  .ado:lang(gu) :is(.ado-name, .ado-ceremony), .ado:lang(hi) :is(.ado-name, .ado-ceremony) { font-weight: 600; line-height: 1.16; letter-spacing: 0; }
+  .ado:lang(hi) :is(.ado-name, .ado-ceremony) { font-weight: 400; line-height: 1.24; }
+  .ado:lang(gu) .ado-name { font-size: calc(16.5cqw * max(var(--fit), 0.58)); }
+  .ado:lang(hi) .ado-name { font-size: calc(16.5cqw * max(var(--fit), 0.58)); }
+  .ado:lang(gu):has(.ado-logo) .ado-name, .ado:lang(hi):has(.ado-logo) .ado-name { font-size: calc(13.2cqw * max(var(--fit), 0.58)); }
+  .ado[data-long] .ado-wall { top: 6cqw; }
+  .ado[data-long] .ado-name { width: 57cqw; font-size: 7.4cqw; line-height: 1.04; letter-spacing: -0.01em; }
+  .ado[data-long] .ado-logo { height: 9cqw; margin-bottom: 1cqw; }
+  .ado[data-long] .ado-bless { margin-bottom: 1cqw; }
+  .ado[data-long] .ado-what { font-size: 3.8cqw; }
+  .ado[data-long] .ado-facts { width: 42cqw; margin-top: 2cqw; padding-top: 1.6cqw; font-size: 3.4cqw; line-height: 1.26; }
+  .ado[data-long] .ado-facts p + p { margin-top: 0.8cqw; }
+  .ado[data-long] .ado-what { margin-top: 1.2cqw; }
+  .ado[data-long] .ado-facts b { font-size: 3.9cqw; }
+  .ado[data-long] .ado-front { gap: 2cqw 4cqw; font-size: 3.5cqw; line-height: 1.28; }
+}

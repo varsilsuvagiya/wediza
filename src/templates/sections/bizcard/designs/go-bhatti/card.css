@@ -1,0 +1,48 @@
+/* Bhatti: sign paint on brick above the fire, a table edge of text below it. Art: scripts/render/bizcard/go-bhatti.mjs */
+[data-card="go-bhatti"] {
+  .bht { position: absolute; inset: 0; font-family: var(--w-font-body); font-weight: 500; color: var(--w-text); text-wrap: balance; }
+  .bht :where(div, p, span, b) { font-family: inherit; }
+  .bht-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .bht-wall { position: absolute; left: 6cqw; right: 6cqw; top: 6cqw; height: 73cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6cqw; text-shadow: 0 0.3cqw 1cqw rgb(20 6 2 / 0.8); }
+  .bht-bless { font-size: 3.6cqw; line-height: 1.3; }
+  /* A white tile set into the wall */
+  .bht-logo { width: 27cqw; height: 13.5cqw; padding: 1.2cqw 2cqw; border-radius: 0.5cqw; background: #fff; box-shadow: 0 0 0 0.5cqw #2b1a14, 0 0.5cqw 2cqw rgb(0 0 0 / 0.6); }
+  .bht-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .bht-ceremony { font-family: var(--w-font-display); font-weight: 600; font-size: calc(7cqw * var(--fit)); line-height: 1.2; color: var(--w-accent); }
+  .bht-name { font-family: var(--w-font-display); font-weight: 700; font-size: calc(19.5cqw * max(var(--fit), 0.66)); line-height: 0.94; letter-spacing: -0.02em; color: #fff3de; }
+  .bht-what { margin-top: 1.4cqw; font-size: 4.8cqw; line-height: 1.35; }
+  .bht-line { max-width: 74cqw; font-size: 4cqw; line-height: 1.4; color: var(--w-muted); }
+
+  .bht-board { position: absolute; left: 7cqw; right: 7cqw; top: 156.5cqw; height: 37cqw; display: flex; flex-direction: column; justify-content: center; gap: 3.4cqw; text-align: left; font-size: 3.7cqw; line-height: 1.36; }
+  .bht-facts { display: grid; grid-template-columns: 35cqw 1fr; gap: 4cqw; }
+  .bht-facts > :only-child { grid-column: 1 / -1; }
+  .bht-big { margin-bottom: 0.5cqw; font-family: var(--w-font-display); font-weight: 600; font-size: 5.4cqw; line-height: 1.14; color: var(--w-accent); }
+  .bht-people { display: grid; grid-template-columns: 35cqw 1fr; gap: 1.4cqw 4cqw; }
+  .bht-people > :only-child { grid-column: 1 / -1; }
+  .bht-people b { font-weight: 600; color: var(--w-accent); }
+  .bht[data-rich] .bht-board { top: 155.5cqw; height: 40cqw; gap: 2cqw; font-size: 3.5cqw; line-height: 1.28; }
+  .bht[data-rich] .bht-people :is(b, span) { display: block; }
+  .bht[data-rich] .bht-people b { font-size: 3.3cqw; }
+  .bht[data-rich] .bht-big { font-size: 5.2cqw; }
+  .bht:has(.bht-logo) .bht-wall { gap: 1.7cqw; }
+  .bht:has(.bht-logo) .bht-name { font-size: calc(15.5cqw * max(var(--fit), 0.66)); }
+
+  .bht:lang(gu) :is(.bht-name, .bht-ceremony, .bht-big), .bht:lang(hi) :is(.bht-name, .bht-ceremony, .bht-big) { letter-spacing: 0; line-height: 1.22; }
+  .bht:lang(gu) .bht-name, .bht:lang(hi) .bht-name { font-weight: 600; font-size: calc(17cqw * max(var(--fit), 0.66)); }
+  .bht:lang(gu):has(.bht-logo) .bht-name, .bht:lang(hi):has(.bht-logo) .bht-name { font-size: calc(14cqw * max(var(--fit), 0.66)); }
+  .bht[data-long] .bht-name { font-size: 7.6cqw; line-height: 1.04; }
+  .bht[data-long] .bht-logo { width: 23cqw; height: 10.5cqw; }
+  .bht[data-long] .bht-wall { gap: 1.1cqw; }
+  .bht[data-long] .bht-line { font-size: 3.7cqw; }
+  .bht[data-long] .bht-what { margin-top: 0; font-size: 3.9cqw; }
+  .bht[data-long] .bht-board { top: 155cqw; height: 40cqw; gap: 1.3cqw; font-size: 3.3cqw; line-height: 1.22; }
+  .bht[data-long] :is(.bht-facts, .bht-people) { grid-template-columns: 32cqw 1fr; gap: 0.8cqw 3cqw; }
+  .bht[data-long] .bht-big { margin-bottom: 0.2cqw; font-size: 3.7cqw; }
+  .bht[data-long][data-rich] .bht-people :is(b, span) { display: inline; }
+  .bht-facts p:not(.bht-big), .bht-people p { text-wrap: pretty; }
+  .bht-soon { margin: auto; max-width: 62cqw; text-align: center; text-wrap: balance; }
+  /* Long texts: one wide column, labels in the line */
+  .bht[data-long][data-long] :is(.bht-facts, .bht-people) { display: block; text-align: left; }
+  .bht[data-long] .bht-facts > div:first-child:not(:only-child) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.4cqw; }
+  .bht[data-long] .bht-facts .bht-big { text-wrap: pretty; }
+}

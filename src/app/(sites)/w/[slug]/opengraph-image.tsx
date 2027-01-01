@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getPublishedSite } from "@/features/site/published";
 import { isBabycard } from "@/templates/sections/babycard/keys";
+import { isBizcard } from "@/templates/sections/bizcard/keys";
 import { isEcard } from "@/templates/sections/ecard/keys";
 
 export const size = { width: 1200, height: 630 };
@@ -20,7 +21,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
   const bride = d?.bride.name.en ?? "";
   const names = [groom, bride].filter(Boolean).join(" & ");
   const base = site?.snapshot.config.base ?? "";
-  const label = isBabycard(base) ? "Baby shower invitation" : isEcard(base) ? "Engagement invitation" : "Wedding invitation";
+  const label = isBizcard(base) ? "Grand opening invitation" : isBabycard(base) ? "Baby shower invitation" : isEcard(base) ? "Engagement invitation" : "Wedding invitation";
   const date =
     d?.date && site?.visibility !== "password"
       ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))

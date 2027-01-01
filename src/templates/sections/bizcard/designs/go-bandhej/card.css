@@ -1,0 +1,40 @@
+/* Bandhej: text on the wall between two halves of a hanging saree. Art: scripts/render/bizcard/go-bandhej.mjs */
+[data-card="go-bandhej"] {
+  .bnd { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); font-size: 3.9cqw; line-height: 1.36; text-wrap: balance; }
+  .bnd i { font-style: normal; }
+  .bnd-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .bnd-text { position: absolute; left: 22.5cqw; width: 62cqw; top: 46cqw; height: 139cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding-left: 3cqw; }
+  .bnd-bless { font-size: 3.5cqw; }
+  .bnd-logo { width: 32cqw; height: 13cqw; object-fit: contain; mix-blend-mode: multiply; }
+  .bnd-ceremony { font-size: 5.6cqw; line-height: 1.2; color: var(--w-accent2); font-weight: 500; }
+  .bnd-name { font-family: var(--w-font-display); font-size: calc(17cqw * var(--fit)); line-height: 0.96; color: var(--w-accent); margin-bottom: 2.4cqw; }
+  .bnd-cat { font-size: 4.5cqw; font-weight: 500; line-height: 1.3; }
+  .bnd-date { padding: 2.6cqw 4cqw; border-block: 0.3cqw solid var(--w-line); font-size: 4.2cqw; font-weight: 500; }
+  .bnd-day { font-family: var(--w-font-display); font-size: 6.4cqw; line-height: 1.2; color: var(--w-accent); }
+  .bnd-venue { font-size: 5cqw; font-weight: 600; line-height: 1.28; }
+  .bnd i, .bnd dt { color: var(--w-accent2); font-weight: 600; }
+
+  .bnd[data-full] .bnd-text { top: 38cqw; height: 153cqw; font-size: 3.5cqw; line-height: 1.28; }
+  .bnd[data-full] .bnd-name { font-size: calc(13.4cqw * var(--fit)); margin-bottom: 1cqw; }
+  .bnd[data-full] .bnd-ceremony { font-size: 4.8cqw; }
+  .bnd[data-full] .bnd-cat { font-size: 4cqw; }
+  .bnd[data-full] .bnd-date { padding: 1.4cqw 3cqw; font-size: 3.9cqw; }
+  .bnd[data-full] .bnd-day { font-size: 5.4cqw; }
+  .bnd[data-full] .bnd-venue { font-size: 4.3cqw; }
+  .bnd[data-full] .bnd-logo { height: 9cqw; margin-left: 4cqw; }
+  .bnd[data-full] .bnd-bless { margin-left: 8cqw; }
+  .bnd-text > p { max-width: 50cqw; }
+  .bnd dl { display: grid; gap: 1cqw; }
+  .bnd:lang(gu), .bnd:lang(hi) { font-weight: 500; }
+  .bnd:lang(gu) .bnd-name, .bnd:lang(hi) .bnd-name { font-weight: 700; line-height: 1.16; margin-bottom: 1cqw; }
+  .bnd:lang(hi) .bnd-name, .bnd:lang(hi) .bnd-day { font-weight: 400; }
+  .bnd:lang(hi) .bnd-name { font-size: calc(15cqw * var(--fit)); }
+  .bnd:lang(gu) .bnd-text { font-size: 4.2cqw; }
+  .bnd:lang(gu)[data-full] .bnd-text { font-size: 3.8cqw; }
+  .bnd:lang(gu) .bnd-ceremony { font-size: 6.2cqw; }
+  .bnd:lang(gu) .bnd-cat { font-size: 5cqw; }
+  .bnd[data-long] .bnd-name { font-size: 7.4cqw; line-height: 1.02; }
+  .bnd[data-long] .bnd-text { font-size: 3.35cqw; line-height: 1.24; }
+  .bnd[data-long] .bnd-venue { font-size: 3.9cqw; }
+  .bnd:not(:has(.bnd-date, .bnd-venue)) .bnd-text { justify-content: center; gap: 6cqw; }
+}

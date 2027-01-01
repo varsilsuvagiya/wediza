@@ -1,0 +1,36 @@
+/* Vijli: every fact is a stop on the lit cable (x = 8cqw in the picture). Art: scripts/render/bizcard/go-vijli.mjs */
+[data-card="go-vijli"] {
+  .vjl { position: absolute; inset: 0; font-family: var(--w-font-body); color: #eafff8; text-align: left; text-wrap: pretty; }
+  .vjl i { display: block; font-style: normal; }
+  .vjl-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .vjl-head { position: absolute; left: 7cqw; right: 6cqw; bottom: 162cqw; }
+  .vjl-blessing { margin-bottom: 1cqw; font-size: 3.5cqw; }
+  .vjl-ceremony { font-size: 5.4cqw; font-weight: 500; line-height: 1.25; color: #5df5c0; }
+  .vjl-name { margin-left: -0.4cqw; font-family: var(--w-font-display); font-size: calc(16.4cqw * max(var(--fit), 0.5)); font-weight: 800; line-height: 1.04; letter-spacing: -0.045em; white-space: nowrap; }
+  .vjl-logo { position: absolute; right: 6cqw; top: 50cqw; width: 26cqw; height: 15cqw; object-fit: contain; padding: 1.4cqw; background: #fff; border-radius: 1.4cqw; }
+  .vjl-about { position: absolute; left: 16cqw; right: 6cqw; top: 50cqw; font-size: 3.9cqw; line-height: 1.38; color: #d3ebe3; }
+  .vjl-about:not(:has(.vjl-category)) { font-size: 6cqw; line-height: 1.3; }
+  .vjl-category { font-size: 4.8cqw; font-weight: 700; line-height: 1.3; color: #eafff8; }
+  .vjl:has(.vjl-logo) .vjl-about { right: 35cqw; }
+  .vjl-stops { position: absolute; left: 16cqw; width: 46cqw; top: 76cqw; height: 88cqw; display: flex; flex-direction: column; justify-content: space-evenly; font-size: 4cqw; line-height: 1.34; }
+  .vjl-stops li { position: relative; }
+  /* a socket on the cable */
+  .vjl-stops li::before { content: ""; position: absolute; left: -10.2cqw; top: 1cqw; width: 4.4cqw; height: 4.4cqw; border-radius: 50%; background: radial-gradient(#eafff8 0 26%, #0a1a16 30%); box-shadow: 0 0 0 0.7cqw #7dffd6, 0 0 3.4cqw 0.9cqw rgb(61 240 176 / 0.6); }
+  .vjl-stops i { font-size: 3.4cqw; color: #5df5c0; }
+  .vjl-big { font-size: 6.4cqw; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+  .vjl-offer { position: absolute; left: 67.5cqw; width: 23cqw; top: 133cqw; text-align: center; font-size: 3.5cqw; font-weight: 700; line-height: 1.24; color: #5df5c0; }
+  .vjl-offer i { font-weight: 500; font-size: 3.2cqw; color: #eafff8; }
+
+  .vjl:is(:lang(gu), :lang(hi)) :is(.vjl-name, .vjl-big) { letter-spacing: 0; font-weight: 700; }
+  .vjl:is(:lang(gu), :lang(hi)) .vjl-name { font-size: calc(14cqw * max(var(--fit), 0.5)); line-height: 1.3; margin-bottom: -1.6cqw; }
+  .vjl[data-full] .vjl-stops { top: 72cqw; height: 100cqw; font-size: 3.5cqw; line-height: 1.28; }
+  .vjl[data-full] .vjl-big { font-size: 5cqw; }
+  .vjl[data-full] .vjl-stops i { font-size: 3.3cqw; }
+  .vjl[data-full] .vjl-stops li::before { top: 0.4cqw; }
+  .vjl[data-long] .vjl-name { font-size: 7.6cqw; line-height: 1.06; letter-spacing: -0.035em; white-space: normal; }
+  .vjl[data-long] .vjl-ceremony { font-size: 4.2cqw; }
+  .vjl[data-long] .vjl-blessing { margin-bottom: 0; }
+  .vjl[data-long] .vjl-category { font-size: 4cqw; }
+  .vjl[data-long] .vjl-big { font-size: 4.3cqw; }
+  .vjl[data-long] .vjl-stops { font-size: 3.35cqw; line-height: 1.22; }
+}

@@ -1,0 +1,41 @@
+/* Anavaran: gilt letters in black stone. Art: scripts/render/bizcard/go-anavaran.mjs */
+[data-card="go-anavaran"] {
+  .anv { position: absolute; inset: 0; font-family: var(--w-font-body); color: #f6ead4; text-align: left; text-wrap: pretty; }
+  .anv i { display: block; font-style: normal; }
+  .anv-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .anv-top { position: absolute; left: 7cqw; right: 7cqw; top: 9cqw; height: 50cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .anv-logo { width: 26cqw; height: 13cqw; margin-bottom: 3cqw; object-fit: contain; padding: 1.2cqw; background: #fff; }
+  .anv-blessing { margin-bottom: 1.4cqw; font-size: 3.6cqw; }
+  .anv-top p { text-wrap: balance; }
+  .anv-ceremony { font-family: var(--w-font-display); font-size: calc(15.5cqw * var(--fit)); line-height: 1.02; color: #ffe3ab; }
+  .anv-line { margin-top: 3cqw; font-size: 4.2cqw; line-height: 1.35; }
+  .anv-side { position: absolute; left: 11cqw; width: 30cqw; top: 75cqw; display: grid; gap: 3cqw; font-size: 4cqw; line-height: 1.3; }
+  .anv-side i { font-size: 3.5cqw; color: #e6b45c; }
+  .anv-stone { position: absolute; left: 11cqw; right: 17cqw; top: 130cqw; height: 58cqw; display: flex; flex-direction: column; justify-content: center; }
+  .anv-name { font-family: var(--w-font-display); font-size: calc(13.4cqw * max(var(--fit), 0.84)); font-weight: 500; line-height: 1; color: #efbd66; background: linear-gradient(100deg, #f7d68f, #dfa548 45%, #ffe6b0 62%, #d99a3e); background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+  .anv:not([data-long]) .anv-name { white-space: nowrap; font-size: calc(11cqw * var(--fit)); }
+  .anv-category { margin-top: 1.8cqw; font-size: 4.2cqw; line-height: 1.3; }
+  .anv-facts { display: flex; gap: 5cqw; margin-top: 4.6cqw; padding-top: 3.6cqw; border-top: 0.25cqw solid #a87c38; font-size: 3.9cqw; line-height: 1.34; }
+  .anv-facts > div { flex: 1; }
+  .anv-facts > div:last-child:not(:first-child) { flex: 1.3; }
+  .anv-date, .anv-venue { font-size: 4.9cqw; font-weight: 600; line-height: 1.25; }
+  .anv-offer { margin-top: 2.6cqw; font-size: 3.9cqw; font-weight: 600; color: #f4c674; }
+
+  .anv:is(:lang(gu), :lang(hi)) :is(.anv-name, .anv-ceremony) { font-weight: 700; line-height: 1.3; }
+  .anv:is(:lang(gu), :lang(hi)) .anv-name { font-size: calc(11cqw * var(--fit)); }
+  .anv:is(:lang(gu), :lang(hi)) .anv-top p { text-wrap: balance; }
+  .anv-ceremony { font-size: calc(13.5cqw * var(--fit)); }
+  .anv[data-full] .anv-side { font-size: 3.5cqw; gap: 2.2cqw; line-height: 1.25; top: 72cqw; }
+  .anv[data-full] .anv-side i { font-size: 3.3cqw; }
+  .anv[data-full] .anv-facts { margin-top: 3.2cqw; padding-top: 2.6cqw; }
+  .anv[data-full] .anv-top { top: 6cqw; height: 55cqw; }
+  .anv[data-long] .anv-side { top: 71cqw; gap: 1.6cqw; font-size: 3.3cqw; line-height: 1.2; }
+  .anv[data-long] .anv-stone { top: 131cqw; right: 13cqw; height: 57cqw; }
+  .anv[data-long] .anv-name { text-wrap: balance; font-size: 5.3cqw; line-height: 1.06; }
+  .anv[data-long] .anv:not([data-long]) .anv-name { white-space: nowrap; font-size: calc(11cqw * var(--fit)); }
+  .anv-category { font-size: 3.6cqw; margin-top: 1.2cqw; }
+  .anv[data-long] .anv-facts { margin-top: 2.2cqw; padding-top: 2cqw; font-size: 3.4cqw; line-height: 1.24; }
+  .anv[data-long] .anv-facts > div:last-child:not(:first-child) { flex: 2; }
+  .anv[data-long] :is(.anv-date, .anv-venue) { font-size: 3.9cqw; }
+  .anv[data-long] .anv-offer { margin-top: 1.6cqw; font-size: 3.5cqw; }
+}

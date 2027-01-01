@@ -18,6 +18,8 @@ export type BlessingPreset = keyof typeof blessingPresets;
 const uuid = z.string().uuid();
 const phone = z.string().trim().regex(/^\+[1-9]\d{6,14}$/, "Use international format, e.g. +919825012345");
 
+const httpsLink = z.string().trim().max(300).url("Use a full link starting with https://").startsWith("https://", "Use a full link starting with https://").or(z.literal(""));
+
 export const siteContentSchema = z.object({
   names: z.object({ bride: l10n(120), groom: l10n(120) }),
   parents: z.object({ bride: l10n(200), groom: l10n(200) }),
@@ -53,6 +55,20 @@ export const siteContentSchema = z.object({
   photo_treatments: z.record(uuid, z.enum(photoTreatments)).optional(),
   /** Short caption per gallery photo (keyed by upload id); shown by templates that caption photos and used as the image's alt text. */
   photo_captions: z.record(uuid, z.string().trim().max(80)).optional(),
+  /** Grand opening only: details of the business. Its name is names.groom. */
+  business: z
+    .object({
+      category: l10n(80).optional(),
+      tagline: l10n(120).optional(),
+      owner: l10n(120).optional(),
+      chief_guest: l10n(120).optional(),
+      inauguration: l10n(160).optional(),
+      offer: l10n(120).optional(),
+      logo_upload_id: uuid.nullable().optional(),
+      website: httpsLink.optional(),
+      socials: z.array(httpsLink).max(3).transform((v) => v.filter(Boolean)).optional(),
+    })
+    .optional(),
 });
 export type SiteContent = z.output<typeof siteContentSchema>;
 export type SiteContentInput = z.input<typeof siteContentSchema>;

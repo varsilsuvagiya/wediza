@@ -1,0 +1,47 @@
+/* Sikko: live lettering struck into the coin's rim (SVG textPath). Art: scripts/render/bizcard/go-sikko.mjs */
+[data-card="go-sikko"] {
+  .skk { position: absolute; inset: 0; font-family: var(--w-font-body); color: #173b35; text-wrap: pretty; }
+  .skk i { font-style: normal; }
+  .skk-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .skk-ring { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqw; overflow: visible; }
+  .skk-title { font-size: calc(6.9px * var(--fit)); font-weight: 800; letter-spacing: 0.02em; fill: #42280a; filter: drop-shadow(0 0.16px 0 rgb(255 240 196 / 0.95)); }
+  .skk-motto { font-size: 3.9px; font-weight: 700; fill: #42280a; filter: drop-shadow(0 0.13px 0 rgb(255 240 196 / 0.95)); }
+  .skk-read { position: absolute; left: 50cqw; top: 46cqw; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .skk-logo { position: absolute; left: 50cqw; top: 48cqw; width: 43.5cqw; height: 43.5cqw; transform: translate(-50%, -50%); object-fit: contain; padding: 6cqw; background: #fff; border-radius: 50%; box-shadow: inset 0 0.5cqw 1cqw rgb(70 40 0 / 0.35), 0 0 0 0.5cqw #a8741f; }
+  .skk-head { position: absolute; left: 6cqw; right: 6cqw; top: 90cqw; height: 24cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .skk-blessing { font-size: 3.5cqw; color: #7c5010; }
+  .skk-name { font-family: var(--w-font-display); font-size: calc(11.6cqw * max(var(--fit), 0.62)); font-weight: 400; line-height: 1.04; }
+  .skk-category, .skk-line { margin-top: 1.4cqw; font-size: 4.1cqw; line-height: 1.32; }
+  .skk-side { position: absolute; top: 116cqw; height: 42cqw; width: 37cqw; display: flex; flex-direction: column; padding-top: 4cqw; font-size: 4.1cqw; line-height: 1.36; }
+  .skk-when { right: 56cqw; text-align: right; }
+  .skk-where { left: 57.5cqw; text-align: left; }
+  .skk-side i { font-family: var(--w-font-display); font-size: 5.8cqw; line-height: 1.3; color: #7c5010; }
+  .skk-big { font-size: 5.3cqw; font-weight: 700; line-height: 1.26; }
+  .skk-foot { position: absolute; left: 9.5cqw; right: 7cqw; top: 163cqw; bottom: 8cqw; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 2cqw 6cqw; font-size: 4.3cqw; font-weight: 600; line-height: 1.32; }
+  .skk-foot i { display: block; font-size: 3.5cqw; font-weight: 500; color: #7c5010; }
+  .skk-welcome { font-family: var(--w-font-display); font-size: 5cqw; font-weight: 400; }
+  .skk-offer { flex: 0 0 100%; color: #7c5010; font-weight: 700; }
+
+  .skk:is(:lang(gu), :lang(hi)) :is(.skk-title, .skk-name) { font-weight: 700; letter-spacing: 0; }
+  .skk:is(:lang(gu), :lang(hi)) .skk-title { font-size: calc(7.4px * var(--fit)); }
+  .skk:is(:lang(gu), :lang(hi)) .skk-name { font-size: calc(11cqw * max(var(--fit), 0.66)); line-height: 1.26; }
+  .skk:is(:lang(gu), :lang(hi)) .skk-side i { font-weight: 600; font-size: 5.6cqw; }
+  .skk[data-full] .skk-foot { font-size: 3.6cqw; line-height: 1.26; gap: 1.6cqw 4cqw; flex-wrap: wrap; align-items: flex-start; }
+  .skk[data-full] .skk-foot p:not(.skk-offer) { flex: 1 1 0; }
+  .skk[data-full] .skk-foot i { font-size: 3.3cqw; }
+  .skk[data-full] .skk-line { margin-top: 0.8cqw; font-size: 3.7cqw; }
+  .skk[data-long] .skk-name { text-wrap: balance; font-size: 5.3cqw; line-height: 1.12; }
+  .skk[data-long] .skk-head { top: 89.5cqw; }
+  .skk[data-long] .skk-category { font-size: 3.5cqw; margin-top: 0.8cqw; }
+  .skk[data-long] .skk-side { font-size: 3.5cqw; line-height: 1.26; }
+  .skk[data-long] .skk-big { font-size: 4.2cqw; }
+  .skk[data-long] .skk-side { padding-top: 0.6cqw; }
+  .skk[data-long] .skk-foot { font-size: 3.4cqw; }
+  .skk[data-long] .skk-head { top: 90.5cqw; height: 24.5cqw; }
+  .skk[data-long] .skk-blessing { font-size: 3.3cqw; line-height: 1.2; }
+  .skk[data-long] .skk-name { font-size: 5cqw; }
+  .skk[data-long] .skk-category { line-height: 1.2; }
+  .skk[data-long] .skk-line { margin-top: 0.5cqw; font-size: 3.4cqw; line-height: 1.2; }
+  .skk[data-full]:is(:lang(gu), :lang(hi)):not([data-long]) .skk-head { top: 89.5cqw; }
+  .skk[data-full]:is(:lang(gu), :lang(hi)):not([data-long]) .skk-name { font-size: calc(9.6cqw * max(var(--fit), 0.66)); line-height: 1.2; }
+}

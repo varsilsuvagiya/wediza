@@ -40,6 +40,8 @@ const sections: { key: SectionKey; en: string }[] = [
 
 type Props = {
   token: string; number: number; status: "sent" | "changes_requested" | "approved" | "superseded"; message: string | null; approvedAt: string | null; approvedBy: string | null;
+  /** A grand opening has no couple or families to change. */
+  business?: boolean;
   feedback: { id: string; message: string; created_at: string }[]; hasPdf: boolean; languages: SiteLocale[]; locale: SiteLocale; revisionsIncluded: number | null; changeRounds: number;
 };
 
@@ -135,7 +137,7 @@ export function ReviewBar(p: Props) {
                 <p className="text-xs text-black/60">{t.rounds(p.changeRounds + (p.status === "sent" ? 1 : 0), p.revisionsIncluded)}</p>
                 <select name="section" className="h-11 w-full rounded-lg border border-black/15 bg-white px-3 text-sm" aria-label={t.section} defaultValue="">
                   <option value="">{t.anywhere}</option>
-                  {sections.map((s) => (
+                  {sections.filter((s) => !p.business || (s.key !== "couple" && s.key !== "family")).map((s) => (
                     <option key={s.key} value={s.key}>
                       {s.en}
                     </option>

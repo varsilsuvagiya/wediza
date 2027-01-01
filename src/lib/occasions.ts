@@ -8,6 +8,8 @@ import { z } from "zod";
  */
 
 export const DEFAULT_OCCASION = "wedding";
+/** Shop, office or clinic openings: the first person is the business, and its details are `content.site.business`. */
+export const BUSINESS_OCCASION = "grand-opening";
 
 const required = (max: number) => z.string().trim().min(1, "Required").max(max);
 /** English is required; Gujarati and Hindi fall back to it. */
