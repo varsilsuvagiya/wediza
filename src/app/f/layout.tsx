@@ -4,7 +4,7 @@ import "../globals.css";
 
 
 export const metadata: Metadata = {
-  title: "Wedding details · Wediza",
+  title: "Your details · Wediza",
   robots: { index: false, follow: false, nocache: true },
   referrer: "no-referrer",
 };

@@ -17,7 +17,7 @@ export function SendPreview({ weddingId, hasDesign, hasPdf, customerPhone }: { w
   if (link)
     return (
       <div>
-        <LinkResult link={link} whatsapp={customerPhone} />
+        <LinkResult link={link} whatsapp={customerPhone} kind="preview" />
         <div className="px-5 pb-5">
           <Button variant="ghost" onClick={() => setLink(null)}>
             Done

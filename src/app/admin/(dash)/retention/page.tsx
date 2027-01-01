@@ -4,6 +4,7 @@ import { AdminPage, Card, EmptyState, PageTitle } from "@/components/admin/ui";
 import { retentionQueue, RETENTION_MONTHS } from "@/features/media/retention";
 import { DeleteMediaForm } from "./delete-form";
 import { sql } from "@/lib/db/sql";
+import { projectTitle } from "@/lib/occasions";
 
 export const metadata: Metadata = { title: "Retention" };
 
@@ -25,7 +26,7 @@ export default async function RetentionPage() {
               <li key={r.id} className="space-y-3 px-4 py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-medium">
-                    {r.groom && r.bride ? `${r.groom} & ${r.bride}` : r.code} <span className="ml-1 text-sm font-normal text-fg-subtle">{r.code}</span>
+                    {projectTitle({ groom_name: r.groom, bride_name: r.bride }, r.code)} <span className="ml-1 text-sm font-normal text-fg-subtle">{r.code}</span>
                   </p>
                   <p className="text-sm text-fg-muted">
                     Wedding {r.weddingDate ?? "date not set"} · due since {r.dueSince.slice(0, 10)} · {r.files} file(s), {mb(r.bytes)}
@@ -57,7 +58,7 @@ async function CustomerRequest() {
       {recent.map((w) => (
         <li key={w.id} className="space-y-2 px-3 py-3">
           <p className="text-sm font-medium">
-            {w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code} <span className="font-normal text-fg-subtle">{w.code}</span>
+            {projectTitle(w, w.code)} <span className="font-normal text-fg-subtle">{w.code}</span>
           </p>
           <DeleteMediaForm weddingId={w.id} reason="customer_request" />
         </li>

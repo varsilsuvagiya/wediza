@@ -7,13 +7,15 @@ import { deleteEvent, saveEvent } from "@/features/projects/actions";
 import { isoToIst } from "@/features/projects/schema";
 import type { ProjectEvent } from "@/features/projects/queries";
 import { eventKindLabels, eventKinds } from "@/features/inquiries/form-schema";
+import type { OccasionText } from "@/lib/occasions";
 import type { ActionState } from "@/features/customers/schema";
 import { formatDate } from "@/lib/format";
 import { Button, Field, inputClass, Notice, textareaClass } from "@/components/admin/ui";
 
 type Photo = { id: string; url: string | null };
 
-export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: string; events: ProjectEvent[]; photos?: Photo[] }) {
+/** `functions`: suggestions of a non-wedding occasion; absent for the wedding, which uses the built-in kinds. */
+export function EventsEditor({ weddingId, events, functions, photos = [] }: { weddingId: string; events: ProjectEvent[]; functions?: OccasionText[]; photos?: Photo[] }) {
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [pending, start] = useTransition();
   const confirm = useConfirm();
@@ -26,7 +28,7 @@ export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: st
         {events.map((e) =>
           editing === e.id ? (
             <li key={e.id}>
-              <EventForm weddingId={weddingId} event={e} photos={photos} onDone={() => setEditing(null)} />
+              <EventForm weddingId={weddingId} event={e} functions={functions} photos={photos} onDone={() => setEditing(null)} />
             </li>
           ) : (
             <li key={e.id} className="flex items-start gap-4 px-5 py-3">
@@ -86,7 +88,7 @@ export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: st
       )}
       {editing === "new" ? (
         <div className="border-t border-line">
-          <EventForm weddingId={weddingId} photos={photos} onDone={() => setEditing(null)} />
+          <EventForm weddingId={weddingId} functions={functions} photos={photos} onDone={() => setEditing(null)} />
         </div>
       ) : (
         <div className="border-t border-line px-5 py-3">
@@ -99,7 +101,7 @@ export function EventsEditor({ weddingId, events, photos = [] }: { weddingId: st
   );
 }
 
-function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; event?: ProjectEvent; photos: Photo[]; onDone: () => void }) {
+function EventForm({ weddingId, event, functions, photos, onDone }: { weddingId: string; event?: ProjectEvent; functions?: OccasionText[]; photos: Photo[]; onDone: () => void }) {
   const action = saveEvent.bind(null, weddingId, event?.id ?? null);
   const [state, formAction, pending] = useActionState<ActionState, FormData>(action, {});
   useEffect(() => {
@@ -109,7 +111,7 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
   const start = isoToIst(event?.starts_at ?? null);
   const end = isoToIst(event?.ends_at ?? null);
   const init: Record<string, string> = {
-    kind: event?.kind ?? "ceremony",
+    kind: event?.kind ?? (functions ? "custom" : "ceremony"),
     name_en: event?.name.en ?? "",
     name_gu: event?.name.gu ?? "",
     name_hi: event?.name.hi ?? "",
@@ -128,6 +130,9 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
   const err = (k: string) => state.fieldErrors?.[k];
   const [kind, setKind] = useState(v("kind"));
   const [nameEn, setNameEn] = useState(v("name_en"));
+  const [nameGu, setNameGu] = useState(v("name_gu"));
+  const [nameHi, setNameHi] = useState(v("name_hi"));
+  const suggestion = functions?.findIndex((f) => f.en === nameEn) ?? -1;
   const [image, setImage] = useState(v("image_upload_id"));
   const [program, setProgram] = useState<{ time: string; title: string }[]>(() => (event?.details?.program ?? []).map((p) => ({ time: p.time, title: p.title.en ?? "" })));
   const [colors, setColors] = useState<{ name: string; hex: string }[]>(() => event?.details?.colors ?? []);
@@ -135,33 +140,62 @@ function EventForm({ weddingId, event, photos, onDone }: { weddingId: string; ev
   return (
     <form action={formAction} className="space-y-3 bg-surface-2 p-5" noValidate>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Type" name="kind">
-          <select
-            id="kind"
-            name="kind"
-            value={kind}
-            onChange={(e) => {
-              const k = e.target.value as (typeof eventKinds)[number];
-              if (!nameEn || eventKinds.some((x) => eventKindLabels[x].en === nameEn)) setNameEn(k === "custom" ? "" : eventKindLabels[k].en);
-              setKind(k);
-            }}
-            className={inputClass}
-          >
-            {eventKinds.map((k) => (
-              <option key={k} value={k}>
-                {eventKindLabels[k].en}
-              </option>
-            ))}
-          </select>
-        </Field>
+        {functions ? (
+          <>
+            <input type="hidden" name="kind" value={kind} />
+            {functions.length > 0 && (
+              <Field label="Function" name="suggestion">
+                <select
+                  id="suggestion"
+                  value={suggestion < 0 ? "" : suggestion}
+                  onChange={(e) => {
+                    const f = e.target.value ? functions[Number(e.target.value)] : { en: "", gu: "", hi: "" };
+                    setNameEn(f.en);
+                    setNameGu(f.gu);
+                    setNameHi(f.hi);
+                    setKind("custom");
+                  }}
+                  className={inputClass}
+                >
+                  <option value="">Other (type the name)</option>
+                  {functions.map((f, i) => (
+                    <option key={f.en} value={i}>
+                      {f.en}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            )}
+          </>
+        ) : (
+          <Field label="Type" name="kind">
+            <select
+              id="kind"
+              name="kind"
+              value={kind}
+              onChange={(e) => {
+                const k = e.target.value as (typeof eventKinds)[number];
+                if (!nameEn || eventKinds.some((x) => eventKindLabels[x].en === nameEn)) setNameEn(k === "custom" ? "" : eventKindLabels[k].en);
+                setKind(k);
+              }}
+              className={inputClass}
+            >
+              {eventKinds.map((k) => (
+                <option key={k} value={k}>
+                  {eventKindLabels[k].en}
+                </option>
+              ))}
+            </select>
+          </Field>
+        )}
         <Field label="Name (English)" name="name_en" error={err("name_en")}>
           <input id="name_en" name="name_en" value={nameEn} onChange={(e) => setNameEn(e.target.value)} className={inputClass} />
         </Field>
         <Field label="Name (Gujarati)" name="name_gu">
-          <input id="name_gu" name="name_gu" lang="gu" defaultValue={v("name_gu")} placeholder={kind !== "custom" ? eventKindLabels[kind as (typeof eventKinds)[number]].gu : ""} className={inputClass} />
+          <input id="name_gu" name="name_gu" lang="gu" value={nameGu} onChange={(e) => setNameGu(e.target.value)} placeholder={kind !== "custom" ? eventKindLabels[kind as (typeof eventKinds)[number]].gu : ""} className={inputClass} />
         </Field>
         <Field label="Name (Hindi)" name="name_hi">
-          <input id="name_hi" name="name_hi" lang="hi" defaultValue={v("name_hi")} placeholder={kind !== "custom" ? eventKindLabels[kind as (typeof eventKinds)[number]].hi : ""} className={inputClass} />
+          <input id="name_hi" name="name_hi" lang="hi" value={nameHi} onChange={(e) => setNameHi(e.target.value)} placeholder={kind !== "custom" ? eventKindLabels[kind as (typeof eventKinds)[number]].hi : ""} className={inputClass} />
         </Field>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">

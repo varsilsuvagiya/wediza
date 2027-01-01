@@ -74,7 +74,7 @@ const strings = {
     venue: "સ્થળ",
     address: "સરનામું",
     mapsLink: "Google Maps લિંક",
-    mapsHelp: "મહેમાનો કંકોત્રીમાં આ લિંક દબાવીને સીધા સ્થળે પહોંચશે. Google Maps માં સ્થળ ખોલો, Share દબાવો, Copy link કરો અને અહીં પેસ્ટ કરો.",
+    mapsHelp: "મહેમાનો આમંત્રણમાં આ લિંક દબાવીને સીધા સ્થળે પહોંચશે. Google Maps માં સ્થળ ખોલો, Share દબાવો, Copy link કરો અને અહીં પેસ્ટ કરો.",
     mapsFind: "Google Maps પર શોધો",
     mapsCheck: "લિંક તપાસો",
     mapsBad: "https:// થી શરૂ થતી લિંક પેસ્ટ કરો (Google Maps → Share → Copy link).",

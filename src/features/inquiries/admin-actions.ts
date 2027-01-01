@@ -8,7 +8,9 @@ import { sql, dbError } from "@/lib/db/sql";
 import { generateToken } from "@/lib/tokens";
 import { audit } from "@/lib/audit";
 import { site } from "@/lib/site";
-import { buildSubmissionSchema, configureForm, defaultFormSchema, enabledFields, formLocales, formSchemaZ } from "./form-schema";
+import { DEFAULT_OCCASION } from "@/lib/occasions";
+import { activeOccasions, occasionsReady } from "@/features/occasions/queries";
+import { buildSubmissionSchema, configureForm, enabledFields, eventNamesOf, formForOccasion, formLocales, formSchemaZ, type FormSchema } from "./form-schema";
 import { mapSubmissionToWedding } from "./convert";
 
 export type SendFormState = { error?: string; link?: string; formId?: string };
@@ -18,12 +20,13 @@ const sendSchema = z.object({
   language: z.enum(formLocales),
   expiresDays: z.coerce.number().int().min(1).max(60),
   label: z.string().trim().max(120).optional(),
+  occasion: z.string().max(40),
 });
 
-/** Build per-field toggles from checkbox inputs named `enabled:<key>` / `required:<key>`. */
-function togglesFrom(formData: FormData) {
+/** Build per-field toggles from checkbox inputs named `enabled:<key>` / `required:<key>`, for every field, also those off by default. */
+function togglesFrom(base: FormSchema, formData: FormData) {
   const toggles: Record<string, { enabled: boolean; required: boolean }> = {};
-  for (const field of enabledFields(defaultFormSchema)) {
+  for (const field of base.sections.flatMap((s) => s.fields)) {
     toggles[field.key] = {
       enabled: formData.get(`enabled:${field.key}`) === "on",
       required: formData.get(`required:${field.key}`) === "on",
@@ -43,26 +46,33 @@ export const sendInquiryForm = withLogging("action.inquiries.sendInquiryForm", a
     language: formData.get("language"),
     expiresDays: formData.get("expiresDays"),
     label: formData.get("label") || undefined,
+    occasion: formData.get("occasion") || DEFAULT_OCCASION,
   });
   if (!parsed.success) return { error: "Invalid form settings." };
 
-  const schema = configureForm(defaultFormSchema, togglesFrom(formData));
+  const occasion = (await activeOccasions()).find((o) => o.slug === parsed.data.occasion);
+  if (!occasion) return { error: "Choose an active occasion." };
+  const base = formForOccasion(occasion);
+  const schema = configureForm(base, togglesFrom(base, formData));
   if (enabledFields(schema).length === 0) return { error: "Enable at least one field." };
 
+  // Before the occasions migration the column doesn't exist and every form is a wedding form.
+  const ready = await occasionsReady();
   const { token, hash } = generateToken();
   let data: { id: string };
   try {
     [data] = await sql<{ id: string }[]>`
-      insert into inquiry_forms (customer_id, schema_snapshot, token_hash, language, label, expires_at)
+      insert into inquiry_forms (customer_id, schema_snapshot, token_hash, language, label, expires_at${ready ? sql`, occasion` : sql``})
       values (${parsed.data.customerId}, ${sql.json(schema as never)}, ${hash}, ${parsed.data.language}, ${parsed.data.label ?? null},
-        ${new Date(Date.now() + parsed.data.expiresDays * 86_400_000).toISOString()})
+        ${new Date(Date.now() + parsed.data.expiresDays * 86_400_000).toISOString()}${ready ? sql`, ${occasion.slug}` : sql``})
       returning id`;
   } catch (e) {
     return { error: `Could not create form: ${dbError(e)}` };
   }
 
-  // Move a fresh project forward: new_inquiry → form_sent.
-  await sql`update weddings set status = 'form_sent' where customer_id = ${parsed.data.customerId} and status = 'new_inquiry'`.catch(() => {});
+  // Move a fresh project of the same occasion forward: new_inquiry → form_sent.
+  await sql`update weddings set status = 'form_sent' where customer_id = ${parsed.data.customerId} and status = 'new_inquiry'
+    ${ready ? sql`and occasion = ${occasion.slug}` : sql``}`.catch(() => {});
 
   await audit({ actorId: admin.userId, actorType: "admin", action: "inquiry_form.send", entity: "inquiry_forms", entityId: data.id });
   revalidatePath(`/admin/customers/${parsed.data.customerId}`);
@@ -131,7 +141,7 @@ export const convertToProject = withLogging("action.inquiries.convertToProject",
   const parsed = buildSubmissionSchema(schema.data, "draft").safeParse(raw ?? {});
   if (!parsed.success) return { error: "Stored submission failed validation." };
 
-  const { wedding, events } = mapSubmissionToWedding(parsed.data);
+  const { wedding, events } = mapSubmissionToWedding(parsed.data, eventNamesOf(schema.data));
   let weddingId: string;
   try {
     [{ id: weddingId }] = await sql<{ id: string }[]>`

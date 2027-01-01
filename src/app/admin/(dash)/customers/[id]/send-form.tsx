@@ -3,18 +3,37 @@
 import { useActionState, useState } from "react";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import { sendInquiryForm, type SendFormState } from "@/features/inquiries/admin-actions";
-import { defaultFormSchema } from "@/features/inquiries/form-schema";
+import { formForOccasion } from "@/features/inquiries/form-schema";
+import { weddingOccasion, type Occasion } from "@/lib/occasions";
 import { Button, Field, inputClass, Notice } from "@/components/admin/ui";
 
-export function SendForm({ customerId, whatsapp }: { customerId: string; whatsapp: string | null }) {
+export function SendForm({ customerId, whatsapp, occasions }: { customerId: string; whatsapp: string | null; occasions: Occasion[] }) {
   const [state, action, pending] = useActionState<SendFormState, FormData>(sendInquiryForm, {});
   const [showFields, setShowFields] = useState(false);
 
-  if (state.link) return <LinkResult link={state.link} whatsapp={whatsapp} />;
+  const first = occasions[0] ?? weddingOccasion;
+  const [slug, setSlug] = useState(first.slug);
+  const occasion = occasions.find((o) => o.slug === slug) ?? first;
+
+  if (state.link) return <LinkResult link={state.link} whatsapp={whatsapp} occasion={occasion.name.en} />;
 
   return (
-    <form action={action} className="space-y-4 p-5">
+    // React resets the form after a failed send; the occasion goes back to the first one with it.
+    <form action={action} onReset={() => setSlug(first.slug)} className="space-y-4 p-5">
       <input type="hidden" name="customerId" value={customerId} />
+      {occasions.length > 1 ? (
+        <Field label="Occasion" name="occasion">
+          <select id="occasion" name="occasion" value={occasion.slug} onChange={(e) => setSlug(e.target.value)} className={inputClass}>
+            {occasions.map((o) => (
+              <option key={o.slug} value={o.slug}>
+                {o.name.en}
+              </option>
+            ))}
+          </select>
+        </Field>
+      ) : (
+        <input type="hidden" name="occasion" value={occasion.slug} />
+      )}
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Form language" name="language">
           <select id="language" name="language" defaultValue="gu" className={inputClass}>
@@ -33,7 +52,7 @@ export function SendForm({ customerId, whatsapp }: { customerId: string; whatsap
           </select>
         </Field>
         <Field label="Label (optional)" name="label">
-          <input id="label" name="label" placeholder="e.g. Wedding details" className={inputClass} />
+          <input id="label" name="label" placeholder={`e.g. ${occasion.name.en} details`} className={inputClass} />
         </Field>
       </div>
 
@@ -41,9 +60,9 @@ export function SendForm({ customerId, whatsapp }: { customerId: string; whatsap
         <button type="button" onClick={() => setShowFields((s) => !s)} className="text-sm font-medium text-kumkum hover:underline" aria-expanded={showFields}>
           {showFields ? "Hide fields" : "Customise fields"}
         </button>
-        {/* Always rendered so default toggles are submitted even when collapsed. */}
-        <div className={showFields ? "mt-3 space-y-4" : "hidden"}>
-          {defaultFormSchema.sections.map((s) => (
+        {/* Always rendered so default toggles are submitted even when collapsed. Keyed so each occasion starts from its own defaults. */}
+        <div key={occasion.slug} className={showFields ? "mt-3 space-y-4" : "hidden"}>
+          {formForOccasion(occasion).sections.map((s) => (
             <fieldset key={s.key} className="rounded-lg border border-line">
               <legend className="ml-3 px-1 text-xs font-medium text-fg-muted">{s.title.en}</legend>
               <div className="divide-y divide-line">
@@ -75,15 +94,18 @@ export function SendForm({ customerId, whatsapp }: { customerId: string; whatsap
   );
 }
 
-export function LinkResult({ link, whatsapp }: { link: string; whatsapp: string | null }) {
+export function LinkResult({ link, whatsapp, occasion = "wedding", kind = "form" }: { link: string; whatsapp: string | null; occasion?: string; kind?: "form" | "preview" }) {
   const [copied, setCopied] = useState(false);
-  const message = `Namaste! Please fill in your wedding details for your Wediza invitation here: ${link}`;
+  const message =
+    kind === "preview"
+      ? `Namaste! Your Wediza invitation preview is ready. Please review it here: ${link}`
+      : `Namaste! Please fill in your ${occasion.toLowerCase()} details for your Wediza invitation here: ${link}`;
   const wa = `https://wa.me/${whatsapp ? whatsapp.replace(/\D/g, "") : ""}?text=${encodeURIComponent(message)}`;
   return (
     <div className="space-y-3 p-5">
-      <Notice tone="success">Form link created. Copy it now: for security it can&apos;t be shown again (you can generate a new one).</Notice>
+      <Notice tone="success">{kind === "preview" ? "Preview" : "Form"} link created. Copy it now: for security it can&apos;t be shown again (you can generate a new one).</Notice>
       <div className="flex gap-2">
-        <input readOnly value={link} className={`${inputClass} font-mono text-xs`} onFocus={(e) => e.currentTarget.select()} aria-label="Form link" />
+        <input readOnly value={link} className={`${inputClass} font-mono text-xs`} onFocus={(e) => e.currentTarget.select()} aria-label={kind === "preview" ? "Preview link" : "Form link"} />
         <Button
           type="button"
           variant="secondary"

@@ -9,6 +9,7 @@ import { requireAdmin } from "@/lib/auth";
 import { EntityHistory } from "@/components/admin/entity-history";
 import { getActivity, getProject, projectFormOptions } from "@/features/projects/queries";
 import { archiveProject, changeStatus, updateProject } from "@/features/projects/actions";
+import { DEFAULT_OCCASION, weddingOccasion } from "@/lib/occasions";
 import { signedUrls } from "@/lib/storage";
 import { statusMeta } from "@/lib/workflow";
 import { waDigits } from "@/lib/phone";
@@ -46,6 +47,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
   if (!z.string().uuid().safeParse(id).success) notFound();
   const [project, activity, options] = await Promise.all([getProject(id), getActivity(id).catch(() => []), projectFormOptions({ customers: false })]);
   if (!project) notFound();
+  const occasion = options.occasions.find((o) => o.slug === project.occasion) ?? weddingOccasion;
 
   const privateUploads = project.uploads.filter((u) => u.bucket === "customer-private");
   const urls = await signedUrls("customer-private", privateUploads.map((u) => u.path), 900);
@@ -72,14 +74,14 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
           </Card>
 
           <Card title={`Functions (${project.events.length})`}>
-            <EventsEditor weddingId={id} events={project.events} photos={privateUploads.map((u) => ({ id: u.id, url: urls.get(u.path) ?? null }))} />
+            <EventsEditor weddingId={id} events={project.events} functions={occasion.slug === DEFAULT_OCCASION ? undefined : occasion.functions} photos={privateUploads.map((u) => ({ id: u.id, url: urls.get(u.path) ?? null }))} />
           </Card>
 
           {hasContent(content) && (
             <Card title="From the details form">
               <dl className="grid gap-x-6 gap-y-3 p-5 text-sm sm:grid-cols-2">
-                <Item label="Bride's parents" value={content.families?.bride_parents} />
-                <Item label="Groom's parents" value={content.families?.groom_parents} />
+                <Item label={`${(occasion.people[1] ?? weddingOccasion.people[1]).en}'s parents`} value={content.families?.bride_parents} />
+                <Item label={`${occasion.people[0].en}'s parents`} value={content.families?.groom_parents} />
                 <Item label="Contact person" value={content.contact?.person} />
                 <Item label="Contact phone" value={content.contact?.phone} />
                 <Item label="Main venue" value={[content.venue?.name, content.venue?.address].filter(Boolean).join(", ")} />
@@ -113,7 +115,7 @@ export default async function ProjectPage({ params }: PageProps<"/admin/projects
           </Card>
 
           <Card title="Project details">
-            <ProjectForm action={updateProject.bind(null, id)} initial={project} customers={project.customer ? [{ id: project.customer_id, full_name: project.customer.full_name }] : []} packages={options.packages} submitLabel="Save details" lockCustomer />
+            <ProjectForm action={updateProject.bind(null, id)} initial={project} customers={project.customer ? [{ id: project.customer_id, full_name: project.customer.full_name }] : []} packages={options.packages} occasions={options.occasions} submitLabel="Save details" lockCustomer />
           </Card>
         </div>
 

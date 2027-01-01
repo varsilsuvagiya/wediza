@@ -32,9 +32,9 @@ const langs = [
 ];
 
 export function DesignStudio({
-  weddingId, configs, initialBase, initialOverrides, savedRevision, primaryLanguage,
+  weddingId, configs, baseKeys, initialBase, initialOverrides, savedRevision, primaryLanguage,
 }: {
-  weddingId: string; configs: Record<KnownThemeKey, TemplateConfig>; initialBase: KnownThemeKey; initialOverrides: Overrides; savedRevision: number | null; primaryLanguage: string;
+  weddingId: string; configs: Record<KnownThemeKey, TemplateConfig>; /** Designs offered as the base; absent: all. */ baseKeys?: KnownThemeKey[]; initialBase: KnownThemeKey; initialOverrides: Overrides; savedRevision: number | null; primaryLanguage: string;
 }) {
   const lookup = (k: KnownThemeKey) => configs[k];
   const confirm = useConfirm();
@@ -144,6 +144,7 @@ export function DesignStudio({
                 id="base"
                 label="Base design"
                 value={base}
+                keys={baseKeys}
                 onChange={(v) => {
                   if (!v) return;
                   setBase(v);

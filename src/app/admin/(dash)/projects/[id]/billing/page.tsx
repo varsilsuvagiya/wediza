@@ -6,6 +6,7 @@ import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProjectSummary } from "@/features/projects/queries";
 import { razorpayConfigured } from "@/lib/razorpay";
+import { projectTitle } from "@/lib/occasions";
 import { formatPaise } from "@/lib/format";
 import { AdminPage, Card } from "@/components/admin/ui";
 import { QuoteEditor } from "./quote-editor";
@@ -37,7 +38,7 @@ export default async function BillingPage({ params }: PageProps<"/admin/projects
     ]),
   ]);
   if (!project) notFound();
-  const title = project.groom_name && project.bride_name ? `${project.groom_name} & ${project.bride_name}` : project.code;
+  const title = projectTitle(project, project.code);
   const payments: Payment[] = order
     ? await sql<Payment[]>`
         select id, purpose::text as purpose, amount_paise, refunded_paise, status::text as status, method, receipt_no, paid_at, short_url, link_expires_at, note, created_at

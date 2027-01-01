@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DEFAULT_OCCASION, personColumns, type Occasion, type OccasionText } from "@/lib/occasions";
 
 /**
  * Inquiry form definition.
@@ -24,6 +25,8 @@ export type FieldDef = {
   enabled: boolean;
   required: boolean;
   options?: { value: string; label: Localized }[];
+  /** events only: suggested functions of a non-wedding occasion. Absent: the wedding `eventKinds`. Saved as kind "custom" with the English name. */
+  eventNames?: Localized[];
   /** files only */
   maxFiles?: number;
   uploadKind?: "couple" | "family" | "reference" | "event" | "music" | "custom";
@@ -157,6 +160,47 @@ export function configureForm(base: FormSchema, toggles: Record<string, { enable
   };
 }
 
+/** The default form worded for an occasion. The wedding keeps the original form unchanged. */
+export function formForOccasion(o: Occasion): FormSchema {
+  if (o.slug === DEFAULT_OCCASION) return defaultFormSchema;
+  const full = (t: OccasionText): Localized => L(t.en, t.gu || t.en, t.hi || t.en);
+  const join = (t: OccasionText, en: string, gu: string, hi: string) => L(`${t.en}: ${en}`, `${t.gu || t.en}: ${gu}`, `${t.hi || t.en}: ${hi}`);
+  const people = o.people.map((p, i) => f(personColumns[i], "text", join(p, "full name", "પૂરું નામ", "पूरा नाम"), { required: true }));
+  const parentKeys = ["groom_parents", "bride_parents"];
+  const parents = o.people.map((p, i) => f(parentKeys[i], "text", join(p, "parents' names", "માતા-પિતાનાં નામ", "माता-पिता के नाम")));
+  const own = new Set<string>([...personColumns, ...parentKeys]);
+  const titles: Record<string, Localized> = {
+    personal: L("People & families", "વ્યક્તિ અને પરિવાર", "व्यक्ति और परिवार"),
+    wedding: L(`${o.name.en} details`, `${o.name.gu || o.name.en}ની વિગતો`, `${o.name.hi || o.name.en} की जानकारी`),
+  };
+  const labels: Record<string, Partial<FieldDef>> = {
+    wedding_date: { label: full(o.date_label) },
+    couple_photos: { label: L("Photographs", "ફોટા", "तस्वीरें") },
+    events: {
+      label: L("Functions", "પ્રસંગો", "समारोह"),
+      help: L("Add each function of the celebration.", "ઉજવણીનો દરેક પ્રસંગ ઉમેરો.", "उत्सव का हर समारोह जोड़ें।"),
+      eventNames: o.functions.map(full),
+    },
+  };
+  return {
+    version: 1,
+    sections: defaultFormSchema.sections.map((s) => ({
+      ...s,
+      title: titles[s.key] ?? s.title,
+      fields: [...(s.key === "personal" ? [...people, ...parents] : []), ...s.fields.filter((x) => !own.has(x.key))].map((x) => ({
+        ...x,
+        ...labels[x.key],
+        enabled: !(o.hidden_fields as string[]).includes(x.key),
+      })),
+    })),
+  };
+}
+
+/** Suggested functions of a form, or undefined for a wedding form (which uses `eventKinds`). */
+export function eventNamesOf(schema: FormSchema): Localized[] | undefined {
+  return schema.sections.flatMap((s) => s.fields).find((x) => x.type === "events")?.eventNames;
+}
+
 export function enabledFields(schema: FormSchema): FieldDef[] {
   return schema.sections.flatMap((s) => s.fields.filter((x) => x.enabled));
 }
@@ -249,6 +293,7 @@ export const formSchemaZ: z.ZodType<FormSchema> = z.object({
           enabled: z.boolean(),
           required: z.boolean(),
           options: z.array(z.object({ value: z.string(), label: localizedZ })).optional(),
+          eventNames: z.array(localizedZ).max(20).optional(),
           maxFiles: z.number().int().positive().max(30).optional(),
           uploadKind: z.enum(["couple", "family", "reference", "event", "music", "custom"]).optional(),
         }),

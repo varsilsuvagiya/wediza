@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "New project" };
 export default async function NewProjectPage({ searchParams }: PageProps<"/admin/projects/new">) {
   await requireAdmin();
   const sp = await searchParams;
-  const { customers, packages } = await projectFormOptions();
+  const { customers, packages, occasions } = await projectFormOptions();
   const customerId = typeof sp.customer === "string" ? sp.customer : undefined;
 
   return (
@@ -20,7 +20,7 @@ export default async function NewProjectPage({ searchParams }: PageProps<"/admin
         {customers.length === 0 ? (
           <EmptyState title="Add a customer first" action={<LinkButton href="/admin/customers/new">New customer</LinkButton>} />
         ) : (
-          <ProjectForm action={createProject} customers={customers} packages={packages} initial={{ customer_id: customerId }} submitLabel="Create project" />
+          <ProjectForm action={createProject} customers={customers} packages={packages} occasions={occasions} initial={{ customer_id: customerId }} submitLabel="Create project" />
         )}
       </Card>
     </AdminPage>

@@ -22,4 +22,9 @@ describe("mapSubmissionToWedding", () => {
   it("keeps custom names and handles missing dates", () => {
     expect(events[1]).toMatchObject({ name: { en: "Mameru" }, starts_at: null, ends_at: null });
   });
+  it("saves a suggested function in all three languages and leaves other names alone", () => {
+    const names = [{ en: "Lunch", gu: "ભોજન", hi: "भोजन" }];
+    const mapped = mapSubmissionToWedding({ events: [{ kind: "custom", name: "Lunch" }, { kind: "custom", name: "Games" }, { kind: "custom", name: "" }] }, names);
+    expect(mapped.events.map((e) => e.name)).toEqual([names[0], { en: "Games" }, { en: "Other function" }]);
+  });
 });

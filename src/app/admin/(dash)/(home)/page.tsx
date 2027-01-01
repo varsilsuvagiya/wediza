@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { AdminPage, Badge, Card, EmptyState, ErrorBox, LinkButton, SectionHeading } from "@/components/admin/ui";
 import { GlowCard, StatNumber } from "@/components/admin/fx";
 import { cn } from "@/lib/utils";
+import { projectTitle } from "@/lib/occasions";
 
 export const metadata: Metadata = { title: "Overview" };
 
@@ -187,7 +188,7 @@ function Dashboard({ stats, extras, extrasError, today }: { stats: DashboardStat
                         <p className="mt-0.5 text-[0.68rem] text-fg-subtle">{d === 1 ? "day" : "days"}</p>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium">{coupleName(w.groom_name, w.bride_name, w.code)}</p>
+                        <p className="truncate text-sm font-medium">{projectTitle(w, w.code)}</p>
                         <p className="truncate text-xs text-fg-subtle">
                           {formatDate(w.wedding_date)}
                           {w.city ? ` · ${w.city}` : ""} · {w.code}
@@ -211,7 +212,7 @@ function Dashboard({ stats, extras, extrasError, today }: { stats: DashboardStat
                 <li key={w.id}>
                   <Link href={`/admin/projects/${w.id}`} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-surface-2">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{coupleName(w.groom_name, w.bride_name, w.code)}</p>
+                      <p className="truncate text-sm font-medium">{projectTitle(w, w.code)}</p>
                       <p className="truncate text-xs text-fg-subtle">
                         {w.code} · updated {relTime(w.updated_at)}
                       </p>
@@ -253,7 +254,7 @@ function Dashboard({ stats, extras, extrasError, today }: { stats: DashboardStat
               {stats.expiring.map((w) => (
                 <li key={w.id}>
                   <Link href={`/admin/projects/${w.id}/site`} className="block px-5 py-3 transition-colors hover:bg-surface-2">
-                    <p className="text-sm font-medium">{coupleName(w.groom_name, w.bride_name, w.code)}</p>
+                    <p className="text-sm font-medium">{projectTitle(w, w.code)}</p>
                     <p className="text-xs text-fg-subtle">
                       Expires {formatDate(w.expires_at)}
                       {w.slug ? ` · /w/${w.slug}` : ""}
@@ -328,11 +329,6 @@ function RevenueChart({ months, current }: { months: { month: string; paise: num
       </table>
     </figure>
   );
-}
-
-function coupleName(groom: string | null, bride: string | null, fallback: string): string {
-  if (groom && bride) return `${groom} & ${bride}`;
-  return groom || bride || fallback;
 }
 
 const eventNames: Record<string, string> = {

@@ -5,13 +5,14 @@ import { requireAdmin } from "@/lib/auth";
 import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProjectSummary } from "@/features/projects/queries";
+import { getOccasion, occasionDesigns } from "@/features/occasions/queries";
 import { getCustomization } from "@/features/templates/server";
 import { latestTemplateVersions } from "@/templates/registry.server";
 import { builtInThemes } from "@/templates/themes";
-import { knownThemeKeys, type KnownThemeKey, type TemplateConfig } from "@/templates/engine/types";
+import { knownThemeKeys, themeKeys, type KnownThemeKey, type TemplateConfig } from "@/templates/engine/types";
 import { formatDate } from "@/lib/format";
 import { ExternalLink, History } from "lucide-react";
-import { AdminPage, Badge, Card } from "@/components/admin/ui";
+import { AdminPage, Badge, Card, Notice } from "@/components/admin/ui";
 import { DesignStudio } from "./design-studio";
 
 export const metadata: Metadata = { title: "Design" };
@@ -36,10 +37,21 @@ export default async function DesignPage({ params }: PageProps<"/admin/projects/
   const configs = Object.fromEntries(knownThemeKeys.map((k) => [k, versions[k]?.config ?? builtInThemes[k]])) as Record<KnownThemeKey, TemplateConfig>;
   if (current) configs[current.base] = current.baseConfig; // base stays pinned to the saved version
 
+  // Base designs offered: those of the project's occasion, plus the one it is saved with.
+  const assigned = await occasionDesigns(project.occasion);
+  const offered = assigned && themeKeys.filter((k) => assigned.includes(k));
+  const initialBase = current?.base ?? (offered?.length && !offered.includes("rajwada") ? offered[0] : "rajwada");
+  const baseKeys: KnownThemeKey[] | undefined = offered ? (offered.some((k) => k === initialBase) ? offered : [initialBase, ...offered]) : undefined;
+
   return (
     <AdminPage wide>
       <ProjectHeader project={project} active="design" note={current ? `design revision ${current.revision}` : "no design saved yet"} />
-      <DesignStudio weddingId={id} configs={configs} initialBase={current?.base ?? "rajwada"} initialOverrides={current?.overrides ?? {}} savedRevision={current?.revision ?? null} primaryLanguage={project.primary_language} />
+      {offered?.length === 0 && (
+        <div className="mb-4">
+          <Notice tone="warning">No design is assigned to {(await getOccasion(project.occasion)).name.en} yet. Assign designs to it under Occasions.</Notice>
+        </div>
+      )}
+      <DesignStudio weddingId={id} configs={configs} baseKeys={baseKeys} initialBase={initialBase} initialOverrides={current?.overrides ?? {}} savedRevision={current?.revision ?? null} primaryLanguage={project.primary_language} />
       {revisions && revisions.length > 0 && (
         <Card title={`Revisions (${revisions.length})`} icon={<History />} className="mt-6">
           <ul className="divide-y divide-line">

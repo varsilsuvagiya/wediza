@@ -4,6 +4,7 @@ import { CreditCard } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
 import { formatPaise } from "@/lib/format";
+import { projectTitle } from "@/lib/occasions";
 import { AdminPage, Badge, Card, EmptyState, LinkTabs, PageTitle, Pagination, SortTh, Table, TBody, Td, Th, THead, Tr, type Tone } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Payments" };
@@ -123,7 +124,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
                       <Td className="font-mono text-[0.8rem] text-fg-muted">{p.receipt_no ?? "—"}</Td>
                       <Td>
                         <Link href={`/admin/projects/${p.wedding_id}/billing`} className="font-medium hover:underline">
-                          {p.groom_name && p.bride_name ? `${p.groom_name} & ${p.bride_name}` : p.full_name}
+                          {projectTitle(p, p.full_name)}
                         </Link>
                         <p className="text-xs text-fg-subtle">{p.code}</p>
                       </Td>

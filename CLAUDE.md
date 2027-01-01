@@ -72,6 +72,14 @@ public/fonts/            # self-hosted woff2 (Gujarati/Devanagari included), pub
 
 Statuses live in `src/lib/workflow.ts` (mirrors the `wedding_status` DB enum).
 
+## Occasions (wedding, engagement, baby shower, …)
+
+- Rows in `occasions`, managed at `/admin/occasions`; adding one needs no code. Types and helpers: `src/lib/occasions.ts`, reads: `src/features/occasions/queries.ts`.
+- A project is a `weddings` row whatever its occasion (`weddings.occasion`). Person 1 is stored in `groom_name`, person 2 (optional) in `bride_name`; show names with `projectTitle()`.
+- `templates.occasions` / `packages.occasions` say what is offered for which occasion. Slugs never change; occasions are archived, not deleted. `template_categories` is design style, not occasion.
+- The customer form is built by `formForOccasion()`; the wedding keeps `defaultFormSchema` unchanged.
+- Migration `20270101000001_occasions.sql` was applied to production on 2027-01-01. Without it (a fresh database) `occasionsReady()` is false and the app is wedding-only. All current designs are worded for weddings.
+
 ## Conventions and invariants
 
 - Authorise in code: every admin page/action calls `requireAdmin()` (DB-checked session, cookie `wz_admin`, only the SHA-256 hash stored). The proxy redirect is just a shortcut.

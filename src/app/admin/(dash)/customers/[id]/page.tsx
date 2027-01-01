@@ -7,7 +7,9 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { getCustomer } from "@/features/customers/queries";
 import { archiveCustomer, updateCustomer } from "@/features/customers/actions";
+import { activeOccasions } from "@/features/occasions/queries";
 import { formatDate } from "@/lib/format";
+import { projectTitle } from "@/lib/occasions";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { AdminPage, Card, EmptyState, PageTitle } from "@/components/admin/ui";
 import { CustomerForm } from "../customer-form";
@@ -39,7 +41,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
       <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-6">
           <Card title="Send details form">
-            <SendForm customerId={id} whatsapp={customer.whatsapp ?? customer.phone} />
+            <SendForm customerId={id} whatsapp={customer.whatsapp ?? customer.phone} occasions={await activeOccasions()} />
           </Card>
 
           <Card title="Forms">
@@ -74,7 +76,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
                   <li key={w.id}>
                     <Link href={`/admin/projects/${w.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-surface-2">
                     <div>
-                      <p className="text-sm font-medium">{w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code}</p>
+                      <p className="text-sm font-medium">{projectTitle(w, w.code)}</p>
                       <p className="text-xs text-fg-subtle">
                         {w.code}
                         {w.wedding_date ? ` · ${formatDate(w.wedding_date)}` : ""}

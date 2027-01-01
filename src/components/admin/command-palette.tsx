@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { navItems } from "@/components/admin/nav";
 import { confirmLeave } from "@/components/admin/unsaved-guard";
 import { statusMeta, type WeddingStatus } from "@/lib/workflow";
+import { projectTitle } from "@/lib/occasions";
 
 type Result = { key: string; href: string; label: string; hint?: string; group: string; icon: React.ComponentType<{ className?: string }> };
 
@@ -59,7 +60,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
     const projects = found.projects.map((p) => ({
       key: `p-${p.id}`,
       href: `/admin/projects/${p.id}`,
-      label: p.groom_name && p.bride_name ? `${p.groom_name} & ${p.bride_name}` : p.groom_name || p.bride_name || p.code,
+      label: projectTitle(p, p.code),
       hint: `${p.code} · ${statusMeta[p.status as WeddingStatus]?.label ?? p.status}`,
       group: "Projects",
       icon: FileText,

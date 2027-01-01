@@ -11,4 +11,10 @@ describe("weddingSlug", () => {
   it("handles a missing name", () => {
     expect(weddingSlug("ધ્રુવ", "Priya")).toBe("priya");
   });
+  it("ends with the occasion when it isn't a wedding", () => {
+    expect(weddingSlug("Rahul", "Priya", "wedding")).toBe("rahul-weds-priya");
+    expect(weddingSlug("Rahul", "Priya", "engagement")).toBe("rahul-priya-engagement");
+    expect(weddingSlug("Aarav", "", "naming-ceremony")).toBe("aarav-naming-ceremony");
+    expect(weddingSlug("", "", "birthday")).toBe("");
+  });
 });

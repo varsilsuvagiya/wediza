@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ImagePlus, Loader2, Plus, Trash2, X } from "lucide-react";
 import { saveDraft, submitForm, type PublicFormResult } from "@/features/inquiries/public-actions";
-import { eventKindLabels, eventKinds, formLocales, type EventInput, type FieldDef, type FormLocale, type FormSchema } from "@/features/inquiries/form-schema";
+import { eventKindLabels, eventKinds, eventNamesOf, formLocales, type EventInput, type FieldDef, type FormLocale, type FormSchema, type Localized } from "@/features/inquiries/form-schema";
 import { uiStrings, type UiStrings } from "@/features/inquiries/ui-strings";
 import { cn } from "@/lib/utils";
 import { mapsSearchUrl, safeHttpsUrl } from "@/templates/kankotri/traditional/maps";
@@ -24,6 +24,8 @@ export function InquiryForm({
   token: string; locale: FormLocale; schema: FormSchema; initialData: Data; initialUploads: Upload[]; customerName: string;
 }) {
   const t = uiStrings(locale);
+  // Only the wedding form has no suggested names; any other form is headed by its own details section ("Baby shower details").
+  const title = (eventNamesOf(schema) && schema.sections.find((s) => s.key === "wedding")?.title[locale]) || t.title;
   const router = useRouter();
   const [data, setData] = useState<Data>(initialData);
   const [uploads, setUploads] = useState<Upload[]>(initialUploads);
@@ -138,7 +140,7 @@ export function InquiryForm({
   return (
     <form onSubmit={onSubmit} noValidate>
       <header className="text-center">
-        <h1 className="font-display text-[2.6rem] leading-tight">{t.title}</h1>
+        <h1 className="font-display text-[2.6rem] leading-tight">{title}</h1>
         {customerName && <p className="mt-2 text-muted-foreground">{t.hello}, {customerName}</p>}
         <p className="mx-auto mt-4 max-w-lg text-[0.95rem] leading-relaxed text-muted-foreground">{t.intro}</p>
         <nav className="mt-5 flex justify-center gap-1" aria-label={t.language}>
@@ -266,7 +268,7 @@ function FieldInput({
       );
       break;
     case "events":
-      control = <EventsEditor value={Array.isArray(value) ? (value as Partial<EventInput>[]) : []} onChange={onChange} locale={locale} t={t} errors={errors} />;
+      control = <EventsEditor value={Array.isArray(value) ? (value as Partial<EventInput>[]) : []} onChange={onChange} names={field.eventNames} locale={locale} t={t} errors={errors} />;
       break;
     case "files":
       control = <FilesInput field={field} t={t} token={token} uploads={uploads} onChange={onUploadsChange} />;
@@ -306,11 +308,20 @@ function FieldInput({
 }
 
 function EventsEditor({
-  value, onChange, locale, t, errors,
+  value, onChange, names, locale, t, errors,
 }: {
-  value: Partial<EventInput>[]; onChange: (v: Partial<EventInput>[]) => void; locale: FormLocale; t: UiStrings; errors: Record<string, string>;
+  value: Partial<EventInput>[]; onChange: (v: Partial<EventInput>[]) => void;
+  /** Suggested functions of a non-wedding form; empty means free text only. Absent: the wedding kinds. */
+  names?: Localized[]; locale: FormLocale; t: UiStrings; errors: Record<string, string>;
 }) {
   const update = (i: number, patch: Partial<EventInput>) => onChange(value.map((e, j) => (j === i ? { ...e, ...patch } : e)));
+  /** Row whose free name is being typed: it stays on "Other function" even while the text equals a suggestion. */
+  const [typing, setTyping] = useState<number | null>(null);
+  const suggested = (ev: Partial<EventInput>, i: number) => (typing === i ? -1 : (names ?? []).findIndex((n) => n.en === ev.name));
+  const added = (): Partial<EventInput> => {
+    if (!names) return { kind: value.length === 0 ? "ceremony" : "custom" };
+    return { kind: "custom", name: names.find((n) => !value.some((ev) => ev.name === n.en))?.en ?? "" };
+  };
   const err = (i: number, k: string) => !!errors[`events.${i}.${k}`];
 
   return (
@@ -318,24 +329,47 @@ function EventsEditor({
       {value.map((ev, i) => (
         <div key={i} className="rounded-2xl border border-hairline bg-paper p-4">
           <div className="flex items-center gap-3">
-            <select
-              aria-label={t.eventType}
-              value={ev.kind ?? "ceremony"}
-              onChange={(e) => update(i, { kind: e.target.value as EventInput["kind"] })}
-              className={cn(input, "h-11 flex-1 font-medium")}
-            >
-              {eventKinds.map((k) => (
-                <option key={k} value={k}>
-                  {eventKindLabels[k][locale]}
-                </option>
-              ))}
-            </select>
+            {!names ? (
+              <select
+                aria-label={t.eventType}
+                value={ev.kind ?? "ceremony"}
+                onChange={(e) => update(i, { kind: e.target.value as EventInput["kind"] })}
+                className={cn(input, "h-11 flex-1 font-medium")}
+              >
+                {eventKinds.map((k) => (
+                  <option key={k} value={k}>
+                    {eventKindLabels[k][locale]}
+                  </option>
+                ))}
+              </select>
+            ) : names.length > 0 ? (
+              <select
+                aria-label={t.eventType}
+                value={suggested(ev, i)}
+                onChange={(e) => update(i, { kind: "custom", name: names[Number(e.target.value)]?.en ?? "" })}
+                className={cn(input, "h-11 flex-1 font-medium")}
+              >
+                {names.map((n, j) => (
+                  <option key={j} value={j}>
+                    {n[locale]}
+                  </option>
+                ))}
+                <option value={-1}>{eventKindLabels.custom[locale]}</option>
+              </select>
+            ) : (
+              <input aria-label={t.eventType} placeholder={t.eventType} maxLength={80} value={ev.name ?? ""} onChange={(e) => update(i, { kind: "custom", name: e.target.value })} className={cn(input, "h-11 flex-1 font-medium")} />
+            )}
             <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="grid size-11 place-items-center rounded-xl text-muted-foreground hover:bg-red-50 hover:text-red-600" aria-label={t.removeEvent}>
               <Trash2 className="size-4" />
             </button>
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {ev.kind === "custom" && <Mini label={t.eventName} className="sm:col-span-3" value={ev.name} onChange={(v) => update(i, { name: v })} />}
+            {names && names.length > 0 && suggested(ev, i) < 0 && (
+              <div className="sm:col-span-3" onFocus={() => setTyping(i)} onBlur={() => setTyping(null)}>
+                <Mini label={t.eventName} value={ev.name} onChange={(v) => update(i, { kind: "custom", name: v })} />
+              </div>
+            )}
+            {!names && ev.kind === "custom" && <Mini label={t.eventName} className="sm:col-span-3" value={ev.name} onChange={(v) => update(i, { name: v })} />}
             <Mini label={t.date} type="date" value={ev.date} onChange={(v) => update(i, { date: v })} invalid={err(i, "date")} />
             <Mini label={t.start} type="time" value={ev.start_time} onChange={(v) => update(i, { start_time: v })} invalid={err(i, "start_time")} />
             <Mini label={t.end} type="time" value={ev.end_time} onChange={(v) => update(i, { end_time: v })} invalid={err(i, "end_time")} />
@@ -353,7 +387,7 @@ function EventsEditor({
       {value.length < 20 && (
         <button
           type="button"
-          onClick={() => onChange([...value, { kind: value.length === 0 ? "ceremony" : "custom" }])}
+          onClick={() => onChange([...value, added()])}
           className="inline-flex h-11 items-center gap-2 rounded-full border border-dashed border-ink/25 px-5 text-sm font-medium hover:border-kumkum hover:text-kumkum"
         >
           <Plus className="size-4" aria-hidden /> {t.addEvent}

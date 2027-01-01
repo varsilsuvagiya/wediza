@@ -1,4 +1,4 @@
-import { eventKindLabels, type EventInput, type SubmissionData } from "./form-schema";
+import { eventKindLabels, type EventInput, type Localized, type SubmissionData } from "./form-schema";
 
 /** Event local date/time in India → ISO timestamp with +05:30 offset. */
 function istTimestamp(date: string | undefined, time: string | undefined): string | null {
@@ -10,9 +10,10 @@ const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null
 
 /**
  * Map a validated inquiry submission to wedding + event rows.
+ * `eventNames`: the form's suggested functions, so a picked one is saved in all three languages.
  * Pure function (unit-tested); the database function performs the inserts atomically.
  */
-export function mapSubmissionToWedding(data: SubmissionData) {
+export function mapSubmissionToWedding(data: SubmissionData, eventNames: Localized[] = []) {
   const languages = Array.isArray(data.languages) && data.languages.length ? (data.languages as string[]) : ["en"];
   const primary = languages.includes("gu") ? "gu" : languages.includes("hi") ? "hi" : "en";
 
@@ -34,9 +35,14 @@ export function mapSubmissionToWedding(data: SubmissionData) {
     },
   };
 
+  const eventName = (e: EventInput): Partial<Localized> & { en: string } => {
+    if (e.kind !== "custom" || !e.name) return { en: eventKindLabels[e.kind].en };
+    return eventNames.find((n) => n.en === e.name) ?? { en: e.name };
+  };
+
   const events = ((data.events as EventInput[] | undefined) ?? []).map((e) => ({
     kind: e.kind,
-    name: { en: e.kind === "custom" && e.name ? e.name : eventKindLabels[e.kind].en },
+    name: eventName(e),
     starts_at: istTimestamp(e.date, e.start_time),
     ends_at: e.end_time ? istTimestamp(e.date, e.end_time) : null,
     venue_name: e.venue || null,

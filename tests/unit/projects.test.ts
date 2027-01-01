@@ -30,4 +30,10 @@ describe("projectSchema", () => {
     expect(projectSchema.safeParse({ customer_id: "", package_id: "", bride_name: "", groom_name: "", wedding_date: "", city: "", delivery_deadline: "", primary_language: "gu", languages: ["gu"], internal_notes: "" }).success).toBe(false);
     expect(projectSchema.safeParse({ customer_id: crypto.randomUUID(), package_id: "", bride_name: "", groom_name: "", wedding_date: "", city: "", delivery_deadline: "", primary_language: "gu", languages: [], internal_notes: "" }).success).toBe(false);
   });
+  it("keeps the occasion and the second name, and reads a missing occasion as not submitted", () => {
+    const base = { customer_id: crypto.randomUUID(), package_id: "", bride_name: "Priya", groom_name: "Aarav", wedding_date: "", city: "", delivery_deadline: "", primary_language: "gu", languages: ["gu"], internal_notes: "" };
+    expect(projectSchema.parse({ ...base, occasion: "birthday" })).toMatchObject({ occasion: "birthday", bride_name: "Priya" });
+    expect(projectSchema.parse(base).occasion).toBeNull();
+    expect(projectSchema.parse({ ...base, occasion: "" }).occasion).toBeNull();
+  });
 });

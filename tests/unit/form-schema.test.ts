@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildSubmissionSchema, configureForm, defaultFormSchema, enabledFields, formSchemaZ } from "@/features/inquiries/form-schema";
+import { buildSubmissionSchema, configureForm, defaultFormSchema, enabledFields, eventNamesOf, formForOccasion, formSchemaZ } from "@/features/inquiries/form-schema";
+import { weddingOccasion, type Occasion } from "@/lib/occasions";
 
 const valid = {
   bride_name: "Kavya Patel",
@@ -72,5 +73,45 @@ describe("configureForm", () => {
   it("a disabled field is never required", () => {
     const cfg = configureForm(defaultFormSchema, { city: { enabled: false, required: true } });
     expect(enabledFields(cfg).find((f) => f.key === "city")).toBeUndefined();
+  });
+});
+
+describe("formForOccasion", () => {
+  const shower: Occasion = {
+    ...weddingOccasion,
+    slug: "baby-shower",
+    name: { en: "Baby shower", gu: "શ્રીમંત", hi: "" },
+    people: [{ en: "Mother-to-be", gu: "", hi: "" }],
+    date_label: { en: "Baby shower date", gu: "", hi: "" },
+    functions: [{ en: "Lunch", gu: "ભોજન", hi: "" }],
+    hidden_fields: ["groom_parents", "music"],
+  };
+  const form = formForOccasion(shower);
+  const field = (key: string) => form.sections.flatMap((s) => s.fields).find((f) => f.key === key);
+
+  it("keeps the wedding form unchanged", () => {
+    expect(formForOccasion(weddingOccasion)).toBe(defaultFormSchema);
+    expect(eventNamesOf(defaultFormSchema)).toBeUndefined();
+  });
+
+  it("is a valid snapshot worded for the occasion, falling back to English", () => {
+    expect(formSchemaZ.parse(form)).toEqual(form);
+    expect(form.sections.find((s) => s.key === "wedding")?.title).toMatchObject({ en: "Baby shower details", hi: "Baby shower की जानकारी" });
+    expect(field("wedding_date")?.label.gu).toBe("Baby shower date");
+    expect(eventNamesOf(form)).toEqual([{ en: "Lunch", gu: "ભોજન", hi: "Lunch" }]);
+    expect(eventNamesOf(formForOccasion({ ...shower, functions: [] }))).toEqual([]);
+  });
+
+  it("asks only for the occasion's people", () => {
+    expect(field("groom_name")).toMatchObject({ required: true, label: { en: "Mother-to-be: full name" } });
+    expect(field("bride_name")).toBeUndefined();
+    expect(field("bride_parents")).toBeUndefined();
+  });
+
+  it("switches hidden fields off, and the admin can switch them back on", () => {
+    expect(field("music")?.enabled).toBe(false);
+    const cfg = configureForm(form, { music: { enabled: true, required: false } });
+    expect(enabledFields(cfg).map((f) => f.key)).toContain("music");
+    expect(enabledFields(cfg).map((f) => f.key)).not.toContain("groom_parents");
   });
 });

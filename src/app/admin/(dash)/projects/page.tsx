@@ -3,10 +3,12 @@ import Link from "next/link";
 import { CalendarDays, FileText, LayoutGrid, List, Plus, Search } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { listProjects, projectSorts, type ProjectRow, type ProjectSort } from "@/features/projects/queries";
+import { DEFAULT_OCCASION, projectTitle } from "@/lib/occasions";
+import { listOccasions } from "@/features/occasions/queries";
 import { attentionGroups, statusMeta, weddingStatuses } from "@/lib/workflow";
 import { daysUntil, formatDate } from "@/lib/format";
 import { StatusBadge } from "@/components/admin/status-badge";
-import { AdminPage, Button, Card, EmptyState, ErrorBox, inputClass, LinkButton, PageTitle, Pagination, selectClass, SortTh, Table, TBody, Td, Th, THead, Tr } from "@/components/admin/ui";
+import { AdminPage, Button, Card, EmptyState, ErrorBox, inputClass, LinkButton, LinkTabs, PageTitle, Pagination, selectClass, SortTh, Table, TBody, Td, Th, THead, Tr } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Projects" };
@@ -21,13 +23,17 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/admin/p
   const sort: ProjectSort = str("sort") in projectSorts ? (str("sort") as ProjectSort) : "wedding";
   const dir = str("dir") === "desc" ? "desc" : "asc";
   const page = Math.max(1, Number(str("page")) || 1);
-  const filter = { q: str("q"), status: str("status"), group: str("group"), includeClosed: str("closed") === "1" };
+  const filter = { q: str("q"), status: str("status"), group: str("group"), occasion: str("occasion"), includeClosed: str("closed") === "1" };
   // Board: open projects in one go (bounded at 300). List: 50 per page, sortable.
-  const result = await listProjects(view === "list" ? { ...filter, sort, dir, page, pageSize: PAGE } : filter);
+  const [result, occasions] = await Promise.all([listProjects(view === "list" ? { ...filter, sort, dir, page, pageSize: PAGE } : filter), listOccasions()]);
+  const offered = occasions.filter((o) => o.status !== "draft" || o.slug === filter.occasion);
+  const filtered = !!(filter.q || filter.status || filter.group || filter.occasion);
+  // Names shown on the projects; the wedding needs none.
+  const names: OccasionNames = Object.fromEntries(occasions.filter((o) => o.slug !== DEFAULT_OCCASION).map((o) => [o.slug, o.name.en]));
   const today = new Date().toISOString().slice(0, 10);
 
   const qs = (patch: Record<string, string | null>) => {
-    const base = { view, q: filter.q, status: filter.status, group: filter.group, closed: filter.includeClosed ? "1" : "", sort: view === "list" && sort !== "wedding" ? sort : "", dir: view === "list" && dir !== "asc" ? dir : "" };
+    const base = { view, q: filter.q, status: filter.status, group: filter.group, occasion: filter.occasion, closed: filter.includeClosed ? "1" : "", sort: view === "list" && sort !== "wedding" ? sort : "", dir: view === "list" && dir !== "asc" ? dir : "" };
     const p = new URLSearchParams(Object.entries(base).filter(([, v]) => v) as [string, string][]);
     for (const [k, v] of Object.entries(patch)) {
       if (v) p.set(k, v);
@@ -56,6 +62,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/admin/p
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <form className="relative w-full max-w-xs" role="search">
           <input type="hidden" name="view" value={view} />
+          {filter.occasion && <input type="hidden" name="occasion" value={filter.occasion} />}
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
           <input name="q" defaultValue={filter.q} placeholder="Search names, code, city" aria-label="Search projects" className={`${inputClass} pl-9`} />
         </form>
@@ -71,6 +78,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/admin/p
           <form className="flex items-center gap-2">
             <input type="hidden" name="view" value="list" />
             {filter.q && <input type="hidden" name="q" value={filter.q} />}
+            {filter.occasion && <input type="hidden" name="occasion" value={filter.occasion} />}
             <select name="status" defaultValue={filter.status} aria-label="Status" className={`${selectClass} w-48`}>
               <option value="">Open projects</option>
               {weddingStatuses.map((s) => (
@@ -93,23 +101,34 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/admin/p
         )}
       </div>
 
+      {offered.length > 1 && (
+        <LinkTabs
+          className="mb-4"
+          label="Occasion"
+          items={[{ href: qs({ occasion: null }), label: "All", active: !filter.occasion }, ...offered.map((o) => ({ href: qs({ occasion: o.slug }), label: o.name.en, active: filter.occasion === o.slug }))]}
+        />
+      )}
+
       {!result.ok ? (
         <ErrorBox title="Couldn't load projects" message={result.error} />
       ) : result.rows.length === 0 ? (
         <Card>
-          <EmptyState icon={<FileText />} title={filter.q || filter.status || filter.group ? "No matching projects" : "No projects yet"} description={filter.q || filter.status || filter.group ? "Try a different search or clear the filters." : "Projects appear here when you convert a submitted form or create one manually."} action={filter.q || filter.status || filter.group ? <LinkButton variant="secondary" href={`/admin/projects?view=${view}`}>Clear filters</LinkButton> : <LinkButton href="/admin/projects/new"><Plus aria-hidden /> New project</LinkButton>} />
+          <EmptyState icon={<FileText />} title={filtered ? "No matching projects" : "No projects yet"} description={filtered ? "Try a different search or clear the filters." : "Projects appear here when you convert a submitted form or create one manually."} action={filtered ? <LinkButton variant="secondary" href={`/admin/projects?view=${view}`}>Clear filters</LinkButton> : <LinkButton href="/admin/projects/new"><Plus aria-hidden /> New project</LinkButton>} />
         </Card>
       ) : view === "board" ? (
-        <Board rows={result.rows} today={today} />
+        <Board rows={result.rows} names={names} today={today} />
       ) : (
-        <ListView rows={result.rows} today={today} sort={sort} dir={dir} sortHref={(k, d) => qs({ sort: k === "wedding" ? null : k, dir: d === "asc" ? null : d, page: null })} page={page} total={result.total} pageHref={(n) => qs({ page: n > 1 ? String(n) : null })} />
+        <ListView rows={result.rows} names={names} today={today} sort={sort} dir={dir} sortHref={(k, d) => qs({ sort: k === "wedding" ? null : k, dir: d === "asc" ? null : d, page: null })} page={page} total={result.total} pageHref={(n) => qs({ page: n > 1 ? String(n) : null })} />
       )}
     </AdminPage>
   );
 }
 
+/** Occasion slug → name, without the wedding. */
+type OccasionNames = Record<string, string>;
+
 function couple(p: ProjectRow) {
-  return p.groom_name && p.bride_name ? `${p.groom_name} & ${p.bride_name}` : p.groom_name || p.bride_name || p.customer?.full_name || p.code;
+  return projectTitle(p, p.customer?.full_name || p.code);
 }
 
 function Countdown({ date, today }: { date: string | null; today: string }) {
@@ -119,7 +138,7 @@ function Countdown({ date, today }: { date: string | null; today: string }) {
 }
 
 /** Board columns follow the "needs attention" groups so the board answers "what do I do next?". */
-function Board({ rows, today }: { rows: ProjectRow[]; today: string }) {
+function Board({ rows, names, today }: { rows: ProjectRow[]; names: OccasionNames; today: string }) {
   const columns = attentionGroups.map((g) => ({ ...g, items: rows.filter((r) => g.statuses.includes(r.status)) }));
   const rest = rows.filter((r) => !attentionGroups.some((g) => g.statuses.includes(r.status)));
   if (rest.length) columns.push({ key: "closed", label: "Closed", statuses: [], owner: "customer", items: rest });
@@ -141,6 +160,7 @@ function Board({ rows, today }: { rows: ProjectRow[]; today: string }) {
                     <p className="truncate text-sm font-medium">{couple(p)}</p>
                     <p className="mt-0.5 truncate text-xs text-fg-subtle">
                       {p.code}
+                      {names[p.occasion] ? ` · ${names[p.occasion]}` : ""}
                       {p.city ? ` · ${p.city}` : ""}
                     </p>
                     <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
@@ -159,7 +179,7 @@ function Board({ rows, today }: { rows: ProjectRow[]; today: string }) {
   );
 }
 
-function ListView({ rows, today, sort, dir, sortHref, page, total, pageHref }: { rows: ProjectRow[]; today: string; sort: ProjectSort; dir: "asc" | "desc"; sortHref: (k: string, d: "asc" | "desc") => string; page: number; total: number; pageHref: (n: number) => string }) {
+function ListView({ rows, names, today, sort, dir, sortHref, page, total, pageHref }: { rows: ProjectRow[]; names: OccasionNames; today: string; sort: ProjectSort; dir: "asc" | "desc"; sortHref: (k: string, d: "asc" | "desc") => string; page: number; total: number; pageHref: (n: number) => string }) {
   const sortProps = { current: sort, dir, href: sortHref };
   return (
     <Card>
@@ -180,7 +200,10 @@ function ListView({ rows, today, sort, dir, sortHref, page, total, pageHref }: {
                 <Link href={`/admin/projects/${p.id}`} className="font-medium hover:underline">
                   {couple(p)}
                 </Link>
-                <p className="text-xs text-fg-subtle">{p.code}</p>
+                <p className="text-xs text-fg-subtle">
+                  {p.code}
+                  {names[p.occasion] ? ` · ${names[p.occasion]}` : ""}
+                </p>
               </Td>
               <Td>
                 <StatusBadge status={p.status} />

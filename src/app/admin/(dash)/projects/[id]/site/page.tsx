@@ -88,7 +88,7 @@ export default async function SitePage({ params }: PageProps<"/admin/projects/[i
           <PublishPanel
             weddingId={id}
             hasDesign={(designs ?? 0) > 0}
-            initialSlug={pub?.slug ?? weddingSlug(project.groom_name ?? "", project.bride_name ?? "")}
+            initialSlug={pub?.slug ?? weddingSlug(project.groom_name ?? "", project.bride_name ?? "", project.occasion)}
             visibility={pub?.visibility ?? "unlisted"}
             hasPassword={!!pub?.password_hash}
             publishedAt={pub?.published_at ?? null}

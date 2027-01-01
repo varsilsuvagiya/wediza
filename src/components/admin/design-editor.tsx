@@ -37,15 +37,15 @@ const introDesign: Partial<Record<IntroKey, string>> = {
 type EditorProps = { value: TemplateConfig; onChange: (v: TemplateConfig) => void };
 const setter = ({ value, onChange }: EditorProps) => <K extends keyof TemplateConfig>(k: K, v: TemplateConfig[K]) => onChange({ ...value, [k]: v });
 
-export function ThemeSelect({ value, onChange, allowEmpty, label, id }: { value: KnownThemeKey | undefined; onChange: (v: ThemeKey | undefined) => void; allowEmpty?: string; label: string; id: string }) {
+export function ThemeSelect({ value, onChange, allowEmpty, label, id, keys = themeKeys }: { value: KnownThemeKey | undefined; onChange: (v: ThemeKey | undefined) => void; allowEmpty?: string; label: string; id: string; keys?: readonly KnownThemeKey[] }) {
   return (
     <label htmlFor={id} className="block">
       <span className={labelClass}>{label}</span>
       <select id={id} value={value ?? ""} onChange={(e) => onChange((e.target.value || undefined) as ThemeKey | undefined)} className={cn(selectClass, "mt-1.5")}>
         {allowEmpty && <option value="">{allowEmpty}</option>}
-        {themeKeys.map((k) => (
+        {keys.map((k) => (
           <option key={k} value={k}>
-            {themeNames[k]}
+            {(themeNames as Partial<Record<KnownThemeKey, string>>)[k] ?? k}
           </option>
         ))}
       </select>

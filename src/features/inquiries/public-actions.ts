@@ -4,6 +4,7 @@ import { log, withLogging } from "@/lib/log";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { sql, dbError } from "@/lib/db/sql";
+import { getOccasion, occasionsReady } from "@/features/occasions/queries";
 import { rateLimit } from "@/lib/ratelimit";
 import { clientIp } from "@/lib/request";
 import { audit } from "@/lib/audit";
@@ -92,7 +93,8 @@ async function persist(token: string, raw: unknown, mode: "draft" | "submit"): P
     if (to) {
       const d = parsed.data as Record<string, string | undefined>;
       const couple = [d.groom_name, d.bride_name].filter(Boolean).join(" & ") || form.customerName;
-      const email = buildInquirySubmitted({ formId: form.id, customerName: form.customerName, couple, weddingDate: d.wedding_date, city: d.city });
+      const occasion = await formOccasionName(form.id).catch(() => undefined);
+      const email = buildInquirySubmitted({ occasion, formId: form.id, customerName: form.customerName, couple, weddingDate: d.wedding_date, city: d.city });
       await sendEmail({ to, template: "inquiry_submitted", ...email, payload: { formId: form.id } });
     } else {
       log.warn("email.not_configured", { message: "ADMIN_NOTIFY_EMAIL not set; no submission email sent.", entity: { type: "inquiry_forms", id: form.id } });
@@ -103,6 +105,13 @@ async function persist(token: string, raw: unknown, mode: "draft" | "submit"): P
     log.info("inquiry_form.save", { entity: { type: "inquiry_forms", id: form.id } });
   }
   return { ok: true, savedAt: now };
+}
+
+/** Lowercase occasion name for the admin email. */
+async function formOccasionName(formId: string): Promise<string | undefined> {
+  if (!(await occasionsReady())) return undefined;
+  const [row] = await sql<{ occasion: string }[]>`select occasion from inquiry_forms where id = ${formId}`;
+  return (await getOccasion(row?.occasion)).name.en.toLowerCase();
 }
 
 export const saveDraft = withLogging("action.inquiries.saveDraft", async function saveDraft(token: string, data: unknown): Promise<PublicFormResult> {

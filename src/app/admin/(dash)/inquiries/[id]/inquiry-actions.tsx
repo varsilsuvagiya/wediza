@@ -7,7 +7,7 @@ import { convertToProject, regenerateFormLink, reopenForm, revokeForm } from "@/
 import { Button, Notice } from "@/components/admin/ui";
 import { LinkResult } from "../../customers/[id]/send-form";
 
-export function InquiryActions({ formId, status, revoked, weddingId }: { formId: string; status: string; revoked: boolean; weddingId: string | null }) {
+export function InquiryActions({ formId, status, revoked, weddingId, occasion }: { formId: string; status: string; revoked: boolean; weddingId: string | null; occasion: string }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -61,7 +61,7 @@ export function InquiryActions({ formId, status, revoked, weddingId }: { formId:
       )}
       {error && <Notice tone="error">{error}</Notice>}
       {done && !link && <Notice tone="success">{done}</Notice>}
-      {link && <LinkResult link={link} whatsapp={null} />}
+      {link && <LinkResult link={link} whatsapp={null} occasion={occasion} />}
     </div>
   );
 }

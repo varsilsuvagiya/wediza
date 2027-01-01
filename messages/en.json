@@ -168,6 +168,8 @@
     "title": "Our designs",
     "lede": "Every design is a complete visual system: layouts, typography, colour and motion. Choose one as a starting point, or ask us to combine them.",
     "styleLabel": "Style",
+    "filterAll": "All",
+    "filterLabel": "Filter by occasion",
     "suitsLabel": "Suits",
     "items": {
       "pithi": {

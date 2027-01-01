@@ -7,6 +7,8 @@ import { getAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db/sql";
 import { verify } from "@/lib/tokens";
 import { formatPaise } from "@/lib/format";
+import { DEFAULT_OCCASION, projectTitle } from "@/lib/occasions";
+import { getOccasion, occasionsReady } from "@/features/occasions/queries";
 
 export const metadata: Metadata = { title: "Receipt · Wediza", robots: { index: false, follow: false } };
 
@@ -28,11 +30,12 @@ async function Receipt({ params, searchParams }: PageProps<"/print/receipt/[id]"
   const tokenOk = typeof t === "string" && !!process.env.TOKEN_SECRET && verify(t, process.env.TOKEN_SECRET) === `receipt:${id}`;
   if (!tokenOk && !(await getAdmin())) notFound();
 
-  type Order = { id: string; total_paise: number; wedding: { code: string; groom_name: string | null; bride_name: string | null; wedding_date: string | null; customer: { full_name: string; phone: string | null; email: string | null } } };
+  type Order = { id: string; total_paise: number; wedding: { code: string; occasion: string; groom_name: string | null; bride_name: string | null; wedding_date: string | null; customer: { full_name: string; phone: string | null; email: string | null } } };
+  const ready = await occasionsReady();
   const [p] = await sql<{ id: string; receipt_no: string | null; purpose: string; amount_paise: number; refunded_paise: number; status: string; method: string | null; paid_at: string | null; note: string | null; order: Order }[]>`
     select p.id, p.receipt_no, p.purpose::text as purpose, p.amount_paise, p.refunded_paise, p.status::text as status, p.method, p.paid_at, p.note,
       json_build_object('id', o.id, 'total_paise', o.total_paise,
-        'wedding', json_build_object('code', w.code, 'groom_name', w.groom_name, 'bride_name', w.bride_name, 'wedding_date', w.wedding_date,
+        'wedding', json_build_object('code', w.code, 'occasion', ${ready ? sql`w.occasion` : sql`${DEFAULT_OCCASION}::text`}, 'groom_name', w.groom_name, 'bride_name', w.bride_name, 'wedding_date', w.wedding_date,
           'customer', json_build_object('full_name', c.full_name, 'phone', c.phone, 'email', c.email))) as "order"
     from payments p
     join orders o on o.id = p.order_id
@@ -47,6 +50,7 @@ async function Receipt({ params, searchParams }: PageProps<"/print/receipt/[id]"
 
   const business = { name: process.env.BUSINESS_NAME || "Wediza", address: process.env.BUSINESS_ADDRESS || "", gstin: process.env.BUSINESS_GSTIN || "" };
   const w = order.wedding;
+  const occasion = await getOccasion(w.occasion);
   const date = p.paid_at ? new Date(p.paid_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }) : "";
   const row = (k: string, v: string) => (
     <tr>
@@ -77,7 +81,7 @@ async function Receipt({ params, searchParams }: PageProps<"/print/receipt/[id]"
         <p style={{ margin: "0.5mm 0 0", color: "#6b6258" }}>{[w.customer.phone, w.customer.email].filter(Boolean).join(" · ")}</p>
         <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "8mm" }}>
           <tbody>
-            {row("For", `Wedding invitation · ${[w.groom_name, w.bride_name].filter(Boolean).join(" & ") || w.code}`)}
+            {row("For", `${occasion.name.en} invitation · ${projectTitle(w, w.code)}`)}
             {row("Project", w.code)}
             {row("Payment", p.purpose === "advance" ? "Advance" : p.purpose === "balance" ? "Balance" : "Payment")}
             {row("Method", (p.method ?? "Razorpay").replace("_", " "))}

@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/format";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { AdminPage, Card, EmptyState, PageTitle } from "@/components/admin/ui";
 import type { WeddingStatus } from "@/lib/workflow";
+import { projectTitle } from "@/lib/occasions";
 import { DeliveryRow } from "./delivery-row";
 
 export const metadata: Metadata = { title: "Deliveries" };
@@ -49,7 +50,7 @@ export default async function DeliveriesPage() {
               <Card key={w.id}>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
                   <div>
-                    <Link href={`/admin/projects/${w.id}`} className="font-medium hover:underline">{w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code}</Link>
+                    <Link href={`/admin/projects/${w.id}`} className="font-medium hover:underline">{projectTitle(w, w.code)}</Link>
                     <p className="text-xs text-fg-subtle">
                       {w.code}{w.wedding_date ? ` · ${formatDate(w.wedding_date)}` : ""}{w.package ? ` · ${w.package.name}` : ""}
                       {approval?.approved_at ? ` · approved by ${approval.approved_by_name} ${formatDate(approval.approved_at)}` : " · not approved yet"}

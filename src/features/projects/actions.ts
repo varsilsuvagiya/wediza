@@ -9,6 +9,8 @@ import { requireAdmin } from "@/lib/auth";
 import { sql, dbError } from "@/lib/db/sql";
 import { setWeddingStatus } from "@/features/payments/server";
 import { audit } from "@/lib/audit";
+import { DEFAULT_OCCASION } from "@/lib/occasions";
+import { activeOccasions, occasionsReady } from "@/features/occasions/queries";
 import { fieldErrors, formToObject, type ActionState } from "@/features/customers/schema";
 import { eventFormSchema, eventKeys, eventRow, projectKeys, projectSchema, statusChangeSchema } from "./schema";
 
@@ -20,6 +22,12 @@ function readProject(formData: FormData) {
   return { values, input: { ...values, languages } };
 }
 
+/** Error for an occasion that can't be chosen: only active ones, or the one the project already has. */
+async function occasionError(slug: string, current?: unknown): Promise<ActionState | null> {
+  if (slug === current || (await activeOccasions()).some((o) => o.slug === slug)) return null;
+  return { error: "Please fix the highlighted fields.", fieldErrors: { occasion: "Choose an active occasion" } };
+}
+
 export const createProject = withLogging("action.projects.createProject", async function createProject(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   const { values, input } = readProject(formData);
@@ -27,11 +35,15 @@ export const createProject = withLogging("action.projects.createProject", async 
   if (!parsed.success) return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error), values };
 
   const d = parsed.data;
+  const occasion = d.occasion ?? DEFAULT_OCCASION;
   let data: { id: string };
   try {
+    const invalid = await occasionError(occasion);
+    if (invalid) return { ...invalid, values };
+    const ready = await occasionsReady(); // before the migration there is no occasion column
     [data] = await sql<{ id: string }[]>`
-      insert into weddings (customer_id, package_id, bride_name, groom_name, wedding_date, city, delivery_deadline, primary_language, languages, internal_notes)
-      values (${d.customer_id}, ${d.package_id}, ${d.bride_name}, ${d.groom_name}, ${d.wedding_date}, ${d.city}, ${d.delivery_deadline}, ${d.primary_language}, ${d.languages}, ${d.internal_notes})
+      insert into weddings (${ready ? sql`occasion,` : sql``} customer_id, package_id, bride_name, groom_name, wedding_date, city, delivery_deadline, primary_language, languages, internal_notes)
+      values (${ready ? sql`${occasion},` : sql``} ${d.customer_id}, ${d.package_id}, ${d.bride_name}, ${d.groom_name}, ${d.wedding_date}, ${d.city}, ${d.delivery_deadline}, ${d.primary_language}, ${d.languages}, ${d.internal_notes})
       returning id`;
   } catch (e) {
     return { error: `Could not create project: ${dbError(e)}`, values };
@@ -51,12 +63,19 @@ export const updateProject = withLogging("action.projects.updateProject", async 
   if (!parsed.success) return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error), values };
 
   const d = parsed.data;
-  const keys = [...projectKeys, "languages"] as string[];
+  let keys = [...projectKeys, "languages"] as string[];
   let before: Record<string, unknown> | undefined;
+  let occasion = d.occasion;
   try {
+    const ready = await occasionsReady(); // before the migration there is no occasion column
+    if (!ready) keys = keys.filter((k) => k !== "occasion");
     [before] = await sql`select ${sql(keys)} from weddings where id = ${id}`;
+    const current = ready ? before?.occasion : DEFAULT_OCCASION;
+    occasion ??= (current as string | undefined) ?? DEFAULT_OCCASION;
+    const invalid = await occasionError(occasion, current);
+    if (invalid) return { ...invalid, values };
     await sql`
-      update weddings set customer_id = ${d.customer_id}, package_id = ${d.package_id}, bride_name = ${d.bride_name}, groom_name = ${d.groom_name},
+      update weddings set ${ready ? sql`occasion = ${occasion},` : sql``} customer_id = ${d.customer_id}, package_id = ${d.package_id}, bride_name = ${d.bride_name}, groom_name = ${d.groom_name},
         wedding_date = ${d.wedding_date}, city = ${d.city}, delivery_deadline = ${d.delivery_deadline}, primary_language = ${d.primary_language},
         languages = ${d.languages}, internal_notes = ${d.internal_notes}
       where id = ${id} and deleted_at is null`;
@@ -64,7 +83,7 @@ export const updateProject = withLogging("action.projects.updateProject", async 
     return { error: `Could not save: ${dbError(e)}`, values };
   }
 
-  await audit({ actorId: admin.userId, actorType: "admin", action: "project.update", entity: "weddings", entityId: id, diff: { changes: diffRecords(before, d as Record<string, unknown>, keys) } });
+  await audit({ actorId: admin.userId, actorType: "admin", action: "project.update", entity: "weddings", entityId: id, diff: { changes: diffRecords(before, { ...d, occasion } as Record<string, unknown>, keys) } });
   revalidatePath(`/admin/projects/${id}`);
   revalidatePath("/admin/projects");
   return { ok: true, values };

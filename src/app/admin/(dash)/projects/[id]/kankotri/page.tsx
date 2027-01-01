@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { ProjectHeader } from "@/components/admin/project-header";
 import { sql } from "@/lib/db/sql";
 import { getProject } from "@/features/projects/queries";
+import { getOccasion } from "@/features/occasions/queries";
 import { formatDate } from "@/lib/format";
 import { kankotriSizes } from "@/templates/kankotri/strings";
 import { previewWeddingData } from "@/templates/data.server";
@@ -29,6 +30,17 @@ export default async function KankotriPage({ params }: PageProps<"/admin/project
       select id, meta, created_at from deliverables where wedding_id = ${id} and kind::text = 'pdf' order by created_at desc limit 30`,
   ]);
   if (!project) notFound();
+
+  const occasion = await getOccasion(project.occasion);
+  if (!occasion.kankotri)
+    return (
+      <AdminPage>
+        <ProjectHeader project={project} active="kankotri" />
+        <Card>
+          <EmptyState icon={<FileText />} title="No Kankotri for this occasion" description={`The printed Kankotri is switched off for ${occasion.name.en}.`} />
+        </Card>
+      </AdminPage>
+    );
 
   // Placeholders: what prints for each empty field, written from the project's own data.
   const data = await previewWeddingData(project);

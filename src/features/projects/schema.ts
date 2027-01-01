@@ -22,6 +22,8 @@ const httpsUrl = z
 
 export const projectSchema = z.object({
   customer_id: z.string().uuid("Choose a customer"),
+  /** Null: not submitted (the wedding for a new project, unchanged for an existing one). The action checks that it is active. */
+  occasion: z.string().trim().max(40).default("").transform((v) => v || null),
   package_id: optionalUuid,
   bride_name: optionalText(120),
   groom_name: optionalText(120),
@@ -32,7 +34,7 @@ export const projectSchema = z.object({
   languages: z.array(z.enum(["en", "gu", "hi"])).min(1, "Choose at least one language"),
   internal_notes: optionalText(10000),
 });
-export const projectKeys = ["customer_id", "package_id", "bride_name", "groom_name", "wedding_date", "city", "delivery_deadline", "primary_language", "internal_notes"] as const;
+export const projectKeys = ["customer_id", "occasion", "package_id", "bride_name", "groom_name", "wedding_date", "city", "delivery_deadline", "primary_language", "internal_notes"] as const;
 
 export const statusChangeSchema = z.object({
   status: z.enum(weddingStatuses),

@@ -1,5 +1,7 @@
 import "server-only";
 import { sql, dbError } from "@/lib/db/sql";
+import { DEFAULT_OCCASION } from "@/lib/occasions";
+import { occasionsReady } from "@/features/occasions/queries";
 import { formSchemaZ, type FormSchema, type SubmissionData } from "./form-schema";
 
 export type InquiryListRow = {
@@ -42,6 +44,7 @@ export async function listInquiries(filter: InquiryFilter) {
 }
 
 export type InquiryDetail = InquiryListRow & {
+  occasion: string;
   wedding_id: string | null;
   schema: FormSchema | null;
   data: SubmissionData;
@@ -50,8 +53,9 @@ export type InquiryDetail = InquiryListRow & {
 
 export async function getInquiry(id: string): Promise<InquiryDetail | null> {
   try {
-    const [row] = await sql<(InquiryListRow & { wedding_id: string | null; schema_snapshot: unknown; sub_data: SubmissionData | null; uploads: InquiryDetail["uploads"] })[]>`
-      select ${listColumns()}, f.wedding_id, f.schema_snapshot,
+    const occasion = (await occasionsReady()) ? sql`f.occasion` : sql`${DEFAULT_OCCASION}::text as occasion`;
+    const [row] = await sql<(InquiryListRow & { occasion: string; wedding_id: string | null; schema_snapshot: unknown; sub_data: SubmissionData | null; uploads: InquiryDetail["uploads"] })[]>`
+      select ${listColumns()}, ${occasion}, f.wedding_id, f.schema_snapshot,
         (select s.data from inquiry_submissions s where s.inquiry_form_id = f.id limit 1) as sub_data,
         coalesce((
           select json_agg(json_build_object('id', u.id, 'field_key', u.field_key, 'path', u.path, 'width', u.width, 'height', u.height))

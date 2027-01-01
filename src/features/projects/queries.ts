@@ -1,10 +1,14 @@
 import "server-only";
 import { sql, dbError } from "@/lib/db/sql";
+import { DEFAULT_OCCASION, projectTitle } from "@/lib/occasions";
+import { listOccasions, occasionsReady } from "@/features/occasions/queries";
 import { attentionGroups, weddingStatuses, type WeddingStatus } from "@/lib/workflow";
 
 export type ProjectRow = {
   id: string;
   code: string;
+  /** Slug of the occasion; "wedding" before the occasions migration. */
+  occasion: string;
   status: WeddingStatus;
   status_changed_at: string;
   bride_name: string | null;
@@ -16,13 +20,16 @@ export type ProjectRow = {
   package: { id: string; name: string } | null;
 };
 
-/** Columns of ProjectRow, for a query over `weddings w`. */
-const listCols = () => sql`
-  w.id, w.code, w.status, w.status_changed_at, w.bride_name, w.groom_name, w.wedding_date, w.city, w.delivery_deadline,
+/**
+ * Columns of ProjectRow, for a query over `weddings w`. Takes `await occasionsReady()`.
+ * Stays synchronous: returning a SQL fragment from an async function would run it as a query.
+ */
+const listCols = (ready: boolean) => sql`
+  w.id, w.code, ${ready ? sql`w.occasion` : sql`${DEFAULT_OCCASION}::text as occasion`}, w.status, w.status_changed_at, w.bride_name, w.groom_name, w.wedding_date, w.city, w.delivery_deadline,
   (select json_build_object('id', c.id, 'full_name', c.full_name, 'phone', c.phone, 'whatsapp', c.whatsapp) from customers c where c.id = w.customer_id) as customer,
   (select json_build_object('id', k.id, 'name', k.name) from packages k where k.id = w.package_id) as package`;
 
-export type ProjectFilter = { q?: string; status?: string; group?: string; includeClosed?: boolean; sort?: ProjectSort; dir?: "asc" | "desc"; page?: number; pageSize?: number };
+export type ProjectFilter = { q?: string; status?: string; group?: string; occasion?: string; includeClosed?: boolean; sort?: ProjectSort; dir?: "asc" | "desc"; page?: number; pageSize?: number };
 
 /** Sortable columns of the project list (whitelisted SQL, never user text). */
 export const projectSorts = {
@@ -50,13 +57,15 @@ export async function listProjects(filter: ProjectFilter) {
   const like = `%${term}%`;
   const search = term ? sql`and (w.bride_name ilike ${like} or w.groom_name ilike ${like} or w.code ilike ${like} or w.city ilike ${like})` : sql``;
   try {
+    const ready = await occasionsReady();
+    const occasionFilter = ready && filter.occasion ? sql`and w.occasion = ${filter.occasion}` : sql``;
     const sort = filter.sort && filter.sort in projectSorts ? filter.sort : "wedding";
     const dir = filter.dir === "desc" ? "desc" : "asc";
     const size = Math.min(300, filter.pageSize ?? 300);
     const page = Math.max(1, filter.page ?? 1);
     const rows = await sql<(ProjectRow & { total: number })[]>`
-      select ${listCols()}, count(*) over()::int as total from weddings w
-       where w.deleted_at is null ${statusFilter} ${search}
+      select ${listCols(ready)}, count(*) over()::int as total from weddings w
+       where w.deleted_at is null ${statusFilter} ${occasionFilter} ${search}
        order by ${sql.unsafe(projectSorts[sort])} ${sql.unsafe(dir)} nulls last, w.id
        limit ${size} offset ${(page - 1) * size}`;
     return { ok: true as const, rows: [...rows], total: rows[0]?.total ?? 0 };
@@ -100,8 +109,9 @@ export type ProjectDetail = ProjectRow & {
 
 /** Full project. Callers authorise first (requireAdmin() or a verified signed token). */
 export async function getProject(id: string): Promise<ProjectDetail | null> {
+  const ready = await occasionsReady();
   const [p] = await sql<ProjectDetail[]>`
-    select ${listCols()}, w.customer_id, w.package_id, w.primary_language, w.languages, w.internal_notes, w.content, w.slug,
+    select ${listCols(ready)}, w.customer_id, w.package_id, w.primary_language, w.languages, w.internal_notes, w.content, w.slug,
            w.published_at, w.expires_at, w.created_at,
            coalesce((select json_agg(json_build_object('id', e.id, 'kind', e.kind, 'name', e.name, 'starts_at', e.starts_at, 'ends_at', e.ends_at,
                        'venue_name', e.venue_name, 'address', e.address, 'maps_url', e.maps_url, 'dress_code', e.dress_code,
@@ -128,8 +138,9 @@ export type ProjectSummary = ProjectRow & { package_id: string | null; primary_l
  * uploads, history and forms aggregates that only the project page and the Website tab need.
  */
 export async function getProjectSummary(id: string): Promise<ProjectSummary | null> {
+  const ready = await occasionsReady();
   const [p] = await sql<ProjectSummary[]>`
-    select ${listCols()}, w.package_id, w.primary_language
+    select ${listCols(ready)}, w.package_id, w.primary_language
       from weddings w
      where w.id = ${id} and w.deleted_at is null`;
   return p ?? null;
@@ -148,13 +159,16 @@ export async function getActivity(weddingId: string) {
 
 /** Choices for the project form. `customers: false` skips the customer list (edit form, customer locked). */
 export async function projectFormOptions({ customers: withCustomers = true }: { customers?: boolean } = {}) {
-  const [customers, packages] = await Promise.all([
+  const ready = await occasionsReady();
+  const [customers, packages, occasions] = await Promise.all([
     withCustomers
       ? sql<{ id: string; full_name: string }[]>`select id, full_name from customers where deleted_at is null order by full_name limit 1000`
       : Promise.resolve([] as { id: string; full_name: string }[]),
-    sql<{ id: string; name: string }[]>`select id, name from packages where deleted_at is null and active order by sort_order`,
+    sql<{ id: string; name: string; occasions: string[] | null }[]>`
+      select id, name, ${ready ? sql`occasions` : sql`null::text[] as occasions`} from packages where deleted_at is null and active order by sort_order`,
+    listOccasions(),
   ]);
-  return { customers: [...customers], packages: [...packages] };
+  return { customers: [...customers], packages: [...packages], occasions };
 }
 
 export type CalendarItem = { id: string; date: string; kind: "wedding" | "event" | "deadline"; title: string; projectId: string; time?: string };
@@ -184,8 +198,7 @@ export async function calendarItems(from: string, to: string): Promise<{ ok: tru
     return { ok: false, error: dbError(err) };
   }
 
-  const couple = (r: { code: string; bride_name: string | null; groom_name: string | null }) =>
-    r.groom_name && r.bride_name ? `${r.groom_name} & ${r.bride_name}` : r.code;
+  const couple = (r: CoupleRef) => projectTitle(r, r.code);
   const items: CalendarItem[] = [];
   for (const r of w) items.push({ id: `w-${r.id}`, date: r.wedding_date, kind: "wedding", title: couple(r), projectId: r.id });
   for (const r of d) items.push({ id: `d-${r.id}`, date: r.delivery_deadline, kind: "deadline", title: `Deliver: ${couple(r)}`, projectId: r.id });

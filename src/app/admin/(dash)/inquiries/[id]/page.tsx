@@ -7,6 +7,7 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { getInquiry } from "@/features/inquiries/queries";
 import { eventKindLabels, type EventInput, type FieldDef } from "@/features/inquiries/form-schema";
+import { getOccasion } from "@/features/occasions/queries";
 import { signedUrls } from "@/lib/storage";
 import { formatDate } from "@/lib/format";
 import { AdminPage, Card, EmptyState, PageTitle } from "@/components/admin/ui";
@@ -82,7 +83,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
 
         <aside className="space-y-4">
           <Card title="Actions">
-            <InquiryActions formId={inquiry.id} status={inquiry.status} revoked={!!inquiry.revoked_at} weddingId={inquiry.wedding_id} />
+            <InquiryActions formId={inquiry.id} status={inquiry.status} revoked={!!inquiry.revoked_at} weddingId={inquiry.wedding_id} occasion={(await getOccasion(inquiry.occasion)).name.en} />
           </Card>
           <p className="px-1 text-xs text-fg-subtle">Photo links expire after 15 minutes. Reload the page to refresh them.</p>
         </aside>

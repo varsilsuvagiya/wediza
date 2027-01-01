@@ -1,5 +1,5 @@
 import {
-  Archive, CalendarDays, ShieldCheck, CreditCard, FileText, Inbox, LayoutDashboard, Package, Palette, ScrollText, Settings, Truck, Users,
+  Archive, CalendarDays, ShieldCheck, CreditCard, FileText, Inbox, LayoutDashboard, Package, Palette, PartyPopper, ScrollText, Settings, Truck, Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -21,6 +21,7 @@ export const navGroups: NavGroup[] = [
   {
     label: "Studio",
     items: [
+      { href: "/admin/occasions", label: "Occasions", icon: PartyPopper, keywords: "wedding engagement baby shower events categories" },
       { href: "/admin/templates", label: "Templates", icon: Palette, keywords: "designs themes" },
       { href: "/admin/packages", label: "Packages", icon: Package, keywords: "pricing add-ons" },
       { href: "/admin/payments", label: "Payments", icon: CreditCard, keywords: "razorpay revenue refunds" },

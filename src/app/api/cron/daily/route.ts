@@ -10,6 +10,7 @@ import { buildDailyDigest } from "@/lib/email-templates";
 import { siteTag } from "@/features/site/published";
 import { planDigest } from "@/features/ops/digest";
 import { log } from "@/lib/log";
+import { projectTitle } from "@/lib/occasions";
 
 export const maxDuration = 60;
 
@@ -22,7 +23,7 @@ function authorized(req: NextRequest): boolean {
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-const title = (w: { groom_name: string | null; bride_name: string | null; code: string }) => (w.groom_name && w.bride_name ? `${w.groom_name} & ${w.bride_name}` : w.code);
+const title = (w: { groom_name: string | null; bride_name: string | null; code: string }) => projectTitle(w, w.code);
 
 /**
  * Daily job (Vercel Cron, see vercel.json). Vercel sends `Authorization: Bearer $CRON_SECRET`.
