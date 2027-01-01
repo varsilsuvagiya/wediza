@@ -1,0 +1,46 @@
+/* Potli: a quilt bundle hung from a star. Art: scripts/render/babycard/bs-potli.mjs */
+[data-card="bs-potli"] {
+  .ptl { position: absolute; inset: 0; overflow: hidden; color: var(--w-text); font-size: 3.7cqw; line-height: 1.42; text-align: left; }
+  .ptl :where(div, p, h1, i) { font-family: inherit; }
+  .ptl > img { position: absolute; display: block; }
+  .ptl-quilt { inset: 0; width: 100cqw; height: 200cqw; }
+  /* The art script casts this bundle's shadow on the quilt: keep both in step. */
+  .ptl-bundle { left: 41cqw; top: 3cqw; width: 62cqw; height: 163.2cqw; }
+
+  .ptl::after { position: absolute; left: 69.1cqw; top: 0; width: 0.4cqw; height: 3.6cqw; background: #5b8fc0; content: ""; }
+
+  .ptl-words { position: absolute; left: 7cqw; top: 12cqw; width: 61cqw; height: 104cqw; display: flex; flex-direction: column; }
+  .ptl-blessing { margin-bottom: 2cqw; }
+  .ptl-opening { width: 42cqw; font-family: var(--w-font-display); font-size: 6.4cqw; font-weight: 500; line-height: 1.16; color: var(--w-accent2); }
+  .ptl-names { margin: auto 0 2.4cqw; }
+  .ptl-name { font-family: var(--w-font-display); font-size: calc(18.5cqw * max(var(--fit), 0.56)); font-weight: 500; line-height: 0.94; letter-spacing: -0.02em; }
+  .ptl-name i { font-weight: 400; color: var(--w-accent); }
+  .ptl-honour { font-size: 3.8cqw; }
+  .ptl-ceremony { width: 47cqw; margin: auto 0; font-family: var(--w-font-display); font-size: calc(9cqw * max(var(--fit), 0.74)); font-weight: 600; line-height: 1.08; color: color-mix(in oklab, var(--w-accent) 84%, #000); }
+
+  .ptl-date { position: absolute; left: 7cqw; top: 121cqw; width: 37cqw; }
+  .ptl-weekday { color: var(--w-accent2); font-weight: 600; }
+  .ptl-day { margin-left: -0.6cqw; font-family: var(--w-font-display); font-size: 27cqw; font-weight: 500; line-height: 0.86; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+  .ptl-month { margin-top: 1.4cqw; font-weight: 600; }
+
+  .ptl-foot { position: absolute; inset: 167cqw 7cqw 7.5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .ptl-venue { font-family: var(--w-font-display); font-size: calc(7.2cqw * max(var(--fit), 0.78)); font-weight: 600; line-height: 1.14; }
+  .ptl-hosts { font-size: 3.5cqw; }
+
+  .ptl:lang(gu) :is(.ptl-opening, .ptl-name, .ptl-ceremony), .ptl:lang(hi) :is(.ptl-opening, .ptl-name, .ptl-ceremony) { letter-spacing: 0; line-height: 1.3; }
+  .ptl:lang(gu) .ptl-opening, .ptl:lang(hi) .ptl-opening { font-size: 5.2cqw; }
+  .ptl:lang(gu) .ptl-name, .ptl:lang(hi) .ptl-name { font-size: calc(14cqw * max(var(--fit), 0.64)); }
+  .ptl:lang(gu) .ptl-ceremony { font-size: calc(8cqw * max(var(--fit), 0.8)); font-weight: 500; }
+  .ptl:lang(hi) :is(.ptl-name, .ptl-ceremony, .ptl-opening) { font-weight: 400; } /* Yatra has one weight */
+  .ptl:lang(hi) :is(.ptl-weekday, .ptl-month) { font-weight: 400; }
+
+  .ptl[data-long] .ptl-words { top: 9cqw; height: 109cqw; }
+  .ptl[data-long] .ptl-foot { top: 165cqw; bottom: 6cqw; font-size: 3.5cqw; line-height: 1.34; }
+  .ptl[data-long] .ptl-name { font-size: 9.1cqw; }
+  .ptl[data-long]:is(:lang(gu), :lang(hi)) .ptl-ceremony { font-size: 6.4cqw; }
+
+  /* Only a name yet: the occasion moves under the bundle, large. */
+  .ptl:not(:has(.ptl-date, .ptl-foot)) .ptl-words { height: 178cqw; }
+  .ptl:not(:has(.ptl-date, .ptl-foot)) .ptl-names { margin-top: 24cqw; }
+  .ptl:not(:has(.ptl-date, .ptl-foot)) .ptl-ceremony { width: 86cqw; margin-bottom: 0; font-size: calc(14cqw * max(var(--fit), 0.6)); }
+}

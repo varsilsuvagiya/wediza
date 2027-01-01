@@ -1,0 +1,30 @@
+/* Madhumalti: applique elephants under a flowering creeper. Art: scripts/render/babycard/bs-madhumalti.mjs */
+[data-card="bs-madhumalti"] {
+  .mdh { position: absolute; inset: 0; color: var(--w-text); font-family: var(--w-font-body); }
+  .mdh :where(div, p, span, b) { font-family: inherit; }
+  .mdh-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .mdh-small { font-size: 3.9cqw; line-height: 1.4; }
+
+  .mdh-text { position: absolute; left: 24cqw; right: 8cqw; top: 36cqw; height: 85cqw; display: flex; flex-direction: column; align-items: flex-end; text-align: right; text-wrap: balance; }
+  .mdh-ceremony { margin-top: 1cqw; font-family: var(--w-font-display); font-size: calc(9.4cqw * max(var(--fit), 0.62)); line-height: 1.1; color: #a33d70; }
+  .mdh-for { margin-top: 3.4cqw; font-size: 3.7cqw; line-height: 1.4; }
+  .mdh-name { font-family: var(--w-font-display); font-size: calc(14.4cqw * max(var(--fit), 0.44)); line-height: 1.04; }
+  .mdh-name span { color: var(--w-accent); }
+  .mdh-date { margin-top: 3.4cqw; font-size: 3.9cqw; line-height: 1.45; }
+  .mdh-date b { display: block; font-size: 5cqw; font-weight: 600; line-height: 1.35; }
+  .mdh-where { margin-top: auto; padding-bottom: 1cqw; font-size: 3.7cqw; line-height: 1.4; }
+  .mdh-venue { font-family: var(--w-font-display); font-size: calc(6cqw * max(var(--fit), 0.66)); line-height: 1.2; }
+
+  /* On the green hill, under the feet. */
+  .mdh-hosts { position: absolute; left: 7cqw; right: 7cqw; top: 180.4cqw; height: 8cqw; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-weight: 500; font-size: calc(3.8cqw * max(var(--fit), 0.9)); line-height: 1.16; }
+
+  .mdh-text:not(:has(.mdh-date, .mdh-where)) { justify-content: center; height: 76cqw; }
+
+  .mdh:lang(gu) .mdh-name, .mdh:lang(hi) .mdh-name { font-size: calc(12.6cqw * max(var(--fit), 0.5)); line-height: 1.26; }
+  .mdh:lang(gu) .mdh-name { font-size: calc(13.2cqw * max(var(--fit), 0.5)); font-weight: 600; }
+  .mdh:lang(gu) .mdh-ceremony, .mdh:lang(hi) .mdh-ceremony { line-height: 1.28; font-weight: 600; margin-top: 0; }
+  .mdh:lang(gu) .mdh-for, .mdh:lang(hi) .mdh-for { margin-top: 2cqw; }
+  .mdh:lang(gu) .mdh-date, .mdh:lang(hi) .mdh-date { margin-top: 2cqw; }
+  .mdh:lang(gu) :is(.mdh-small, .mdh-for, .mdh-date) { font-size: 4.1cqw; }
+  .mdh:lang(gu) .mdh-hosts { font-size: calc(4.2cqw * max(var(--fit), 0.86)); }
+}

@@ -1,0 +1,37 @@
+/* Ghodiyu: a swing cradle whose stand frames the text. Art: scripts/render/babycard/bs-ghodiyu.mjs */
+[data-card="bs-ghodiyu"] {
+  .ghd { position: absolute; inset: 0; overflow: hidden; color: var(--w-text); font-size: 3.6cqw; line-height: 1.42; text-align: center; text-wrap: balance; }
+  .ghd :where(div, p, h1, i) { font-family: inherit; }
+  .ghd > img { position: absolute; inset: 0; display: block; width: 100cqw; height: 200cqw; }
+
+  .ghd-blessing { position: absolute; inset: 3.6cqw 14cqw auto; }
+  /* Between the two posts. */
+  .ghd-text { position: absolute; left: 14cqw; right: 14cqw; top: 88cqw; height: 95.5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  /* The pull cord hangs on the right of these lines. */
+  .ghd-head { padding: 0 8cqw; }
+  .ghd-ceremony { font-family: var(--w-font-display); font-size: calc(9.4cqw * max(var(--fit), 0.7)); font-weight: 400; line-height: 1.14; color: var(--w-accent); }
+  .ghd-honour { color: var(--w-muted); }
+  .ghd-name { font-family: var(--w-font-display); font-size: calc(13.6cqw * max(var(--fit), 0.67)); line-height: 1.08; }
+  .ghd-name i { font-style: normal; margin-right: 0.08em; color: var(--w-accent2); }
+  .ghd-when { border: solid var(--w-accent2); border-width: 0.3cqw 0; padding: 1.8cqw 0 2cqw; }
+  .ghd-date { font-family: var(--w-font-display); font-size: 7cqw; line-height: 1.25; font-variant-numeric: lining-nums; }
+  .ghd-venue { font-family: var(--w-font-display); font-size: calc(5.6cqw * max(var(--fit), 0.8)); line-height: 1.25; }
+  .ghd-hosts { color: var(--w-muted); font-size: 3.5cqw; }
+
+  .ghd:not(:has(.ghd-when)) .ghd-text { justify-content: center; gap: 9cqw; padding-bottom: 8cqw; }
+
+  .ghd:lang(gu) :is(.ghd-ceremony, .ghd-name), .ghd:lang(hi) :is(.ghd-ceremony, .ghd-name) { line-height: 1.34; }
+  .ghd:lang(gu) .ghd-name, .ghd:lang(hi) .ghd-name { font-size: calc(11.4cqw * max(var(--fit), 0.79)); }
+
+  .ghd[data-long] { font-size: 3.4cqw; line-height: 1.34; }
+  .ghd[data-long] .ghd-text { top: 85.5cqw; height: 99cqw; }
+  .ghd[data-long] .ghd-head { padding: 0 6cqw; }
+  .ghd[data-long] .ghd-ceremony { font-size: 5.9cqw; }
+  .ghd[data-long] .ghd-name { margin: 0 -1.5cqw; font-size: 9cqw; line-height: 1.05; letter-spacing: -0.02em; }
+  .ghd[data-long] .ghd-when { padding: 0.8cqw 0 1cqw; }
+  .ghd[data-long] .ghd-when p { display: inline; }
+  .ghd[data-long] .ghd-date { font-size: 5cqw; }
+  .ghd[data-long] .ghd-time { margin-left: 1.5cqw; }
+  .ghd[data-long] .ghd-hosts { font-size: 3.4cqw; }
+  .ghd[data-long]:is(:lang(gu), :lang(hi)) .ghd-name { letter-spacing: 0; line-height: 1.22; }
+}

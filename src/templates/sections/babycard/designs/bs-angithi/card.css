@@ -1,0 +1,41 @@
+/* Angithi: a stove glowing at the bottom right, text set left in the night sky. Art: scripts/render/babycard/bs-angithi.mjs */
+[data-card="bs-angithi"] {
+  .ang { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); text-align: left; }
+  .ang :where(div, p, span, i, b) { font-family: inherit; }
+  .ang-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ang-text {
+    position: absolute; left: 8.5cqw; right: 16cqw; top: 15cqw; height: 103cqw;
+    display: flex; flex-direction: column; gap: 5.5cqw;
+  }
+  .ang-bless { margin-bottom: 1.4cqw; font-size: 3.8cqw; line-height: 1.4; color: var(--w-accent); }
+  .ang-open { font-size: 3.8cqw; line-height: 1.4; color: var(--w-muted); }
+  .ang-ceremony { margin-top: 0.4cqw; font-family: var(--w-font-display); font-size: calc(8.4cqw * var(--fit)); line-height: 1.15; color: var(--w-accent); }
+
+  .ang-name { font-family: var(--w-font-display); font-size: calc(19cqw * max(var(--fit), 0.56)); line-height: 0.98; letter-spacing: -0.01em; }
+  .ang-second { margin-left: 5cqw; text-indent: -5cqw; padding-left: 5cqw; }
+  .ang-second i { font-style: normal; font-size: 0.62em; color: var(--w-accent); }
+  .ang-honour { margin-top: 2cqw; font-size: 3.7cqw; line-height: 1.4; color: var(--w-muted); }
+
+  /* The facts hang on one ember-coloured rule; narrow, so the sparks pass on the right. */
+  .ang-facts { width: 54cqw; padding-left: 3.4cqw; border-left: 0.5cqw solid var(--w-accent2); font-size: 3.8cqw; line-height: 1.42; }
+  .ang-date { font-weight: 600; font-size: 4.2cqw; }
+  .ang-where { margin-top: 1.6cqw; }
+  .ang-where b { display: block; font-size: 4.2cqw; font-weight: 600; color: #ffd08a; }
+  .ang-where span { display: block; color: var(--w-muted); }
+  .ang-hosts { width: 50cqw; font-size: 3.6cqw; line-height: 1.42; color: var(--w-muted); text-wrap: pretty; }
+
+  .ang:lang(gu) :is(.ang-ceremony, .ang-name), .ang:lang(hi) :is(.ang-ceremony, .ang-name) { line-height: 1.3; letter-spacing: 0; }
+  .ang:lang(gu) .ang-name { font-size: calc(17cqw * max(var(--fit), 0.56)); font-weight: 600; line-height: 1.22; }
+  .ang:lang(hi) .ang-name { font-size: calc(16cqw * max(var(--fit), 0.56)); }
+  .ang:lang(gu) .ang-ceremony { font-weight: 600; }
+  .ang[data-long] .ang-text { top: 13cqw; right: 12cqw; gap: 2.8cqw; }
+  .ang[data-long] :is(.ang-open, .ang-honour) { display: none; }
+  .ang[data-long] .ang-name { font-size: 9cqw; line-height: 1.02; }
+  .ang[data-long] .ang-second { margin-left: 0; text-indent: 0; padding-left: 0; }
+  .ang[data-long] .ang-facts { width: 58cqw; line-height: 1.34; }
+  .ang[data-long] .ang-where { margin-top: 0.6cqw; }
+  .ang[data-long] .ang-where b { font-size: 3.9cqw; }
+  .ang[data-long] .ang-hosts { width: 45cqw; line-height: 1.34; }
+  .ang[data-long]:lang(gu) .ang-name, .ang[data-long]:lang(hi) .ang-name { font-size: 9cqw; line-height: 1.24; }
+  .ang:not(:has(.ang-facts)) .ang-text { justify-content: center; gap: 9cqw; }
+}

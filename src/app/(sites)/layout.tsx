@@ -5,6 +5,7 @@ import { NavProgress } from "@/components/ui/nav-progress";
 import "@/fonts/app.css";
 import "@/fonts/templates.css";
 import "../globals.css";
+import "@/templates/sections/babycard/babycard.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 

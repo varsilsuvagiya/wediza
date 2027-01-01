@@ -1,9 +1,11 @@
 import { ImageResponse } from "next/og";
 import { getPublishedSite } from "@/features/site/published";
+import { isBabycard } from "@/templates/sections/babycard/keys";
+import { isEcard } from "@/templates/sections/ecard/keys";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Wedding invitation";
+export const alt = "Invitation";
 
 /**
  * Link-preview card (WhatsApp, iMessage, social). Uses the English names: the bundled OG renderer
@@ -16,6 +18,9 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
   const d = site?.snapshot.data;
   const groom = d?.groom.name.en ?? "";
   const bride = d?.bride.name.en ?? "";
+  const names = [groom, bride].filter(Boolean).join(" & ");
+  const base = site?.snapshot.config.base ?? "";
+  const label = isBabycard(base) ? "Baby shower invitation" : isEcard(base) ? "Engagement invitation" : "Wedding invitation";
   const date =
     d?.date && site?.visibility !== "password"
       ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))
@@ -24,8 +29,8 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: p.bg, color: p.text, fontFamily: "serif", border: `14px solid ${p.accent}` }}>
-        <div style={{ fontSize: 28, letterSpacing: 8, color: p.accent, textTransform: "uppercase" }}>Wedding invitation</div>
-        <div style={{ fontSize: groom && bride ? 104 : 72, marginTop: 36, display: "flex" }}>{groom && bride ? `${groom} & ${bride}` : "Wediza"}</div>
+        <div style={{ fontSize: 28, letterSpacing: 8, color: p.accent, textTransform: "uppercase" }}>{label}</div>
+        <div style={{ fontSize: groom && bride ? 104 : 72, marginTop: 36, display: "flex" }}>{names || "Wediza"}</div>
         {date && <div style={{ fontSize: 36, marginTop: 28, color: p.muted }}>{date}</div>}
       </div>
     ),

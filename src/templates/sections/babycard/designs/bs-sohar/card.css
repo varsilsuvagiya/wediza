@@ -1,0 +1,31 @@
+/* Sohar. In scripts/render/babycard/bs-sohar.mjs the notes end at y 33 and the petals over the dholak start at y 144. */
+[data-card="bs-sohar"] {
+  .soh { position: absolute; inset: 0; font-size: 3.6cqw; line-height: 1.38; text-align: left; }
+  .soh-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; }
+
+  .soh-words { position: absolute; top: 34cqw; left: 9cqw; width: 83cqw; height: 58cqw; align-content: center; }
+  .soh-verse { color: #7d2260; font-family: var(--w-font-display); font-size: var(--verse); font-weight: 500; line-height: 0.98; letter-spacing: -0.015em; text-wrap: pretty; }
+  .soh-verse:lang(gu), .soh-verse:lang(hi) { line-height: 1.34; letter-spacing: 0; }
+  .soh-blessing { margin-bottom: 1.6cqw; color: #2c5c87; }
+
+  .soh-who { position: absolute; top: 95cqw; left: 9cqw; width: 83cqw; }
+  h1 { color: #2c5c87; font-size: calc(5cqw * var(--fit)); font-weight: 600; line-height: 1.35; }
+  h2 { display: flex; flex-wrap: wrap; column-gap: 0.28em; font-family: var(--w-font-script); font-size: calc(10.5cqw * var(--fit)); font-weight: 400; line-height: 1.12; }
+  h2:lang(gu), h2:lang(hi) { line-height: 1.3; }
+  h2:lang(gu) { font-weight: 600; }
+
+  .soh-facts { position: absolute; top: 117cqw; left: 9cqw; display: grid; width: 83cqw; grid-template-columns: 37cqw 1fr; gap: 4cqw; border-top: 0.25cqw solid #b0709a; padding-top: 2.6cqw; }
+  .soh-facts[data-one] { grid-template-columns: 1fr; }
+  .soh-facts p { text-wrap: pretty; }
+  .soh-date { font-weight: 600; }
+  .soh-date[data-save] { color: #7d2260; font-family: var(--w-font-display); font-size: 7cqw; font-weight: 500; line-height: 1.2; }
+  .soh-facts li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 2cqw; }
+  .soh-facts li b { font-weight: 400; }
+  .soh-hosts { margin-top: 0.8cqw; color: #2c5c87; }
+  :is(h1, .soh-date, .soh-verse):lang(hi) { font-weight: 400; } /* Yatra One has one weight */
+  .soh[data-long] { font-size: 3.4cqw; line-height: 1.3;
+    .soh-words { top: 33cqw; height: 43cqw; } .soh-who { top: 77.5cqw; }
+    h2 { font-size: max(6.8cqw, calc(10.5cqw * var(--fit))); line-height: 1.06; } h2:lang(gu), h2:lang(hi) { font-size: 8cqw; line-height: 1.32; }
+    .soh-facts { top: 109.5cqw; grid-template-columns: 33cqw 1fr; padding-top: 2cqw; }
+  }
+}

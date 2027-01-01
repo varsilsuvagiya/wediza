@@ -1,0 +1,37 @@
+/* Tokri: basket above, names set on a diagonal, then date and place side by side. Art: scripts/render/babycard/bs-tokri.mjs */
+[data-card="bs-tokri"] {
+  .tok { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); text-align: left; }
+  .tok :where(div, p, i) { font-family: inherit; }
+  .tok-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .tok-text {
+    position: absolute; left: 8cqw; right: 8cqw; top: 108cqw; bottom: 8cqw;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .tok-bless { font-size: 3.6cqw; line-height: 1.4; color: var(--w-accent2); }
+  .tok-ceremony { font-family: var(--w-font-display); font-size: calc(7.4cqw * var(--fit)); line-height: 1.15; color: #7d4c20; }
+  .tok-open { margin-top: 0.4cqw; font-size: 4cqw; line-height: 1.35; color: #5f5e41; }
+
+  .tok-name { font-family: var(--w-font-display); font-size: calc(16cqw * max(var(--fit), 0.56)); line-height: 0.95; color: #4c5b27; }
+  .tok-second { text-align: right; }
+  .tok-second i { font-style: italic; font-size: 0.7em; color: #b4625c; }
+
+  .tok-honour { margin-top: 1.6cqw; font-size: 3.8cqw; line-height: 1.35; color: #5f5e41; }
+  .tok-second + .tok-honour { text-align: right; }
+
+  .tok-facts { display: grid; grid-template-columns: auto 1fr; column-gap: 5cqw; font-size: 3.8cqw; line-height: 1.38; color: #5f5e41; }
+  .tok-facts > div + div { padding-left: 5cqw; border-left: 0.3cqw solid var(--w-accent); }
+  .tok-big { margin-bottom: 0.6cqw; font-family: var(--w-font-display); font-size: 5cqw; line-height: 1.15; color: var(--w-text); font-variant-numeric: lining-nums; }
+  .tok-hosts { font-size: 3.7cqw; line-height: 1.4; }
+  .tok-hosts i { font-style: normal; color: #7d4c20; }
+
+  .tok:lang(gu) :is(.tok-ceremony, .tok-name, .tok-big), .tok:lang(hi) :is(.tok-ceremony, .tok-name, .tok-big) { line-height: 1.28; font-weight: 600; }
+  .tok:lang(gu) .tok-name, .tok:lang(hi) .tok-name { font-size: calc(13.5cqw * max(var(--fit), 0.66)); line-height: 1.16; }
+  .tok[data-long] .tok-name { font-size: 9cqw; line-height: 1.02; }
+  .tok[data-long]:lang(gu) .tok-name, .tok[data-long]:lang(hi) .tok-name { font-size: 9cqw; line-height: 1.24; }
+  .tok[data-long] .tok-big { font-size: 4.4cqw; }
+  .tok[data-long] :is(.tok-facts, .tok-hosts) { font-size: 3.5cqw; line-height: 1.34; }
+  .tok[data-long] .tok-ceremony { font-size: 5.4cqw; }
+  .tok[data-long] .tok-text { bottom: 6cqw; }
+  .tok[data-long] :is(.tok-open, .tok-honour) { display: none; }
+  .tok:not(:has(.tok-facts)) .tok-text { justify-content: center; gap: 8cqw; }
+}

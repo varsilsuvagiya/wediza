@@ -1,0 +1,46 @@
+/* Achaar: the jar is the card, its paper label carries the text. Art: scripts/render/babycard/bs-achaar.mjs */
+[data-card="bs-achaar"] {
+  .ach { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); text-wrap: balance; }
+  .ach :where(div, p, span, i) { font-family: inherit; }
+  .ach-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .ach-wall { position: absolute; left: 8cqw; right: 8cqw; top: 7.5cqw; }
+  .ach-open {
+    font-family: var(--w-font-script); font-size: 9.6cqw; line-height: 1.1; color: #6f2a18;
+  }
+
+  /* The label in the picture, inside its printed border. */
+  .ach-label {
+    position: absolute; left: 17.5cqw; right: 17.5cqw; top: 83cqw; bottom: 39cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .ach-ceremony { font-family: var(--w-font-display); font-size: calc(7cqw * var(--fit)); line-height: 1.15; color: var(--w-accent); }
+  .ach-honour { margin-top: 0.6cqw; font-size: 3.4cqw; line-height: 1.35; color: var(--w-muted); }
+  .ach-name { font-family: var(--w-font-display); font-size: calc(12.6cqw * max(var(--fit), 0.72)); line-height: 1; }
+  .ach-and { margin: 0.4cqw 0 -0.4cqw; font-family: var(--w-font-display); font-style: italic; font-size: 5.4cqw; line-height: 1; color: var(--w-accent2); }
+
+  /* The batch date, ruled off like the line on a jam label. */
+  .ach-date {
+    display: flex; align-items: center; justify-content: center; gap: 3cqw; width: 62cqw; padding: 1.7cqw 0;
+    border-block: 0.28cqw solid rgb(140 59 36 / 0.55); font-size: 3.7cqw; line-height: 1.35; text-align: left;
+  }
+  .ach-date span { display: block; }
+  .ach-day { font-family: var(--w-font-display); font-size: 12cqw; line-height: 0.9; color: var(--w-accent); font-variant-numeric: lining-nums; }
+  .ach-venue { font-family: var(--w-font-display); font-size: calc(5cqw * max(var(--fit), 0.68)); line-height: 1.2; }
+  .ach-address, .ach-hosts { font-size: 3.4cqw; line-height: 1.35; }
+  .ach-address { padding: 0 5cqw; color: var(--w-muted); }
+  .ach-hosts { margin-top: 1.4cqw; font-size: 3.7cqw; }
+  .ach-hosts i { font-style: normal; color: var(--w-accent); }
+
+  .ach:lang(gu) .ach-open, .ach:lang(hi) .ach-open { font-family: var(--w-font-display); font-size: 6.4cqw; line-height: 1.35; }
+  .ach:lang(gu) :is(.ach-ceremony, .ach-name, .ach-venue), .ach:lang(hi) :is(.ach-ceremony, .ach-name, .ach-venue) { line-height: 1.3; }
+  .ach:lang(gu) :is(.ach-honour, .ach-address, .ach-hosts) { font-size: 3.8cqw; }
+  .ach:lang(gu) .ach-name { font-size: calc(12cqw * max(var(--fit), 0.68)); }
+  .ach:lang(hi) .ach-name { font-size: calc(10cqw * max(var(--fit), 0.66)); }
+  .ach-label[data-long] .ach-name { font-size: 8cqw; line-height: 1.06; }
+  .ach-label[data-long] .ach-venue { font-size: 3.6cqw; }
+  .ach:lang(gu) [data-long] .ach-name { font-size: 8.6cqw; line-height: 1.24; }
+  .ach:lang(hi) [data-long] .ach-name { font-size: 8.4cqw; line-height: 1.2; }
+  .ach-label[data-long] .ach-honour { display: none; }
+  .ach-label:not(:has(.ach-date, .ach-where)) { justify-content: center; gap: 9cqw; padding-bottom: 8cqw; }
+  .ach:lang(gu) .ach-and, .ach:lang(hi) .ach-and { margin: -1cqw 0 -1.4cqw; font-size: 4.4cqw; }
+}

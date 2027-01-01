@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/w/[slug]">): Prom
   const site = await getPublishedSite(slug);
   if (!site) return { title: "Wediza", robots: { index: false } };
   const { data, primary } = site.snapshot;
-  const title = `${tr(data.groom.name, primary)} & ${tr(data.bride.name, primary)}`;
+  const title = [tr(data.groom.name, primary), tr(data.bride.name, primary)].filter(Boolean).join(" & ") || "Wediza";
   // Password-protected sites reveal nothing beyond the names in link previews.
   const description = site.visibility === "password" ? siteStrings(primary).invite : `${longDate(data.date, primary)} · ${tr(data.city, primary)}`;
   return {
@@ -68,7 +68,7 @@ function Notice({ site, locale, kind }: { site: PublishedSite; locale: SiteLocal
     <div lang={locale} className="w-site grid min-h-dvh place-items-center px-6 text-center" style={siteStyle(config)}>
       <div className="max-w-sm">
         <p className="w-script text-5xl text-[var(--w-accent)]">
-          {tr(data.groom.name, locale)} {t.and} {tr(data.bride.name, locale)}
+          {[tr(data.groom.name, locale), tr(data.bride.name, locale)].filter(Boolean).join(` ${t.and} `)}
         </p>
         <h1 className="w-display mt-8 text-3xl">{kind === "expired" ? t.unavailableTitle : t.protectedTitle}</h1>
         <p className="w-muted mt-3">{kind === "expired" ? t.unavailableBody : t.protectedBody}</p>

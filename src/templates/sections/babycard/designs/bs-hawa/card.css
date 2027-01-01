@@ -1,0 +1,31 @@
+/* Hawa: the curl of the cloth is open from 46 to 68cqw on the right; the rest of the words start at 118cqw. */
+[data-card="bs-hawa"] {
+  .hwa { font-size: 3.6cqw; line-height: 1.42; color: var(--w-text); text-align: left; }
+  .hwa:lang(gu) { font-size: 3.8cqw; }
+  p, h2 { margin: 0; }
+  .hwa-art { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+  .hwa-date:lang(gu) { font-size: 4.3cqw; }
+  .hwa-curl { position: absolute; top: 45cqw; left: 34cqw; display: flex; width: 58cqw; height: 21cqw; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .hwa-blessing { position: absolute; top: -41cqw; left: -27cqw; text-align: left; white-space: nowrap; color: #7a4a76; font-size: 3.5cqw; }
+  .hwa-ceremony { color: #7a3f76; font-family: var(--w-font-script); font-size: calc(10.8cqw * var(--fit)); line-height: 1.1; text-wrap: balance; }
+  .hwa-ceremony:lang(gu), .hwa-ceremony:lang(hi) { font-family: var(--w-font-display); font-size: calc(10cqw * var(--fit)); font-weight: 600; line-height: 1.35; }
+  .hwa-words { position: absolute; top: 117cqw; left: 9cqw; display: flex; width: 82cqw; height: 77cqw; flex-direction: column; justify-content: space-evenly; }
+  .hwa-honour { max-width: 62cqw; color: #7a4a76; font-size: 3.9cqw; }
+  .hwa-row { display: flex; align-items: center; justify-content: space-between; gap: 4cqw; }
+  h2 { flex: 1; font-family: var(--w-font-display); font-size: calc(15cqw * var(--fit)); font-weight: 400; line-height: 1.02; }
+  h2 span { display: block; white-space: nowrap; }
+  h2 i { color: var(--w-accent); font-style: normal; font-weight: 400; }
+  h2:lang(gu), h2:lang(hi) { font-size: calc(14cqw * var(--fit)); font-weight: 600; line-height: 1.24; }
+  .hwa-date { flex: none; border-left: 0.3cqw solid var(--w-line); padding-left: 4.5cqw; color: var(--w-accent2); line-height: 1.34; }
+  .hwa-date b { display: block; font-family: var(--w-font-display); font-size: 17cqw; font-weight: 400; line-height: 1; }
+  .hwa-date b:lang(gu), .hwa-date b:lang(hi) { font-size: 15cqw; line-height: 1.1; }
+  .hwa-time { color: var(--w-accent2); font-weight: 600; }
+  .hwa-venue { font-family: var(--w-font-display); font-size: 6.2cqw; line-height: 1.24; }
+  .hwa-foot { color: var(--w-muted); text-wrap: balance; strong { color: var(--w-text); font-weight: 600; } }
+  .hwa[data-full] .hwa-ceremony { font-size: calc(10cqw * var(--fit)); } .hwa[data-full] .hwa-ceremony:lang(gu), .hwa[data-full] .hwa-ceremony:lang(hi) { font-size: calc(9cqw * var(--fit)); line-height: 1.26; }
+  .hwa[data-full] { font-size: 3.4cqw; line-height: 1.34;
+    .hwa-row { flex-direction: column; align-items: stretch; gap: 1.8cqw; } h2 { font-size: calc(14.6cqw * var(--fit)); line-height: 1.12; }
+    h2:lang(gu), h2:lang(hi) { font-size: calc(9.6cqw * var(--fit)); line-height: 1.28; }
+    .hwa-date { display: flex; align-items: baseline; gap: 2.4cqw; border: 0; padding: 0; font-size: 4cqw; } .hwa-date b { font-size: 9cqw; } .hwa-venue { font-size: 5cqw; } }
+  .hwa[data-bare] { .hwa-words { top: 124cqw; height: 52cqw; } h2 { font-size: calc(24cqw * var(--fit)); } .hwa-honour, .hwa-foot { font-size: 4.4cqw; } }
+}

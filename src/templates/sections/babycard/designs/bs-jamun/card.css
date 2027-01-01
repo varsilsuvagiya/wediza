@@ -1,0 +1,34 @@
+/* Jamun: burgundy silk, gold-leaf jamun branches. Art: scripts/render/babycard/bs-jamun.py */
+[data-card="bs-jamun"] {
+  .jmn { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .jmn :where(div, p, span) { font-family: inherit; }
+  .jmn-silk { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .jmn-text {
+    position: absolute; left: 8cqw; right: 8cqw; top: 35cqw; bottom: 30cqw;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw;
+    font-size: 3.6cqw; line-height: 1.45; text-align: left;
+  }
+  .jmn-text:not(:has(.jmn-date)) { justify-content: flex-start; gap: 14cqw; top: 44cqw; }
+  /* Long names: smaller lettering leaves them the room. */
+  .jmn-text[data-long] { --k: 0.84; line-height: 1.36; }
+  .jmn-blessing { margin-bottom: 1cqw; color: var(--w-accent); }
+  .jmn-open { max-width: 52cqw; }
+  .jmn-title { margin: 1.5cqw 0 0 -0.8cqw; font-family: var(--w-font-display); font-size: calc(18.6cqw * var(--fit) * var(--k, 1)); line-height: 0.95; color: #f0cd8c; }
+  .jmn-title span { display: block; white-space: nowrap; }
+  .jmn-honour { margin-bottom: 1cqw; color: var(--w-accent); }
+  .jmn-name { font-family: var(--w-font-display); font-size: calc(10.4cqw * max(var(--fit), 0.66)); line-height: 1.12; text-wrap: balance; }
+  .jmn-name i { color: var(--w-accent); }
+  .jmn-message { max-width: 64cqw; margin-top: 2.4cqw; line-height: 1.5; text-wrap: pretty; color: #e6cbbf; }
+  .jmn-date { display: flex; align-items: center; gap: 4cqw; }
+  .jmn-day { font-family: var(--w-font-display); font-size: 17cqw; line-height: 1; font-variant-numeric: lining-nums; color: #f0cd8c; }
+  .jmn-date > div { padding-left: 4cqw; border-left: 0.25cqw solid var(--w-accent); }
+  .jmn-month { font-family: var(--w-font-display); font-size: 5.6cqw; line-height: 1.35; }
+  .jmn-where { max-width: 72cqw; text-wrap: balance; }
+  .jmn-venue { font-family: var(--w-font-display); font-size: 5.4cqw; line-height: 1.3; }
+  .jmn-hosts { margin-top: 1.6cqw; color: var(--w-accent); }
+
+  .jmn:is(:lang(gu), :lang(hi)) .jmn-title { font-size: calc(15cqw * var(--fit) * var(--k, 1)); line-height: 1.3; }
+  .jmn:is(:lang(gu), :lang(hi)) .jmn-name { font-size: calc(9.4cqw * max(var(--fit), 0.62)); line-height: 1.35; }
+  .jmn:is(:lang(gu), :lang(hi)) [data-long] .jmn-name { font-size: 6.4cqw; line-height: 1.3; }
+  .jmn:is(:lang(gu), :lang(hi)) [data-long] .jmn-title { --k: 0.74; line-height: 1.2; }
+}

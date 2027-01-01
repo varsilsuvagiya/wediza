@@ -1,0 +1,25 @@
+/* Chunri. The cloth of the art starts at 105cqw at the sides and 118cqw in the middle, so the words end above it. */
+[data-card="bs-chunri"] {
+  .chn { position: absolute; inset: 0 0 auto; height: 113cqw; padding: 7cqw 9cqw 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 3.9cqw; line-height: 1.36; color: var(--w-text); }
+  .chn-art { position: absolute; top: 0; left: 0; z-index: -1; width: 100cqw; height: 200cqw; max-width: none; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  .chn-blessing { margin-bottom: 1.4cqw; color: var(--w-accent); font-size: 3.6cqw; }
+  .chn-open, .chn-honour { color: var(--w-muted); }
+  .chn-ceremony { font-family: var(--w-font-script); font-size: calc(10cqw * var(--fit)); font-weight: 600; font-style: italic; line-height: 1.1; }
+  .chn-honour { margin-top: 3cqw; }
+  .chn-names { font-family: var(--w-font-display); font-size: calc(13cqw * var(--fit)); line-height: 1.06; color: #b3213c; font-weight: 400; }
+  .chn-names span { display: block; }
+  .chn-names i { font-style: normal; color: #a8600e; }
+  .chn-when { display: flex; align-items: center; justify-content: center; margin: 3cqw 0 2.6cqw; padding: 2.6cqw 1cqw; background: radial-gradient(circle, var(--w-accent) 32%, transparent 36%) 0 0 / 2.4cqw 1.2cqw repeat-x, radial-gradient(circle, var(--w-accent) 32%, transparent 36%) 0 100% / 2.4cqw 1.2cqw repeat-x; }
+  .chn-when > p { width: 29cqw; }
+  .chn-when > .chn-day { width: 20cqw; font-family: var(--w-font-display); font-size: 15cqw; line-height: 1; color: var(--w-text); }
+  .chn-venue { font-size: 5cqw; font-weight: 600; line-height: 1.25; }
+  .chn-message { margin-top: 2.2cqw; max-width: 72cqw; font-style: italic; }
+  .chn-hosts { margin-top: 2cqw; color: var(--w-muted); }
+  .chn-hosts b { color: var(--w-text); font-weight: 600; }
+  .chn[data-full] { padding-top: 5cqw; height: 111cqw; font-size: 3.4cqw; line-height: 1.3; .chn-ceremony { font-size: calc(7.6cqw * var(--fit)); } .chn-honour { margin-top: 1cqw; } .chn-names { font-size: calc(12cqw * var(--fit)); } .chn-when { margin: 1.8cqw 0 1.6cqw; padding: 1.8cqw 1cqw; } .chn-when > .chn-day { font-size: 11cqw; } .chn-venue { font-size: 4.2cqw; } .chn-message { margin-top: 1.2cqw; max-width: 82cqw; } .chn-hosts { margin-top: 1.2cqw; max-width: 76cqw; } }
+  .chn[data-bare] { .chn-open { font-size: 4.4cqw; } .chn-ceremony { font-size: calc(13cqw * var(--fit)); } .chn-honour { margin-top: 9cqw; } .chn-names { font-size: calc(19cqw * var(--fit)); } }
+  :lang(gu) &, :lang(hi) & { .chn-ceremony, .chn-message { font-style: normal; } .chn-ceremony { line-height: 1.3; } .chn-names { line-height: 1.26; } .chn-names { font-weight: 600; } .chn[data-full] .chn-names { font-size: 9cqw; line-height: 1.2; } .chn[data-full] .chn-ceremony { font-size: calc(6.6cqw * var(--fit)); } .chn[data-full] .chn-when { margin: 1.4cqw 0 1cqw; } .chn[data-full] .chn-message { margin-top: 0.8cqw; } .chn[data-full] .chn-hosts { margin-top: 0.6cqw; } }
+  :lang(gu) & .chn { font-size: 4.3cqw; }
+  :lang(gu) & .chn[data-full] { font-size: 3.5cqw; }
+}

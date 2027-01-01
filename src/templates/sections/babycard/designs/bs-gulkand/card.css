@@ -1,0 +1,35 @@
+/* Gulkand: rose petals falling into a silver bowl. Art: scripts/render/babycard/bs-gulkand.py */
+[data-card="bs-gulkand"] {
+  .glk { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .glk :where(div, p, span) { font-family: inherit; }
+  .glk-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  /* The block leans left: the petals fall down the right edge. */
+  .glk-text {
+    position: absolute; left: 7cqw; width: 70cqw; top: 13cqw; height: 127cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    text-align: center; text-wrap: balance; font-size: 3.6cqw; line-height: 1.5;
+  }
+  .glk-text[data-bare] { justify-content: center; gap: 14cqw; }
+  .glk-blessing { margin-bottom: 1cqw; color: #a03f56; }
+  .glk-honour { color: #a03f56; }
+  .glk-names { margin-top: 2cqw; font-family: var(--w-font-display); line-height: 1.12; color: #97324b; }
+  .glk-names p { font-size: calc(12cqw * max(var(--fit), 0.66)); }
+  .glk-names span { display: block; margin: 0.6cqw 0; font-size: 5.6cqw; line-height: 1; color: #a8485f; }
+  .glk-names[data-script] { font-family: var(--w-font-script); line-height: 1; }
+  .glk-names[data-script] p { font-size: calc(20cqw * var(--fit)); white-space: nowrap; }
+  .glk-names[data-script] span { margin: -0.6cqw 0 0; font-size: 8cqw; }
+  .glk-ceremony { font-family: var(--w-font-display); font-size: calc(8.4cqw * max(var(--fit), 0.75)); line-height: 1.25; }
+  .glk-message { max-width: 60cqw; margin: 1cqw auto 0; font-style: italic; }
+  .glk-date { padding: 1.6cqw 5cqw; border: solid #c9909c; border-width: 0.22cqw 0; }
+  .glk-day { font-family: var(--w-font-display); font-size: 6.4cqw; line-height: 1.3; white-space: nowrap; font-variant-numeric: lining-nums; }
+  .glk-venue { font-family: var(--w-font-display); font-size: 5.2cqw; line-height: 1.3; }
+  .glk-hosts { color: #a03f56; }
+  .glk-text[data-long] { top: 12cqw; height: 131cqw; line-height: 1.38; }
+
+  .glk:is(:lang(gu), :lang(hi)) .glk-names { line-height: 1.32; }
+  .glk:is(:lang(gu), :lang(hi)) .glk-message { font-style: normal; }
+  .glk:is(:lang(gu), :lang(hi)) .glk-names p { font-size: calc(13cqw * max(var(--fit), 0.56)); }
+  .glk:is(:lang(gu), :lang(hi)) [data-long] .glk-names p { font-size: 7.4cqw; }
+  .glk:is(:lang(gu), :lang(hi)) .glk-text[data-long] .glk-ceremony { font-size: 6.4cqw; }
+  .glk:is(:lang(gu), :lang(hi)) .glk-ceremony { font-size: calc(9cqw * max(var(--fit), 0.66)); }
+}

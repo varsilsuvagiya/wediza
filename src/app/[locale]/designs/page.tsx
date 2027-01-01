@@ -6,6 +6,7 @@ import { occasionText } from "@/lib/occasions";
 import { publicOccasions } from "@/features/occasions/public";
 import { PageHeader } from "@/components/marketing/page-header";
 import { designKeys, InvitationMock } from "@/components/marketing/invitation-mock";
+import { isBabycard, publicBabycards } from "@/templates/sections/babycard/keys";
 import { isEcard, publicEcards } from "@/templates/sections/ecard/keys";
 import { Section } from "@/components/marketing/ui";
 import { CtaBand } from "@/components/marketing/cta-band";
@@ -21,8 +22,9 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
   setRequestLocale(locale as Locale);
   const t = await getTranslations("designs");
   const tc = await getTranslations("common");
+  const demo = (key: string) => `/demo/${key}${locale === "en" ? "" : `?lang=${locale}`}`;
   const occasions = (await publicOccasions())
-    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k) || (isEcard(k) && publicEcards.includes(k))) }))
+    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k) || (isEcard(k) && publicEcards.includes(k)) || (isBabycard(k) && publicBabycards.includes(k))) }))
     .filter((o) => o.designs.length > 0);
 
   return (
@@ -33,12 +35,22 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
           occasions={occasions}
           allLabel={t("filterAll")}
           filterLabel={t("filterLabel")}
-          cardsTitle={t("cardsTitle")}
-          cardsLede={t("cardsLede")}
-          cards={publicEcards.map((key) => {
-            const name = t(`cards.${key}.name`);
-            return { key, name, style: t(`cards.${key}.style`), alt: t("cardAlt", { name }), href: `/demo/${key}${locale === "en" ? "" : `?lang=${locale}`}` };
-          })}
+          cardGroups={[
+            {
+              id: "engagement-ecards", title: t("cardsTitle"), lede: t("cardsLede"),
+              cards: publicEcards.map((key) => {
+                const name = t(`cards.${key}.name`);
+                return { key, name, style: t(`cards.${key}.style`), alt: t("cardAlt", { name }), href: demo(key), thumb: `/templates/ecard/${key}/thumb.webp` };
+              }),
+            },
+            {
+              id: "baby-shower-ecards", title: t("babyTitle"), lede: t("babyLede"),
+              cards: publicBabycards.map((key) => {
+                const name = t(`babyCards.${key}.name`);
+                return { key, name, style: t(`babyCards.${key}.style`), alt: t("babyAlt", { name }), href: demo(key), thumb: `/templates/babycard/${key}/thumb.webp` };
+              }),
+            },
+          ]}
           designs={designKeys.map((key) => ({
             key,
             mock: <InvitationMock design={key} />,

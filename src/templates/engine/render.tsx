@@ -64,6 +64,7 @@ import { morSections } from "../sections/mor/registry";
 import { divaSections } from "../sections/diva/registry";
 import { kamalSections } from "../sections/kamal/registry";
 import { abhlaSections } from "../sections/abhla/registry";
+import { babycardSections } from "../sections/babycard/registry";
 import { ecardSections } from "../sections/ecard/registry";
 import { longDate, safeUrl, siteStyle, tr } from "./style";
 import { cn } from "@/lib/utils";
@@ -159,6 +160,7 @@ const extraVariants: Partial<Record<VariantKey, { sections: Partial<Record<Secti
   kamal: { sections: kamalSections, fallback: "shwet", ownChrome: true },
   abhla: { sections: abhlaSections, fallback: "shwet", ownChrome: true },
   ecard: { sections: ecardSections, fallback: "shwet" },
+  babycard: { sections: babycardSections, fallback: "shwet" },
   times: { sections: timesSections, fallback: "shwet", ownChrome: true, after: TimesCredit },
   toran: { sections: toranRegistry, fallback: "kesariya" },
   patola: { sections: patolaRegistry, fallback: "kesariya" },
@@ -267,7 +269,7 @@ export function WeddingSite({ config, data, locale, mode, live, watermark, demo 
       {(() => { const After = extraVariants[config.base as VariantKey]?.after; return After ? <After t={t} /> : null; })()}
       {live && <LanguageBar languages={live.languages} current={locale} label={t.language} />}
       {watermark && <Watermark text={watermark} />}
-      {!extraVariants[config.base as VariantKey]?.ownChrome && <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={`${tr(data.groom.name, locale)} ${t.and} ${tr(data.bride.name, locale)}`} t={t} />}
+      {!extraVariants[config.base as VariantKey]?.ownChrome && <SiteControls music={music} shareUrl={config.base === "andaaz" ? null : live?.url ?? null} shareText={[tr(data.groom.name, locale), tr(data.bride.name, locale)].filter(Boolean).join(` ${t.and} `)} t={t} />}
     </div>
   );
 }

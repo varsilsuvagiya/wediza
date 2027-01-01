@@ -1,0 +1,32 @@
+/* Surajmukhi: a cane swing among sunflowers at dusk. Art: scripts/render/babycard/bs-surajmukhi.py */
+[data-card="bs-surajmukhi"] {
+  .sjm { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .sjm :where(div, p, span) { font-family: inherit; }
+  .sjm-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .sjm-text {
+    position: absolute; left: 32cqw; right: 7cqw; top: 63cqw; height: 88cqw;
+    display: flex; flex-direction: column; justify-content: space-between;
+    text-align: right; text-wrap: balance; font-size: 3.5cqw; line-height: 1.45;
+  }
+  .sjm-text[data-bare] { justify-content: center; gap: 12cqw; }
+  .sjm-gold { color: #f6c350; }
+  .sjm-ceremony { font-family: var(--w-font-display); font-size: calc(8.6cqw * max(var(--fit), 0.72)); line-height: 1.2; color: #f6c350; }
+  .sjm-name { font-family: var(--w-font-display); font-size: calc(11.4cqw * max(var(--fit), 0.66)); line-height: 1.16; }
+  .sjm-name span { color: #f6c350; }
+  .sjm-date { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 3cqw; }
+  .sjm-day { font-family: var(--w-font-display); font-size: 15cqw; line-height: 1; color: #f6c350; }
+  .sjm-month { font-family: var(--w-font-display); font-size: 4.8cqw; line-height: 1.35; }
+  .sjm-bee { position: absolute; right: 54cqw; bottom: 3cqw; width: 25cqw; height: 19.2cqw; overflow: visible; }
+  .sjm-venue { font-family: var(--w-font-display); font-size: 5cqw; line-height: 1.3; }
+
+  .sjm-text[data-long] { top: 60.5cqw; height: 92cqw; line-height: 1.34; }
+  .sjm-text[data-long] .sjm-ceremony { font-size: 5.3cqw; }
+  .sjm-text[data-long] .sjm-name { font-size: 6.2cqw; }
+  .sjm-text[data-long] .sjm-venue { font-size: 4.4cqw; }
+  .sjm-text[data-long] .sjm-day { font-size: 11cqw; }
+  .sjm:is(:lang(gu), :lang(hi)) :is(.sjm-name, .sjm-ceremony) { line-height: 1.34; }
+  .sjm:lang(gu) .sjm-text { font-size: 4cqw; line-height: 1.38; }
+  .sjm:is(:lang(gu), :lang(hi)) .sjm-name { font-size: calc(11.6cqw * max(var(--fit), 0.6)); }
+  .sjm:is(:lang(gu), :lang(hi)) .sjm-ceremony { font-size: calc(9.4cqw * max(var(--fit), 0.62)); }
+  .sjm:is(:lang(gu), :lang(hi)) [data-long] :is(.sjm-name, .sjm-ceremony) { font-size: 6.2cqw; line-height: 1.28; }
+}

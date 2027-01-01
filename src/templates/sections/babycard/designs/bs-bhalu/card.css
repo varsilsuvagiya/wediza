@@ -1,0 +1,39 @@
+/* Bhalu: a patchwork teddy on the window sill, looking at the moon. Art: scripts/render/babycard/bs-bhalu.mjs */
+[data-card="bs-bhalu"] {
+  .bhl { position: absolute; inset: 0; color: var(--w-text); font-family: var(--w-font-body); text-align: left; }
+  .bhl :where(div, p, span, i) { font-family: inherit; }
+  .bhl-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  /* Evening light on the painted board, so the address reads easily. */
+  .bhl::after { position: absolute; left: 0; right: 0; top: 174cqw; bottom: 0; content: ""; background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0.75) 25%); mix-blend-mode: soft-light; }
+  .bhl-sky { position: absolute; left: 9cqw; right: 9cqw; top: 11cqw; }
+  .bhl-bless { margin-bottom: 2cqw; font-size: 3.6cqw; line-height: 1.4; color: var(--w-muted); }
+  .bhl-open { font-size: 4.2cqw; line-height: 1.4; }
+  .bhl-names { margin-top: 3.5cqw; font-family: var(--w-font-display); font-weight: 400; }
+  .bhl-names p { font-size: calc(18cqw * var(--fit)); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+  /* The second name steps in, like the teddy climbing up to the sill. */
+  .bhl-names i { float: left; margin: 1.6cqw 3cqw 0 0.6cqw; font-size: 11cqw; line-height: 1.2; color: #94602f; }
+  .bhl-names i + p { overflow: hidden; }
+
+  /* On the moon (centre 71cqw, 94.5cqw; radius 22.5cqw). */
+  .bhl-moon { position: absolute; left: 50cqw; top: 72cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 42cqw; height: 45cqw; text-align: center; font-size: 3.7cqw; line-height: 1.35; }
+  .bhl-day { font-family: var(--w-font-display); font-size: 17cqw; line-height: 1; font-variant-numeric: lining-nums; }
+  .bhl-time { margin-top: 0.6cqw; font-size: 3.5cqw; color: #7c4f24; font-weight: 600; }
+
+  .bhl-side { position: absolute; left: 9cqw; top: 71.5cqw; width: 39cqw; }
+  .bhl-for { text-wrap: balance; font-size: 3.5cqw; line-height: 1.4; }
+  .bhl-ceremony { margin-top: 1.4cqw; font-family: var(--w-font-display); font-size: calc(7.6cqw * max(var(--fit), 0.8)); line-height: 1.1; color: #7c4f24; }
+  .bhl-hosts { margin-top: 3cqw; font-size: 3.4cqw; line-height: 1.4; }
+
+  .bhl-hosts span { display: block; }
+
+  .bhl-sill { position: absolute; z-index: 1; left: 9cqw; right: 9cqw; top: 178cqw; bottom: 3cqw; display: flex; flex-direction: column; justify-content: center; text-wrap: balance; }
+  .bhl-venue { font-family: var(--w-font-display); font-size: calc(5.8cqw * max(var(--fit), 0.78)); line-height: 1.2; }
+  .bhl-address { margin-top: 0.6cqw; font-size: 3.5cqw; line-height: 1.35; }
+
+  .bhl:lang(gu) .bhl-names p, .bhl:lang(hi) .bhl-names p { font-size: calc(14cqw * var(--fit)); line-height: 1.3; letter-spacing: 0; }
+  .bhl:lang(gu) .bhl-names, .bhl:lang(hi) .bhl-names { margin-top: 1cqw; }
+  .bhl:lang(gu) .bhl-names i, .bhl:lang(hi) .bhl-names i { font-size: 9cqw; margin-top: 3cqw; }
+  .bhl:lang(gu) .bhl-ceremony, .bhl:lang(hi) .bhl-ceremony { line-height: 1.34; margin-top: 0.4cqw; }
+  .bhl:lang(gu) .bhl-venue, .bhl:lang(hi) .bhl-venue { line-height: 1.32; }
+  .bhl:lang(gu) .bhl-day, .bhl:lang(hi) .bhl-day { font-size: 15cqw; line-height: 1.1; }
+}

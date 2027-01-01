@@ -1,3 +1,5 @@
+import { isBabycard } from "./sections/babycard/keys";
+import { sampleBabyShower } from "./sections/babycard/sample";
 import { isEcard } from "./sections/ecard/keys";
 import { sampleEngagement } from "./sections/ecard/sample";
 import type { WeddingData } from "./engine/types";
@@ -1713,6 +1715,7 @@ export const sampleAgni: WeddingData = {
 /** The sample wedding a template's demo (and its sample Kankotri) uses: the template's own sample where it has one. */
 export function sampleForTheme(key: string): WeddingData {
   if (isEcard(key)) return sampleEngagement;
+  if (isBabycard(key)) return sampleBabyShower;
   switch (key) {
     case "andaaz": return sampleAndaaz;
     case "palace": return samplePalace;

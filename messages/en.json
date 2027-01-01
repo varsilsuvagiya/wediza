@@ -663,6 +663,167 @@
         "name": "Shagun",
         "style": "Gota arch, shagun envelopes, coconut thali"
       }
+    },
+    "babyTitle": "Baby shower eCards",
+    "babyLede": "A gentle card for your shrimant, godh bharai or baby shower, ready to share on WhatsApp. In English, Gujarati or Hindi, with your names, date and venue.",
+    "babyAlt": "Sample baby shower card in the {name} design",
+    "babyCards": {
+      "bs-hatheli": {
+        "name": "Hatheli",
+        "style": "Mehndi palms with knitted booties"
+      },
+      "bs-champ": {
+        "name": "Champ",
+        "style": "Little cape on a washing line"
+      },
+      "bs-gir": {
+        "name": "Gir",
+        "style": "Sleeping lion cub at dawn"
+      },
+      "bs-ghughro": {
+        "name": "Ghughro",
+        "style": "Wooden rattle with photo"
+      },
+      "bs-magar": {
+        "name": "Magar",
+        "style": "Smiling crocodile pond"
+      },
+      "bs-pari": {
+        "name": "Pari",
+        "style": "Tiny lit door and dandelions"
+      },
+      "bs-shing": {
+        "name": "Shing",
+        "style": "Calf asleep in a peanut shell"
+      },
+      "bs-chunri": {
+        "name": "Chunri",
+        "style": "Bandhani lap of blessings"
+      },
+      "bs-pallav": {
+        "name": "Pallav",
+        "style": "Indigo leaves, quiet profile"
+      },
+      "bs-chhatri": {
+        "name": "Chhatri",
+        "style": "Silk umbrella, jasmine rain"
+      },
+      "bs-kamalini": {
+        "name": "Kamalini",
+        "style": "Line of light and lotus"
+      },
+      "bs-surajmukhi": {
+        "name": "Surajmukhi",
+        "style": "Sunflowers and a cane swing"
+      },
+      "bs-jamun": {
+        "name": "Jamun",
+        "style": "Burgundy silk, gold sprigs"
+      },
+      "bs-gulkand": {
+        "name": "Gulkand",
+        "style": "Rose petals in a silver bowl"
+      },
+      "bs-sevanti": {
+        "name": "Sevanti",
+        "style": "Coral pallu and sevanti"
+      },
+      "bs-madhumalti": {
+        "name": "Madhumalti",
+        "style": "Applique elephants and creeper"
+      },
+      "bs-bhalu": {
+        "name": "Bhalu",
+        "style": "Patchwork teddy and the moon"
+      },
+      "bs-angithi": {
+        "name": "Angithi",
+        "style": "Glowing coals and stars"
+      },
+      "bs-dhaba": {
+        "name": "Dhaba",
+        "style": "Truck-art enamel board"
+      },
+      "bs-achaar": {
+        "name": "Achaar",
+        "style": "Glazed pickle jar"
+      },
+      "bs-chatai": {
+        "name": "Chatai",
+        "style": "Picnic mat and tiffin"
+      },
+      "bs-valaiyal": {
+        "name": "Valaiyal",
+        "style": "Ring of glass bangles"
+      },
+      "bs-potli": {
+        "name": "Potli",
+        "style": "Quilt bundle on a star"
+      },
+      "bs-kadali": {
+        "name": "Kadali",
+        "style": "Banana-plant doorway"
+      },
+      "bs-panchang": {
+        "name": "Panchang",
+        "style": "Calendar leaf of your month"
+      },
+      "bs-yaadein": {
+        "name": "Yaadein",
+        "style": "Memory book with photo"
+      },
+      "bs-chandamama": {
+        "name": "Chandamama",
+        "style": "Crescent-moon cradle"
+      },
+      "bs-kaathi": {
+        "name": "Kaathi",
+        "style": "Sankheda toy horse"
+      },
+      "bs-sohar": {
+        "name": "Sohar",
+        "style": "A song sheet for your verse"
+      },
+      "bs-basant": {
+        "name": "Basant",
+        "style": "Watercolour spring trees"
+      },
+      "bs-tokri": {
+        "name": "Tokri",
+        "style": "Cane basket and quilt"
+      },
+      "bs-hawa": {
+        "name": "Hawa",
+        "style": "Dupatta in the breeze"
+      },
+      "bs-jodi": {
+        "name": "Jodi",
+        "style": "Two pairs of mojdi and a tiny one"
+      },
+      "bs-oti": {
+        "name": "Oti",
+        "style": "Brass thali of blessings"
+      },
+      "bs-ghodiyu": {
+        "name": "Ghodiyu",
+        "style": "Wooden cradle in block print"
+      },
+      "bs-antariksh": {
+        "name": "Antariksh",
+        "style": "Capsule around the moon"
+      },
+      "bs-teen-cup": {
+        "name": "Teen Cup",
+        "style": "Balcony at blue hour"
+      },
+      "bs-jasud": {
+        "name": "Jasud",
+        "style": "Silhouette in red hibiscus"
+      },
+      "bs-yashoda": {
+        "name": "Yashoda",
+        "style": "Kadamb tree and butter pot"
+      }
     }
   },
   "pricing": {

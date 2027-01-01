@@ -1,0 +1,42 @@
+/* Basant: amaltas and palash in wet watercolour. Art: scripts/render/babycard/bs-basant.py */
+[data-card="bs-basant"] {
+  .bsn { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); font-size: 3.6cqw; line-height: 1.5; text-wrap: balance; }
+  .bsn :where(div, p, span) { font-family: inherit; }
+  .bsn-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  /* One short line between the golden chains. */
+  .bsn-head { position: absolute; left: 34cqw; right: 32cqw; top: 14cqw; text-align: center; }
+  .bsn-text {
+    position: absolute; left: 8cqw; right: 8cqw; top: 36cqw; height: 104cqw;
+    display: flex; flex-direction: column; justify-content: space-between; text-align: center;
+  }
+  .bsn-text[data-bare] { justify-content: center; gap: 6cqw; }
+  .bsn-ceremony { font-family: var(--w-font-display); font-size: calc(9.4cqw * max(var(--fit), 0.7)); line-height: 1.15; color: #8c5f06; }
+  .bsn-names { font-family: var(--w-font-display); line-height: 1.12; color: #a52459; }
+  .bsn-names p { font-size: calc(15cqw * max(var(--fit), 0.56)); }
+  .bsn-names span { color: #8c5f06; }
+  /* The script names step across the page, one to the left and one to the right. */
+  .bsn-names[data-script] { font-family: var(--w-font-script); line-height: 1; }
+  .bsn-names[data-script] p { font-size: calc(21cqw * var(--fit)); white-space: nowrap; }
+  .bsn-names[data-script] p:nth-child(1):not(:last-child) { padding-right: 20cqw; }
+  .bsn-names[data-script] p:nth-child(2) { margin-top: -2cqw; padding-left: 10cqw; }
+  .bsn-names[data-script] span { font-size: 0.6em; }
+  .bsn-message { max-width: 66cqw; margin: 0 auto; font-style: italic; }
+  .bsn-facts { display: flex; text-align: left; }
+  .bsn-facts > div { flex: 1 1 0; }
+  .bsn-facts > :first-child:not(:last-child) { padding-right: 5cqw; text-align: right; }
+  .bsn-facts > :last-child:not(:first-child) { padding-left: 5cqw; border-left: 0.22cqw solid #b98a2a; }
+  .bsn-facts > :only-child { text-align: center; }
+  .bsn-big { margin-bottom: 0.4cqw; font-family: var(--w-font-display); font-size: 6cqw; line-height: 1.25; font-variant-numeric: lining-nums; }
+  .bsn-hosts { color: #8f1c4a; }
+
+  .bsn-text[data-long] { line-height: 1.4; }
+  .bsn-text[data-long] .bsn-facts > :first-child:not(:last-child) { flex: 0 0 37cqw; }
+  .bsn-text[data-long] .bsn-big { font-size: 5cqw; }
+  .bsn-text[data-long] .bsn-ceremony { font-size: 7.2cqw; }
+  .bsn-text[data-long] .bsn-names p { font-size: 8.4cqw; }
+  .bsn:is(:lang(gu), :lang(hi)) :is(.bsn-names, .bsn-ceremony) { line-height: 1.34; }
+  .bsn:is(:lang(gu), :lang(hi)) .bsn-ceremony { font-size: calc(10cqw * max(var(--fit), 0.7)); }
+  .bsn:is(:lang(gu), :lang(hi)) .bsn-message { font-style: normal; }
+  .bsn:is(:lang(gu), :lang(hi)) [data-long] .bsn-ceremony { font-size: 7.4cqw; }
+  .bsn:is(:lang(gu), :lang(hi)) [data-long] .bsn-names p { font-size: 8cqw; }
+}

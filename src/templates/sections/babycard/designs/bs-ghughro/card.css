@@ -1,0 +1,74 @@
+/* Ghughro: a wooden rattle whose ring holds the photo. Art: scripts/render/babycard/bs-ghughro.mjs */
+[data-card="bs-ghughro"] {
+  .ghg {
+    position: absolute; inset: 0; overflow: hidden; color: var(--w-text); font-size: 3.6cqw; line-height: 1.42; text-align: left;
+    background:
+      radial-gradient(70cqw 62cqw at 42% 34%, #fff, transparent),
+      linear-gradient(color-mix(in oklab, var(--w-accent) 13%, var(--w-bg)) 0 58%, var(--w-surface) 78%);
+  }
+  .ghg :where(div, p, span, h1, b) { font-family: inherit; }
+
+  /* The toy is a square; the ring opening is at 41.8% 58.2% of it, radius 23.1%. */
+  .ghg-toy { position: absolute; left: 19cqw; top: 14cqw; width: 82cqw; aspect-ratio: 1; }
+  .ghg-toy > img, .ghg-tint { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ghg-shadow { translate: 2cqw 4cqw; opacity: 0.55; }
+  .ghg-tint { background: var(--w-accent); mix-blend-mode: multiply; mask: url("/templates/babycard/bs-ghughro/tint.webp") 0 0 / 100% 100% no-repeat; }
+  .ghg-window {
+    position: absolute; left: 18.2%; top: 34.6%; width: 47.2%; height: 47.2%; overflow: hidden; border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, #fffdf7, #f8f1e2);
+  }
+  .ghg-window::after { position: absolute; inset: 0; border-radius: 50%; content: ""; box-shadow: inset 1.2cqw 2cqw 3cqw rgb(50 38 30 / 0.36); }
+  .ghg-photo, .ghg-motif { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .ghg-motif { scale: 0.9; }
+  .ghg-stitch { fill: none; stroke: var(--w-accent); stroke-width: 0.9; }
+  .ghg-petal { fill: color-mix(in oklab, var(--w-accent) 30%, #fff); stroke: var(--w-accent); stroke-width: 1.1; }
+  .ghg-seed { fill: var(--w-accent2); }
+  .ghg-sprig { fill: none; stroke: var(--w-accent); stroke-width: 1.1; }
+  .ghg-initials {
+    position: absolute; inset: 0; display: grid; place-items: center; white-space: pre;
+    font-family: var(--w-font-display); font-size: 10cqw; line-height: 1.3; color: color-mix(in oklab, var(--w-accent) 82%, #000);
+  }
+
+  .ghg-head { position: absolute; left: 7cqw; top: 8cqw; width: 62cqw; }
+  .ghg-blessing { margin-bottom: 1cqw; font-size: 3.6cqw; }
+  .ghg-opening { font-size: 3.8cqw; }
+  .ghg-ceremony { font-family: var(--w-font-display); font-size: calc(10.4cqw * max(var(--fit), 0.7)); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+
+  .ghg-text { position: absolute; left: 7cqw; right: 6cqw; top: 99cqw; bottom: 8cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 3cqw; }
+  .ghg-honour { color: color-mix(in oklab, var(--w-accent) 62%, #10222e); font-size: 3.9cqw; }
+  .ghg-name { font-family: var(--w-font-display); font-size: calc(13.4cqw * max(var(--fit), 0.66)); line-height: 1.03; letter-spacing: -0.02em; }
+  .ghg-and { color: var(--w-accent); }
+  .ghg-message { max-width: 74cqw; margin-top: 2.4cqw; text-wrap: pretty; }
+  .ghg-facts { display: flex; gap: 4cqw; padding-right: 2cqw; }
+  .ghg-date { flex: none; min-width: 25cqw; }
+  .ghg-day { font-family: var(--w-font-display); font-size: 21cqw; line-height: 0.96; letter-spacing: -0.04em; color: color-mix(in oklab, var(--w-accent) 88%, #000); font-variant-numeric: lining-nums; }
+  .ghg-date p + p { margin-top: 0.4cqw; }
+  .ghg-where { flex: 1; align-self: end; }
+  .ghg-venue { font-family: var(--w-font-display); font-size: calc(6.2cqw * max(var(--fit), 0.78)); line-height: 1.18; margin: 0.8cqw 0; }
+  .ghg-hosts b { font-weight: 600; }
+
+  /* Long names and a long message: a smaller toy makes room. */
+  .ghg[data-dense] .ghg-toy { left: 37cqw; top: 22cqw; width: 64cqw; }
+  .ghg[data-dense] .ghg-initials { font-size: 8cqw; }
+  .ghg[data-dense] .ghg-text { top: 88cqw; bottom: 7cqw; gap: 2cqw; }
+  .ghg[data-dense] .ghg-name { font-size: 9.2cqw; }
+  .ghg[data-dense] .ghg-message { max-width: 84cqw; margin-top: 1.6cqw; }
+  .ghg[data-dense] .ghg-day { font-size: 16cqw; }
+
+  /* Only a name yet: the toy grows and the name sits close under it. */
+  .ghg:not(:has(.ghg-facts)) .ghg-toy { left: 3cqw; top: 30cqw; width: 100cqw; }
+  .ghg:not(:has(.ghg-facts)) .ghg-text { top: 139cqw; justify-content: flex-start; }
+  .ghg:not(:has(.ghg-facts)) .ghg-name { font-size: calc(16cqw * max(var(--fit), 0.6)); }
+  .ghg:not(:has(.ghg-facts)) .ghg-initials { font-size: 13cqw; }
+
+  .ghg:lang(gu) :is(.ghg-ceremony, .ghg-name), .ghg:lang(hi) :is(.ghg-ceremony, .ghg-name) { letter-spacing: 0; line-height: 1.24; }
+  .ghg:lang(gu) .ghg-venue, .ghg:lang(hi) .ghg-venue { line-height: 1.3; }
+  .ghg:lang(gu) { font-size: 4.1cqw; line-height: 1.32; }
+  .ghg:lang(gu) .ghg-name { font-size: calc(12.4cqw * max(var(--fit), 0.64)); }
+  .ghg:lang(gu) :is(.ghg-opening, .ghg-honour) { font-size: 4.5cqw; }
+  .ghg:lang(hi) .ghg-hosts b { font-weight: 400; } /* Yatra has one weight */
+  .ghg:lang(hi) .ghg-ceremony { font-size: calc(9cqw * max(var(--fit), 0.68)); }
+  .ghg:lang(hi) .ghg-name { font-size: calc(10.4cqw * max(var(--fit), 0.66)); }
+  .ghg[data-dense]:lang(gu) .ghg-name { font-size: 9.6cqw; line-height: 1.16; }
+  .ghg[data-dense]:lang(hi) .ghg-name { font-size: 9cqw; }
+}

@@ -1,0 +1,30 @@
+/* Jasud: the picture fills the top 117cqw; everything below it is the page for the words. */
+[data-card="bs-jasud"] {
+  .jsd { font-size: 3.7cqw; line-height: 1.4; text-align: left; color: var(--w-text); }
+  p, h2 { margin: 0; }
+  .jsd-art { position: absolute; top: -2cqw; left: 0; z-index: -1; width: 101.5cqw; height: 203cqw; object-fit: cover; }
+  .jsd-blessing { position: absolute; top: 5cqw; left: 8cqw; width: 36cqw; color: var(--w-accent); font-size: 3.6cqw; }
+  .jsd-words { position: absolute; top: 121cqw; left: 9cqw; width: 84cqw; height: 73.5cqw; display: flex; flex-direction: column; justify-content: center; }
+  .jsd-open { color: var(--w-muted); }
+  .jsd-ceremony { margin: 0.2cqw 0 1.4cqw; color: var(--w-accent); font-family: var(--w-font-script); font-size: calc(11.6cqw * var(--fit)); line-height: 1.12; }
+  .jsd-ceremony:lang(gu), .jsd-ceremony:lang(hi) { font-family: var(--w-font-display); font-size: calc(9cqw * var(--fit)); font-weight: 600; line-height: 1.35; }
+  .jsd-honour { font-size: 3.5cqw; color: var(--w-muted); }
+  h2 { display: flex; flex-wrap: wrap; column-gap: 2.6cqw; font-family: var(--w-font-display); font-size: calc(11cqw * var(--fit)); font-weight: 500; line-height: 1.12; }
+  h2:lang(gu), h2:lang(hi) { font-weight: 600; line-height: 1.32; }
+  h2 i { color: #96691a; font-weight: 400; }
+  .jsd-facts { display: flex; gap: 5cqw; align-items: center; margin-top: 3.4cqw; padding-top: 3.2cqw; border-top: 0.35cqw solid var(--w-accent2); }
+  .jsd-date { flex: none; padding-right: 5cqw; border-right: 0.2cqw solid var(--w-line); }
+  .jsd-date b { display: block; color: var(--w-accent); font-family: var(--w-font-display); font-size: 15cqw; font-weight: 500; line-height: 0.95; }
+  .jsd-date b:lang(gu), .jsd-date b:lang(hi) { font-size: 13cqw; line-height: 1.15; }
+  .jsd-time { color: #8a5f14; font-weight: 600; }
+  .jsd-venue { font-family: var(--w-font-display); font-size: 5.4cqw; font-weight: 500; line-height: 1.24; }
+  .jsd-venue:lang(gu), .jsd-venue:lang(hi) { font-size: 5cqw; }
+  .jsd-hosts { margin-top: 3.2cqw; color: var(--w-muted); strong { color: var(--w-text); font-weight: 600; } }
+  .jsd[data-full] { font-size: 3.45cqw; line-height: 1.32;
+    .jsd-ceremony { font-size: calc(10cqw * var(--fit)); margin-bottom: 0.6cqw; }
+    .jsd-ceremony:lang(gu), .jsd-ceremony:lang(hi) { font-size: calc(8cqw * var(--fit)); }
+    h2 { font-size: calc(12cqw * var(--fit)); flex-direction: column; }
+    h2:lang(gu), h2:lang(hi) { font-size: calc(8.2cqw * var(--fit)); line-height: 1.26; } h2 span { white-space: nowrap; } .jsd-honour { font-size: 3.4cqw; }
+    .jsd-facts { margin-top: 2cqw; padding-top: 2cqw; } .jsd-date b { font-size: 12cqw; } .jsd-venue, .jsd-venue:lang(gu), .jsd-venue:lang(hi) { font-size: 4.3cqw; } .jsd-hosts { margin-top: 1.8cqw; } }
+  .jsd[data-bare] { .jsd-words { justify-content: flex-start; padding-top: 8cqw; } .jsd-open { font-size: 4.2cqw; } .jsd-ceremony { font-size: calc(15cqw * var(--fit)); margin-bottom: 4cqw; } h2 { font-size: calc(15cqw * var(--fit)); } }
+}

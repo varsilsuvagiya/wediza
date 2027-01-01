@@ -1,0 +1,36 @@
+/* Pari: a tiny lit door and dandelions. Art: scripts/render/babycard/bs-pari.mjs */
+[data-card="bs-pari"] {
+  .pri { position: absolute; inset: 0; font-family: var(--w-font-body); }
+  .pri :where(div, p, span) { font-family: inherit; }
+  .pri-art { position: absolute; inset: 0; display: block; width: 100cqw; height: 200cqw; }
+  .pri-text {
+    position: absolute; left: 15cqw; right: 9cqw; top: 18cqw; height: 90cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1.5cqw;
+    text-wrap: balance; font-size: 3.5cqw; line-height: 1.5;
+  }
+  .pri-text:not(:has(.pri-date)) { justify-content: center; gap: 9cqw; }
+  .pri-blessing { color: var(--w-accent); }
+  .pri-open { font-size: 3.7cqw; font-style: italic; }
+  .pri-ceremony { font-family: var(--w-font-display); font-size: calc(9.5cqw * var(--fit)); font-weight: 500; line-height: 1.15; color: #56663b; }
+  .pri-honour { margin-bottom: 1.6cqw; color: var(--w-muted); }
+  .pri-name { font-family: var(--w-font-script); font-size: calc(15.5cqw * max(var(--fit), 0.8)); line-height: 1.05; color: var(--w-accent); }
+  .pri-name span { display: inline-block; }
+  .pri-name i { font-style: normal; margin-right: 0.08em; font-size: 0.7em; }
+  .pri-date { line-height: 1.4; }
+  .pri-day { font-family: var(--w-font-display); font-size: 6cqw; line-height: 1.15; font-variant-numeric: lining-nums; }
+  .pri-day b { font-size: 10cqw; font-weight: 500; }
+  .pri-venue { font-family: var(--w-font-display); font-size: calc(6.2cqw * max(var(--fit), 0.8)); font-weight: 600; line-height: 1.2; }
+  .pri-hosts { color: var(--w-text); font-style: italic; }
+
+  .pri:lang(gu) :is(.pri-open, .pri-hosts), .pri:lang(hi) :is(.pri-open, .pri-hosts) { font-style: normal; }
+  .pri:lang(gu) :is(.pri-name, .pri-ceremony, .pri-venue), .pri:lang(hi) :is(.pri-name, .pri-ceremony, .pri-venue) { line-height: 1.3; }
+  .pri:lang(gu) .pri-name, .pri:lang(hi) .pri-name { font-size: calc(13cqw * max(var(--fit), 0.75)); font-weight: 500; }
+
+  .pri[data-long] .pri-text { top: 17cqw; height: 94cqw; gap: 1cqw; font-size: 3.4cqw; line-height: 1.38; }
+  .pri[data-long] .pri-name { font-size: 9.2cqw; line-height: 1.02; }
+  .pri[data-long]:lang(gu) .pri-name, .pri[data-long]:lang(hi) .pri-name { font-size: 7.4cqw; line-height: 1.28; }
+  .pri[data-long] .pri-ceremony { font-size: 6.8cqw; }
+  .pri[data-long] .pri-day { font-size: 5cqw; }
+  .pri[data-long] .pri-day b { font-size: 7.5cqw; }
+  .pri[data-long] .pri-venue { font-size: 4.6cqw; }
+}

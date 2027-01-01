@@ -6,16 +6,14 @@ import { Container, PhoneFrame } from "@/components/marketing/ui";
 import { Reveal } from "@/components/marketing/reveal";
 
 /**
- * The design rows and the grid of engagement cards, with occasion chips when there is a choice to make.
+ * The design rows and the grids of eCards (one per occasion), with occasion chips when there is a choice to make.
  * Filtered-out designs stay in the page (hidden), so links to #key and the scroll analytics keep working.
  */
 export function DesignList({
-  designs, cards, cardsTitle, cardsLede, occasions, allLabel, filterLabel,
+  designs, cardGroups, occasions, allLabel, filterLabel,
 }: {
   designs: { key: string; mock: ReactNode; details: ReactNode }[];
-  cards: { key: string; name: string; style: string; alt: string; href: string }[];
-  cardsTitle: string;
-  cardsLede: string;
+  cardGroups: { id: string; title: string; lede: string; cards: { key: string; name: string; style: string; alt: string; href: string; thumb: string }[] }[];
   occasions: { slug: string; label: string; designs: string[] }[];
   allLabel: string;
   filterLabel: string;
@@ -24,6 +22,9 @@ export function DesignList({
   const only = occasions.find((o) => o.slug === slug)?.designs;
   const shown = designs.filter((d) => !only || only.includes(d.key)).map((d) => d.key);
   const cardShown = (key: string) => !only || only.includes(key);
+
+  /** Groups with something to show; the first one needs no divider when no website design is shown above it. */
+  const groups = cardGroups.filter((g) => g.cards.some((c) => cardShown(c.key))).map((g) => g.id);
 
   return (
     <>
@@ -57,23 +58,25 @@ export function DesignList({
           );
         })}
       </Container>
-      <Container id="engagement-ecards" className={cn("scroll-mt-24", shown.length > 0 && "mt-24 border-t border-hairline pt-20 sm:mt-32", !cards.some((c) => cardShown(c.key)) && "hidden")}>
-        <h2 className="font-display text-center text-5xl text-ink sm:text-6xl">{cardsTitle}</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground">{cardsLede}</p>
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4">
-          {cards.map((c) => (
-            <li key={c.key} id={c.key} data-design-key={c.key} className={cn("scroll-mt-24", !cardShown(c.key) && "hidden")}>
-              <a href={c.href} target="_blank" rel="noopener noreferrer" className="group block">
-                {/* Small still of the card: 54 live cards would load all their artwork at once. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/templates/ecard/${c.key}/thumb.webp`} alt={c.alt} width={400} height={800} loading="lazy" decoding="async" className="w-full rounded-xl border border-hairline transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" />
-                <h3 className="font-display mt-4 text-2xl text-ink group-hover:text-kumkum sm:text-3xl">{c.name}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{c.style}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
+      {cardGroups.map(({ id, title, lede, cards }) => (
+        <Container key={id} id={id} className={cn("scroll-mt-24", (shown.length > 0 || groups.indexOf(id) > 0) && "mt-24 border-t border-hairline pt-20 sm:mt-32", !cards.some((c) => cardShown(c.key)) && "hidden")}>
+          <h2 className="font-display text-center text-5xl text-ink sm:text-6xl">{title}</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground">{lede}</p>
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4">
+            {cards.map((c) => (
+              <li key={c.key} id={c.key} data-design-key={c.key} className={cn("scroll-mt-24", !cardShown(c.key) && "hidden")}>
+                <a href={c.href} target="_blank" rel="noopener noreferrer" className="group block">
+                  {/* Small still of the card: live cards would load all their artwork at once. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.thumb} alt={c.alt} width={400} height={800} loading="lazy" decoding="async" className="w-full rounded-xl border border-hairline transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" />
+                  <h3 className="font-display mt-4 text-2xl text-ink group-hover:text-kumkum sm:text-3xl">{c.name}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{c.style}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      ))}
     </>
   );
 }

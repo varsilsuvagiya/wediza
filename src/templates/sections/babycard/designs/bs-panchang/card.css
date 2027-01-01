@@ -1,0 +1,47 @@
+/* Panchang. The leaf of scripts/render/babycard/bs-panchang.mjs lies at x 10-90, y 37-190; its lower right corner (18cqw) curls up. */
+[data-card="bs-panchang"] {
+  .pan { position: absolute; inset: 0; font-size: 3.6cqw; line-height: 1.38; text-align: left; }
+  .pan-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; }
+  p, h1, h2 { text-wrap: balance; }
+  .pan-leaf { position: absolute; inset: 41cqw 15cqw 14.5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+
+  .pan-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 0.3cqw solid var(--w-text); padding-bottom: 1.2cqw; }
+  .pan-head b { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(13cqw * var(--fit)); font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+  .pan-head b:lang(gu), .pan-head b:lang(hi) { font-size: 10.5cqw; line-height: 1.25; letter-spacing: 0; }
+  .pan-head span { font-family: var(--w-font-display); font-size: 6.4cqw; line-height: 1; }
+
+  .pan-grid { display: grid; grid-template-columns: repeat(7, 1fr); margin: 1.8cqw -1.5cqw 0; text-align: center; }
+  .pan-grid i { padding-bottom: 0.8cqw; color: var(--w-accent2); font-size: 3.4cqw; font-style: normal; font-weight: 600; filter: brightness(0.8); }
+  .pan-grid span { position: relative; display: grid; height: 7.5cqw; place-items: center; font-family: var(--w-font-display); font-size: 4.9cqw; line-height: 1; }
+  .pan-grid b { position: relative; font-weight: 400; }
+  .pan-grid span:nth-child(7n + 1) b { color: var(--w-accent); }
+  .pan-grid [data-day] b { font-weight: 700; }
+  .pan-grid [data-day] img { position: absolute; top: 50%; left: 50%; width: 11cqw; height: 11cqw; max-width: none; transform: translate(-50%, -50%); }
+
+  .pan-save { border-bottom: 0.3cqw solid var(--w-text); padding-bottom: 5cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 19cqw; line-height: 1.02; letter-spacing: -0.02em; text-wrap: wrap; }
+  .pan-save:lang(gu), .pan-save:lang(hi) { font-size: 14cqw; line-height: 1.3; letter-spacing: 0; }
+
+  .pan-opening { color: var(--w-muted); }
+  .pan-blessing { color: var(--w-accent); }
+  h1 { font-size: calc(5.6cqw * var(--fit)); font-weight: 600; line-height: 1.3; }
+  h2 { margin-top: 2cqw; font-family: var(--w-font-display); font-size: calc(10.6cqw * var(--fit)); font-weight: 500; line-height: 1.04; letter-spacing: -0.01em; }
+  h2 span { display: inline-block; margin-right: 0.24em; }
+  h2:lang(gu), h2:lang(hi) { font-size: calc(9.6cqw * var(--fit)); line-height: 1.3; letter-spacing: 0; }
+  .pan-message { margin-top: 1.8cqw; max-width: 62cqw; }
+
+  .pan-foot { width: 54cqw; border-left: 0.9cqw solid var(--w-accent); padding-left: 3cqw; }
+  .pan-time { font-weight: 600; }
+  .pan-venue { font-weight: 600; }
+  .pan-hosts { margin-top: 1cqw; color: var(--w-muted); }
+  .pan-foot p { text-wrap: pretty; }
+
+  .pan[data-long] { font-size: 3.4cqw; line-height: 1.3;
+    .pan-leaf { inset: 38.5cqw 14cqw 12.5cqw; } .pan-opening { display: none; }
+    .pan-grid { margin-top: 1.2cqw; } .pan-grid span { height: 6.1cqw; font-size: 4.5cqw; } .pan-head b { font-size: 10cqw; line-height: 1.1; }
+    h2 { margin-top: 1cqw; font-size: max(7cqw, calc(10.6cqw * var(--fit))); } h2:lang(gu), h2:lang(hi) { font-size: max(7cqw, calc(9cqw * var(--fit))); line-height: 1.26; }
+    .pan-message { margin-top: 1.2cqw; max-width: none; } .pan-foot { width: 63cqw; } .pan-venue { text-wrap: pretty; } .pan-hosts { max-width: 52cqw; }
+  }
+  .pan[data-long] .pan-grid[data-six] span { height: 5.2cqw; }
+  .pan[data-long] .pan-grid [data-day] img { width: 9.6cqw; height: 9.6cqw; }
+  .pan[data-blank] { h1 { font-size: calc(7cqw * var(--fit)); } h2 { font-size: calc(15cqw * var(--fit)); } .pan-leaf { justify-content: flex-start; gap: 12cqw; } }
+}

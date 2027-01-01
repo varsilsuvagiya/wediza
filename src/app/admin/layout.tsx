@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { NavProgress } from "@/components/ui/nav-progress";
 import "@/fonts/app.css";
 import "../globals.css";
+import "@/templates/sections/babycard/babycard.css";
 
 
 export const metadata: Metadata = {

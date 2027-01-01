@@ -1,0 +1,41 @@
+/* Antariksh: capsule around the moon. Art: scripts/render/babycard/bs-antariksh.mjs */
+[data-card="bs-antariksh"] {
+  .ant { position: absolute; inset: 0; font-family: var(--w-font-body); }
+  .ant :where(div, p, span) { font-family: inherit; }
+  .ant-art { position: absolute; inset: 0; display: block; width: 100cqw; height: 200cqw; }
+  .ant-text {
+    position: absolute; left: 8cqw; right: 7cqw; top: 48cqw; height: 90cqw;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw;
+    text-align: left; text-wrap: balance; font-size: 3.5cqw; line-height: 1.5;
+  }
+  .ant-text:not(:has(.ant-plan)) { justify-content: center; gap: 7cqw; }
+  .ant-blessing { color: var(--w-accent); }
+  .ant-open { margin-bottom: 0.8cqw; font-size: 3.8cqw; color: var(--w-accent2); }
+  .ant-name { margin-left: -0.5cqw; font-family: var(--w-font-display); font-size: calc(19cqw * var(--fit)); line-height: 0.98; }
+  .ant-two { margin-left: 13cqw; }
+  .ant-and { margin-right: 0.22em; color: var(--w-accent); }
+  .ant-ceremony { display: flex; align-items: center; gap: 3cqw; font-family: var(--w-font-display); font-size: calc(7.6cqw * var(--fit)); line-height: 1.2; color: var(--w-accent); }
+  .ant-ceremony::after { flex: 1; height: 0; border-top: 0.45cqw dashed rgb(245 196 81 / 0.45); content: ""; }
+  .ant-plan { display: grid; grid-template-columns: 35cqw 1fr; gap: 3cqw; color: var(--w-muted); }
+  .ant-plan > :only-child { grid-column: 1 / -1; }
+  .ant-day { font-family: var(--w-font-display); font-size: 15cqw; line-height: 0.9; color: var(--w-text); font-variant-numeric: lining-nums; }
+  .ant-day + p { margin-top: 1.2cqw; color: var(--w-text); }
+  .ant-venue { margin-bottom: 0.8cqw; font-family: var(--w-font-display); font-size: calc(6.6cqw * max(var(--fit), 0.75)); line-height: 1.15; color: var(--w-text); }
+  .ant-hosts { margin-top: 1.6cqw; }
+
+  .ant:lang(gu) :is(.ant-name, .ant-ceremony, .ant-venue), .ant:lang(hi) :is(.ant-name, .ant-ceremony, .ant-venue) { line-height: 1.25; }
+  .ant:lang(gu) .ant-name { font-size: calc(16cqw * var(--fit)); }
+  .ant:lang(hi) .ant-name { font-size: calc(13.5cqw * var(--fit)); }
+  .ant:lang(gu) .ant-open { font-size: 4.6cqw; }
+  .ant:lang(gu) .ant-text { font-size: 3.9cqw; line-height: 1.4; }
+
+  .ant[data-long] .ant-two { margin-left: -0.5cqw; }
+  .ant[data-long] .ant-name { font-size: 8.3cqw; line-height: 1; }
+  .ant[data-long] .ant-plan { grid-template-columns: 29cqw 1fr; }
+  .ant[data-long]:lang(gu) .ant-name { font-size: 8.4cqw; line-height: 1.22; }
+  .ant[data-long]:lang(hi) .ant-name { font-size: 7.4cqw; line-height: 1.26; }
+  .ant[data-long] .ant-ceremony { font-size: 6.2cqw; }
+  .ant[data-long] .ant-text { top: 46cqw; height: 94cqw; gap: 1cqw; font-size: 3.4cqw; line-height: 1.38; }
+  .ant[data-long] .ant-venue { font-size: 5cqw; }
+  .ant[data-long] .ant-day { font-size: 12cqw; }
+}

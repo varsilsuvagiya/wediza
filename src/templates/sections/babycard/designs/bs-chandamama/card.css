@@ -1,0 +1,45 @@
+/* Chandamama: a crescent moon as a cradle, hung on sheer cloth. Art: scripts/render/babycard/bs-chandamama.mjs */
+[data-card="bs-chandamama"] {
+  .cdm { position: absolute; inset: 0; overflow: hidden; background: #fbf9fe; color: var(--w-text); font-size: 3.7cqw; line-height: 1.4; text-align: center; text-wrap: balance; }
+  .cdm :where(div, p, h1, h2, span, b, i) { font-family: inherit; }
+  .cdm > img { position: absolute; display: block; }
+  .cdm-full { inset: 0; width: 100cqw; height: 200cqw; }
+  /* The cloths end on the moon's horns: keep these numbers with the art script's. */
+  .cdm-moon { left: 11.11cqw; top: 86.11cqw; width: 77.78cqw; height: 77.78cqw; }
+  .cdm-clouds { left: 0; bottom: 0; width: 100cqw; height: 74.07cqw; }
+
+  .cdm-sky { position: absolute; inset: 9cqw 13cqw auto; height: 86cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cdm-blessing { margin-bottom: 1.4cqw; }
+  .cdm-opening { width: 74cqw; font-family: var(--w-font-script); font-size: 9.6cqw; line-height: 1.2; color: color-mix(in oklab, var(--w-accent) 82%, #000); }
+  .cdm-names { margin: 5cqw 0 3.4cqw; font-family: var(--w-font-display); font-weight: 600; }
+  .cdm-names span, .cdm-names b { display: block; }
+  .cdm-names b { font-size: calc(17cqw * max(var(--fit), 0.56)); font-weight: 600; line-height: 0.98; letter-spacing: -0.015em; }
+  .cdm-names i { display: block; margin: 0.6cqw 0 -0.4cqw; font-size: 8cqw; font-weight: 500; line-height: 1; color: var(--w-accent2); }
+  .cdm-honour { width: 52cqw; font-size: 3.8cqw; }
+
+  .cdm-foot { position: absolute; inset: 158cqw 7cqw 6.5cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .cdm-ceremony { font-family: var(--w-font-display); font-size: calc(8.4cqw * max(var(--fit), 0.72)); font-weight: 700; line-height: 1.05; }
+  .cdm-when { display: flex; align-items: baseline; gap: 2.4cqw; color: color-mix(in oklab, var(--w-accent2) 78%, #000); font-weight: 600; }
+  .cdm-time { border-left: 0.3cqw solid var(--w-accent2); padding-left: 2.4cqw; line-height: 1.1; }
+  .cdm-where b { font-weight: 700; font-size: 4.2cqw; }
+  .cdm-hosts { margin-top: 1cqw; color: var(--w-muted); font-size: 3.5cqw; }
+
+  .cdm-foot:not(:has(.cdm-when, .cdm-where)) { justify-content: center; }
+  .cdm-foot:not(:has(.cdm-when, .cdm-where)) .cdm-ceremony { font-size: calc(12cqw * max(var(--fit), 0.6)); }
+
+  .cdm:lang(gu) .cdm-opening, .cdm:lang(hi) .cdm-opening { font-size: 6.4cqw; line-height: 1.35; }
+  .cdm:lang(gu) .cdm-names b, .cdm:lang(hi) .cdm-names b { font-size: calc(14cqw * max(var(--fit), 0.65)); font-weight: 500; line-height: 1.28; letter-spacing: 0; }
+  .cdm:lang(gu) .cdm-names i, .cdm:lang(hi) .cdm-names i { margin: 0; font-size: 7cqw; }
+  .cdm:lang(gu) .cdm-ceremony, .cdm:lang(hi) .cdm-ceremony { font-size: calc(7cqw * max(var(--fit), 0.8)); font-weight: 600; line-height: 1.26; }
+
+  /* Long names fill the sky: everything round them steps back. */
+  .cdm[data-long] .cdm-sky { inset: 7cqw 15cqw auto; height: 85cqw; }
+  .cdm[data-long] .cdm-opening { font-size: 7.4cqw; }
+  .cdm[data-long] .cdm-names { margin: 2cqw 0 1.6cqw; }
+  .cdm[data-long] .cdm-names b { font-size: 9.6cqw; }
+  .cdm[data-long] .cdm-names i { font-size: 6cqw; }
+  .cdm[data-long] .cdm-foot { inset: 155cqw 7cqw 5.5cqw; font-size: 3.5cqw; line-height: 1.32; }
+  .cdm[data-long] .cdm-hosts { margin-top: 0.4cqw; }
+  .cdm[data-long]:is(:lang(gu), :lang(hi)) .cdm-opening { font-size: 5.2cqw; }
+  .cdm[data-long]:is(:lang(gu), :lang(hi)) .cdm-names b { font-size: 9cqw; line-height: 1.22; }
+}

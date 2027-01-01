@@ -1,0 +1,39 @@
+/* Sevanti: a coral pallu with zari falls into a bed of sevanti. Art: scripts/render/babycard/bs-sevanti.py */
+[data-card="bs-sevanti"] {
+  .svt { position: absolute; inset: 0; font-family: var(--w-font-body); color: var(--w-text); }
+  .svt :where(div, p, span) { font-family: inherit; }
+  .svt-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  /* The left edge of the text follows the pallu as it widens. */
+  .svt-text {
+    position: absolute; left: 27cqw; right: 6.5cqw; top: 11cqw; height: 130cqw;
+    display: flex; flex-direction: column; justify-content: space-between;
+    text-align: left; text-wrap: balance; font-size: 3.7cqw; line-height: 1.45;
+  }
+  .svt-text[data-bare] { justify-content: center; gap: 16cqw; }
+  .svt-text > :nth-child(2) { margin-left: 3.5cqw; }
+  .svt-text > :nth-child(3) { margin-left: 7cqw; }
+  .svt-text > :nth-child(n + 4) { margin-left: 11cqw; }
+  .svt-label { color: #a8302a; }
+  .svt-ceremony { margin-bottom: 1.6cqw; font-family: var(--w-font-display); font-size: calc(11.4cqw * max(var(--fit), 0.7)); line-height: 1.06; color: #b4352c; }
+  .svt-name { font-family: var(--w-font-display); font-size: calc(14.5cqw * max(var(--fit), 0.62)); line-height: 1.08; }
+  .svt-name span { color: #b4352c; }
+  .svt-when { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 3.4cqw; }
+  .svt-day { font-family: var(--w-font-display); font-size: 21cqw; line-height: 0.95; font-variant-numeric: lining-nums; color: #b4352c; }
+  .svt-month { font-family: var(--w-font-display); font-size: 6.2cqw; line-height: 1.2; font-variant-numeric: lining-nums; }
+  .svt-time { grid-column: 1 / -1; margin-top: 1.6cqw; }
+  .svt-venue { font-family: var(--w-font-display); font-size: 5.8cqw; line-height: 1.25; }
+
+  .svt:is(:lang(gu), :lang(hi)) .svt-ceremony { font-size: calc(12.5cqw * max(var(--fit), 0.64)); line-height: 1.3; }
+  .svt:is(:lang(gu), :lang(hi)) .svt-name { font-size: calc(13cqw * max(var(--fit), 0.6)); line-height: 1.34; }
+  .svt:is(:lang(gu), :lang(hi)) .svt-month { line-height: 1.35; }
+  .svt:is(:lang(gu), :lang(hi)) .svt-time { margin-top: 0.6cqw; }
+  .svt-text[data-long] { top: 9cqw; height: 139cqw; line-height: 1.36; }
+  .svt-text[data-long] .svt-day { grid-row: 1 / 3; font-size: 15cqw; }
+  .svt-text[data-long] .svt-month { align-self: end; font-size: 5cqw; }
+  .svt-text[data-long] .svt-month br { display: none; }
+  .svt-text[data-long] .svt-time { grid-column: 2; align-self: start; margin: 0; }
+  .svt-text[data-long] .svt-ceremony { font-size: 6.6cqw; }
+  .svt-text[data-long] .svt-name { font-size: 7.6cqw; }
+  .svt-text[data-long] .svt-venue { font-size: 5cqw; }
+  .svt:is(:lang(gu), :lang(hi)) [data-long] :is(.svt-name, .svt-ceremony) { font-size: 7cqw; }
+}

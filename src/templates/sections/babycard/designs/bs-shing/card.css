@@ -1,0 +1,33 @@
+/* Shing: an elephant calf asleep in a peanut-shell swing. Art: scripts/render/babycard/bs-shing.mjs */
+[data-card="bs-shing"] {
+  .shg { position: absolute; inset: 0; color: var(--w-text); font-family: var(--w-font-body); text-align: center; }
+  .shg :where(div, p, span, i) { font-family: inherit; }
+  .shg-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .shg-small { font-size: 3.8cqw; line-height: 1.42; }
+
+  /* Between the two cords, which close in toward the shell. */
+  .shg-cords { position: absolute; left: 15cqw; right: 15cqw; top: 10cqw; height: 92cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-wrap: balance; }
+  .shg-open { font-size: 4.2cqw; line-height: 1.4; }
+  .shg-names { width: 100%; font-family: var(--w-font-display); }
+  .shg-names p { font-size: calc(17.5cqw * max(var(--fit), 0.43)); line-height: 1.04; }
+  /* The ampersand swings on its own small line. */
+  .shg-names i { display: flex; align-items: center; justify-content: center; gap: 3cqw; margin: 1.2cqw 0 0.4cqw; color: var(--w-accent); font-style: normal; font-size: 7cqw; line-height: 1; }
+  .shg-names i::before, .shg-names i::after { width: 14cqw; height: 2.2cqw; border-bottom: 0.3cqw solid currentcolor; border-radius: 0 0 50% 50%; content: ""; opacity: 0.75; }
+  .shg-ceremony { font-family: var(--w-font-display); font-size: calc(8cqw * max(var(--fit), 0.75)); line-height: 1.15; color: var(--w-accent); }
+  .shg-on { font-size: 5.4cqw; line-height: 1.35; font-weight: 600; }
+  .shg-date .shg-small span + span { margin-left: 2.4cqw; padding-left: 2.4cqw; border-left: 0.25cqw solid var(--w-accent2); }
+
+  .shg-clouds { position: absolute; left: 9cqw; right: 9cqw; top: 167cqw; bottom: 5cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-wrap: balance; }
+  .shg-venue { font-family: var(--w-font-display); font-size: calc(6.4cqw * max(var(--fit), 0.63)); line-height: 1.2; }
+  .shg-clouds .shg-small { margin-top: 0.6cqw; }
+  .shg-hosts { margin-top: 2.2cqw; font-size: 3.5cqw; line-height: 1.4; color: #d5e2e6; }
+
+  .shg-cords:not(:has(.shg-date)) { justify-content: space-evenly; }
+
+  .shg:lang(gu) .shg-names p, .shg:lang(hi) .shg-names p { font-size: calc(16cqw * max(var(--fit), 0.5)); line-height: 1.3; }
+  .shg:lang(gu) .shg-names i, .shg:lang(hi) .shg-names i { margin: 0; font-size: 6cqw; }
+  .shg:lang(gu) .shg-ceremony, .shg:lang(hi) .shg-ceremony { font-size: calc(9cqw * max(var(--fit), 0.7)); line-height: 1.3; }
+  .shg:lang(gu) :is(.shg-names p, .shg-ceremony) { font-weight: 600; }
+  .shg:lang(hi) .shg-on { font-weight: 400; }
+  .shg:lang(gu) .shg-venue, .shg:lang(hi) .shg-venue { line-height: 1.3; }
+}

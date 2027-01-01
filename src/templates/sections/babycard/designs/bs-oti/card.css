@@ -1,0 +1,22 @@
+/* Oti. The thali of the art ends at 98cqw; the woven border runs down the left edge to 5cqw. */
+[data-card="bs-oti"] {
+  .oti { position: absolute; inset: 101cqw 7cqw 8cqw 11cqw; display: flex; flex-direction: column; justify-content: center; font-size: 3.9cqw; line-height: 1.38; color: var(--w-text); text-align: left; }
+  .oti-art { position: absolute; top: -101cqw; left: -11cqw; z-index: -1; width: 100cqw; height: 200cqw; max-width: none; }
+  p, h2 { margin: 0; text-wrap: pretty; }
+  .oti-ceremony { max-width: 66cqw; font-family: var(--w-font-script); font-size: calc(13cqw * var(--fit)); line-height: 1.06; color: var(--w-accent); }
+  .oti-honour { margin-top: 1.6cqw; color: var(--w-muted); }
+  .oti-names { margin-top: 0.6cqw; font-family: var(--w-font-display); font-size: calc(12.6cqw * var(--fit)); font-weight: 700; line-height: 1.08; }
+  .oti-names span { display: block; }
+  .oti-names i { font-style: normal; font-weight: 400; color: var(--w-accent2); }
+  .oti-message { max-width: 72cqw; margin-top: 2.4cqw; }
+  .oti-facts { display: flex; gap: 5cqw; margin-top: 4cqw; padding-top: 3.4cqw; border-top: 0.35cqw solid #c98a2b; }
+  .oti-facts > div { flex: 1 1 0; }
+  .oti-facts > div:first-child:not(:last-child) { flex: 0 0 34cqw; }
+  .oti-big { margin-bottom: 0.6cqw; font-family: var(--w-font-display); font-size: 5.8cqw; font-weight: 700; line-height: 1.16; color: #1f5e4a; }
+  .oti-hosts { margin-top: 4cqw; color: var(--w-muted); }
+  .oti-hosts b { font-weight: 600; color: var(--w-text); }
+  .oti-blessing { margin-bottom: 1cqw; font-size: 3.5cqw; color: var(--w-accent); }
+  .oti[data-full] { top: 99.5cqw; bottom: 7cqw; .oti-art { top: -99.5cqw; } font-size: 3.4cqw; line-height: 1.3; .oti-ceremony { font-size: calc(10.5cqw * var(--fit)); } .oti-honour { margin-top: 0.8cqw; } .oti-names { font-size: calc(11.4cqw * var(--fit)); } .oti-message { max-width: 80cqw; margin-top: 1.6cqw; } .oti-facts { margin-top: 2.2cqw; padding-top: 2cqw; } .oti-big { font-size: 4.3cqw; } .oti-facts { gap: 3cqw; } .oti-facts > div:first-child:not(:last-child) { flex-basis: 29cqw; } .oti-hosts { margin-top: 2.2cqw; } }
+  .oti[data-bare] { .oti-ceremony { font-size: calc(17cqw * var(--fit)); } .oti-honour { margin-top: 5cqw; } .oti-names { font-size: calc(20cqw * var(--fit)); } .oti-hosts { margin-top: 7cqw; padding-top: 4cqw; border-top: 0.35cqw solid #c98a2b; } }
+  :lang(gu) &, :lang(hi) & { .oti-ceremony { font-family: var(--w-font-display); font-size: calc(10cqw * var(--fit)); font-weight: 600; line-height: 1.3; } .oti-names { line-height: 1.28; } .oti-big { line-height: 1.34; } .oti[data-full] .oti-ceremony { font-size: calc(7.6cqw * var(--fit)); } .oti[data-full] .oti-names { font-size: 9cqw; line-height: 1.2; } }
+}

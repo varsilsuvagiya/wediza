@@ -1,0 +1,40 @@
+/* Chhatri: silk umbrella, jasmine rain. Art: scripts/render/babycard/bs-chhatri.mjs */
+[data-card="bs-chhatri"] {
+  .chh { position: absolute; inset: 0; font-family: var(--w-font-body); }
+  .chh :where(div, p, span) { font-family: inherit; }
+  .chh-art { position: absolute; left: 0; top: 0; display: block; width: 100cqw; height: 214cqw; }
+  .chh-text {
+    position: absolute; left: 29cqw; right: 7cqw; top: 90cqw; bottom: 9cqw;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw;
+    text-align: right; text-wrap: balance; font-size: 3.7cqw; line-height: 1.45;
+  }
+  .chh-text:not(:has(.chh-date)) { justify-content: flex-start; gap: 9cqw; padding-top: 6cqw; }
+  .chh-blessing { font-size: 3.7cqw; color: var(--w-accent); }
+  .chh-open { color: var(--w-muted); }
+  .chh-ceremony { font-family: var(--w-font-script); font-size: calc(9.6cqw * var(--fit)); line-height: 1.12; color: var(--w-accent); }
+  .chh-honour { margin-bottom: 1cqw; color: var(--w-muted); }
+  .chh-name { font-family: var(--w-font-display); font-size: calc(14cqw * var(--fit)); line-height: 1.06; overflow-wrap: break-word; }
+  .chh-and { font-size: 0.55em; color: var(--w-accent2); vertical-align: 0.12em; }
+  .chh-date { display: flex; align-items: center; justify-content: flex-end; gap: 3.5cqw; }
+  .chh-day { font-family: var(--w-font-script); font-size: 21cqw; line-height: 0.95; color: var(--w-accent2); font-variant-numeric: lining-nums; }
+  .chh-rest span { display: block; }
+  .chh-rest { font-size: 4cqw; line-height: 1.5; }
+  .chh-venue { font-family: var(--w-font-display); font-size: calc(6cqw * max(var(--fit), 0.85)); line-height: 1.2; }
+  .chh-where { color: var(--w-text); }
+  .chh-hosts { font-size: 3.5cqw; color: var(--w-muted); }
+  .chh-hosts b { display: block; font-weight: 500; color: var(--w-text); }
+
+  .chh:lang(gu) :is(.chh-name, .chh-ceremony, .chh-venue), .chh:lang(hi) :is(.chh-name, .chh-ceremony, .chh-venue) { line-height: 1.32; }
+  .chh:lang(gu) .chh-name, .chh:lang(hi) .chh-name { font-size: calc(12cqw * var(--fit)); }
+  .chh:lang(gu) .chh-ceremony, .chh:lang(hi) .chh-ceremony { font-size: calc(9cqw * var(--fit)); }
+
+  /* Long names: the umbrella slides up and every line gives a little room. */
+  .chh[data-long] .chh-art { top: -14cqw; }
+  .chh[data-long] .chh-text { top: 72cqw; bottom: 7cqw; gap: 1.5cqw; font-size: 3.4cqw; line-height: 1.4; }
+  .chh[data-long] .chh-name { font-size: 7.3cqw; line-height: 1.12; }
+  .chh[data-long]:lang(gu) .chh-name, .chh[data-long]:lang(hi) .chh-name { font-size: 7.4cqw; line-height: 1.3; }
+  .chh[data-long] .chh-ceremony { font-size: 5.7cqw; white-space: nowrap; }
+  .chh[data-long] .chh-day { font-size: 17cqw; }
+  .chh[data-long] .chh-rest { font-size: 3.6cqw; line-height: 1.4; }
+  .chh[data-long] .chh-venue { font-size: 4.8cqw; }
+}

@@ -1,0 +1,33 @@
+/* Champ. In scripts/render/babycard/bs-champ.mjs the line hangs at y 16-21, the cape ends at y 94 and the blue block starts at y 143. */
+[data-card="bs-champ"] {
+  .chm { position: absolute; inset: 0; font-size: 3.6cqw; line-height: 1.38; text-align: left; }
+  .chm-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; }
+
+  .chm-top { position: absolute; top: 4.5cqw; right: 7cqw; left: 7cqw; display: flex; justify-content: space-between; gap: 4cqw; font-size: 4cqw; font-weight: 600; line-height: 1.35; }
+  .chm-top b { color: #a92d19; font-weight: 600; }
+
+  h1 { position: absolute; top: 97cqw; left: 6.5cqw; display: flex; width: 88cqw; height: 40cqw; align-items: center; font-family: var(--w-font-display); font-size: calc(21.5cqw * var(--fit)); font-weight: 400; line-height: 0.86; letter-spacing: -0.025em; }
+  h1:lang(gu), h1:lang(hi) { font-size: calc(23cqw * var(--fit)); line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+  h1:lang(gu) { font-weight: 800; }
+
+  .chm-block { position: absolute; inset: 146cqw 7cqw 5cqw; display: flex; flex-direction: column; justify-content: space-evenly; color: #fff4dc; }
+  h2 { display: flex; flex-wrap: wrap; column-gap: 0.25em; color: #ffc95a; font-family: var(--w-font-display); font-size: calc(12cqw * var(--fit)); font-weight: 400; line-height: 1.06; letter-spacing: -0.01em; }
+  h2 i { font-style: normal; }
+  h2:lang(gu), h2:lang(hi) { font-size: calc(11cqw * var(--fit)); line-height: 1.28; letter-spacing: 0; }
+  h2:lang(gu) { font-weight: 700; }
+
+  .chm-facts { display: grid; grid-template-columns: auto 1fr; gap: 5cqw; align-items: center; }
+  .chm-day { display: flex; align-items: center; gap: 2cqw; font-weight: 600; line-height: 1.25; }
+  .chm-day b { font-family: var(--w-font-display); font-size: 16cqw; font-weight: 400; line-height: 0.95; }
+  .chm-time, .chm-venue { font-weight: 600; }
+  .chm-venue { font-size: 4.2cqw; }
+  .chm-foot { text-wrap: pretty; }
+  .chm-foot b { color: #ffc95a; font-weight: 600; }
+
+  .chm[data-bare] { .chm-facts { grid-template-columns: 1fr; } h2 { font-size: calc(19cqw * var(--fit)); } .chm-day b { font-size: 9cqw; line-height: 1.2; } }
+  .chm[data-long] { font-size: 3.4cqw; line-height: 1.27;
+    .chm-block { inset: 144.5cqw 7cqw 3cqw; } h2 { font-size: max(5.9cqw, calc(12cqw * var(--fit))); line-height: 1.12; } h2 span { white-space: nowrap; } h2:lang(gu), h2:lang(hi) { font-size: 7.4cqw; line-height: 1.26; }
+    .chm-facts { gap: 4cqw; p { text-wrap: balance; } } .chm-venue { font-size: 3.5cqw; } .chm-day b { font-size: 12cqw; }
+  }
+  :is(p, b, span, h1, h2):lang(hi) { font-weight: 400; } /* Tiro Devanagari has one weight */
+}
