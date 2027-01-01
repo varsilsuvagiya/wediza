@@ -9,10 +9,13 @@ import { siteLocales, templateConfigSchema, themeKeys, type SiteLocale, type Wed
 import { sampleForTheme } from "@/templates/sample";
 import { cardFields, fit } from "@/templates/sections/ecard/fields";
 import { fontNames } from "@/templates/sections/ecard/fonts";
-import { ecardKeys, hiddenEcards, type EcardKey } from "@/templates/sections/ecard/keys";
+import { ecardKeys, hiddenEcards, publicEcards, type EcardKey } from "@/templates/sections/ecard/keys";
 import { EcardMock } from "@/templates/sections/ecard/mock";
 import { sampleEngagement as sample } from "@/templates/sections/ecard/sample";
 import { builtInThemes, themeMeta } from "@/templates/themes";
+import en from "../../messages/en.json";
+import gu from "../../messages/gu.json";
+import hi from "../../messages/hi.json";
 
 const site = (key: EcardKey, data: WeddingData = sample, locale: SiteLocale = "en") =>
   renderToStaticMarkup(createElement(WeddingSite, { config: resolveConfig(key, {}, (k) => builtInThemes[k]), data, locale, mode: "preview" }));
@@ -22,11 +25,13 @@ const holes = /undefined|\bnull\b|NaN|Invalid Date|\[object/;
 const bare: WeddingData = { ...sample, groom: { name: { en: "Om" } }, bride: { name: { en: "Ria" } }, date: null, city: {}, invitation: {}, events: [], families: [], contacts: [], rsvp: { enabled: false, deadline: null } };
 
 describe("eCards: registration", () => {
-  it("are templates but not on the public site", () => {
+  it("are templates, and public ones have a thumbnail and a name in every language", () => {
     for (const key of ecardKeys) {
       expect(themeKeys).toContain(key);
       expect(designKeys as readonly string[]).not.toContain(key);
-      expect(hiddenEcards).toContain(key);
+      expect(publicEcards.includes(key)).toBe(!hiddenEcards.includes(key));
+      expect(existsSync(`public/templates/ecard/${key}/thumb.webp`)).toBe(true);
+      for (const m of [en, gu, hi]) expect((m.designs.cards as Record<string, { name: string; style: string }>)[key]?.style).toBeTruthy();
       expect(templateConfigSchema.safeParse(builtInThemes[key]).success).toBe(true);
       expect(builtInThemes[key].sections.filter((s) => s.enabled).map((s) => s.key)).toEqual(["hero"]);
       expect(sampleForTheme(key)).toBe(sample);

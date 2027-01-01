@@ -14,7 +14,10 @@ export const ecardKeys = ["ec-neelam-ring", "ec-jaali-noor", "ec-monsoon-leaf", 
 ] as const;
 export type EcardKey = (typeof ecardKeys)[number];
 
-/** Cards waiting for approval: their public /demo page is closed to everyone but a signed-in admin. */
-export const hiddenEcards: readonly string[] = [...ecardKeys];
+/** Cards waiting for approval: not on the public designs page, and their /demo page opens only for a signed-in admin. */
+export const hiddenEcards: readonly string[] = [];
+
+/** Cards shown on the public designs page. */
+export const publicEcards: readonly EcardKey[] = ecardKeys.filter((k) => !hiddenEcards.includes(k));
 
 export const isEcard = (key: string): key is EcardKey => (ecardKeys as readonly string[]).includes(key);

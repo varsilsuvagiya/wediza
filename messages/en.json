@@ -442,6 +442,227 @@
         "tagline": "Palace arches, deep maroon and antique gold. Ceremonial and grand.",
         "suits": "Rajasthani, Marwari and grand celebrations"
       }
+    },
+    "cardsTitle": "Engagement eCards",
+    "cardsLede": "One beautiful card for your ring ceremony, ready to share on WhatsApp. In English, Gujarati or Hindi, with your names, date and venue.",
+    "cardAlt": "Sample engagement card in the {name} design",
+    "cards": {
+      "ec-neelam-ring": {
+        "name": "Neelam",
+        "style": "Platinum ring on a plum night"
+      },
+      "ec-jaali-noor": {
+        "name": "Jaali Noor",
+        "style": "Brass jaali on a teal night"
+      },
+      "ec-monsoon-leaf": {
+        "name": "Monsoon Leaf",
+        "style": "Ink leaves with gold veins"
+      },
+      "ec-poonam": {
+        "name": "Poonam",
+        "style": "Full moon ring over a still lake"
+      },
+      "ec-mandala": {
+        "name": "Rajat Mandala",
+        "style": "Kundan half mandalas on maroon"
+      },
+      "ec-phulwari": {
+        "name": "Phulwari",
+        "style": "Block-print flowers, two pages"
+      },
+      "ec-sonal": {
+        "name": "Sonal",
+        "style": "Gold leaf, vermilion border, kumkum seal"
+      },
+      "ec-locket": {
+        "name": "Locket",
+        "style": "Silver photo locket on sage silk"
+      },
+      "ec-album": {
+        "name": "Album",
+        "style": "Linen album page, pressed cosmos"
+      },
+      "ec-gulmohar": {
+        "name": "Gulmohar",
+        "style": "Coral gulmohar branches, gold ring"
+      },
+      "ec-meadow": {
+        "name": "Meadow",
+        "style": "Wildflower field growing into a wreath"
+      },
+      "ec-neel-kamal": {
+        "name": "Neel Kamal",
+        "style": "Blue water lilies on a mirror lake"
+      },
+      "ec-navratna": {
+        "name": "Navratna",
+        "style": "Art-deco jewel frame, ruby centre"
+      },
+      "ec-titli": {
+        "name": "Titli",
+        "style": "Glasswing butterfly on lavender"
+      },
+      "ec-gulabi": {
+        "name": "Gulabi",
+        "style": "Rose-gold hand mirror with photo"
+      },
+      "ec-teen-pal": {
+        "name": "Teen Pal",
+        "style": "Film strip with three photos"
+      },
+      "ec-gulab-bagh": {
+        "name": "Gulab Bagh",
+        "style": "Two meet under a rose gate"
+      },
+      "ec-kurmai": {
+        "name": "Kurmai",
+        "style": "Phulkari shawl corner on navy"
+      },
+      "ec-jugnu": {
+        "name": "Jugnu",
+        "style": "Firefly jars on a jasmine vine"
+      },
+      "ec-resham": {
+        "name": "Resham",
+        "style": "Satin-stitch flowers on navy silk"
+      },
+      "ec-aamne-saamne": {
+        "name": "Aamne Saamne",
+        "style": "Two silks meeting in one ring"
+      },
+      "ec-dil": {
+        "name": "Dil",
+        "style": "Paper-cut heart window for a photo"
+      },
+      "ec-jharokha": {
+        "name": "Jharokha",
+        "style": "Blue wall with sandstone balconies"
+      },
+      "ec-popat": {
+        "name": "Popat",
+        "style": "Gouache parakeets on a mango branch"
+      },
+      "ec-kalam": {
+        "name": "Kalam",
+        "style": "Sepia kalamkari halo on cotton"
+      },
+      "ec-sarus": {
+        "name": "Sarus",
+        "style": "Sarus crane pair at misty dawn"
+      },
+      "ec-dariya": {
+        "name": "Dariya",
+        "style": "Painted fishing boat at sunset"
+      },
+      "ec-solitaire": {
+        "name": "Solitaire",
+        "style": "One-line gold wire ring, blush"
+      },
+      "ec-haan": {
+        "name": "Haan!",
+        "style": "Yes in three scripts, luggage tags"
+      },
+      "ec-kundan": {
+        "name": "Kundan",
+        "style": "Kundan bangle and rose petals on black"
+      },
+      "ec-chameli": {
+        "name": "Chameli",
+        "style": "White porcelain jasmine on blue"
+      },
+      "ec-shikara": {
+        "name": "Shikara",
+        "style": "Curtained shikara on Dal lake"
+      },
+      "ec-gulab-gold": {
+        "name": "Gulab Gold",
+        "style": "Braided rose-gold band on marble"
+      },
+      "ec-kaagaz": {
+        "name": "Kaagaz",
+        "style": "Backlit paper-cut banyan and swing"
+      },
+      "ec-raat-rani": {
+        "name": "Raat Rani",
+        "style": "Night jasmine under string lights"
+      },
+      "ec-mayur": {
+        "name": "Mayur",
+        "style": "Peacock whose train frames the card"
+      },
+      "ec-ghanti": {
+        "name": "Ghanti",
+        "style": "Brass bells on blush plaster"
+      },
+      "ec-alpona": {
+        "name": "Alpona",
+        "style": "Rice-paste alpona on terracotta"
+      },
+      "ec-anaar": {
+        "name": "Anaar",
+        "style": "Pomegranate bough, engraved gold band"
+      },
+      "ec-masti": {
+        "name": "Masti",
+        "style": "Pop-art comic with speech bubbles"
+      },
+      "ec-chitrakathi": {
+        "name": "Chitrakathi",
+        "style": "Painted storyteller's scroll, hoopoe pair"
+      },
+      "ec-kesudo": {
+        "name": "Kesudo",
+        "style": "Palash twig in folded handmade paper"
+      },
+      "ec-sheesham": {
+        "name": "Sheesham",
+        "style": "Carved rosewood with brass nameplate"
+      },
+      "ec-tulsi": {
+        "name": "Tulsi",
+        "style": "Tulsi letter with dated postmark"
+      },
+      "ec-padma": {
+        "name": "Padma",
+        "style": "Folded silk lotus edged in gold"
+      },
+      "ec-aasmani": {
+        "name": "Aasmani",
+        "style": "Dusty-blue hydrangeas on a brass hoop"
+      },
+      "ec-aparajita": {
+        "name": "Aparajita",
+        "style": "Butterfly-pea blooms in wet watercolour"
+      },
+      "ec-lal-ishq": {
+        "name": "Lal Ishq",
+        "style": "Crimson velvet, satin ribbon and rose"
+      },
+      "ec-ginti": {
+        "name": "Ginti",
+        "style": "Gold date ring over the couple photo"
+      },
+      "ec-chandni": {
+        "name": "Chandni",
+        "style": "Two bulbuls on a champa bough"
+      },
+      "ec-sutar": {
+        "name": "Sutar",
+        "style": "Cotton-thread hoop with white roses"
+      },
+      "ec-jheel": {
+        "name": "Jheel",
+        "style": "Marble window, swans draw a heart"
+      },
+      "ec-mehfil": {
+        "name": "Mehfil",
+        "style": "Sitar and tabla in stage light"
+      },
+      "ec-shagun": {
+        "name": "Shagun",
+        "style": "Gota arch, shagun envelopes, coconut thali"
+      }
     }
   },
   "pricing": {

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { WeddingSite } from "@/templates/engine/render";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { looks, siteLocales, themeKeys, type Look, type SiteLocale, type ThemeKey } from "@/templates/engine/types";
-import { hiddenEcards } from "@/templates/sections/ecard/keys";
+import { hiddenEcards, isEcard } from "@/templates/sections/ecard/keys";
 import { getAdmin } from "@/lib/auth";
 import { themeLookup } from "@/templates/registry.server";
 import { themeMeta } from "@/templates/themes";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/demo/[key]">): Pr
   const meta = hiddenEcards.includes(key) ? undefined : themeMeta[demoThemeKey(key) as ThemeKey];
   return {
     title: meta ? `${meta.name} · Sample invitation · Wediza` : "Wediza",
-    description: meta ? `A live sample of the ${meta.name} (${meta.style}) wedding invitation website by Wediza, with sample names and functions.` : undefined,
+    description: meta ? `A live sample of the ${meta.name} (${meta.style}) ${isEcard(key) ? "engagement eCard by Wediza, with sample names" : "wedding invitation website by Wediza, with sample names and functions"}.` : undefined,
     robots: { index: false, follow: true },
   };
 }

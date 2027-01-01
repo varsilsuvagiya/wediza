@@ -6,6 +6,7 @@ import { occasionText } from "@/lib/occasions";
 import { publicOccasions } from "@/features/occasions/public";
 import { PageHeader } from "@/components/marketing/page-header";
 import { designKeys, InvitationMock } from "@/components/marketing/invitation-mock";
+import { isEcard, publicEcards } from "@/templates/sections/ecard/keys";
 import { Section } from "@/components/marketing/ui";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { DesignList } from "./design-list";
@@ -21,7 +22,7 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
   const t = await getTranslations("designs");
   const tc = await getTranslations("common");
   const occasions = (await publicOccasions())
-    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k)) }))
+    .map((o) => ({ slug: o.slug, label: occasionText(o.name, locale as Locale), designs: o.designs.filter((k) => (designKeys as readonly string[]).includes(k) || (isEcard(k) && publicEcards.includes(k))) }))
     .filter((o) => o.designs.length > 0);
 
   return (
@@ -32,6 +33,12 @@ export default async function DesignsPage({ params }: PageProps<"/[locale]/desig
           occasions={occasions}
           allLabel={t("filterAll")}
           filterLabel={t("filterLabel")}
+          cardsTitle={t("cardsTitle")}
+          cardsLede={t("cardsLede")}
+          cards={publicEcards.map((key) => {
+            const name = t(`cards.${key}.name`);
+            return { key, name, style: t(`cards.${key}.style`), alt: t("cardAlt", { name }), href: `/demo/${key}${locale === "en" ? "" : `?lang=${locale}`}` };
+          })}
           designs={designKeys.map((key) => ({
             key,
             mock: <InvitationMock design={key} />,

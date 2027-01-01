@@ -46,7 +46,7 @@ import { DivaMock } from "@/templates/sections/diva/mock";
 import { KamalMock } from "@/templates/sections/kamal/mock";
 import { AbhlaMock } from "@/templates/sections/abhla/mock";
 
-/** Designs on the public site. Engagement eCards are not listed here until they are approved. */
+/** Website designs on the public site. Engagement eCards have their own list (publicEcards). */
 export const designKeys = ["rangoli", "patang", "gaja", "mogra", "agni", "pithi", "mor", "diva", "kamal", "abhla", "mehndi", "mameru", "varghodo", "kankavati", "mandvo", "saptapadi", "gharcholu", "aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
