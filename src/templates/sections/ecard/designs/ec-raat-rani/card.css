@@ -1,0 +1,45 @@
+/* Raat Rani: bulbs hang from 17 to 35cqw and from 120cqw down (scripts/render/ecard/ec-raat-rani.scene.js). Text stays between them. */
+[data-card="ec-raat-rani"] {
+  .rrn { font-size: 3.75cqw; line-height: 1.42; }
+  .rrn:lang(gu), .rrn:lang(hi) { line-height: 1.48; }
+  .rrn:lang(gu) { font-size: 4.2cqw; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  b { font-weight: 600; }
+
+  .rrn-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .rrn-top { position: absolute; inset: 4.6cqw 7cqw auto; }
+  .rrn-ceremony { margin-top: 0.4cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(7cqw * var(--fit)); line-height: 1.3; white-space: nowrap; }
+
+  .rrn-ceremony:lang(gu) { margin-top: 0; font-size: calc(8cqw * var(--fit)); }
+
+  .rrn-body { position: absolute; inset: 41cqw 7cqw 84cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  /* little to say: keep names and date together in the light */
+  .rrn-body:not(:has(.rrn-parents, .rrn-message)) { justify-content: center; gap: 9cqw; }
+  .rrn-names { color: var(--w-text); font-family: var(--w-font-display); font-size: calc(11.9cqw * var(--fit)); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+  .rrn-names:lang(gu), .rrn-names:lang(hi) { line-height: 1.34; letter-spacing: 0; }
+  .rrn-names:not([data-two]):lang(gu) { font-size: calc(15cqw * var(--fit)); }
+  .rrn-names:not([data-two]):lang(hi) { font-size: calc(13.4cqw * var(--fit)); }
+  .rrn-names i { color: var(--w-accent); font-size: 0.8em; font-weight: 400; }
+  .rrn-names[data-two] { font-size: calc(13cqw * var(--fit)); line-height: 1.08; }
+  .rrn-names[data-two]:is(:lang(gu), :lang(hi)) { line-height: 1.3; }
+  .rrn-names[data-two] span { display: block; }
+
+  .rrn-parents, .rrn-facts { display: flex; justify-content: center; gap: 5cqw; }
+  .rrn-parents > *, .rrn-facts > * { flex: 1 1 0; min-width: 0; }
+  .rrn-parents, .rrn-facts { color: var(--w-muted); }
+  .rrn-key { margin-bottom: 0.6cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 4.95cqw; line-height: 1.25; }
+  .rrn-date { white-space: nowrap; }
+  .rrn-key:lang(gu), .rrn-key:lang(hi) { line-height: 1.36; }
+
+  .rrn[data-full] {
+    font-size: 3.25cqw;
+    line-height: 1.36;
+    &:lang(gu) { font-size: 3.55cqw; }
+    .rrn-key { font-size: 4.2cqw; margin-bottom: 0; }
+    .rrn-facts { gap: 4cqw; }
+    .rrn-facts > :nth-child(2) { flex-grow: 1.55; }
+    .rrn-names[data-two] { font-size: calc(11.4cqw * var(--fit)); }
+    .rrn-names[data-two]:lang(gu) { font-size: calc(10.8cqw * var(--fit)); line-height: 1.24; }
+  }
+}

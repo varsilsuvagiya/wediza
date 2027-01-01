@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildOverrides } from "@/templates/engine/diff";
 import { normalizeSections, resolveConfig } from "@/templates/engine/resolve";
 import { overridesSchema, sectionKeys, templateConfigSchema, themeKeys, type KnownThemeKey } from "@/templates/engine/types";
+import { isEcard } from "@/templates/sections/ecard/keys";
 import { builtInThemes } from "@/templates/themes";
 import { isPatola } from "@/templates/kankotri/patola";
 import { isEmerald } from "@/templates/kankotri/emerald";
@@ -16,14 +17,16 @@ describe("built-in themes", () => {
   });
 
   it("scrolling themes differ in more than colour", () => {
-    const scroll = themeKeys.filter((k) => (builtInThemes[k].layout ?? "scroll") === "scroll");
+    // eCards are one section, so order and hero variant say nothing about them (see ecard.test.tsx).
+    const sites = themeKeys.filter((k) => !isEcard(k));
+    const scroll = sites.filter((k) => (builtInThemes[k].layout ?? "scroll") === "scroll");
     const heroes = new Set(scroll.map((k) => builtInThemes[k].sections.find((s) => s.key === "hero")!.variant));
     // A typeface may be shared (Bellissimo keeps its source Cormorant Garamond), the pairing may not.
     const fonts = new Set(scroll.map((k) => `${builtInThemes[k].typography.display}/${builtInThemes[k].typography.body}/${builtInThemes[k].typography.script}`));
-    const orders = new Set(themeKeys.map((k) => builtInThemes[k].sections.map((s) => s.key).join(",")));
+    const orders = new Set(sites.map((k) => builtInThemes[k].sections.map((s) => s.key).join(",")));
     expect(heroes.size).toBe(scroll.length);
     expect(fonts.size).toBe(scroll.length);
-    expect(orders.size).toBe(themeKeys.length);
+    expect(orders.size).toBe(sites.length);
   });
 
   it("Toran has the header menu and invite opening; nav can be toggled per project", () => {

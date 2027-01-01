@@ -1,0 +1,49 @@
+/* Teen Pal: strips and frames sit exactly on the film drawn by scripts/render/ecard/ec-teen-pal.py (same units). */
+[data-card="ec-teen-pal"] {
+  p, h2 { margin: 0; }
+  .tpl-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; pointer-events: none; }
+  .tpl-scene { z-index: -1; }
+
+  .tpl-head, .tpl-foot { position: absolute; left: 7.5cqw; display: flex; width: 85cqw; flex-direction: column; font-size: 3.5cqw; line-height: 1.36; text-align: left; }
+  .tpl-head { top: 4cqw; height: 49.5cqw; justify-content: center; }
+  .tpl-hosts { margin-bottom: 0.5cqw; color: var(--w-muted); }
+  .tpl-hosts b { color: var(--w-text); font-weight: 600; }
+  .tpl-hosts:lang(hi) { margin-bottom: 1.5cqw; }
+  .tpl-name { font-family: var(--w-font-display); font-size: calc(16.4cqw * var(--fit)); font-weight: 400; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+  .tpl-name span { margin-right: 0.16em; color: var(--w-accent); }
+  .tpl-name:lang(gu), .tpl-name:lang(hi) { margin-block: -0.9cqw -1.2cqw; font-size: calc(13cqw * var(--fit)); letter-spacing: 0; line-height: 1.36; }
+  .tpl-parents { margin-top: 0.5cqw; color: var(--w-muted); text-wrap: pretty; }
+  .tpl-person + .tpl-person { align-self: flex-end; margin-top: 0.6cqw; text-align: right; }
+
+  .tpl-strip { position: absolute; left: 0; width: 100cqw; height: 37.1cqw; color: #f8ecd6; }
+  .tpl-strip[data-row="1"] { top: 54.45cqw; transform: rotate(-0.9deg); --pic: 7.5cqw; --fact: 47.78cqw; }
+  .tpl-strip[data-row="2"] { top: 92.65cqw; transform: rotate(0.7deg); --pic: 45.78cqw; --fact: 5.5cqw; }
+  .tpl-strip[data-row="3"] { top: 130.85cqw; transform: rotate(-0.5deg); --pic: 11cqw; --fact: 51.28cqw; }
+  .tpl-frame { position: absolute; top: 5.83cqw; display: flex; width: 38.16cqw; height: 25.44cqw; align-items: center; justify-content: center; overflow: hidden; border-radius: 0.45cqw; }
+  .tpl-pic { left: var(--pic); }
+  .tpl-fact { left: var(--fact); padding: 0 2.6cqw; }
+  .tpl-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  .tpl-pic:has(img)::after { position: absolute; inset: 0; background: linear-gradient(112deg, transparent 42%, rgb(255 246 230 / 0.13) 47% 60%, transparent 66%); box-shadow: inset 0 0 1.6cqw rgb(25 10 5 / 0.5); content: ""; }
+  .tpl-letter { font-family: var(--w-font-display); font-size: 21cqw; line-height: 1.3; text-shadow: 0 0 1.6cqw rgb(40 10 0 / 0.45); }
+  .tpl-letter i { margin: 0 0.08em; font-style: normal; }
+
+  .tpl-fact b { display: block; font-family: var(--w-font-display); font-weight: 400; }
+  .tpl-fact small { display: block; font-family: var(--w-font-script); font-size: 3.2cqw; line-height: 1.4; color: #f0bd78; }
+  .tpl-date { display: flex; width: 100%; align-items: center; gap: 3.2cqw; text-align: left; }
+  .tpl-date strong { flex: none; width: 15.4cqw; font-family: var(--w-font-display); font-size: 14cqw; font-weight: 400; line-height: 1; text-align: center; }
+  .tpl-date b { font-size: calc(4.7cqw * var(--fit, 1)); line-height: 1.2; white-space: nowrap; }
+  .tpl-what b { font-size: calc(8.4cqw * var(--fit)); line-height: 1.02; text-wrap: balance; }
+
+  .tpl-what small { margin-top: 1.8cqw; }
+  .tpl-where b { margin-top: 0.8cqw; font-size: calc(7cqw * max(var(--fit), 0.7)); line-height: 1.06; text-wrap: balance; }
+  .tpl-what b:lang(gu), .tpl-what b:lang(hi) { font-size: calc(7cqw * var(--fit)); line-height: 1.36; }
+
+  .tpl-foot { top: 169.5cqw; bottom: 4cqw; justify-content: center; gap: 2cqw; }
+  .tpl-address { font-weight: 600; text-wrap: balance; }
+  .tpl-message { color: var(--w-accent); font-family: var(--w-font-display); font-size: 5.4cqw; line-height: 1.16; text-wrap: balance; }
+  .tpl-message:lang(gu), .tpl-message:lang(hi) { font-size: 4.2cqw; line-height: 1.36; }
+  .tpl-head[data-full] { font-size: 3.25cqw; line-height: 1.32; }
+  .tpl-foot[data-full] { gap: 1cqw; font-size: 3.3cqw; line-height: 1.3; }
+  .tpl-foot[data-full] .tpl-message { font-size: 4.1cqw; text-wrap: pretty; }
+  .tpl-foot[data-full] .tpl-message:lang(gu), .tpl-foot[data-full] .tpl-message:lang(hi) { font-size: 3.5cqw; line-height: 1.34; }
+}

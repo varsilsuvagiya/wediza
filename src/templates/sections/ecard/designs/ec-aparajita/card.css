@@ -1,0 +1,40 @@
+/* Aparajita: names in the wet blue wash, facts on dry paper, one centre axis */
+[data-card="ec-aparajita"] {
+  .apj { position: absolute; inset: 0; color: #1f2858; font-size: 3.8cqw; line-height: 1.42; }
+  .apj-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .apj :where(p, h1, h2) { margin: 0; text-wrap: balance; }
+  .apj-wash { position: absolute; left: 7cqw; right: 7cqw; top: 75cqw; display: flex; height: 48cqw; flex-direction: column; align-items: center; justify-content: space-between; color: #fff; }
+  .apj-ceremony { margin-top: 0.6cqw; font-family: var(--w-font-display); font-size: calc(6.4cqw * var(--fit)); font-weight: 400; line-height: 1.3; color: #f6e7a6; }
+  .apj-names { font-family: var(--w-font-display); font-size: calc(12.3cqw * var(--fit)); font-style: italic; font-weight: 500; line-height: 1.1; }
+  .apj-names:not([data-stack]) { white-space: nowrap; }
+  .apj-names[data-stack] { font-size: calc(12cqw * var(--fit)); line-height: 1.14; }
+  .apj-names[data-stack] span { display: block; white-space: nowrap; }
+  .apj-names i { font-weight: 400; color: #f6e7a6; }
+  .apj-parents { display: grid; width: 100%; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5cqw; }
+  .apj-foot { position: absolute; left: 14cqw; right: 14cqw; top: 145cqw; display: flex; flex-direction: column; gap: 4.4cqw; }
+  .apj-date { font-family: var(--w-font-display); font-size: 8cqw; font-weight: 500; line-height: 1.2; color: #2b35a0; font-variant-numeric: lining-nums; }
+  .apj-time { font-weight: 500; }
+  .apj-venue { font-family: var(--w-font-display); font-size: 5.8cqw; font-weight: 500; line-height: 1.25; color: #2b35a0; }
+  .apj-message { width: 64cqw; margin-inline: auto; }
+
+  .apj[data-bare] .apj-wash { justify-content: center; gap: 5cqw; }
+  .apj[data-bare] .apj-names { font-size: calc(17cqw * var(--fit)); }
+  .apj[data-bare] .apj-foot { top: 156cqw; }
+  .apj[data-full] { font-size: 3.3cqw; line-height: 1.38; }
+  .apj[data-full] .apj-wash { top: 72.5cqw; height: 51.5cqw; }
+  .apj[data-full] .apj-ceremony { font-size: calc(5.6cqw * var(--fit)); }
+  .apj[data-full] .apj-foot { left: 9cqw; right: 9cqw; top: 143.5cqw; gap: 1.8cqw; }
+  .apj[data-full] .apj-when { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 3cqw; }
+  .apj[data-full] .apj-message { width: 72cqw; }
+  .apj[data-full] .apj-date { font-size: 5.6cqw; }
+  .apj[data-full] .apj-venue { font-size: 4.3cqw; }
+
+  .apj:is(:lang(gu), :lang(hi)) { line-height: 1.45; }
+  .apj:lang(gu) { font-size: 4.2cqw; }
+  .apj:is(:lang(gu), :lang(hi)) .apj-names { font-size: calc(12.6cqw * var(--fit)); font-style: normal; line-height: 1.34; }
+  .apj:is(:lang(gu), :lang(hi)) .apj-names i { font-style: normal; }
+  .apj:is(:lang(gu), :lang(hi)) :is(.apj-ceremony, .apj-venue, .apj-date) { line-height: 1.38; }
+  .apj[data-full]:is(:lang(gu), :lang(hi)) { line-height: 1.36; }
+  .apj[data-full]:lang(gu) { font-size: 3.5cqw; }
+  .apj[data-full]:is(:lang(gu), :lang(hi)) .apj-names { font-size: calc(11.6cqw * var(--fit)); line-height: 1.28; }
+}

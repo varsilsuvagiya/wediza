@@ -1,0 +1,49 @@
+/* Anaar: invitation in the open corner at the top left, names on the band (94 to 114.5cqw), facts below it; the foot holds a fallen flower. */
+[data-card="ec-anaar"] {
+  .anr { color: var(--w-muted); font-size: 3.9cqw; line-height: 1.36; }
+  .anr:lang(gu), .anr:lang(hi) { font-size: 3.7cqw; line-height: 1.5; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  .anr-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  header { position: absolute; top: 8cqw; left: 7cqw; width: 54cqw; text-align: left; }
+  header b { color: var(--w-text); font-size: 1.1em; font-weight: 600; }
+  .anr-ceremony { margin-top: 2cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(5.7cqw * var(--fit)); font-weight: 500; line-height: 1.3; }
+
+  h2 {
+    position: absolute; top: 94.3cqw; left: 2cqw; display: flex; width: 96cqw; height: 20cqw; align-items: center; justify-content: center; gap: 0.28em;
+    color: #43081a; font-family: var(--w-font-display); font-size: calc(10.5cqw * var(--fit)); font-weight: 600; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
+    text-shadow: 0 0.022em 0 rgb(255 240 200 / 0.85), 0 -0.012em 0 rgb(40 4 12 / 0.5);
+  }
+  h2 i { font-weight: 400; font-style: normal; }
+  h2[data-stacked] { flex-direction: column; gap: 0; font-size: calc(8.3cqw * var(--fit)); line-height: 1.02; }
+  h2:lang(gu), h2:lang(hi) { font-size: calc(12cqw * var(--fit)); line-height: 1.35; letter-spacing: 0; }
+  h2[data-stacked]:lang(gu), h2[data-stacked]:lang(hi) { font-size: calc(7.7cqw * var(--fit)); line-height: 1.23; }
+
+  .anr-facts { position: absolute; inset: 121cqw 7cqw 20cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5cqw; }
+  .anr-parents { display: flex; justify-content: space-between; gap: 6cqw; }
+  .anr-parents p { flex: 1; max-width: 40cqw; text-align: left; }
+  .anr-parents p + p { text-align: right; }
+  .anr-date { color: var(--w-accent); font-family: var(--w-font-display); font-size: 7.6cqw; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+  .anr-date:lang(gu), .anr-date:lang(hi) { line-height: 1.4; }
+  .anr-when { color: var(--w-text); font-size: 4.3cqw; }
+  .anr-venue { color: var(--w-text); font-size: 5.6cqw; font-weight: 500; line-height: 1.28; }
+  .anr-venue:lang(gu), .anr-venue:lang(hi) { font-size: 5.2cqw; }
+  .anr-message { padding: 0 8cqw; color: var(--w-text); font-size: 4.2cqw; }
+
+  .anr:lang(gu) .anr-parents p, .anr:lang(hi) .anr-parents p { max-width: 37cqw; }
+  .anr[data-few] {
+    .anr-facts { justify-content: center; gap: 7cqw; }
+    .anr-date { font-size: 9cqw; }
+    .anr-when { font-size: 5cqw; }
+  }
+
+  .anr[data-full] {
+    font-size: 3.4cqw; line-height: 1.32;
+    header { font-size: 3.7cqw; }
+    .anr-facts { inset: 117.5cqw 6cqw 20cqw; }
+    .anr-date { font-size: 6.2cqw; }
+    .anr-when { font-size: 3.8cqw; }
+    .anr-venue { font-size: 4.3cqw; }
+    .anr-message { padding: 0 1cqw; font-size: 3.5cqw; }
+  }
+}

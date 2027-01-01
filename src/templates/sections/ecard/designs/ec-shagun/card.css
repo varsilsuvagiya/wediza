@@ -1,0 +1,38 @@
+/* Shagun: rani and leaf green on marigold silk; the names are written on the two envelopes */
+[data-card="ec-shagun"] {
+  .shn { position: absolute; inset: 0; color: #3d1020; font-size: 3.7cqw; font-weight: 500; line-height: 1.36; }
+  .shn-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .shn :is(p, h1, h2) { margin: 0; text-wrap: balance; }
+  .shn b { font-weight: 700; }
+  .shn-call { position: absolute; top: 22cqw; left: 14cqw; display: flex; width: 72cqw; height: 36cqw; flex-direction: column; align-items: center; justify-content: center; gap: 1.6cqw; }
+  .shn-hosts { width: 48cqw; }
+  .shn h2 { color: #960a3c; font-family: var(--w-font-display); font-size: calc(8.6cqw * var(--fit)); font-weight: 400; line-height: 1.2; white-space: nowrap; }
+  .shn-message { width: 62cqw; }
+
+  /* the free paper of each envelope; turned with it */
+  .shn-env { position: absolute; display: flex; width: 55cqw; height: 21cqw; flex-direction: column; align-items: center; justify-content: center; color: #43202a; font-size: 3.4cqw; line-height: 1.3; }
+  .shn-a { top: 62cqw; left: 29.5cqw; transform: rotate(-2.6deg); }
+  .shn-b { top: 88.8cqw; left: 15.4cqw; transform: rotate(2deg); }
+  .shn h1 { color: #a30d43; font-family: var(--w-font-display); font-size: calc(13cqw * var(--fit)); font-weight: 400; line-height: 1.24; white-space: nowrap; }
+  .shn-b h1 { color: #14532d; }
+
+  .shn-facts { position: absolute; top: 115cqw; left: 14cqw; display: flex; width: 72cqw; height: 25cqw; flex-direction: column; align-items: center; justify-content: center; gap: 1.4cqw; }
+  .shn-facts strong { display: block; color: #960a3c; font-family: var(--w-font-display); font-size: 7cqw; font-weight: 400; line-height: 1.2; }
+  .shn-facts b + span { display: block; }
+
+  .shn:is(:lang(gu), :lang(hi)) h1 { font-size: calc(11.6cqw * var(--fit)); line-height: 1.35; }
+  .shn:is(:lang(gu), :lang(hi)) :is(h2, strong) { line-height: 1.35; }
+  .shn:lang(gu) { font-size: 4.1cqw; }
+  .shn:lang(gu) .shn-env { font-size: 3.8cqw; }
+
+  .shn[data-fill="full"] { font-size: 3.3cqw; line-height: 1.3; }
+  .shn[data-fill="full"] .shn-call { top: 20.5cqw; height: 38.5cqw; gap: 0.6cqw; }
+  .shn[data-fill="full"] h2 { font-size: calc(6.6cqw * var(--fit)); }
+  .shn[data-fill="full"] .shn-message { width: 71cqw; }
+  .shn[data-fill="full"] .shn-env { font-size: 3.2cqw; line-height: 1.28; }
+  .shn[data-fill="full"] .shn-facts { top: 115.5cqw; left: 12.5cqw; width: 75cqw; gap: 0.5cqw; font-size: 3.2cqw; }
+  .shn[data-fill="full"] strong { font-size: 4.8cqw; }
+  .shn[data-fill="full"]:lang(gu) { font-size: 3.7cqw; }
+  .shn[data-fill="full"]:lang(gu) .shn-env { font-size: 3.35cqw; }
+  .shn[data-fill="full"]:lang(gu) .shn-facts { font-size: 3.2cqw; }
+}

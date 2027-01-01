@@ -1,0 +1,42 @@
+/* Chitrakathi: registers of the painted scroll. Rani band 66-102cqw, plain cloth 103-167cqw between creepers at 13 and 87cqw. */
+[data-card="ec-chitrakathi"] {
+  .chk { font-synthesis: none; color: var(--w-muted); font-size: 3.7cqw; line-height: 1.38; }
+  .chk:lang(gu), .chk:lang(hi) { font-size: 3.9cqw; line-height: 1.42; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  b { color: var(--w-text); font-weight: 600; }
+  .chk-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .chk-band { position: absolute; inset: 68.4cqw 6cqw 99cqw; display: flex; flex-direction: column; justify-content: center; gap: 1.6cqw; color: #fff3da; }
+  .chk-names { display: flex; align-items: baseline; justify-content: center; gap: 2.6cqw; font-family: var(--w-font-display); white-space: nowrap; }
+  .chk-names h2 { font-size: calc(11.3cqw * var(--fit)); font-weight: 400; line-height: 1.2; }
+  .chk-names h2:lang(gu) { font-size: calc(15.5cqw * var(--fit)); font-weight: 700; line-height: 1.34; }
+  .chk-names h2:lang(hi) { font-size: calc(13.5cqw * var(--fit)); line-height: 1.4; }
+  .chk-names span { color: #ffc44f; font-size: calc(9.5cqw * var(--fit)); line-height: 1; }
+  .chk-parents { display: flex; gap: 4cqw; }
+  .chk-parents p { flex: 1 1 0; }
+  .chk-band[data-stacked] {
+    gap: 0.6cqw;
+    .chk-names { display: grid; grid-template-columns: auto; justify-items: center; gap: 0; }
+    h2 { grid-area: auto / 1; font-size: calc(9.6cqw * var(--fit)); line-height: 1.16; }
+    h2:lang(gu) { font-size: calc(8.8cqw * var(--fit)); line-height: 1.3; }
+    h2:lang(hi) { font-size: calc(8.5cqw * var(--fit)); line-height: 1.32; }
+    span { font-size: 0.8em; }
+    p { font-size: 3.2cqw; line-height: 1.32; }
+  }
+
+  .chk-cloth { position: absolute; inset: 104.5cqw 15cqw 33.5cqw; display: flex; flex-direction: column; justify-content: space-evenly; gap: 1cqw; }
+  .chk-ceremony { margin-top: 0.8cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(8cqw * var(--fit)); line-height: 1.3; white-space: nowrap; }
+  .chk-date { color: var(--w-text); font-family: var(--w-font-display); font-size: calc(7.2cqw * var(--fit)); line-height: 1.35; white-space: nowrap; }
+  .chk-venue { color: var(--w-text); font-family: var(--w-font-display); font-size: 5.4cqw; line-height: 1.34; }
+  :is(.chk-ceremony, .chk-date, .chk-venue):lang(gu) { font-weight: 700; }
+
+  .chk-cloth:lang(gu), .chk-cloth:lang(hi) { font-size: 3.6cqw; line-height: 1.38; }
+
+  /* much to say: smaller steps, same order */
+  .chk[data-full] .chk-cloth {
+    inset: 103.6cqw 14cqw 32.8cqw; font-size: 3.2cqw; line-height: 1.32;
+    .chk-ceremony { margin-top: 0; font-size: calc(5.8cqw * var(--fit)); }
+    .chk-date { font-size: calc(5.4cqw * var(--fit)); }
+    .chk-venue { font-size: 4cqw; }
+  }
+}

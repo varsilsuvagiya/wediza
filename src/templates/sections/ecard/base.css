@@ -1,0 +1,3 @@
+/* Text in a card uses the card's font in every language (globals.css sets the app font on all gu/hi text).
+   Imported first, so any font a design sets wins over this. */
+.ec-card :where(*) { font-family: inherit; }

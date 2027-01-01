@@ -1,0 +1,36 @@
+/* Lal Ishq: names on a satin ribbon across crimson velvet, text ranged right of the rose */
+[data-card="ec-lal-ishq"] {
+  .lis { position: absolute; inset: 0; color: #ffe9e4; font-size: 3.8cqw; line-height: 1.42; text-align: right; }
+  .lis-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .lis :where(p, h1, h2) { margin: 0; text-wrap: balance; }
+  .lis-seal { position: absolute; left: 6cqw; top: 110cqw; width: 24cqw; height: 24cqw; font-family: var(--w-font-display); font-weight: 600; }
+  .lis-top { position: absolute; right: 8cqw; top: 11cqw; width: 34cqw; }
+  .lis-ceremony { margin-top: 1.2cqw; font-family: var(--w-font-display); font-size: calc(6.7cqw * var(--fit)); font-weight: 400; line-height: 1.18; color: #ffc9c2; }
+  .lis-message { margin-top: 5cqw; }
+  .lis-ribbon { position: absolute; left: 6cqw; right: 8cqw; top: 82.5cqw; display: flex; height: 38cqw; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2cqw; color: #5c0616; }
+  .lis-names { font-family: var(--w-font-display); font-size: calc(11.7cqw * var(--fit)); font-style: italic; font-weight: 500; line-height: 1.1; color: #8a0c20; }
+  .lis-names span { white-space: nowrap; }
+  .lis-names:not([data-stack]) { white-space: nowrap; }
+  .lis-names[data-stack] { font-size: calc(9.8cqw * var(--fit)); line-height: 1.08; }
+  .lis-names[data-stack] span { display: block; }
+  .lis-names i { font-weight: 400; color: #c04a52; }
+  .lis-parents { display: grid; width: 60cqw; gap: 0.6cqw; font-weight: 500; }
+  .lis-foot { position: absolute; left: 32cqw; right: 8cqw; top: 142cqw; display: flex; flex-direction: column; gap: 8cqw; }
+  .lis-date { font-family: var(--w-font-display); font-size: 7.4cqw; font-weight: 400; line-height: 1.25; color: #ffc9c2; white-space: nowrap; font-variant-numeric: lining-nums; }
+  .lis-venue { font-family: var(--w-font-display); font-size: 6.6cqw; font-weight: 400; line-height: 1.25; }
+
+  .lis-top[data-long] { top: 8cqw; font-size: 3.3cqw; line-height: 1.36; }
+  .lis-top[data-long] .lis-ceremony { font-size: calc(6cqw * var(--fit)); }
+  .lis-top[data-long] .lis-message { margin-top: 3cqw; }
+  .lis[data-long] .lis-ribbon { gap: 1.2cqw; }
+  .lis[data-long] .lis-parents { width: 61cqw; font-size: 3.2cqw; line-height: 1.28; }
+  .lis[data-long] .lis-foot { top: 138cqw; gap: 6cqw; }
+  .lis[data-long] .lis-venue { font-size: 5cqw; }
+
+  .lis:is(:lang(gu), :lang(hi)) { line-height: 1.45; }
+  .lis:is(:lang(gu), :lang(hi)) .lis-names { font-size: calc(12cqw * var(--fit)); font-style: normal; line-height: 1.34; }
+  .lis:is(:lang(gu), :lang(hi)) .lis-names[data-stack] { font-size: calc(8.8cqw * var(--fit)); line-height: 1.28; }
+  .lis:is(:lang(gu), :lang(hi)) .lis-names i { font-style: normal; }
+  .lis:is(:lang(gu), :lang(hi)) :is(.lis-ceremony, .lis-venue, .lis-date) { line-height: 1.36; }
+  .lis[data-long]:is(:lang(gu), :lang(hi)) .lis-parents { line-height: 1.32; }
+}

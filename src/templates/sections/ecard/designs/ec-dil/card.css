@@ -1,0 +1,42 @@
+/* Dil */
+[data-card="ec-dil"] {
+  .dl { position: absolute; inset: 0; color: var(--w-text); font-size: 3.7cqw; line-height: 1.38; text-align: left; }
+  .dl-scene { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .dl-photo { position: absolute; left: 17cqw; top: 25cqw; width: 66cqw; height: 62cqw; object-fit: cover; object-position: 50% 30%; }
+  .dl-nest { position: absolute; left: 12cqw; top: 16cqw; width: 76cqw; height: 76cqw; }
+  .dl-nest img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dl-nest span { position: absolute; top: 32cqw; width: 18cqw; color: var(--w-accent2); font-family: var(--w-font-display); font-size: 13cqw; line-height: 1.3; text-align: center; }
+  .dl-nest span:nth-of-type(1) { right: 38cqw; }
+  .dl-nest span:nth-of-type(2) { left: 38cqw; }
+  .dl-top { position: absolute; left: 8cqw; right: 8cqw; top: 4.3cqw; }
+  .dl-ceremony { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(6cqw * var(--fit)); line-height: 1.25; }
+  .dl-couple { position: absolute; left: 8cqw; right: 8cqw; top: 90cqw; }
+  .dl-couple h2 { margin-left: -0.5cqw; font-family: var(--w-font-display); font-size: calc(15.5cqw * var(--fit)); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; white-space: nowrap; }
+  .dl-couple i { color: var(--w-accent); font-style: normal; }
+  .dl-couple p { margin-top: 0.8cqw; text-wrap: pretty; }
+  .dl-couple p + h2 { margin-top: 1.6cqw; }
+  .dl-couple .dl-message { max-width: 64cqw; margin-top: 3.2cqw; color: var(--w-muted); text-wrap: balance; }
+  .dl-date { position: absolute; left: 57.3cqw; top: 158.6cqw; display: flex; width: 37cqw; flex-direction: column; align-items: center; color: var(--w-accent2); line-height: 1.25; transform: rotate(6.3deg); }
+  .dl-date strong { font-family: var(--w-font-display); font-size: 13.5cqw; font-weight: 400; line-height: 1.08; }
+  .dl-date span { font-size: 3.6cqw; font-weight: 600; }
+  .dl-facts { position: absolute; left: 8cqw; bottom: 8.5cqw; width: 47cqw; text-wrap: balance; }
+  .dl-when { font-weight: 600; }
+  .dl-venue { margin: 1.4cqw 0 0.6cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: max(4cqw, calc(5.7cqw * var(--fit))); line-height: 1.24; }
+  .dl[data-full] {
+    font-size: 3.4cqw;
+    .dl-couple { top: 88.5cqw; }
+    .dl-message { max-width: 84cqw; margin-top: 2cqw; font-size: 3.3cqw; text-wrap: balance; }
+    .dl-facts { bottom: 7cqw; font-size: 3.3cqw; text-wrap: balance; }
+    .dl-venue { margin: 0.8cqw 0 0.4cqw; }
+  }
+}
+:is([lang="gu"], [lang="hi"]) [data-card="ec-dil"] {
+  .dl { font-size: 4cqw; }
+  .dl-couple h2 { font-size: calc(14cqw * var(--fit)); line-height: 1.35; letter-spacing: 0; }
+  .dl[data-full] {
+    font-size: 3.6cqw;
+    .dl-couple h2 { font-size: calc(13cqw * var(--fit)); line-height: 1.3; }
+    .dl-couple p { margin-top: 0; }
+    .dl-couple .dl-message { margin-top: 1.8cqw; font-size: 3.7cqw; }
+  }
+}

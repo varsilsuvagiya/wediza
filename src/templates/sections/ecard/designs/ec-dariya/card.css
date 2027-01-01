@@ -1,0 +1,45 @@
+/* Dariya. The sky text wraps along the yard of the sail; the names sit on the hull between x 24 and 96, y 103 and 129;
+   the facts lie on the dark water from y 147 (see scripts/render/ecard/ec-dariya.scene.js). */
+[data-card="ec-dariya"] {
+  .dry { font-size: 3.75cqw; line-height: 1.45; text-align: left; }
+  p, h2 { margin: 0; text-wrap: pretty; }
+  .dry-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .dry-sky { position: absolute; top: 9cqw; left: 8cqw; width: 86cqw; color: var(--w-text); }
+  .dry-sail { float: right; width: 86cqw; height: 66cqw; shape-outside: polygon(86cqw 3cqw, 86cqw 66cqw, 18cqw 66cqw); }
+  .dry-hosts { font-weight: 600; }
+  .dry-ceremony { margin: 2.2cqw 0 2.6cqw; color: var(--w-accent); font-family: var(--w-font-script); font-size: calc(8.2cqw * var(--fit)); line-height: 1.16; }
+  .dry-ceremony:lang(gu), .dry-ceremony:lang(hi) { margin: 1.4cqw 0 1.6cqw; font-weight: 600; line-height: 1.36; }
+  .dry-sky[data-full] { font-size: 3.4cqw; line-height: 1.38; .dry-ceremony { margin: 1.2cqw 0 1.4cqw; font-size: calc(7.1cqw * var(--fit)); } }
+
+  /* sign painter's letters: cream with a red side, a little lit paint on the planks */
+  .dry-hull {
+    position: absolute;
+    top: 102.6cqw;
+    left: 25cqw;
+    display: flex;
+    width: 71cqw;
+    height: 27cqw;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff1cf;
+    font-family: var(--w-font-script);
+    font-size: calc(14.6cqw * var(--fit));
+    font-weight: 400;
+    line-height: 0.95;
+    white-space: nowrap;
+    text-shadow: 0.022em 0.022em 0 #b32c18, 0.044em 0.044em 0 #b32c18, 0.066em 0.066em 0 #93200f, 0.085em 0.1em 0.03em rgb(2 30 40 / 0.5);
+  }
+  .dry-hull:lang(gu), .dry-hull:lang(hi) { font-size: calc(12cqw * var(--fit)); font-weight: 600; line-height: 1.12; }
+  .dry-second { align-self: flex-end; }
+  .dry-hull small { color: #f6b93b; font-size: 0.8em; }
+  .dry-seams { position: absolute; inset: 0; width: 100cqw; height: 200cqw; fill: none; stroke: rgb(6 48 60 / 0.2); stroke-width: 0.28; }
+
+  .dry-sea { position: absolute; inset: 149cqw 8cqw 8cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw; color: #f8ead0; }
+  .dry-parents { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; }
+  .dry-facts { display: grid; margin-top: auto; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: end; }
+  .dry-date > p:first-child { display: flex; align-items: center; gap: 2.6cqw; color: #f9c659; font-size: 4.6cqw; font-weight: 600; line-height: 1.25; }
+  .dry-date strong { font-size: 16cqw; font-weight: 600; line-height: 1.16; letter-spacing: -0.03em; }
+  .dry-venue { color: #f9c659; font-size: 4.9cqw; font-weight: 600; line-height: 1.32; }
+  .dry-sea[data-full] { font-size: 3.3cqw; line-height: 1.36; .dry-date strong { font-size: 14cqw; } .dry-venue { font-size: 4cqw; } }
+}

@@ -1,0 +1,41 @@
+/* Kesudo: the flap ends in a wide V (sides at 75cqw, tip at 97cqw, slope 23.7deg); the pocket starts at 127cqw. */
+[data-card="ec-kesudo"] {
+  .ksd { font-synthesis: none; color: var(--w-muted); font-size: 3.6cqw; line-height: 1.42; }
+  .ksd:lang(gu), .ksd:lang(hi) { font-size: 3.4cqw; line-height: 1.55; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  b { color: var(--w-text); font-weight: 600; }
+  .ksd-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .ksd-head { position: absolute; inset: 9cqw 10cqw auto; }
+  .ksd-ceremony { margin: 1.6cqw 0 1.8cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(8.4cqw * var(--fit)); line-height: 1.3; white-space: nowrap; }
+
+  .ksd-side { position: absolute; bottom: 129cqw; width: 43cqw; }
+  .ksd-left { left: 5.5cqw; transform: rotate(23.7deg); transform-origin: 0 100%; text-align: left; }
+  .ksd-right { right: 5.5cqw; transform: rotate(-23.7deg); transform-origin: 100% 100%; text-align: right; }
+  .ksd-side h2 { color: var(--w-text); font-family: var(--w-font-display); font-size: calc(16.5cqw * var(--fit)); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; white-space: nowrap; }
+  .ksd-side h2:lang(gu), .ksd-side h2:lang(hi) { font-size: calc(13cqw * var(--fit)); font-weight: 600; line-height: 1.42; letter-spacing: 0; }
+  .ksd-side p { width: 34cqw; line-height: 1.34; }
+  .ksd-side p:lang(gu), .ksd-side p:lang(hi) { width: 29cqw; font-size: 3.2cqw; line-height: 1.45; }
+  .ksd-right p { margin-left: auto; }
+  /* short names move down the slope, towards each other */
+  .ksd[data-short] .ksd-left { transform: rotate(23.7deg) translateX(9cqw); }
+  .ksd[data-short] .ksd-right { transform: rotate(-23.7deg) translateX(-9cqw); }
+  .ksd-and { position: absolute; top: 67cqw; left: 45cqw; width: 10cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 9cqw; line-height: 1; }
+
+  .ksd-facts { position: absolute; inset: 141cqw 9cqw 9cqw; display: flex; flex-direction: column; justify-content: center; gap: 4.4cqw; }
+  .ksd-date { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(10.4cqw * var(--fit)); line-height: 1.3; white-space: nowrap; }
+  .ksd-venue { color: var(--w-text); font-family: var(--w-font-display); font-size: 6.6cqw; line-height: 1.3; }
+
+  /* much to say: smaller steps, same order */
+  .ksd[data-full] {
+    font-size: 3.2cqw; line-height: 1.4;
+    .ksd-head { top: 7cqw; }
+    .ksd-ceremony { margin: 0.6cqw 0; font-size: calc(6cqw * var(--fit)); }
+    .ksd-side p { width: 38cqw; text-wrap: pretty; }
+    .ksd-side p:is(:lang(gu), :lang(hi)) { width: 35cqw; text-wrap: balance; }
+    .ksd-side h2:lang(gu) { font-size: calc(12cqw * var(--fit)); }
+    .ksd-and { top: 75.5cqw; font-size: 5.4cqw; }
+    .ksd-date { font-size: calc(7.6cqw * var(--fit)); }
+    .ksd-venue { font-size: 5.4cqw; }
+  }
+}

@@ -1,0 +1,42 @@
+/* Jharokha: words painted on the wall under the balconies; the left one ends at 77cqw, the right one at 87cqw. */
+[data-card="ec-jharokha"] {
+  .jhk { color: var(--w-muted); font-size: 3.5cqw; line-height: 1.42; }
+  .jhk:lang(gu), .jhk:lang(hi) { line-height: 1.5; }
+  p, h2 { margin: 0; text-wrap: pretty; }
+  .jhk-wall { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .jhk-body { position: absolute; inset: 92cqw 7cqw 9cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw; text-align: left; }
+  .jhk-right { text-align: right; }
+
+  .jhk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 4cqw; }
+  .jhk-head > p { min-width: 0; }
+  .jhk-head b { display: block; color: var(--w-text); font-weight: 600; }
+  .jhk-head .jhk-ceremony { flex: none; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(5.6cqw * var(--fit)); line-height: 1.3; white-space: nowrap; }
+
+  .jhk-people h2 { color: var(--w-text); font-family: var(--w-font-display); font-size: calc(15.4cqw * var(--fit)); font-weight: 400; line-height: 1.14; letter-spacing: -0.01em; white-space: nowrap; }
+  .jhk-people h2:lang(gu), .jhk-people h2:lang(hi) { font-size: calc(13.6cqw * var(--fit)); font-weight: 600; line-height: 1.42; letter-spacing: 0; }
+  .jhk-people h2 span { margin-right: 0.24em; color: var(--w-accent2); font-size: 0.7em; }
+  .jhk-people p { margin-top: 0.8cqw; }
+  .jhk-people div + div { margin-top: 3cqw; }
+
+  .jhk-message { max-width: 64cqw; text-wrap: balance; color: var(--w-text); font-size: 3.9cqw; }
+
+  .jhk-facts { display: flex; align-items: flex-end; justify-content: space-between; gap: 5cqw; }
+  .jhk-facts .jhk-right { min-width: 0; }
+  .jhk-date { display: flex; flex: none; align-items: center; gap: 2.2cqw; color: var(--w-text); line-height: 1.32; }
+  .jhk-date strong { color: var(--w-accent); font-family: var(--w-font-display); font-size: 16cqw; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; }
+  .jhk-when { color: var(--w-text); }
+  .jhk-venue { color: var(--w-text); font-size: 4.6cqw; font-weight: 600; line-height: 1.36; }
+
+  /* much to say: smaller steps, same order */
+  .jhk-body[data-full] {
+    font-size: 3.2cqw; line-height: 1.36; bottom: 6cqw;
+    .jhk-message { max-width: none; text-wrap: pretty; font-size: 3.3cqw; }
+    .jhk-people div + div { margin-top: 1cqw; }
+    .jhk-venue { font-size: 3.7cqw; }
+    .jhk-date { gap: 1.8cqw; }
+    .jhk-date strong { font-size: 13cqw; }
+  }
+  /* only names and a date: they stand closer together */
+  .jhk-body[data-quiet] { bottom: 30cqw; }
+}

@@ -1,0 +1,74 @@
+/* Phulwari: a block-printed cloth cover that opens to a plain paper page. Everything in cqw. */
+[data-card="ec-phulwari"] {
+  .phw { --indigo: #22345f; --madder: #a32a2f; --ink: #2b2e45; --soft: #4b4f66; --u: 0.9; --t: 0.95; --n: 0.95; position: absolute; inset: 0; color: var(--ink); font-family: var(--w-font-body); line-height: 1.35; }
+  * { font-family: inherit; } /* the global :lang() rules would set it on every element */
+  p { margin: 0; text-wrap: balance; }
+
+  /* ---- the two pages ---- */
+  .phw-page { position: absolute; inset: 0; }
+  .phw-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .phw-inner { visibility: hidden; transition: visibility 0s 0.9s; }
+  .phw-inner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(35 25 20 / 0.5), rgb(35 25 20 / 0.12)); transition: opacity 0.9s ease; pointer-events: none; }
+  .phw-cover { transform-origin: 0 50%; backface-visibility: hidden; transform: perspective(260cqw) rotateY(0deg); transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.3, 1), visibility 0s; }
+  .phw-turn:checked ~ .phw-inner { visibility: visible; transition-delay: 0s; }
+  .phw-turn:checked ~ .phw-inner::after { opacity: 0; }
+  .phw-turn:checked ~ .phw-cover { visibility: hidden; transform: perspective(260cqw) rotateY(-96deg); transition-delay: 0s, 0.9s; }
+
+  /* ---- the control ---- */
+  .phw-turn { position: absolute; z-index: 3; inset: 0; width: 100cqw; height: 200cqw; margin: 0; appearance: none; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .phw-turn:checked { inset: 179.3cqw 24cqw auto; width: 52cqw; height: 11.6cqw; }
+  .phw-turn:focus-visible { outline: 0.9cqw solid var(--madder); outline-offset: -1.6cqw; box-shadow: inset 0 0 0 1.6cqw #fffaf0; }
+  .phw-turn:checked:focus-visible { outline-offset: -0.9cqw; box-shadow: none; }
+
+  /* ---- cover label ---- */
+  .phw-label { position: absolute; inset: 76.5cqw 23cqw 60cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .phw-c-ceremony { color: var(--madder); font-size: calc(5cqw * var(--fit)); font-weight: 500; }
+  .phw-c-names { color: var(--indigo); font-family: var(--w-font-display); font-size: calc(13cqw * var(--fit)); line-height: 1.05; }
+  .phw-c-names > span { display: block; }
+  .phw-c-names i { display: block; margin: 0.8cqw 0 0.2cqw; color: var(--madder); font-size: 6.4cqw; font-style: normal; line-height: 1.1; }
+  .phw-c-date { font-size: 5cqw; font-weight: 500; }
+  .phw-open { display: inline-flex; align-items: center; gap: 2cqw; padding: 1.7cqw 4cqw; background: var(--madder); color: #fffaf0; font-size: 4cqw; font-weight: 500; line-height: 1.3; }
+  svg { width: 5cqw; height: 2.5cqw; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+  /* ---- inner page ---- */
+  .phw-text { position: absolute; inset: 11.5cqw 13.5cqw 35cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+  .phw-text > * { flex: none; }
+  .phw-buta { width: calc(29cqw * var(--u)); height: auto; }
+  .phw-photo { position: relative; width: calc(31.5cqw * var(--u)); aspect-ratio: 36 / 40; }
+  .phw-pic { position: absolute; inset: 9.5% 10.5%; width: 79%; height: 81%; object-fit: cover; object-position: 50% 30%; }
+  .phw-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .phw-hosts { font-size: calc(4.7cqw * var(--t, 1)); font-weight: 600; }
+  .phw-line { color: var(--soft); font-size: calc(4cqw * var(--t, 1)); }
+  .phw-ceremony { color: var(--madder); font-family: var(--w-font-display); font-size: calc(6.6cqw * var(--fit) * var(--t, 1)); line-height: 1.3; }
+  .phw-name { color: var(--indigo); font-family: var(--w-font-display); font-size: calc(13cqw * var(--fit) * var(--n, 1)); line-height: 1.08; }
+  .phw-and { margin-top: 0.9cqw; color: var(--madder); font-family: var(--w-font-display); font-size: calc(6cqw * var(--n, 1)); line-height: 1.15; }
+  .phw-parents { color: var(--soft); font-size: calc(3.9cqw * var(--t, 1)); }
+  .phw-message { max-width: 66cqw; font-size: calc(4.1cqw * var(--t, 1)); }
+  .phw-date { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; width: 72cqw; font-size: min(4.2cqw, 4.5cqw * var(--t, 1)); font-weight: 600; white-space: nowrap; }
+  .phw-date span { border-block: 0.3cqw solid var(--madder); padding: 1cqw 0; }
+  .phw-date b { padding: 0 3.4cqw; color: var(--indigo); font-family: var(--w-font-display); font-size: calc(12cqw * var(--n, 1)); font-weight: 400; line-height: 1; }
+  .phw-time { margin-top: 0.6cqw; font-size: calc(4.5cqw * var(--t, 1)); font-weight: 600; }
+  .phw-venue { color: var(--indigo); font-family: var(--w-font-display); font-size: calc(5.8cqw * var(--fit) * var(--t, 1)); line-height: 1.25; }
+  .phw-address { margin-top: 0.6cqw; color: var(--soft); font-size: calc(4cqw * var(--t, 1)); }
+  .phw-back { position: absolute; inset: 183cqw 24cqw auto; display: flex; align-items: center; justify-content: center; gap: 2cqw; color: var(--madder); font-size: 3.9cqw; font-weight: 600; line-height: 1.35; }
+
+  /* Little text: larger art and names. */
+  .phw[data-size="xl"] { --u: 1.35; --t: 1.1; --n: 1.15; }
+  .phw[data-size="xl"] .phw-date b { padding: 0 2.6cqw; font-size: 12cqw; }
+  /* More text: smaller art and type, same order. */
+  .phw[data-size="m"] { --u: 0.8; --t: 0.91; --n: 0.88; }
+  .phw[data-size="s"] { --u: 0.7; --t: 0.87; --n: 0.8; }
+
+  /* Gujarati and Hindi need room above and below the line. */
+  .phw:not([data-l="en"]) { --n: 0.85; }
+  .phw:not([data-l="en"])[data-size="s"] { --n: 0.74; }
+  .phw:not([data-l="en"]) :is(.phw-name, .phw-c-names) { line-height: 1.32; }
+  .phw:not([data-l="en"]) .phw-c-names { font-size: calc(11.4cqw * var(--fit)); }
+  .phw[data-l="hi"] :is(.phw-name, .phw-c-names, .phw-ceremony) { font-weight: 400; }
+  .phw[data-l="gu"] :is(.phw-name, .phw-c-names, .phw-ceremony) { font-weight: 700; }
+  .phw:not([data-l="en"]) :is(.phw-and, .phw-c-names i) { line-height: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phw-inner, .phw-inner::after, .phw-cover, .phw-turn:checked ~ .phw-page { transition: none; }
+  }
+}

@@ -1,0 +1,27 @@
+/* Kundan. The bangle's centre is 58, 80 and its inner edge 51 cqw from there (scripts/render/ecard/ec-kundan.scene.js);
+   the left text edge at 19 stays inside the rim from y 48 to 112, the petals begin at y 186. */
+[data-card="ec-kundan"] {
+  .kdn { font-size: 3.9cqw; line-height: 1.4; text-align: left; }
+  p, h2 { margin: 0; text-wrap: pretty; }
+  .kdn-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .kdn-hosts { position: absolute; top: 4.6cqw; left: 7cqw; width: 86cqw; line-height: 1.34; }
+  .kdn-hosts p:first-child { color: var(--w-accent); font-size: calc(4.5cqw * var(--fit)); font-weight: 500; }
+
+  .kdn-rim { position: absolute; top: 44cqw; left: 19cqw; display: flex; width: 77cqw; height: 70cqw; flex-direction: column; justify-content: center; }
+  .kdn-ceremony { margin-bottom: 4cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(5.2cqw * var(--fit)); line-height: 1.3; }
+  h2 { display: flex; flex-direction: column; gap: 3.4cqw; font-weight: 400; }
+  h2 span { display: block; }
+  b { display: block; color: #fbf0d9; font-family: var(--w-font-display); font-size: calc(15.4cqw * var(--fit)); font-weight: 500; line-height: 1.08; white-space: nowrap; }
+  b:lang(gu), b:lang(hi) { font-size: calc(13.4cqw * var(--fit)); line-height: 1.24; }
+  b i { color: var(--w-accent); font-style: normal; }
+  small { display: block; max-width: 70cqw; margin-top: 0.8cqw; color: var(--w-text); font-size: 3.9cqw; line-height: 1.36; text-wrap: balance; }
+  .kdn-rim[data-full] { .kdn-ceremony { margin-bottom: 2.4cqw; } h2 { gap: 2.2cqw; } b:lang(gu), b:lang(hi) { font-size: calc(12.2cqw * var(--fit)); } small { margin-top: 0.3cqw; font-size: 3.6cqw; line-height: 1.34; } }
+
+  .kdn-facts { position: absolute; inset: 146cqw 7cqw 19cqw; display: flex; flex-direction: column; gap: 3cqw; }
+  .kdn-cols { display: flex; gap: 6cqw; }
+  .kdn-cols > div { flex: 1 1 0; }
+  .kdn-lead { margin-bottom: 0.5cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 5.1cqw; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+  .kdn-lead:lang(gu), .kdn-lead:lang(hi) { line-height: 1.34; }
+  .kdn-facts[data-full] { top: 143.6cqw; gap: 1.6cqw; font-size: 3.3cqw; line-height: 1.31; .kdn-cols { gap: 5cqw; } .kdn-lead { font-size: 3.8cqw; } .kdn-cols > div:last-child { flex-grow: 2.1; } }
+}

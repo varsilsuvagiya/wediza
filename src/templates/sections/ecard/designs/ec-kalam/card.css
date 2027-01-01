@@ -1,0 +1,38 @@
+/* Kalam: photo in the heart of a kalamkari flower, pen-black and madder words left of its stem */
+[data-card="ec-kalam"] {
+  .klm { position: absolute; inset: 0; color: #2b1710; font-size: 3.7cqw; line-height: 1.42; text-align: left; }
+  .klm-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .klm :is(p, h1, h2) { margin: 0; text-wrap: pretty; }
+
+  .klm-heart { position: absolute; left: 40.3cqw; top: 12.9cqw; display: flex; width: 41.4cqw; height: 41.4cqw; align-items: center; justify-content: center; border-radius: 50%; }
+  .klm-heart[data-photo] { overflow: hidden; }
+  .klm-heart img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: sepia(0.32) saturate(0.92) contrast(1.02); }
+  .klm-heart[data-photo]::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 0.35cqw #2b1710, inset 0 0 5cqw rgb(74 32 14 / 0.5); }
+  .klm-heart p { display: flex; align-items: center; gap: 1.4cqw; color: #f3dfb6; font-family: var(--w-font-display); font-size: 9.6cqw; line-height: 1.4; }
+  .klm-heart small { color: #e0b26a; font-size: 0.5em; }
+
+  .klm-text { position: absolute; left: 8cqw; top: 80cqw; display: flex; width: 64cqw; height: 104cqw; flex-direction: column; justify-content: space-between; }
+  .klm-person + .klm-person { margin-top: 1.4cqw; }
+  .klm-name { color: #7c2717; font-family: var(--w-font-display); font-size: calc(13.2cqw * var(--fit)); font-weight: 400; line-height: 1.14; }
+  .klm .klm-name { text-wrap: nowrap; }
+  .klm-and { color: #3b4f60; font-size: 0.62em; }
+  .klm-parents { color: #4a2a1a; }
+  .klm-ceremony { font-family: var(--w-font-display); font-size: calc(6.6cqw * var(--fit)); font-weight: 400; line-height: 1.3; }
+  .klm-when { display: flex; align-items: center; gap: 3cqw; }
+  .klm-when b { font-size: 4.4cqw; font-weight: 600; }
+  .klm .klm-invite { text-wrap: balance; }
+  .klm-day { color: #7c2717; font-size: 13cqw; font-weight: 500; line-height: 1; }
+  .klm-venue { font-family: var(--w-font-display); font-size: 4.9cqw; line-height: 1.3; }
+
+  .klm[data-fill="bare"] .klm-text { top: 92cqw; height: 78cqw; justify-content: space-evenly; }
+  .klm[data-fill="full"] { font-size: 3.25cqw; line-height: 1.33; }
+  .klm[data-fill="full"] .klm-text { top: 78cqw; width: 66cqw; height: 109cqw; }
+  .klm[data-fill="full"] .klm-person + .klm-person { margin-top: 1cqw; }
+  .klm[data-fill="full"] .klm-person + .klm-person .klm-name ~ p, .klm[data-fill="full"] .klm-message { width: 62cqw; }
+  .klm[data-fill="full"] .klm-ceremony { font-size: calc(5.6cqw * var(--fit)); }
+  .klm[data-fill="full"] .klm-day { font-size: 9.4cqw; }
+  .klm[data-fill="full"] .klm-venue { font-size: 4.2cqw; }
+
+  .klm:is(:lang(gu), :lang(hi)) .klm-name { font-size: calc(12cqw * var(--fit)); line-height: 1.36; }
+  .klm[data-fill="full"]:is(:lang(gu), :lang(hi)) .klm-name { font-size: calc(10.4cqw * var(--fit)); line-height: 1.32; }
+}

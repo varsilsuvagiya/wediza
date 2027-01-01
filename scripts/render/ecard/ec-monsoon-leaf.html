@@ -1,0 +1,264 @@
+<!doctype html><meta charset="utf-8"><canvas id="c"></canvas><script>
+/* Draws the Monsoon Leaf art (run it through ec-monsoon-leaf.mjs).
+   Every leaf is a real curved 3D surface built vein by vein (midrib, side veins, tears, curl), painted in a shader as
+   transparent teal pigment on paper (Beer-Lambert, pooled edges, granulation) with gold veins. Leaves are laid down back
+   to front; drops refract what is under them. Units: 1 = 1% of the card width, y down. */
+const S = +new URLSearchParams(location.search).get("s") || 24; // render pixels per unit (24 = 2400 px wide)
+const W = 100 * S, H = 200 * S, D = Math.PI / 180;
+const gl = Object.assign(document.getElementById("c"), { width: W, height: H }).getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+gl.getExtension("EXT_color_buffer_float"); gl.getExtension("OES_texture_float_linear");
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const mix = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+
+/* ---------- geometry ---------- */
+const KIND = { banana: 0, monstera: 1, fern: 2, stem: 3 };
+// angle of the side veins to the midrib, and their length as a part of leaf length, along the leaf
+const SHAPE = {
+  banana: { alpha: (s) => mix(84, 58, sm(0, .8, s)) * (1 - sm(.8, 1, s)), bow: 26, len: (s, w) => w * Math.pow(cl(s / .24), .55) * Math.pow(1 - s * .999, .42) * (1 + .12 * Math.sin(s * 3)), pos: (s) => s * .93 },
+  monstera: { alpha: (s) => s < .2 ? mix(160, 104, s / .2) : s < .7 ? mix(104, 58, (s - .2) / .5) : mix(58, 0, Math.pow((s - .7) / .3, 1.15)), bow: 24, len: (s, w) => w * mix(mix(.66, 1, sm(0, .3, s)), .5, sm(.3, 1, s)), pos: (s) => .78 * sm(-.25, 1, s) - .78 * sm(-.25, 1, 0) + .06 * s },
+  fern: { alpha: (s) => 88 * (1 - sm(.1, 1, s)) + 2, bow: 20, len: (s, w) => w * Math.pow(cl(s / .07), .5) * Math.pow(1 - s * .99, .75), pos: (s) => s * .97 },
+};
+function midrib(o) { // 3D frames along the midrib
+  const N = 400, out = []; let p = [o.x, o.y, o.z || 0];
+  for (let i = 0; i <= N; i++) {
+    const s = i / N, a = (o.ang + o.bend * Math.pow(s, o.bendPow || 1.3)) * D, ph = mix(o.pitch?.[0] ?? 0, o.pitch?.[1] ?? 0, s) * D, r = (o.roll || 0) * D;
+    const T = [Math.cos(a) * Math.cos(ph), Math.sin(a) * Math.cos(ph), Math.sin(ph)], B0 = [-Math.sin(a), Math.cos(a), 0];
+    const N0 = [T[1] * B0[2] - T[2] * B0[1], T[2] * B0[0] - T[0] * B0[2], T[0] * B0[1] - T[1] * B0[0]];
+    const B = B0.map((v, k) => v * Math.cos(r) + N0[k] * Math.sin(r)), Nn = B0.map((v, k) => -v * Math.sin(r) + N0[k] * Math.cos(r));
+    out.push({ p: p.slice(), T, B, N: Nn }); p = p.map((v, k) => v + (T[k] * o.len) / N);
+  }
+  return (s) => { const x = cl(s) * N, i = Math.min(N - 1, x | 0), f = x - i, a = out[i], b = out[i + 1], m = (u, v) => u.map((q, k) => mix(q, v[k], f)); return { p: m(a.p, b.p), T: m(a.T, b.T), B: m(a.B, b.B), N: m(a.N, b.N) }; };
+}
+const V = [], I = []; // 14 floats: pos3 nrm3 | s t side edge | q seed dMid segWidth
+function patch(P, nu, nv, attr) {
+  const base = V.length / 14, g = [];
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) g.push(P(i / nu, j / nv));
+  const at = (i, j) => g[cl(i, 0, nu) * (nv + 1) + cl(j, 0, nv)];
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+    const a = at(i - 1, j), b = at(i + 1, j), c = at(i, j - 1), d = at(i, j + 1), u = b.map((v, k) => v - a[k]), w = d.map((v, k) => v - c[k]);
+    let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const l = Math.hypot(...n) || 1; n = n.map((v) => v / l);
+    V.push(...at(i, j), ...n, ...attr(i / nu, j / nv, at, i, j));
+    if (i < nu && j < nv) { const k = base + i * (nv + 1) + j; I.push(k, k + 1, k + nv + 1, k + 1, k + nv + 2, k + nv + 1); }
+  }
+}
+function leaf(o) {
+  const sh = SHAPE[o.type], M = midrib(o), K = KIND[o.type];
+  for (const side of [-1, 1]) {
+    const sp = (side < 0 ? o.tearsL : o.tearsR) || [], cuts = [{ s: 0, t0: o.type === "monstera" ? 0 : 1, g: 0 }, ...sp, { s: 1, t0: 1, g: 0 }];
+    const fold = (side < 0 ? o.foldL : o.foldR) ?? o.fold ?? 15, curl = (side < 0 ? o.curlL : o.curlR) ?? o.curl ?? 40, wid = side < 0 ? o.wl ?? o.w : o.wr ?? o.w;
+    for (let c = 0; c < cuts.length - 1; c++) {
+      const A = cuts[c], Z = cuts[c + 1], sd = rnd(), turn = (sd - .5) * (o.scatter ?? 10) * (sp.length ? 1 : 0), droop = (rnd() - .5) * (o.droop ?? 24) * (sp.length ? 1 : 0), mon = o.type === "monstera";
+      const open = (k, t) => mon ? k.g * Math.sqrt(cl((t - k.t0) / .3)) * (1 - .45 * t * t) : k.g * Math.pow(cl((t - k.t0) / (1 - k.t0 + 1e-4)), 1.1);
+      const nv = o.nv || 120, nu = o.nu || Math.max(14, Math.round((Z.s - A.s) * 260)), cache = new Map();
+      const row = (q) => { // one side vein, integrated outward, for each t the s is pulled in where the leaf is torn
+        const key = q.toFixed(5); if (cache.has(key)) return cache.get(key);
+        const s0 = mix(A.s, Z.s, q), pts = []; let L = sh.len(s0, wid * o.len);
+        const c0 = A.t0 < .999 ? A : 0, c1 = Z.t0 < .999 ? Z : 0, round = (o.round ?? .1) * ((c0 ? Math.pow(1 - q, mon ? 2.6 : 7) : 0) + (c1 ? Math.pow(q, mon ? 2.6 : 7) : 0));
+        L *= 1 - round; if (!mon) L *= 1 + .018 * Math.sin(s0 * 61 + sd * 9) + .01 * Math.sin(s0 * 140);
+        const off = [0, 0, 0]; let pl = 0;
+        for (let j = 0; j <= nv; j++) {
+          const t = j / nv, s = s0 + (c0 ? open(c0, t) * Math.pow(1 - q, 1.4) : 0) - (c1 ? open(c1, t) * Math.pow(q, 1.4) : 0), ss = mon ? s : cl(s), F = M(cl(sh.pos(ss)));
+          const loose = sm(Math.min(A.t0, Z.t0) * .6, 1, t);
+          const al = (sh.alpha(cl(s)) - sh.bow * t * sm(0, .1, 1 - s0) + turn * loose) * D, ps = (fold - curl * t * (1 + .25 * Math.sin(s0 * 17 + side)) + droop * loose + (o.wave ?? 8) * t * Math.sin(s0 * (o.waves ?? 21) + side * 2) + (o.flip && o.flip[0] === side ? o.flip[3] * sm(0, .5, (s0 - o.flip[1]) / (o.flip[2] - o.flip[1])) * sm(0, .5, (o.flip[2] - s0) / (o.flip[2] - o.flip[1])) * sm(o.flip[4] ?? .45, (o.flip[4] ?? .45) + .3, t) : 0)) * D;
+          const ca = Math.cos(al), sa = Math.sin(al), dl = (t - pl) * L; pl = t;
+          for (let k = 0; k < 3; k++) off[k] += dl * (F.T[k] * ca + sa * (side * F.B[k] * Math.cos(ps) + F.N[k] * Math.sin(ps)));
+          pts.push([F.p[0] + off[0], F.p[1] + off[1], F.p[2] + off[2] + loose * sd * .6]);
+        }
+        const r = { pts, L, s0 }; cache.set(key, r); return r;
+      };
+      patch((q, t) => row(q).pts[Math.round(t * nv)], nu, nv, (q, t, at, i, j) => {
+        const a = at(0, j), b = at(nu, j), w = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), r = row(q); let e = (1 - t) * r.L;
+        if (A.t0 < .999) e = Math.min(e, Math.hypot(q * w, Math.max(0, A.t0 - t) * r.L * (mon ? 1 : 1)));
+        if (Z.t0 < .999) e = Math.min(e, Math.hypot((1 - q) * w, Math.max(0, Z.t0 - t) * r.L));
+        // monstera windows sit near the midrib, in line with the cuts
+        if (mon) for (const [k, qq] of [[A, q], [Z, 1 - q]]) if (k.hole) { const dx = qq * w, dy = (t - k.hole[0]) * r.L, rx = k.hole[1], ry = k.hole[2], f = Math.hypot(dx / rx, dy / ry); e = Math.min(e, (f - 1) * rx * mix(1, ry / rx, cl(Math.abs(dy) / ry / (f + .01)))); }
+        return [r.s0, t, side, e, q, sd, t * r.L, w];
+      });
+    }
+  }
+}
+function stem(o) { // tube along a curve, tapering r0 to r1
+  const M = midrib(o);
+  patch((s, v) => { const F = M(s), r = mix(o.r0, o.r1, s), a = (v - .5) * Math.PI; return F.p.map((p, k) => p + r * (Math.sin(a) * F.B[k] + Math.cos(a) * F.N[k])); }, 120, 12, (s, v) => [s, v, 0, 9, v, .5, 0, 1]);
+}
+function frond(o) { // fern: pinnae in near pairs on an arching rachis
+  const M = midrib(o), n = o.pairs;
+  for (let i = 0; i < n; i++) for (const side of [-1, 1]) {
+    const s = cl(.03 + .96 * Math.pow((i + (side > 0 ? .42 : 0)) / n, .9)), F = M(s), prof = Math.pow(cl(s / .2 + .25), .8) * Math.pow(1 - s, .72) * 1.25 + .03;
+    const a = Math.atan2(F.T[1], F.T[0]) / D + side * mix(86, 42, s) + (rnd() - .5) * 8, L = o.w * prof * (.93 + rnd() * .14);
+    leaf({ type: "fern", x: F.p[0], y: F.p[1], z: F.p[2] + s * .5 + rnd() * .3, ang: a, bend: -side * (10 + rnd() * 16), len: L, w: mix(.13, .17, s), pitch: [12 + rnd() * 10, -22 - rnd() * 22], roll: (rnd() - .5) * 24 - side * 10, fold: 20, curl: 46, wave: 3, nu: 22, nv: 7 });
+  }
+  stem({ ...o, z: 1.2, r0: .38, r1: .08 });
+}
+
+/* ---------- shaders ---------- */
+const NOISE = `
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}`;
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, "#version 300 es\nprecision highp float;precision highp int;\n" + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
+const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); ["a0", "a1", "a2", "a3"].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p; };
+const FS = `out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0,1);}`;
+const pLeaf = prog(`in vec3 a0;in vec3 a1;in vec4 a2;in vec4 a3;out vec3 P,N;out vec4 A,B;
+void main(){P=a0;N=a1;A=a2;B=a3;gl_Position=vec4(a0.x/50.-1.,1.-a0.y/100.,-a0.z/120.,1);}`, NOISE + `
+in vec3 P,N;in vec4 A,B;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
+uniform int kind;uniform float S,sd,dens,hue,gold,veins,wet;
+float line(float ph,float w){ // distance to the nearest whole phase, in units of the card
+  float d=abs(fract(ph+.5)-.5)/max(length(vec2(dFdx(ph),dFdy(ph))),1e-5)/S;return 1.-smoothstep(w*.5,w*.5+1.3/S,d);}
+void main(){
+  float s=A.x,t=A.y,side=A.z,q=B.x,rs=B.y,dm=B.z,sw=B.w;vec2 p=P.xy+sd*37.;
+  float e=A.w-.11+(vn(p*3.1)-.5)*.14+(vn(p*9.)-.5)*.05;if(kind>=2)e+=.09;
+  if(kind==2)e+=.07*sin(s*52.)-.03; if(kind!=3&&e<0.)discard;
+  vec3 n=normalize(N);bool under=(kind!=3)&&(n.z*side<0.);if(n.z<0.)n=-n;
+  float pz=fbm(p*11.)-.5;n=normalize(n+vec3(vn(p*2.3)-.5,vn(p*2.3+9.)-.5,0)*.10);
+  // quilting between side veins
+  float ph=kind==0?s*veins:(q-.5);
+  if(kind==0){float k=cos(ph*6.2832);n=normalize(n+vec3(dFdx(ph),-dFdy(ph),0)*S*.06*sin(ph*6.2832));}
+  vec3 Ld=normalize(vec3(-.52,-.62,.60));float li=clamp(dot(n,Ld),0.,1.);float sh2=mix(1.75,.34,smoothstep(.05,.98,li));
+  float big=fbm(p*.13+3.),mid=fbm(p*.42+20.);
+  float D=dens*sh2*mix(.55,1.5,smoothstep(.25,.75,big))*mix(.78,1.22,mid);
+  // wash pools at the margin: a thin dark line, then a soft tide
+  float pool=smoothstep(.2,.8,vn(p*.35+4.));
+  if(kind!=3)D+=dens*(.95*mix(.35,1.,pool)*exp(-max(e,0.)/.16)+.5*exp(-max(e,0.)/1.1))-dens*.22*exp(-pow((e-1.1)/.7,2.))*pool;
+  // backruns: water pushed pigment outward and left a crinkled rim
+  float br=fbm(p*.2+60.)+.18*fbm(p*1.3);float rim=exp(-pow((br-.66)/.012,2.));D*=1.-wet*.55*smoothstep(.66,.70,br);D+=dens*wet*.45*rim;
+  float streak=0.,g=0.,fine=0.;
+  float mw=0.;
+  if(kind==0){
+    streak=vn(vec2(s*veins*3.1+rs*20.,t*2.2))-.5;D*=1.+.55*streak+.22*(vn(vec2(s*veins*9.,t*3.+7.))-.5);
+    mw=mix(1.15,.16,pow(s,.8));
+    float id=floor(ph+.5),r=h21(vec2(id,side+sd*9.));
+    float fade=smoothstep(1.02,.55+.4*r,t);
+    fine=line(ph*2.+.5,.045)*.5;g=line(ph,mix(.05,.13,step(.55,r))*mix(1.25,.7,t))*mix(.35,1.,r)*fade;
+    D*=1.+.5*exp(-dm/.9);
+  } else if(kind==1){
+    mw=mix(.85,.14,s);
+    float dv=(q-.5)*sw;float c=abs(dv);g=(1.-smoothstep(.0,1.3/S,c-mix(.15,.05,t)))*smoothstep(1.,.86,t);
+    // secondary veins leave the lateral at an acute angle and fade
+    float sp=(t*B.z/max(t,.01)*.42-c*.75)*.9+rs*3.;float id=floor(sp+.5);
+    fine=line(sp,.05)*smoothstep(.5,.2,c/max(sw,.1))*.8;g=max(g,line(sp,.045)*.55*smoothstep(.42,.05,c/max(sw,.1))*step(.35,h21(vec2(id,rs*50.))));
+    D*=1.+.55*exp(-c/.5)+.35*exp(-dm/1.2);D*=1.+.3*(vn(vec2(c*2.2+rs*9.,t*9.))-.5);
+  } else if(kind==2){
+    mw=.11;fine=line(s*13.-t*.0,.03)*.55;g=0.;D*=1.+.5*exp(-dm/.35);D*=mix(.75,1.3,rs);
+  }
+  float md=kind==3?0.:dm*abs(sin(atan(1.,.35)));
+  float mid0=kind==3?1.:1.-smoothstep(mw*.5,mw*.5+1.6/S,dm);
+  D*=1.-.35*fine;
+  // granulation: pigment settles in the paper's hollows
+  float gr=vn(P.xy*S*.23)*.6+vn(P.xy*S*.5)*.4;D*=1.+.5*(gr-.5)+.35*pz;
+  if(under)D*=.42;
+  D=max(D,0.);
+  vec3 teal=vec3(2.9,.80,.78),deep=vec3(3.3,1.45,.92),green=vec3(2.1,.55,1.0);
+  float hx=clamp(hue+(fbm(p*.17+90.)-.5)*1.5,0.,1.);
+  vec3 K=mix(mix(green,teal,smoothstep(0.,.5,hx)),deep,smoothstep(.5,1.,hx));
+  vec3 tr=exp(-K*D);
+  // gold: relief line lit from the top left
+  float across=kind==3?(A.y-.5)*2.:side*clamp(dm/(mw*.5+.001),-1.,1.);
+  float gl2=.55+.45*clamp(dot(n,Ld),0.,1.);
+  float sp2=fbm(p*1.7+s*6.);
+  vec3 gc=mix(vec3(.46,.29,.09),vec3(.80,.58,.26),smoothstep(.25,.6,sp2*gl2*1.6));gc=mix(gc,vec3(.98,.88,.62),smoothstep(.62,.86,sp2+.18*gl2));
+  if(mid0>.5){float r=kind==3?-across:across*((N.x*0.+1.));gc*=mix(1.22,.62,smoothstep(-.7,.9,kind==3?A.y*2.-1.:abs(across)*.9*(side>0.?1.:-.2)));}
+  float wear=mix(.45,1.,smoothstep(.28,.5,fbm(p*.9+33.)));
+  float G=max(g*wear,mid0*(kind==2?.75:.96))*gold;
+  if(under)G*=.35;
+  o0=vec4(tr,1.);o1=vec4(gc,G);
+}`);
+const pPaper = prog(FS, NOISE + `in vec2 uv;out vec4 o;uniform sampler2D fib;uniform float S;
+float hgt(vec2 p){return fbm(p*1.1)*.9+fbm(p*4.5+5.)*.42+vn(p*12.)*.10+texture(fib,vec2(p.x/100.,p.y/200.)).r*.34;}
+void main(){vec2 p=vec2(uv.x*100.,(1.-uv.y)*200.);float d=.09;
+  float a=hgt(p),b=hgt(p+vec2(d,0)),c=hgt(p+vec2(0,d));vec2 g=vec2(b-a,c-a)/d;
+  float li=dot(g,normalize(vec2(.6,.75)));
+  vec3 col=vec3(.958,.966,.938)+(fbm(p*.05)-.5)*vec3(.025,.012,.03);
+  // rain wash: large pale pools with tide marks, strongest in the two leaf corners
+  float corner=max(1.-length((p-vec2(-4,6))/vec2(92,74)),1.-length((p-vec2(104,196))/vec2(88,84)));
+  float w=fbm(p*.045+11.)+.16*fbm(p*.5+2.)+corner*.46-.13*smoothstep(.25,-.15,corner);
+  float pool=smoothstep(.62,.9,w);float tide=exp(-pow((w-.70)/.012,2.))*.5+exp(-pow((w-.86)/.010,2.))*.6;
+  float D=.15*pool*(1.-.5*smoothstep(.86,.9,w)*0.)+.085*tide*smoothstep(-.35,.3,corner)+.02*smoothstep(.4,.7,fbm(p*.03+40.));
+  D*=1.+.35*(vn(p*S*.22)-.5);
+  col*=exp(-vec3(1.5,.42,.46)*D);
+  col*=1.-.028*clamp(li,-3.,3.);col+=.008*(h21(gl_FragCoord.xy)-.5);
+  o=vec4(col,1);}`);
+const pBlur = prog(FS, `in vec2 uv;out vec4 o;uniform sampler2D t;uniform vec2 d;void main(){float s=0.,w=0.;for(int i=-12;i<=12;i++){float k=exp(-float(i*i)/60.);s+=k*texture(t,uv+d*float(i)).a;w+=k;}o=vec4(0,0,0,s/w);}`);
+const pComp = prog(FS, `in vec2 uv;out vec4 o;uniform sampler2D bg,a,b,sh,sh2;uniform float op,sk;uniform vec2 off;
+void main(){vec3 c=texture(bg,uv).rgb;vec4 A=texture(a,uv),B=texture(b,uv);
+  float s=texture(sh,uv-off).a*.62+texture(sh2,uv-off*.3).a*.38;c*=mix(vec3(1),vec3(.30,.47,.50),clamp(s*sk,0.,1.)*(1.-A.a));
+  vec3 u=mix(c,vec3(.945,.96,.93),op);c=mix(c,u*A.rgb,A.a);c=mix(c,B.rgb,B.a*A.a);o=vec4(c,1);}`);
+const pDrop = prog(FS, NOISE + `in vec2 uv;out vec4 o;uniform sampler2D bg;uniform vec4 d;uniform vec3 e;uniform float S;
+vec3 T(vec2 p){return texture(bg,vec2(p.x/100.,1.-p.y/200.)).rgb;}
+float inside(vec2 q){float a=atan(q.y,q.x);return length(q)*(1.+.05*sin(a*2.+d.w)+.035*sin(a*3.+d.w*2.3)+.015*sin(a*5.+d.w*4.));}
+void main(){vec2 p=vec2(uv.x*100.,(1.-uv.y)*200.);vec3 c=T(p);
+  float ca=cos(e.y),sa=sin(e.y);mat2 R=mat2(ca,-sa,sa,ca);
+  vec2 q=R*(p-d.xy)/vec2(d.z,d.z*e.x);if(e.z>0.)q.x*=1.+e.z*max(0.,-q.y)*.9;
+  float r=inside(q);if(length(q)>2.2){o=vec4(c,1);return;}
+  // contact shadow to the lower right, with the light the drop gathers inside it
+  vec2 qs=R*(p-d.xy-d.z*vec2(.20,.26))/vec2(d.z,d.z*e.x);float rs=inside(qs);
+  c*=1.-.50*(1.-smoothstep(.72,1.22,rs));
+  vec2 qc=R*(p-d.xy-d.z*vec2(.62,.78))/vec2(d.z,d.z*e.x);c+=vec3(.50,.58,.46)*.35*exp(-dot(qc,qc)*9.);
+  float aa=1.5/(S*d.z);float m=1.-smoothstep(1.-aa,1.,r);
+  if(m>0.){
+    float rr=min(r,.999);float z=sqrt(1.-rr*rr);vec2 dir=(p-d.xy)/d.z;
+    // the drop is a strong lens: it shows its surroundings small and upside down toward the rim
+    float k=mix(.58,-1.15,pow(rr,2.2));vec2 sp=d.xy+dir*d.z*k;vec3 rf=vec3(0);float ch=.035*rr;
+    for(int i=0;i<4;i++){vec2 j=vec2(h21(p*91.+float(i))-.5,h21(p*57.-float(i))-.5)*.05*d.z;rf+=vec3(T(sp*1.+dir*d.z*ch+j).r,T(sp+j).g,T(sp-dir*d.z*ch+j).b)*.25;}
+    vec3 L=normalize(vec3(-.52,-.62,.6));vec3 n=normalize(vec3(dir*1.05,z+.05));
+    float into=dot(normalize(dir+1e-4),-L.xy/length(L.xy))*rr; // +1 on the side away from the light
+    rf*=mix(.50,1.,smoothstep(-.95,.15,into));
+    rf+=vec3(.60,.72,.64)*pow(clamp(into,0.,1.),2.4)*.72*(1.-smoothstep(.90,1.,rr)*.6);
+    rf=mix(rf,vec3(.80,.90,.90),.55*pow(1.-z,4.));rf*=1.-.45*smoothstep(.93,1.,rr)*(.6-.4*into);
+    // window light: a small soft-cornered patch and a tiny second glint
+    vec2 w=(dir-vec2(-.36,-.44));w=mat2(.77,.64,-.64,.77)*w;w.y+=w.x*w.x*.9;vec2 wb=max(abs(w)-vec2(.15,.045),0.);float hl=1.-smoothstep(.01,.10,length(wb));hl*=.72+.28*smoothstep(.2,-.2,w.x);
+    rf=mix(rf,vec3(1.,1.,.985),hl*.94);vec2 w2=dir-vec2(-.10,-.62);rf=mix(rf,vec3(1),.5*(1.-smoothstep(.02,.06,length(w2))));
+    c=mix(c,rf,m);}
+  o=vec4(c,1);}`);
+const pSplat = prog(FS, NOISE + `in vec2 uv;out vec4 o;uniform sampler2D bg;uniform vec4 d[40];uniform float S;
+void main(){vec2 p=vec2(uv.x*100.,(1.-uv.y)*200.);vec3 c=texture(bg,uv).rgb;
+  for(int i=0;i<40;i++){vec2 q=p-d[i].xy;if(d[i].z<=0.||dot(q,q)>4.*d[i].z*d[i].z)continue;float e=d[i].z-length(q)*(1.+.3*(vn(q/d[i].z*1.6+float(i)*5.)-.5));
+    float m=smoothstep(0.,1.5/S,e);float D=d[i].w*(.55+.9*exp(-max(e,0.)/.09))*(.8+.4*vn(p*S*.3));c*=mix(vec3(1),exp(-vec3(2.9,.9,.8)*D),m);}
+  o=vec4(c,1);}`);
+const pOut = prog(FS, `in vec2 uv;out vec4 o;uniform sampler2D bg;void main(){o=vec4(texture(bg,uv).rgb,1);}`);
+
+/* ---------- passes ---------- */
+const tex = (w, h, f = gl.RGBA16F) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+const fbo = (ts, depth) => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); ts.forEach((t, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0)); gl.drawBuffers(ts.map((_, i) => gl.COLOR_ATTACHMENT0 + i)); if (depth) { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, r); } return f; };
+const q4 = [W / 4, H / 4], tA = tex(W, H), tB = tex(W, H, gl.RGBA8), fL = fbo([tA, tB], 1), sT = [0, 1, 2].map(() => tex(...q4)), sF = sT.map((t) => fbo([t]));
+let cur = tex(W, H), nxt = tex(W, H), fC = fbo([cur]), fN = fbo([nxt]);
+const vao = gl.createVertexArray(), empty = gl.createVertexArray(), vb = gl.createBuffer(), ib = gl.createBuffer();
+gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+[[3, 0], [3, 12], [4, 24], [4, 40]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 56, o); });
+function quad(p, f, size, tx, un) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, ...size); gl.disable(gl.DEPTH_TEST); gl.useProgram(p); gl.bindVertexArray(empty);
+  Object.entries(tx).forEach(([n, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(gl.getUniformLocation(p, n), i); });
+  for (const [n, v] of Object.entries(un)) { const l = gl.getUniformLocation(p, n); Array.isArray(v) ? gl["uniform" + (v.length > 4 ? 4 : v.length) + "fv"](l, v) : gl.uniform1f(l, v); }
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+const swap = () => { [cur, nxt] = [nxt, cur]; [fC, fN] = [fN, fC]; };
+/** Paint everything now in the mesh buffers. look: dens pigment, op how much it covers what is behind, sk shadow strength */
+function paint(kind, look, keep) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fL); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST);
+  if (!keep) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); }
+  gl.useProgram(pLeaf); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(I), gl.STATIC_DRAW);
+  const u = (n, v) => gl.uniform1f(gl.getUniformLocation(pLeaf, n), v); gl.uniform1i(gl.getUniformLocation(pLeaf, "kind"), kind);
+  u("S", S); u("sd", look.seed || 1); u("dens", look.dens); u("hue", look.hue ?? .5); u("gold", look.gold ?? 1); u("veins", look.veins ?? 46); u("wet", look.wet ?? .6);
+  gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_INT, 0); V.length = I.length = 0;
+}
+function lay(look) {
+  const r = (look.sr ?? 1) * S / 4 / 9;
+  quad(pBlur, sF[0], q4, { t: tA }, { d: [r / q4[0], 0] }); quad(pBlur, sF[1], q4, { t: sT[0] }, { d: [0, r / q4[1]] });
+  quad(pBlur, sF[0], q4, { t: tA }, { d: [r * .3 / q4[0], 0] }); quad(pBlur, sF[2], q4, { t: sT[0] }, { d: [0, r * .3 / q4[1]] });
+  quad(pComp, fN, [W, H], { bg: cur, a: tA, b: tB, sh: sT[1], sh2: sT[2] }, { op: look.op, sk: look.sk ?? 0, off: [(look.so ?? 1) * .009, -(look.so ?? 1) * .006] }); swap();
+}
+/** The same plant, drawn k times as large, measured from the card corner (cx, cy). */
+const grow = (o, cx, cy, k) => { const s = { ...o, x: cx + (o.x - cx) * k, y: cy + (o.y - cy) * k, len: o.len * k }; if (o.type === "fern") s.w = o.w * k; if (o.r0) { s.r0 = o.r0 * .85; s.r1 = o.r1 * .85; } for (const t of ["tearsL", "tearsR"]) if (o[t]) s[t] = o[t].map((c) => ({ ...c, hole: c.hole && [c.hole[0], c.hole[1] * k, c.hole[2] * k] })); if (o.stem) s.stem = grow(o.stem, cx, cy, k); return s; };
+const put = (o, look) => { if (o.type === "fern") { frond(o); } else leaf(o); paint(KIND[o.type], look); if (o.stem) { stem(o.stem); paint(3, look, 1); } lay(look); };
+const drop = (x, y, r, long = 1, rot = 0, hang = 0) => { quad(pDrop, fN, [W, H], { bg: cur }, { d: [x, y, r, x * 1.7 + y], e: [long, rot * D, hang], S }); swap(); };
+const splats = (list) => { const a = list.flat(); while (a.length < 160) a.push(0); quad(pSplat, fN, [W, H], { bg: cur }, { d: a, S }); swap(); };
+
+function paper() { // long thin fibres pressed into the sheet
+  const c = new OffscreenCanvas(1600, 3200), x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1600, 3200);
+  for (let i = 0; i < 900; i++) { let px = rnd() * 1600, py = rnd() * 3200, a = rnd() * 6.3; x.strokeStyle = `rgba(255,255,255,${.15 + rnd() * .55})`; x.lineWidth = .7 + rnd() * 1.5; x.beginPath(); x.moveTo(px, py); const k = (rnd() - .5) * .16; for (let j = 0, n = 8 + rnd() * 34; j < n; j++) { a += k + (rnd() - .5) * .25; px += Math.cos(a) * 4; py += Math.sin(a) * 4; x.lineTo(px, py); } x.stroke(); }
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  quad(pPaper, fC, [W, H], { fib: t }, { S });
+}
+const T = (...a) => a.map(([s, t0, g, hole]) => ({ s, t0, g, hole }));
+/* SCENE */
+</script><script src="ec-monsoon-leaf.scene.js"></script>

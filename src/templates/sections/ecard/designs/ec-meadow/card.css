@@ -1,0 +1,39 @@
+/* Meadow */
+[data-card="ec-meadow"] {
+  .mw-card { position: absolute; inset: 0; font-size: 3.5cqw; line-height: 1.38; }
+  .mw-card :where(p) { margin: 0; }
+  .mw-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  /* the names step down through the wreath: first to the left, second to the right */
+  .mw-ring { position: absolute; top: 24cqw; left: 22cqw; display: flex; width: 58cqw; height: 66cqw; flex-direction: column; justify-content: center; }
+  .mw-one { align-self: flex-start; text-align: left; }
+  .mw-two { align-self: flex-end; text-align: right; }
+  .mw-name { font-family: var(--w-font-display); font-size: calc(15cqw * var(--fit)); font-weight: 400; line-height: 1.05; letter-spacing: -0.025em; white-space: nowrap; }
+  .mw-parents { max-width: 48cqw; margin-top: 1.4cqw; color: var(--w-muted); text-wrap: balance; }
+  .mw-and { margin: 1.6cqw 0 0.4cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 11cqw; font-style: italic; font-weight: 300; line-height: 1; }
+
+  .mw-facts { position: absolute; top: 108cqw; right: 15.5cqw; left: 15.5cqw; display: flex; flex-direction: column; align-items: center; gap: 3cqw; }
+  .mw-hosts { max-width: 62cqw; text-wrap: balance; }
+  .mw-hosts b { font-weight: 600; }
+  .mw-ceremony { margin-top: 0.8cqw; font-family: var(--w-font-display); font-size: calc(6.4cqw * var(--fit)); line-height: 1.2; }
+  .mw-date strong { display: block; color: var(--w-accent); font-family: var(--w-font-display); font-size: 6.4cqw; font-weight: 400; line-height: 1.2; }
+  .mw-place strong { display: block; font-size: 4.2cqw; font-weight: 600; line-height: 1.3; }
+  .mw-place strong, .mw-place span { text-wrap: balance; }
+  .mw-place span, .mw-message { display: block; color: var(--w-muted); }
+  .mw-message { max-width: 58cqw; text-wrap: balance; }
+
+  .mw-long .mw-parents { max-width: 58cqw; }
+  .mw-dense { font-size: 3.2cqw; line-height: 1.32; }
+  .mw-dense .mw-facts { top: 105.6cqw; gap: 1.2cqw; }
+  .mw-dense .mw-hosts { max-width: 52cqw; }
+  .mw-dense .mw-place { max-width: 56cqw; font-size: 3.2cqw; }
+  .mw-dense .mw-ceremony, .mw-dense .mw-date strong { font-size: calc(5.4cqw * var(--fit, 1)); }
+  .mw-dense .mw-place strong { font-size: 3.7cqw; }
+  .mw-dense .mw-message { max-width: 65cqw; }
+
+  /* Gujarati and Hindi: no tracking, room for the vowel signs */
+  .mw-indic .mw-name { font-size: calc(13cqw * var(--fit)); line-height: 1.4; letter-spacing: 0; }
+  .mw-indic .mw-parents { margin-top: 0; }
+  .mw-indic .mw-and { margin: 0; font-size: 9cqw; }
+  .mw-indic .mw-ceremony, .mw-indic .mw-date strong { line-height: 1.4; }
+}

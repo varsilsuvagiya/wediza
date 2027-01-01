@@ -1,0 +1,39 @@
+/* Aamne Saamne */
+[data-card="ec-aamne-saamne"] {
+  .asm { position: absolute; inset: 0; color: var(--w-text); font-size: 3.7cqw; line-height: 1.38; text-align: left; }
+  .asm-scene { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .asm-one { position: absolute; left: 8cqw; right: 8cqw; top: 9cqw; }
+  .asm-two { position: absolute; left: 8cqw; right: 8cqw; top: 115cqw; bottom: 8cqw; display: flex; flex-direction: column; text-align: right; }
+  .asm-hosts { font-weight: 600; }
+  .asm-ceremony { margin-top: 0.6cqw; font-family: var(--w-font-display); font-size: calc(6.6cqw * var(--fit)); line-height: 1.35; }
+  .asm-name { margin: 3.4cqw 0 0 -0.6cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(21cqw * var(--fit)); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; white-space: nowrap; }
+  .asm-two .asm-name { margin: 0; color: var(--w-accent2); }
+  .asm-parents { max-width: 62cqw; margin-top: 1.4cqw; text-wrap: balance; }
+  .asm-two .asm-parents { align-self: flex-end; margin-top: 3.4cqw; }
+  .asm-message { align-self: flex-end; max-width: 66cqw; margin-top: 4.5cqw; color: var(--w-muted); font-family: var(--w-font-display); font-size: 4.3cqw; text-wrap: balance; }
+  .asm-facts { display: flex; align-items: flex-end; justify-content: space-between; gap: 6cqw; margin-top: auto; }
+  .asm-date, .asm-place { display: flex; flex-direction: column; }
+  .asm-date { flex: none; text-align: left; }
+  .asm-date strong { margin: 0 0 1cqw -0.5cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 21cqw; font-weight: 400; line-height: 1.02; letter-spacing: -0.03em; }
+  .asm-date span:nth-child(2) { font-weight: 600; }
+  .asm-place { max-width: 50cqw; text-wrap: balance; }
+  .asm-place strong { margin-bottom: 0.6cqw; color: var(--w-accent2); font-family: var(--w-font-display); font-size: calc(5.6cqw * var(--fit)); font-weight: 500; line-height: 1.3; }
+  .asm-place:only-child { margin-left: auto; }
+  &:has([data-full]) .asm-one .asm-parents { max-width: 50cqw; font-size: 3.4cqw; }
+  .asm-two[data-full] {
+    top: 113.5cqw;
+    .asm-facts { gap: 3cqw; }
+    .asm-parents { max-width: 84cqw; margin-top: 1cqw; font-size: 3.4cqw; }
+    .asm-message { max-width: 84cqw; margin-top: 2cqw; font-size: 3.5cqw; line-height: 1.4; }
+    .asm-date strong { font-size: 15cqw; }
+    .asm-place { max-width: 57cqw; font-size: 3.3cqw; text-wrap: wrap; }
+    .asm-place strong { font-size: max(4.1cqw, calc(5.4cqw * var(--fit))); line-height: 1.24; }
+  }
+}
+:is([lang="gu"], [lang="hi"]) [data-card="ec-aamne-saamne"] {
+  .asm-name { font-size: calc(18cqw * var(--fit)); line-height: 1.4; letter-spacing: 0; }
+  .asm-one .asm-name { margin-top: 1cqw; }
+  .asm-two .asm-name { margin-top: -3cqw; }
+  .asm-two .asm-parents { margin-top: 1cqw; }
+  .asm-date strong { letter-spacing: 0; line-height: 1.1; }
+}

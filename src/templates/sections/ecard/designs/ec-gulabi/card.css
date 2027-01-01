@@ -1,0 +1,84 @@
+/* Gulabi: mirror centre (42, 44), tilted 27deg; glass and plate sizes as in scripts/render/ecard/ec-gulabi.mjs. */
+[data-card="ec-gulabi"] {
+  color: var(--w-text);
+
+  p, h2 { margin: 0; }
+  .glb-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  /* the glass: a tilted oval with the photo upright in it */
+  .glb-glass {
+    position: absolute;
+    top: 14.2cqw;
+    left: 17.2cqw;
+    width: 49.6cqw;
+    height: 59.6cqw;
+    overflow: hidden;
+    border-radius: 50%;
+    transform: rotate(-27deg);
+  }
+  .glb-photo { position: absolute; top: -2cqw; left: -4cqw; width: 57.6cqw; height: 63.6cqw; object-fit: cover; object-position: 50% 30%; transform: rotate(27deg); }
+  .glb-glass::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      linear-gradient(118deg, transparent 20%, rgb(255 236 228 / 0.2) 24% 36%, transparent 40% 44%, rgb(255 236 228 / 0.12) 46% 49%, transparent 52%),
+      radial-gradient(closest-side, transparent 72%, rgb(70 12 28 / 0.5)),
+      rgb(196 84 84 / 0.16);
+    box-shadow: inset 0.5cqw 0.7cqw 1.4cqw rgb(50 6 18 / 0.55);
+    content: "";
+  }
+  .glb-initials { position: absolute; top: 20cqw; left: 17cqw; width: 50cqw; height: 48cqw; color: #f9ddd2; font-family: var(--w-font-display); font-weight: 300; text-shadow: 0 0.25cqw 0.3cqw rgb(60 5 20 / 0.55); }
+  .glb-initials span { position: absolute; top: 1cqw; right: 26cqw; font-size: 25cqw; line-height: 1; }
+  .glb-initials span:last-child { top: 22cqw; right: auto; left: 25cqw; }
+  .glb-initials:lang(gu) span, .glb-initials:lang(hi) span { font-size: 19cqw; line-height: 1.4; }
+
+  /* engraved on the plate of the handle */
+  .glb-date {
+    position: absolute;
+    top: 97.2cqw;
+    left: 67.3cqw;
+    display: flex;
+    width: 20cqw;
+    height: 32cqw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #4b1519;
+    font-family: var(--w-font-display);
+    font-weight: 500;
+    text-shadow: 0.12cqw 0.18cqw 0.1cqw rgb(255 232 218 / 0.85);
+    transform: rotate(-27deg);
+  }
+  .glb-date strong { font-size: 11.5cqw; font-weight: 400; line-height: 1; }
+  .glb-date span { font-size: calc(3.4cqw * max(var(--fit, 1), 0.95)); line-height: 1.34; white-space: nowrap; }
+
+  .glb-text { position: absolute; inset: 92cqw 8cqw 7.5cqw; display: flex; flex-direction: column; justify-content: space-between; font-size: 3.5cqw; line-height: 1.36; text-align: left; }
+  .glb-text:not(:has(.glb-venue)) { top: 99cqw; justify-content: flex-start; gap: 7cqw; }
+  /* text runs along the slanted handle */
+  .glb-handle { float: right; width: 44cqw; height: 58cqw; shape-outside: polygon(18% 0, 24% 22%, 41% 62%, 76% 100%, 100% 100%, 100% 0); }
+  .glb-hosts { font-weight: 600; }
+  .glb-invite { color: var(--w-muted); }
+  .glb-ceremony { margin-top: 0.8cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(6.2cqw * var(--fit)); line-height: 1.3; }
+  .glb-person { margin-top: 2.6cqw; }
+  .glb-name { font-family: var(--w-font-display); font-size: calc(15cqw * var(--fit)); font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; white-space: nowrap; }
+  .glb-amp { margin-right: 0.26em; color: var(--w-accent); font-size: 0.62em; font-weight: 300; }
+  .glb-name:lang(gu), .glb-name:lang(hi) { margin-block: -1cqw; font-size: calc(12cqw * var(--fit)); letter-spacing: 0; line-height: 1.34; }
+  .glb-parents { margin-top: 0.8cqw; color: var(--w-muted); text-wrap: pretty; }
+
+  .glb-message { max-width: 72cqw; margin-bottom: 3cqw; text-wrap: balance; }
+  .glb-when { color: var(--w-accent); font-weight: 700; font-size: 4.1cqw; }
+  .glb-venue { margin-top: 0.6cqw; font-family: var(--w-font-display); font-size: 6cqw; line-height: 1.22; text-wrap: balance; }
+  .glb-address { margin-top: 0.6cqw; text-wrap: balance; }
+
+  .glb-text[data-full] {
+    top: 90cqw;
+    bottom: 5cqw;
+    font-size: 3.3cqw;
+    line-height: 1.32;
+    .glb-person { margin-top: 1.2cqw; }
+    .glb-message { max-width: 79cqw; margin-bottom: 1.4cqw; text-wrap: pretty; }
+    .glb-when { font-size: 3.7cqw; }
+    .glb-venue { font-size: 4.5cqw; }
+  }
+}

@@ -1,0 +1,40 @@
+/* Resham: everything hangs from the right edge (92cqw); the spray owns the left. The thread ring is centred at 29, 148
+   with radius 18.6 (see scripts/render/ecard/ec-resham.scene.js). */
+[data-card="ec-resham"] {
+  .rsm { --k: 1; font-size: calc(3.6cqw * var(--k)); line-height: 1.42; }
+  .rsm:lang(gu) { --k: 1.12; }
+  .rsm:lang(gu), .rsm:lang(hi) { line-height: 1.4; }
+  p, h2 { margin: 0; text-align: right; text-wrap: balance; }
+
+  .rsm-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+  .rsm-quiet { color: var(--w-muted); }
+
+  .rsm-top { position: absolute; top: 47cqw; right: 8cqw; width: 66cqw; }
+  .rsm-ceremony { margin-top: 1cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(6cqw * var(--fit)); line-height: 1.34; }
+  .rsm-person { margin-top: 3.4cqw; }
+  .rsm-name { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(18cqw * var(--fit)); font-weight: 400; line-height: 1.1; white-space: nowrap; }
+  .rsm-person + .rsm-person .rsm-name { color: var(--w-text); }
+  .rsm-name:lang(gu), .rsm-name:lang(hi) { font-size: calc(17cqw * var(--fit)); line-height: 1.34; }
+  .rsm[data-full] .rsm-name:lang(gu) { line-height: 1.3; }
+  .rsm-name + p { margin-top: 1cqw; }
+  .rsm-name:lang(gu) + p { margin-top: -1.2cqw; }
+  .rsm-name span { margin-right: 0.2em; color: var(--w-accent); font-size: 0.6em; }
+
+  .rsm-date { position: absolute; top: 139cqw; left: 13cqw; width: 32cqw; text-align: center; line-height: 1.3; }
+  .rsm-date strong { display: block; color: var(--w-text); font-family: var(--w-font-script); font-size: 14cqw; font-weight: 500; line-height: 1.12; font-variant-numeric: lining-nums; }
+  .rsm-date span { display: block; font-size: calc(3.9cqw * var(--fit, 1)); }
+  .rsm-date span:first-of-type { color: var(--w-accent); }
+  .rsm-date span:first-of-type:lang(gu) { font-size: calc(4.3cqw * var(--fit, 1)); line-height: 1.2; }
+
+  .rsm-place { position: absolute; top: 126cqw; right: 8cqw; display: flex; width: 41cqw; height: 44cqw; flex-direction: column; justify-content: center; }
+  .rsm-when { color: var(--w-accent); }
+  .rsm-venue { margin: 1cqw 0; font-size: 4.7cqw; font-weight: 600; line-height: 1.3; }
+  .rsm-message { position: absolute; right: 8cqw; bottom: 9cqw; width: 84cqw; }
+
+  /* much to say: smaller steps, same places */
+  .rsm[data-full] {
+    font-size: calc(3.25cqw * var(--k));
+    .rsm-venue { font-size: 4cqw; }
+    .rsm-person { margin-top: 2.6cqw; }
+  }
+}

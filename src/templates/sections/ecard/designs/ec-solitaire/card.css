@@ -1,0 +1,30 @@
+/* Solitaire. The wire of the picture fixes the places (scripts/render/ecard/ec-solitaire.scene.js): the "&" at y 46-63,
+   the stone right of x 51 at y 82-105, the ring round 51, 138 with a clear inside of 60, the last run of wire above y 177. */
+[data-card="ec-solitaire"] {
+  .slt { font-size: 3.6cqw; line-height: 1.45; text-align: left; }
+  p, h2 { margin: 0; text-wrap: pretty; }
+  b { font-weight: 600; }
+  .slt-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .slt-first { position: absolute; inset: 7cqw 8cqw auto; display: flex; height: 37.5cqw; flex-direction: column; }
+  .slt-ceremony { margin-top: 0.6cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(6.2cqw * var(--fit)); line-height: 1.3; }
+  h2 { color: var(--w-text); font-family: var(--w-font-display); font-size: calc(16cqw * var(--fit)); font-weight: 400; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; }
+  h2:lang(gu), h2:lang(hi) { font-size: calc(12cqw * var(--fit)); line-height: 1.34; letter-spacing: 0; }
+  .slt-first h2 { margin-top: auto; }
+  .slt-parents { margin-top: 0.8cqw; color: var(--w-muted); }
+  .slt-parents:lang(gu), .slt-parents:lang(hi) { margin-top: 0; font-size: 3.4cqw; }
+  .slt-second { position: absolute; top: 63cqw; left: 8cqw; }
+  .slt-second .slt-parents { width: 42cqw; }
+
+  .slt-ring { position: absolute; top: 109cqw; left: 24cqw; display: flex; width: 53cqw; height: 58cqw; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .slt-ring p { text-wrap: balance; }
+  .slt-date { display: flex; align-items: center; gap: 3cqw; color: var(--w-accent); text-align: left; }
+  .slt-date strong { font-family: var(--w-font-display); font-size: 19cqw; font-weight: 400; line-height: 1.06; letter-spacing: -0.03em; }
+  .slt-date span { font-size: 4.9cqw; font-weight: 500; line-height: 1.3; }
+  .slt-when { font-weight: 600; }
+  .slt-venue { margin-top: 3.4cqw; color: var(--w-text); font-family: var(--w-font-display); font-size: 6.2cqw; line-height: 1.24; }
+  .slt-ring[data-full] { top: 106.5cqw; font-size: 3.2cqw; line-height: 1.34; .slt-date strong { font-size: 12cqw; } .slt-date span { font-size: 4.2cqw; } .slt-venue { margin-top: 1.4cqw; font-size: 4.2cqw; + p { width: 45cqw; } } }
+
+  .slt-message { position: absolute; top: 180cqw; left: 8cqw; width: 78cqw; }
+  .slt-message[data-full] { top: 179.5cqw; width: 85cqw; font-size: 3.2cqw; line-height: 1.38; }
+}

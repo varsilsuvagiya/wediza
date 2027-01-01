@@ -1,0 +1,40 @@
+/* Padma */
+[data-card="ec-padma"] {
+  .pd-card { position: absolute; inset: 0; font-size: 3.4cqw; line-height: 1.38; }
+  .pd-card :where(p) { margin: 0; text-wrap: balance; }
+  .pd-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .pd-petal { position: absolute; top: 27cqw; left: 50%; display: flex; width: 57cqw; height: 87.5cqw; flex-direction: column; align-items: center; justify-content: space-between; transform: translateX(-50%); }
+  .pd-day { color: var(--w-accent); font-family: var(--w-font-display); font-size: 13.5cqw; font-weight: 400; line-height: 0.95; font-variant-numeric: lining-nums; }
+  .pd-month { margin-top: 0.8cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 4.9cqw; line-height: 1.25; }
+  .pd-when { color: var(--w-muted); }
+  .pd-couple { width: 100%; }
+  .pd-name { font-family: var(--w-font-display); font-size: calc(13cqw * var(--fit)); font-weight: 500; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .pd-parents { margin-top: 1.7cqw; color: var(--w-muted); }
+  .pd-and { margin: 1cqw 0 0; color: var(--w-accent); font-family: var(--w-font-display); font-size: 6cqw; font-style: italic; line-height: 1; }
+  .pd-call { width: 44cqw; }
+  .pd-invite b { font-weight: 600; }
+  .pd-ceremony { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(4.9cqw * var(--fit)); line-height: 1.25; white-space: nowrap; }
+
+  /* either side of the stalk */
+  .pd-foot { position: absolute; top: 163cqw; right: 6.5cqw; bottom: 6cqw; left: 6.5cqw; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8cqw; color: #12352d; }
+  .pd-place { text-align: right; }
+  .pd-message { text-align: left; }
+  .pd-venue { font-family: var(--w-font-display); font-size: 6.2cqw; font-weight: 500; line-height: 1.12; margin-bottom: 1.2cqw; }
+  .pd-one > * { grid-column: 1; }
+  .pd-one .pd-message { grid-column: 2; }
+
+  .pd-dense .pd-petal { font-size: 3.2cqw; line-height: 1.3; }
+  .pd-dense .pd-parents { margin-top: 0.6cqw; }
+  .pd-dense .pd-day { font-size: 12cqw; }
+  .pd-tight .pd-foot { top: 161cqw; bottom: 4cqw; font-size: 3.2cqw; line-height: 1.34; }
+  .pd-tight .pd-venue { font-size: 4.5cqw; line-height: 1.2; }
+
+  /* Gujarati and Hindi: no tracking, room for the vowel signs */
+  .pd-indic .pd-name { font-size: calc(12cqw * var(--fit)); line-height: 1.35; letter-spacing: 0; }
+  .pd-indic .pd-parents { margin-top: 0; }
+  .pd-indic .pd-and { margin: 0; font-size: 5cqw; }
+  .pd-indic .pd-month { font-size: 4.5cqw; line-height: 1.35; }
+  .pd-indic .pd-ceremony { font-size: calc(4.8cqw * var(--fit)); line-height: 1.4; }
+  .pd-indic .pd-venue { line-height: 1.3; }
+}

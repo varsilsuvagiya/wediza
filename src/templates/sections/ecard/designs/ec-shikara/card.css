@@ -1,0 +1,35 @@
+/* Shikara: cream words ranged right, against the post of the canopy */
+[data-card="ec-shikara"] {
+  .shk { position: absolute; inset: 0; color: #fdf3df; font-size: 3.6cqw; line-height: 1.4; text-align: right; }
+  .shk-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .shk :is(p, h1, h2) { margin: 0; text-wrap: balance; }
+  .shk-sky, .shk-lake { position: absolute; right: 8cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .shk-sky { top: 22.5cqw; width: 66cqw; height: 57cqw; }
+  .shk-lake { top: 147cqw; width: 72cqw; height: 38cqw; }
+
+  .shk-ceremony { color: #f6c878; font-family: var(--w-font-display); font-size: calc(6.6cqw * var(--fit)); font-weight: 400; line-height: 1.3; }
+  .shk-pair { display: flex; margin-bottom: 1.4cqw; align-items: center; justify-content: flex-end; gap: 2.5cqw; }
+  .shk-amp { color: #f6c878; font-family: var(--w-font-display); font-size: 19cqw; line-height: 1; }
+  .shk .shk-name { font-family: var(--w-font-display); font-size: calc(14cqw * var(--fit)); font-weight: 400; line-height: 1.08; white-space: nowrap; }
+  .shk-and { color: #f6c878; }
+  .shk-date { font-family: var(--w-font-display); font-size: 6.2cqw; line-height: 1.3; }
+  .shk-date span { display: block; font-family: var(--w-font-body); font-size: 3.6cqw; line-height: 1.4; }
+  .shk-venue { color: #f6c878; font-family: var(--w-font-display); font-size: 5.4cqw; line-height: 1.3; }
+
+  .shk[data-fill="bare"] .shk-lake { top: 156cqw; height: auto; }
+  .shk[data-fill="full"] { font-size: 3.25cqw; line-height: 1.34; }
+  .shk[data-fill="full"] .shk-sky { top: 22cqw; width: 61cqw; height: 59cqw; }
+  .shk[data-fill="full"] .shk-lake { top: 144.5cqw; width: 75cqw; height: 44cqw; }
+  .shk[data-fill="full"] .shk-ceremony { font-size: calc(5.6cqw * var(--fit)); }
+  .shk[data-fill="full"] .shk-couple .shk-name { line-height: 1.2; font-size: calc(9.6cqw * var(--fit)); }
+  .shk-couple > p + .shk-name { margin-top: 1.4cqw; }
+  .shk[data-fill="full"] .shk-date { font-size: 4.6cqw; }
+  .shk[data-fill="full"] .shk-date span { display: inline; margin-left: 2.4cqw; font-size: 3.5cqw; }
+  .shk[data-fill="full"] .shk-venue { font-size: 4.2cqw; }
+
+  .shk:is(:lang(gu), :lang(hi)) .shk-sky { top: 21cqw; }
+  .shk:is(:lang(gu), :lang(hi)) .shk-name { font-size: calc(12.4cqw * var(--fit)); line-height: 1.3; }
+  .shk:is(:lang(gu), :lang(hi)) .shk-pair { margin-bottom: 0; }
+  .shk:lang(gu) { font-size: 3.8cqw; line-height: 1.32; }
+  .shk[data-fill="full"]:lang(gu) { font-size: 3.5cqw; line-height: 1.3; }
+}

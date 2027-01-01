@@ -1,0 +1,34 @@
+/* Ghanti. Places in the picture (scripts/render/ecard/ec-ghanti.py): beam y 11.5-20; big bells at x 42 and 58 with plain
+   metal y 40-60 and 85-105; small bells at x 15, 48 and 84; open plaster from y 156. */
+[data-card="ec-ghanti"] {
+  .ghn { position: absolute; inset: 0; color: var(--w-text); font-size: 3.5cqw; line-height: 1.42; }
+  .ghn:lang(gu), .ghn:lang(hi) { font-size: 3.4cqw; line-height: 1.45; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  b { font-weight: 600; }
+  .ghn-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; }
+
+  .ghn-hosts { position: absolute; inset: 0 5cqw auto; display: grid; height: 11.5cqw; align-content: center; line-height: 1.3; }
+  .ghn-hosts b { font-size: calc(1em * var(--fit)); }
+  .ghn-beam { position: absolute; top: 11.5cqw; left: 0; width: 100cqw; color: #ffe9c4; font-family: var(--w-font-display); font-size: calc(5.6cqw * var(--fit)); line-height: 8.4cqw; white-space: nowrap; text-shadow: 0 -0.15cqw 0 rgb(20 6 0 / 0.8); }
+
+  /* Engraved in brass: dark letters with the light caught on their lower edge. */
+  .ghn-bell, .ghn-small { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #2b1005; text-shadow: 0 0.16cqw 0 rgb(255 240 196 / 0.75); }
+  .ghn-bell { width: 50cqw; height: 20cqw; font-size: 3.25cqw; font-weight: 500; line-height: 1.27; }
+  .ghn-a { top: 39.4cqw; left: 17cqw; }
+  .ghn-b { top: 84.4cqw; left: 33cqw; }
+  h2 { font-family: var(--w-font-display); font-size: calc(13.6cqw * var(--fit)); font-weight: 400; line-height: 1.02; white-space: nowrap; }
+  h2:lang(gu), h2:lang(hi) { font-size: calc(11.5cqw * var(--fit)); font-weight: 600; line-height: 1.3; }
+
+  .ghn-small { font-family: var(--w-font-display); font-size: calc(4.3cqw * var(--fit)); line-height: 1.25; white-space: nowrap; }
+  .ghn-c { top: 121cqw; left: 4cqw; width: 22cqw; height: 11cqw; }
+  .ghn-d { top: 130.8cqw; left: 34cqw; width: 28cqw; height: 13.6cqw; font-size: 3.6cqw; line-height: 1.15; }
+  .ghn-d strong { font-size: 9cqw; font-weight: 400; line-height: 0.95; }
+  .ghn-d span { font-size: calc(1em * var(--fit, 1)); }
+  .ghn-e { top: 127cqw; left: 73cqw; width: 22cqw; height: 11cqw; }
+
+  .ghn-place { position: absolute; inset: 157.5cqw 8cqw 3.5cqw; display: flex; flex-direction: column; justify-content: center; }
+  .ghn-venue { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(7.4cqw * var(--fit)); line-height: 1.2; }
+  .ghn-place[data-full] { font-size: 3.2cqw; line-height: 1.34; }
+
+  .ghn-message { margin-top: 2.6cqw; }
+}

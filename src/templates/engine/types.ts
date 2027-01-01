@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ecardKeys } from "../sections/ecard/keys";
 import type { KankotriContent } from "../kankotri/traditional/content";
 
 /**
@@ -13,11 +14,11 @@ import type { KankotriContent } from "../kankotri/traditional/content";
 export const baseVariantKeys = ["rajwada", "kesariya", "gulbahar", "shwet", "noor"] as const;
 export type BaseVariant = (typeof baseVariantKeys)[number];
 /** All variants. Newer ones (e.g. "toran") implement some sections and fall back to a base variant for the rest. */
-export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy", "meenakari", "aaras", "gharcholu", "saptapadi", "mandvo", "kankavati", "varghodo", "mameru", "mehndi", "rangoli", "patang", "gaja", "mogra", "agni", "pithi", "mor", "diva", "kamal", "abhla"] as const;
+export const variantKeys = [...baseVariantKeys, "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "glasshouse", "lavender", "minimal", "terra", "mono", "sage", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy", "meenakari", "aaras", "gharcholu", "saptapadi", "mandvo", "kankavati", "varghodo", "mameru", "mehndi", "rangoli", "patang", "gaja", "mogra", "agni", "pithi", "mor", "diva", "kamal", "abhla", /* every engagement eCard */ "ecard"] as const;
 export type VariantKey = (typeof variantKeys)[number];
 
 /** Templates. Newer templates may reuse existing section variants or use a different layout. */
-export const themeKeys = ["rajwada", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy", "meenakari", "aaras", "gharcholu", "saptapadi", "mandvo", "kankavati", "varghodo", "mameru", "mehndi", "rangoli", "patang", "gaja", "mogra", "agni", "pithi", "mor", "diva", "kamal", "abhla"] as const;
+export const themeKeys = ["rajwada", "toran", "patola", "emerald", "midnight", "ivory", "velvet", "rose", "orchid", "peony", "andaaz", "bellissimo", "cathedral", "dakshin", "vrindavan", "kesar", "palace", "garba", "times", "haveli", "jannatbagh", "ayodhya", "velvetbox", "sheeshmahal", "safedrann", "filmy", "meenakari", "aaras", "gharcholu", "saptapadi", "mandvo", "kankavati", "varghodo", "mameru", "mehndi", "rangoli", "patang", "gaja", "mogra", "agni", "pithi", "mor", "diva", "kamal", "abhla", ...ecardKeys] as const;
 export type ThemeKey = (typeof themeKeys)[number];
 /** Templates no longer offered for new projects (see themes/retired.ts). Existing projects that use one still render. */
 export const retiredThemeKeys = ["kesariya", "gulbahar", "shwet", "noor", "mahal", "terra", "sage", "mono", "minimal", "glasshouse", "lavender"] as const;

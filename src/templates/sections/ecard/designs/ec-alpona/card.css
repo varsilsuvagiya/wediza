@@ -1,0 +1,29 @@
+/* Alpona. Places in the picture (scripts/render/ecard/ec-alpona.py): border y 0-7, conch row y 47-57, lotus round at
+   (50, 121.5) with a clear heart of radius 16, open clay from y 162. */
+[data-card="ec-alpona"] {
+  .alp { position: absolute; inset: 0; color: var(--w-text); font-size: 3.4cqw; font-weight: 500; line-height: 1.42; }
+  .alp:lang(gu) { font-size: 4cqw; line-height: 1.32; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  b { font-size: calc(1em * var(--fit)); font-weight: 700; }
+  .alp-floor { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; }
+
+  .alp-top { position: absolute; inset: 9cqw 6cqw auto; }
+  .alp-ceremony { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(6cqw * var(--fit)); font-weight: 400; line-height: 1.3; }
+
+  .alp-name { position: absolute; left: 7cqw; display: flex; width: 86cqw; flex-direction: column; align-items: center; justify-content: center; }
+  .alp-first { top: 21.8cqw; height: 24cqw; }
+  .alp-second { top: 57cqw; height: 24cqw; }
+  h2 { font-family: var(--w-font-display); font-size: calc(17.6cqw * var(--fit)); font-weight: 500; line-height: 0.96; letter-spacing: -0.02em; white-space: nowrap; }
+  h2:lang(gu), h2:lang(hi) { font-size: calc(16cqw * var(--fit)); font-weight: 600; line-height: 1.3; letter-spacing: 0; margin-bottom: -0.1em; }
+  h2:lang(hi) { font-size: calc(14cqw * var(--fit)); }
+
+  .alp-heart { position: absolute; top: 105.5cqw; left: 35cqw; display: flex; width: 30cqw; height: 32cqw; flex-direction: column; justify-content: center; white-space: nowrap; }
+  .alp-heart p { font-size: calc(1em * var(--fit, 1)); line-height: 1.34; }
+  .alp-heart .alp-day { color: var(--w-accent); font-family: var(--w-font-display); margin: 1.2cqw 0 -0.5cqw; font-size: 14.5cqw; line-height: 0.94; }
+
+  .alp-place { position: absolute; inset: 162cqw 7cqw 3cqw; display: flex; flex-direction: column; justify-content: center; }
+  .alp-venue { color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(7.6cqw * var(--fit)); font-weight: 500; line-height: 1.16; }
+  .alp-message { margin-top: 0.6em; }
+  .alp-place[data-full] { font-size: 3.2cqw; line-height: 1.34; }
+  .alp-place[data-full]:lang(gu) { font-size: 3.5cqw; line-height: 1.28; }
+}

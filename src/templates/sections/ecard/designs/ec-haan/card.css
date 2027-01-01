@@ -1,0 +1,34 @@
+/* Haan! The boxes follow the painted tags: centre, size and turn are those of TG and TA in scripts/render/ecard/ec-haan.scene.js. */
+[data-card="ec-haan"] {
+  .haan { font-size: 3.6cqw; line-height: 1.4; text-align: left; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  .haan-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+  .haan-tag { position: absolute; display: flex; flex-direction: column; justify-content: center; color: #2a241d; }
+
+  .haan-names { top: 77.4cqw; left: 19.5cqw; width: 69cqw; height: 39.5cqw; transform: rotate(-1.26deg); }
+  h2 { display: flex; flex-direction: column; gap: 1.3cqw; font-weight: 400; }
+  h2 span { display: block; }
+  b { display: block; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(13.4cqw * var(--fit)); font-weight: 400; line-height: 1; white-space: nowrap; }
+  h2 span + span b { color: var(--w-accent2); }
+  b:lang(gu), b:lang(hi) { font-size: calc(12.6cqw * var(--fit)); font-weight: 600; line-height: 1.12; }
+  b:lang(hi) { font-weight: 400; }
+  b i { font-style: normal; }
+  small { display: block; margin-top: 0.7cqw; font-size: 3.6cqw; line-height: 1.34; text-wrap: balance; }
+  .haan-names[data-full] { h2 { gap: 1.2cqw; } small { font-size: 3.2cqw; line-height: 1.3; } b { font-size: calc(10.4cqw * var(--fit)); } b:lang(gu), b:lang(hi) { font-size: calc(9.8cqw * var(--fit)); line-height: 1.16; } }
+
+  .haan-date { top: 136.9cqw; left: 8.5cqw; width: 29.6cqw; height: 32cqw; justify-content: flex-start; transform: rotate(1.72deg); text-align: center; }
+  .haan-ceremony { color: #a52413; font-size: calc(3.95cqw * var(--fit)); font-weight: 600; line-height: 1.3; }
+  .haan-day { font-family: var(--w-font-display); font-size: 16cqw; line-height: 0.98; }
+  .haan-day:lang(gu) { font-size: 14.5cqw; line-height: 1.08; }
+  .haan-month { font-weight: 600; }
+
+  .haan-place { top: 139cqw; left: 48.9cqw; width: 43.4cqw; height: 32cqw; transform: rotate(-1.49deg); text-align: center; }
+  .haan-label { color: var(--w-accent2); font-weight: 600; }
+  .haan-venue { margin: 0.6cqw 0 1cqw; font-family: var(--w-font-display); font-size: calc(6.2cqw * var(--fit)); line-height: 1.14; }
+  .haan-venue:lang(gu), .haan-venue:lang(hi) { line-height: 1.3; }
+  .haan-place[data-full] { font-size: 3.2cqw; line-height: 1.3; .haan-label { display: none; } .haan-venue { margin: 0.4cqw 0 0.5cqw; font-size: 4.1cqw; line-height: 1.18; } p { text-wrap: pretty; } }
+
+  .haan-foot { position: absolute; inset: 177cqw 7.5cqw 4cqw; display: flex; flex-direction: column; justify-content: center; gap: 0.8cqw; color: var(--w-text); }
+  .haan-hosts { font-size: 4.4cqw; font-weight: 600; }
+  .haan-foot[data-full] { font-size: 3.3cqw; line-height: 1.34; .haan-hosts { font-size: 3.7cqw; } }
+}

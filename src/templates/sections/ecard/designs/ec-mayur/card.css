@@ -1,0 +1,36 @@
+/* Mayur: the train's inner edge is at 80cqw (right), 178cqw (foot) and 19cqw (left, from 110cqw down); see scripts/render/ecard/ec-mayur.scene.js. */
+[data-card="ec-mayur"] {
+  .myr { font-size: 3.9cqw; line-height: 1.36; color: var(--w-muted); }
+  .myr:lang(gu), .myr:lang(hi) { font-size: 3.5cqw; line-height: 1.5; }
+  p, h2 { margin: 0; text-wrap: balance; }
+  b { font-weight: 600; }
+
+  .myr-scene { position: absolute; inset: 0; z-index: -1; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .myr-top { position: absolute; top: 8cqw; left: 7cqw; width: 33cqw; text-align: left; }
+  .myr-ceremony { margin-top: 2.4cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(5.7cqw * var(--fit)); font-weight: 600; line-height: 1.2; text-wrap: wrap; }
+  .myr-ceremony:lang(gu), .myr-ceremony:lang(hi) { font-size: calc(6.6cqw * var(--fit)); line-height: 1.36; }
+
+  .myr-body { position: absolute; inset: 70cqw 22.5cqw 26cqw 24cqw; display: flex; flex-direction: column; justify-content: space-between; text-align: right; }
+  /* little to say: one group in the middle */
+  .myr-body:not(:has(.myr-message)):not(:has(h2 + p)) { justify-content: center; gap: 13cqw; }
+  .myr-couple { margin-left: -17cqw; }
+  .myr-couple h2 { color: var(--w-text); font-family: var(--w-font-display); font-size: calc(13.2cqw * var(--fit)); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; white-space: nowrap; }
+  .myr-couple h2:lang(gu), .myr-couple h2:lang(hi) { line-height: 1.38; letter-spacing: 0; }
+  .myr-couple i { color: var(--w-accent); font-size: 0.72em; font-style: normal; font-weight: 500; }
+  .myr-couple div + div { margin-top: 2.6cqw; }
+  .myr-couple div + div p { margin-left: 17cqw; }
+  .myr-message { color: var(--w-text); }
+  .myr-key { margin-bottom: 0.4cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: 5cqw; font-weight: 600; line-height: 1.24; }
+  .myr-key:lang(gu), .myr-key:lang(hi) { line-height: 1.4; }
+
+  .myr[data-full] .myr-body {
+    font-size: 3.4cqw;
+    line-height: 1.3;
+    &:lang(gu), &:lang(hi) { font-size: 3.2cqw; line-height: 1.38; }
+    h2:lang(gu), h2:lang(hi) { font-size: calc(11.4cqw * var(--fit)); line-height: 1.32; }
+    .myr-couple div + div { margin-top: 1cqw; }
+    .myr-key { margin: 0; font-size: 4cqw; }
+    .myr-key:lang(gu), .myr-key:lang(hi) { font-size: 3.8cqw; line-height: 1.34; }
+  }
+}

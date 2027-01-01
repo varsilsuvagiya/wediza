@@ -1,0 +1,33 @@
+/* Chandni: names on a paper moon above two bulbuls, the rest on slate night paper */
+[data-card="ec-chandni"] {
+  .cnd { position: absolute; inset: 0; color: #f4f1e4; font-size: 3.6cqw; line-height: 1.42; }
+  .cnd-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .cnd :is(p, h1, h2) { margin: 0; text-wrap: balance; }
+
+  .cnd-moon { position: absolute; left: 12cqw; top: 20.5cqw; display: flex; width: 76cqw; height: 55cqw; flex-direction: column; align-items: center; justify-content: center; color: #3a2f2a; font-weight: 500; }
+  .cnd-name { color: #26333a; font-family: var(--w-font-script); font-size: calc(16.6cqw * var(--fit)); font-weight: 400; line-height: 1.06; white-space: nowrap; -webkit-text-stroke: 0.14cqw currentcolor; }
+  .cnd[data-fill="easy"]:lang(en) .cnd-parents { margin-top: 1.7cqw; }
+  .cnd-and { color: #a3161f; font-family: var(--w-font-display); font-size: 6cqw; font-style: italic; line-height: 1.1; }
+
+  .cnd-night b { font-weight: 600; }
+  .cnd-night { position: absolute; left: 9cqw; top: 139.5cqw; display: flex; width: 82cqw; height: 54cqw; flex-direction: column; align-items: center; justify-content: space-between; }
+  .cnd-ceremony { color: #f8cf6a; font-family: var(--w-font-display); font-size: calc(7.6cqw * var(--fit)); font-weight: 500; line-height: 1.3; }
+  .cnd-date b { display: block; font-family: var(--w-font-display); font-size: 5.6cqw; font-weight: 500; line-height: 1.35; }
+  .cnd-venue { font-family: var(--w-font-display); font-size: 4.8cqw; font-weight: 600; line-height: 1.35; }
+  .cnd-message { max-width: 66cqw; }
+
+  .cnd[data-fill="full"] { font-size: 3.2cqw; line-height: 1.34; }
+  .cnd[data-fill="full"] .cnd-and { font-size: 4.4cqw; }
+  .cnd[data-fill="full"] .cnd-night { left: 6cqw; top: 138.5cqw; width: 88cqw; height: 57cqw; }
+  .cnd[data-fill="full"] .cnd-ceremony { font-size: calc(6cqw * var(--fit)); }
+  .cnd[data-fill="full"] .cnd-date b { font-size: 4.8cqw; }
+  .cnd[data-fill="full"] .cnd-venue { font-size: 4cqw; }
+  .cnd[data-fill="full"] .cnd-message { max-width: 72cqw; }
+  .cnd[data-fill="bare"] .cnd-name { font-size: 22cqw; }
+  .cnd[data-fill="bare"] .cnd-and { margin: 2cqw 0 1cqw; }
+  .cnd[data-fill="bare"] .cnd-night { height: 46cqw; justify-content: space-evenly; }
+
+  .cnd:is(:lang(gu), :lang(hi)) .cnd-name { font-size: calc(13cqw * var(--fit)); font-weight: 600; line-height: 1.38; -webkit-text-stroke: 0; }
+  .cnd:is(:lang(gu), :lang(hi)) .cnd-and { line-height: 1; }
+  .cnd[data-fill="full"]:is(:lang(gu), :lang(hi)) .cnd-name { font-size: calc(11.4cqw * var(--fit)); }
+}

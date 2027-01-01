@@ -50,6 +50,7 @@
 @import "../templates/sections/diva/diva.css";
 @import "../templates/sections/kamal/kamal.css";
 @import "../templates/sections/abhla/abhla.css";
+@import "../templates/sections/ecard/ecard.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

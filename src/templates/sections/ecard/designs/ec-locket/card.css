@@ -1,0 +1,56 @@
+/* Locket: photo and engraved initials in a silver locket, dark green words on sage silk */
+[data-card="ec-locket"] {
+  .lkt { position: absolute; inset: 0; color: #0b2019; font-size: 3.6cqw; line-height: 1.42; }
+  .lkt-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .lkt :is(p, h1, h2) { margin: 0; text-wrap: balance; }
+
+  /* the two plates, as the camera sees them */
+  .lkt .lkt-half { position: absolute; left: 10.4cqw; top: 24.75cqw; display: flex; width: 34.2cqw; height: 46.7cqw; align-items: center; justify-content: center; border-radius: 50%; rotate: 4.87deg; }
+  .lkt .lkt-right { left: 55.4cqw; top: 28.55cqw; }
+  .lkt-photo { overflow: hidden; }
+  .lkt-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .lkt-photo::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(128deg, rgb(255 255 255 / 0.26) 8%, rgb(255 255 255 / 0.05) 36%, transparent 37%);
+    box-shadow: inset 0.9cqw 1.1cqw 1.6cqw rgb(6 18 14 / 0.62), inset 0 0 0 0.35cqw rgb(20 32 28 / 0.55), inset -0.5cqw -0.6cqw 0.6cqw rgb(255 255 255 / 0.28);
+  }
+  .lkt-letter { color: #35403c; font-family: var(--w-font-script); font-size: 20cqw; line-height: 1.4; text-shadow: 0.16cqw 0.2cqw 0 rgb(255 255 255 / 0.75), -0.14cqw -0.16cqw 0.1cqw rgb(0 0 0 / 0.55); }
+  .lkt-letter span { padding: 0 0.1em; }
+  .lkt-letter span:first-child { translate: -0.15em 0; }
+  .lkt-pair { font-size: 9.6cqw; }
+  .lkt-pair span:last-child { translate: 0.03em 0; }
+  .lkt-pair small { font-family: var(--w-font-display); font-size: 0.4em; }
+
+  .lkt-text { position: absolute; left: 8cqw; top: 82cqw; display: flex; width: 84cqw; height: 109cqw; flex-direction: column; align-items: center; justify-content: space-between; }
+  .lkt-couple { display: grid; width: 92cqw; grid-template-columns: 1fr 4cqw 1fr; align-items: start; justify-items: center; }
+  .lkt-name { color: #082018; font-family: var(--w-font-script); font-size: calc(15.2cqw * var(--fit)); font-weight: 400; line-height: 1.14; -webkit-text-stroke: 0.13cqw currentcolor; }
+  .lkt .lkt-name { text-wrap: nowrap; }
+  .lkt-and { font-family: var(--w-font-display); font-size: 5.6cqw; line-height: 3.5; }
+  .lkt-parents { max-width: 38cqw; margin: 0.6cqw auto 0; }
+  .lkt:lang(en):not([data-wide]) .lkt-parents { margin-top: 2.6cqw; }
+  .lkt-invite span { display: block; font-size: 4.1cqw; font-weight: 500; }
+  .lkt-ceremony { font-family: var(--w-font-display); font-size: calc(8.2cqw * var(--fit)); font-weight: 400; line-height: 1.25; }
+  .lkt-date { font-family: var(--w-font-display); font-size: 6.4cqw; line-height: 1.3; }
+  .lkt-venue { font-family: var(--w-font-display); font-size: 5.4cqw; line-height: 1.25; }
+
+  .lkt[data-wide] .lkt-couple { display: block; width: auto; }
+  .lkt[data-wide] .lkt-parents { max-width: 80cqw; }
+  .lkt[data-wide] .lkt-and { font-size: 4.6cqw; line-height: 1.1; }
+  .lkt[data-fill="bare"] .lkt-text { top: 88cqw; height: 92cqw; justify-content: space-evenly; }
+  .lkt[data-fill="full"] { font-size: 3.25cqw; line-height: 1.3; }
+  .lkt[data-fill="full"] .lkt-text { left: 6.5cqw; top: 80.5cqw; width: 87cqw; height: 113cqw; }
+  .lkt[data-fill="full"] .lkt-when { display: flex; align-items: baseline; gap: 2.4cqw; font-size: 3.8cqw; }
+  .lkt[data-fill="full"] .lkt-date { font-size: 5.8cqw; }
+  .lkt[data-fill="full"] .lkt-invite span { display: inline; font-size: inherit; }
+  .lkt[data-fill="full"] .lkt-ceremony { font-size: calc(6.6cqw * var(--fit)); }
+  .lkt[data-fill="full"] .lkt-venue { font-size: 4.6cqw; }
+
+  .lkt:is(:lang(gu), :lang(hi)) .lkt-name { font-size: calc(13.5cqw * var(--fit)); line-height: 1.35; }
+  .lkt:lang(gu) { font-size: 3.9cqw; }
+  .lkt[data-fill="full"]:lang(gu) { font-size: 3.6cqw; }
+  .lkt:is(:lang(gu), :lang(hi)) .lkt-letter span:nth-child(n) { translate: none; }
+  .lkt:is(:lang(gu), :lang(hi)) .lkt-letter small { translate: none; }
+  .lkt:is(:lang(gu), :lang(hi)) .lkt-letter:not(.lkt-pair) { font-size: 14cqw; }
+  .lkt:is(:lang(gu), :lang(hi)) .lkt-pair { font-size: 8cqw; }
+  .lkt:is(:lang(gu), :lang(hi)) :is(.lkt-date, .lkt-venue, .lkt-ceremony) { line-height: 1.35; }
+}

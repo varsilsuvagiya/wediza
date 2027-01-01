@@ -1,0 +1,33 @@
+/* Mehfil: madder lettering arched in the stage light, brass-coloured facts on the lacquered stage */
+[data-card="ec-mehfil"] {
+  .mhf { position: absolute; inset: 0; color: #26201a; font-size: 3.9cqw; line-height: 1.38; }
+  .mhf-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .mhf :is(p, h1, h2, h3) { margin: 0; font-weight: 400; text-wrap: balance; }
+  .mhf b { font-weight: 600; }
+  .mhf-wall { position: absolute; top: 9cqw; left: 0; display: flex; width: 100cqw; height: 94cqw; flex-direction: column; align-items: center; justify-content: space-between; }
+  .mhf-names { width: 100cqw; }
+  .mhf-names svg { display: block; width: 100cqw; overflow: visible; fill: #7c1020; font-family: var(--w-font-display); }
+  .mhf-parents { display: flex; margin-top: -5cqw; width: 80cqw; justify-content: space-between; gap: 6cqw; }
+  .mhf-parents p { flex: 1 1 0; }
+  .mhf-call { width: 78cqw; }
+  .mhf h2 { margin-top: 1cqw; color: #123f42; font-family: var(--w-font-display); font-size: calc(9.4cqw * var(--fit)); line-height: 1.25; }
+  .mhf-message { width: 68cqw; }
+
+  .mhf-stage { position: absolute; top: 171cqw; left: 9.5cqw; display: flex; width: 81cqw; height: 26.4cqw; align-items: center; justify-content: center; gap: 5cqw; color: #f8e9cf; font-size: 4cqw; line-height: 1.34; }
+  .mhf-stage > div:first-child:not(:only-child) { flex: 0 0 auto; text-align: left; }
+  .mhf-stage > div:last-child:not(:only-child) { flex: 1 1 0; text-align: right; }
+  .mhf h3 { color: #f3c673; font-family: var(--w-font-display); font-size: calc(5.2cqw * var(--fit, 1)); line-height: 1.28; }
+
+  .mhf:is(:lang(gu), :lang(hi)) .mhf-parents { margin-top: 0; }
+
+  .mhf[data-fill="bare"] .mhf-wall { top: 20cqw; height: 66cqw; justify-content: flex-start; gap: 10cqw; }
+  .mhf[data-fill="full"] { font-size: 3.5cqw; line-height: 1.34; }
+  .mhf[data-fill="full"] .mhf-wall { top: 8cqw; height: 99cqw; }
+  .mhf[data-fill="full"] .mhf-parents { width: 86cqw; }
+  .mhf[data-fill="full"] h2 { margin-top: 0; font-size: calc(7cqw * var(--fit)); }
+  .mhf[data-fill="full"] .mhf-message { width: 76cqw; }
+  .mhf[data-fill="full"] .mhf-stage { font-size: 3.25cqw; line-height: 1.28; }
+  .mhf[data-fill="full"] h3 { font-size: 4.1cqw; }
+  .mhf:not([data-fill="full"]) h3 { white-space: nowrap; }
+  .mhf[data-fill="full"] .mhf-stage > div:first-child h3 { width: min-content; }
+}

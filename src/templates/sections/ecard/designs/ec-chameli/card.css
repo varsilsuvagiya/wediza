@@ -1,0 +1,40 @@
+/* Chameli: white words on a blue porcelain plaque, one centre axis */
+[data-card="ec-chameli"] {
+  .chm { position: absolute; inset: 0; color: #fff; font-size: 3.7cqw; line-height: 1.4; }
+  .chm-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .chm-vine, .chm-day { position: absolute; left: 0; top: 0; width: 100cqw; height: 112cqw; }
+  .chm-day { font-family: var(--w-font-display); font-weight: 600; font-variant-numeric: lining-nums; }
+  .chm :is(p, h1, h2) { margin: 0; text-wrap: balance; }
+  .chm-top { position: absolute; left: 9cqw; right: 9cqw; top: 8.5cqw; }
+  .chm-ceremony { font-family: var(--w-font-display); font-size: calc(7.6cqw * var(--fit)); font-weight: 500; line-height: 1.25; }
+  .chm-foot { position: absolute; left: 8.5cqw; right: 8.5cqw; top: 109cqw; display: flex; height: 80cqw; flex-direction: column; justify-content: space-between; }
+  .chm-names { font-family: var(--w-font-display); font-size: calc(12.6cqw * var(--fit)); font-weight: 500; line-height: 1.15; }
+  .chm-names span { white-space: nowrap; }
+  .chm-names i { color: #f3d48c; }
+  .chm-parents { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8cqw; margin-top: 1.6cqw; }
+  .chm-when { font-family: var(--w-font-display); font-size: 5.3cqw; font-weight: 600; line-height: 1.3; font-variant-numeric: lining-nums; }
+  .chm-venue { font-family: var(--w-font-display); font-size: 6.2cqw; font-weight: 500; line-height: 1.25; }
+  .chm-message { font-style: italic; }
+
+  .chm .chm-couple:not([data-stack]) .chm-names { white-space: nowrap; }
+  .chm-couple[data-stack] .chm-names { font-size: calc(12.6cqw * var(--fit)); }
+  .chm-couple[data-stack] span { display: block; }
+  .chm[data-fill="bare"] .chm-foot { top: 122cqw; height: 32cqw; }
+  .chm[data-fill="full"] { font-size: 3.3cqw; line-height: 1.36; }
+  .chm[data-fill="full"] .chm-top { top: 7.5cqw; }
+  .chm[data-fill="full"] .chm-ceremony { font-size: calc(6.4cqw * var(--fit)); }
+  .chm[data-fill="full"] .chm-foot { top: 106cqw; height: 86cqw; }
+  .chm[data-fill="full"] .chm-parents { gap: 4cqw; }
+  .chm[data-fill="full"] .chm-when { font-size: 4.6cqw; }
+  .chm[data-fill="full"] .chm-venue { font-size: 4.8cqw; }
+  .chm .chm-top[data-long] { top: 6.8cqw; font-size: 3.3cqw; line-height: 1.32; }
+  .chm .chm-top[data-long] .chm-ceremony { font-size: calc(6cqw * var(--fit)); line-height: 1.3; }
+
+  .chm:is(:lang(gu), :lang(hi)) { line-height: 1.45; }
+  .chm:is(:lang(gu), :lang(hi)) :is(.chm-message, i) { font-style: normal; }
+  .chm:is(:lang(gu), :lang(hi)) .chm-names { font-size: calc(12cqw * var(--fit)); line-height: 1.34; }
+  .chm:is(:lang(gu), :lang(hi)) :is(.chm-ceremony, .chm-venue, .chm-when) { line-height: 1.38; }
+  .chm:is(:lang(gu), :lang(hi)) .chm-ceremony { font-size: calc(6.4cqw * var(--fit)); }
+  .chm:is(:lang(gu), :lang(hi)) .chm-when { font-size: 4.6cqw; }
+  .chm[data-fill="full"]:is(:lang(gu), :lang(hi)) { font-size: 3.2cqw; line-height: 1.4; }
+}

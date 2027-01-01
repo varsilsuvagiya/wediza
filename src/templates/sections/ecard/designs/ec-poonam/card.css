@@ -1,0 +1,71 @@
+/* Poonam: the moon is the stone of the ring. Positions follow scripts/render/ecard/ec-poonam.py (same units). */
+[data-card="ec-poonam"] {
+  font-family: var(--w-font-body);
+  line-height: 1.4;
+
+  /* globals.css sets a font on every Gujarati and Hindi element, so the card's own one is named here */
+  p, h2, span, strong { margin: 0; font-family: var(--w-font-body); text-wrap: balance; }
+  --small: 1;
+  &:lang(gu) { --small: 1.12; }
+
+  .pnm-scene { position: absolute; inset: 0; z-index: -2; width: 100cqw; height: 200cqw; object-fit: cover; }
+  .pnm-glint { position: absolute; top: 173cqw; left: 20cqw; z-index: -1; width: 60cqw; height: 27cqw; opacity: 0; animation: pnm-shimmer 7s ease-in-out infinite; }
+
+  /* names, inside the ring (its opening is 72 wide, centred at 71) */
+  .pnm-ring {
+    position: absolute;
+    top: 35.5cqw;
+    left: 14cqw;
+    display: flex;
+    width: 72cqw;
+    height: 67cqw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .pnm-ring:not(:has(.pnm-parents)) { top: 37.5cqw; }
+  .pnm-hosts { width: 42cqw; margin-bottom: 1.6cqw; color: var(--w-accent); font-size: calc(3.5cqw * var(--small) * max(var(--fit), 0.92)); }
+  .pnm-person { display: flex; flex-direction: column; align-items: center; }
+  .pnm-name {
+    font-family: var(--w-font-display);
+    font-size: calc(14.6cqw * var(--fit));
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    color: #fff8e6;
+  }
+  .pnm-person + .pnm-person .pnm-name { color: #f3ead4; }
+  .pnm-name:lang(gu), .pnm-name:lang(hi) { font-size: calc(13cqw * var(--fit)); line-height: 1.34; margin-block: -1.1cqw; }
+  .pnm-parents { max-width: 58cqw; margin-top: 0.8cqw; color: var(--w-muted); font-size: calc(3.3cqw * var(--small)); line-height: 1.32; }
+  .pnm-person + .pnm-person .pnm-parents { max-width: 48cqw; }
+  .pnm-amp { margin: 1cqw 0 0.2cqw; color: var(--w-accent); font-family: var(--w-font-script); font-size: 5.8cqw; font-style: italic; line-height: 1; }
+
+  /* the occasion, in the calm sky between ring and lake */
+  .pnm-facts {
+    position: absolute;
+    top: 112.5cqw;
+    left: 7cqw;
+    display: flex;
+    width: 86cqw;
+    height: 36cqw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .pnm-message { max-width: 72cqw; margin-bottom: 1.8cqw; color: var(--w-muted); font-size: calc(3.5cqw * var(--small)); }
+  .pnm-ceremony { font-family: var(--w-font-display); font-size: calc(8cqw * var(--fit)); line-height: 1.3; color: var(--w-accent); }
+  .pnm-date { margin-top: 0.6cqw; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2.4cqw; font-size: calc(4cqw * var(--small)); }
+  .pnm-date strong { font-weight: 600; }
+  .pnm-venue { margin-top: 1.4cqw; font-size: calc(4.2cqw * var(--fit)); font-weight: 600; line-height: 1.35; }
+  .pnm-address { max-width: 78cqw; color: #e3eaf5; font-size: 3.4cqw; }
+  /* much to say: smaller steps, wider lines, same order */
+  .pnm-facts[data-full] {
+    .pnm-message { max-width: 84cqw; margin-bottom: 0.8cqw; font-size: calc(3.25cqw * var(--small)); line-height: 1.34; }
+    .pnm-ceremony { font-size: calc(6.4cqw * var(--fit)); }
+    .pnm-date { margin-top: 0; font-size: calc(3.7cqw * var(--small)); }
+    .pnm-venue { margin-top: 0.6cqw; }
+    .pnm-address { max-width: 84cqw; font-size: 3.25cqw; line-height: 1.32; }
+  }
+}
+@keyframes pnm-shimmer { 0%, 100% { opacity: 0; } 50% { opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) { [data-card="ec-poonam"] .pnm-glint { animation: none; } }

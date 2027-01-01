@@ -1,3 +1,5 @@
+import { isEcard, type EcardKey } from "@/templates/sections/ecard/keys";
+import { EcardMock } from "@/templates/sections/ecard/mock";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { bandTones, DiamondFrame, PatolaBand } from "@/templates/sections/patola/art";
@@ -44,6 +46,7 @@ import { DivaMock } from "@/templates/sections/diva/mock";
 import { KamalMock } from "@/templates/sections/kamal/mock";
 import { AbhlaMock } from "@/templates/sections/abhla/mock";
 
+/** Designs on the public site. Engagement eCards are not listed here until they are approved. */
 export const designKeys = ["rangoli", "patang", "gaja", "mogra", "agni", "pithi", "mor", "diva", "kamal", "abhla", "mehndi", "mameru", "varghodo", "kankavati", "mandvo", "saptapadi", "gharcholu", "aaras", "meenakari", "filmy", "safedrann", "sheeshmahal", "velvetbox", "ayodhya", "jannatbagh", "haveli", "times", "garba", "palace", "kesar", "vrindavan", "dakshin", "cathedral", "bellissimo", "andaaz", "peony", "orchid", "rose", "velvet", "ivory", "midnight", "emerald", "patola", "toran", "rajwada"] as const;
 export type DesignKey = (typeof designKeys)[number];
 
@@ -51,13 +54,13 @@ export type DesignKey = (typeof designKeys)[number];
  * Static, code-drawn previews of the design catalog, shown on the marketing site.
  * Sample couples and dates are illustrative.
  */
-export function InvitationMock({ design, className }: { design: DesignKey; className?: string }) {
-  const Comp = { rangoli: RangoliMock, patang: PatangMock, gaja: GajaMock, mogra: MograMock, agni: AgniMock, pithi: PithiMock, mor: MorMock, diva: DivaMock, kamal: KamalMock, abhla: AbhlaMock, mehndi: MehndiMock, mameru: MameruMock, varghodo: VarghodoMock, kankavati: KankavatiMock, mandvo: MandvoMock, saptapadi: SaptapadiMock, gharcholu: GharcholuMock, aaras: AarasMock, meenakari: MeenakariMock, filmy: FilmyMock, safedrann: SafedrannMock, sheeshmahal: SheeshmahalMock, velvetbox: VelvetboxMock, ayodhya: AyodhyaMock, jannatbagh: JannatbagMock, haveli: HaveliMock, times: TimesMock, garba: GarbaMock, palace: PalaceMock, kesar: KesarMock, vrindavan: VrindavanMock, dakshin: DakshinMock, cathedral: CathedralMock, bellissimo: BellissimoMock, andaaz: AndaazMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, rajwada: Rajwada }[design];
+export function InvitationMock({ design, className }: { design: DesignKey | EcardKey; className?: string }) {
+  const Comp = isEcard(design) ? null : { rangoli: RangoliMock, patang: PatangMock, gaja: GajaMock, mogra: MograMock, agni: AgniMock, pithi: PithiMock, mor: MorMock, diva: DivaMock, kamal: KamalMock, abhla: AbhlaMock, mehndi: MehndiMock, mameru: MameruMock, varghodo: VarghodoMock, kankavati: KankavatiMock, mandvo: MandvoMock, saptapadi: SaptapadiMock, gharcholu: GharcholuMock, aaras: AarasMock, meenakari: MeenakariMock, filmy: FilmyMock, safedrann: SafedrannMock, sheeshmahal: SheeshmahalMock, velvetbox: VelvetboxMock, ayodhya: AyodhyaMock, jannatbagh: JannatbagMock, haveli: HaveliMock, times: TimesMock, garba: GarbaMock, palace: PalaceMock, kesar: KesarMock, vrindavan: VrindavanMock, dakshin: DakshinMock, cathedral: CathedralMock, bellissimo: BellissimoMock, andaaz: AndaazMock, peony: PeonyMock, orchid: OrchidMock, rose: RoseMock, velvet: VelvetMock, ivory: IvoryMock, midnight: MidnightMock, emerald: Emerald, patola: Patola, toran: Toran, rajwada: Rajwada }[design];
   return (
     <div data-artwork role="img" aria-label={`Sample wedding invitation in the ${design} design`} className={cn("relative aspect-[9/16] w-full overflow-hidden", className)}>
       {/* Decorative miniature: hidden from assistive tech; the role/label above describes it. */}
       <div aria-hidden className="absolute inset-0">
-        <Comp />
+        {Comp ? <Comp /> : <EcardMock design={design as EcardKey} />}
       </div>
     </div>
   );

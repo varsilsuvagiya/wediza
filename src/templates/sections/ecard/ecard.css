@@ -1,0 +1,96 @@
+@import "./base.css";
+@import "./designs/ec-neelam-ring/card.css";
+@import "./designs/ec-jaali-noor/card.css";
+@import "./designs/ec-monsoon-leaf/card.css";
+@import "./designs/ec-poonam/card.css";
+@import "./designs/ec-mandala/card.css";
+@import "./designs/ec-phulwari/card.css";
+@import "./designs/ec-sonal/card.css";
+@import "./designs/ec-locket/card.css";
+@import "./designs/ec-album/card.css";
+@import "./designs/ec-gulmohar/card.css";
+@import "./designs/ec-meadow/card.css";
+@import "./designs/ec-neel-kamal/card.css";
+@import "./designs/ec-navratna/card.css";
+@import "./designs/ec-titli/card.css";
+@import "./designs/ec-gulabi/card.css";
+@import "./designs/ec-teen-pal/card.css";
+@import "./designs/ec-gulab-bagh/card.css";
+@import "./designs/ec-kurmai/card.css";
+@import "./designs/ec-jugnu/card.css";
+@import "./designs/ec-resham/card.css";
+@import "./designs/ec-aamne-saamne/card.css";
+@import "./designs/ec-dil/card.css";
+@import "./designs/ec-jharokha/card.css";
+@import "./designs/ec-popat/card.css";
+@import "./designs/ec-kalam/card.css";
+@import "./designs/ec-sarus/card.css";
+@import "./designs/ec-dariya/card.css";
+@import "./designs/ec-solitaire/card.css";
+@import "./designs/ec-haan/card.css";
+@import "./designs/ec-kundan/card.css";
+@import "./designs/ec-chameli/card.css";
+@import "./designs/ec-shikara/card.css";
+@import "./designs/ec-gulab-gold/card.css";
+@import "./designs/ec-kaagaz/card.css";
+@import "./designs/ec-raat-rani/card.css";
+@import "./designs/ec-mayur/card.css";
+@import "./designs/ec-ghanti/card.css";
+@import "./designs/ec-alpona/card.css";
+@import "./designs/ec-anaar/card.css";
+@import "./designs/ec-masti/card.css";
+@import "./designs/ec-chitrakathi/card.css";
+@import "./designs/ec-kesudo/card.css";
+@import "./designs/ec-sheesham/card.css";
+@import "./designs/ec-tulsi/card.css";
+@import "./designs/ec-padma/card.css";
+@import "./designs/ec-aasmani/card.css";
+@import "./designs/ec-aparajita/card.css";
+@import "./designs/ec-lal-ishq/card.css";
+@import "./designs/ec-ginti/card.css";
+@import "./designs/ec-chandni/card.css";
+@import "./designs/ec-sutar/card.css";
+@import "./designs/ec-jheel/card.css";
+@import "./designs/ec-mehfil/card.css";
+@import "./designs/ec-shagun/card.css";
+
+/* Engagement eCards: the stage and the card box. Each design styles only what is inside its own [data-card="…"]. */
+.ec-stage {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: color-mix(in oklab, var(--w-bg) 88%, var(--w-accent));
+}
+.ec-card {
+  position: relative;
+  container-type: size;
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--w-bg);
+  color: var(--w-text);
+  text-align: center;
+}
+.ec-card img { max-width: none; }
+.ec-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: 0 1rem 1.25rem; }
+.ec-links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid var(--w-line);
+  border-radius: 999px;
+  background: var(--w-surface);
+  padding: 0 1.1rem;
+  color: var(--w-text);
+  font-size: 0.9rem;
+}
+.ec-links a:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+/* Tablet and desktop: a card on a table, as tall as the window allows. */
+@media (min-width: 640px) {
+  .ec-stage { padding: 1.5rem 1rem; }
+  .ec-card { width: min(27rem, calc((100dvh - 7rem) / 2)); min-width: 20rem; box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.35); }
+}

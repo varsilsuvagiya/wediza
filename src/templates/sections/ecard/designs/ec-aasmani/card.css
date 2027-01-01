@@ -1,0 +1,45 @@
+/* Aasmani */
+[data-card="ec-aasmani"] {
+  .as-card { position: absolute; inset: 0; font-size: 3.5cqw; line-height: 1.4; }
+  .as-card :where(p) { margin: 0; text-wrap: balance; }
+  .as-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; object-fit: cover; }
+
+  .as-wall { position: absolute; top: 9cqw; right: 6cqw; left: 6cqw; display: flex; height: 93cqw; flex-direction: column; justify-content: space-between; }
+  .as-invite b { font-weight: 600; }
+  .as-ceremony { margin-top: 1.4cqw; color: var(--w-accent); font-family: var(--w-font-display); font-size: calc(6.4cqw * var(--fit)); font-weight: 600; line-height: 1.2; }
+
+  /* both names on one line, parents under each */
+  .as-couple { display: grid; grid-template-columns: auto auto auto; align-items: start; justify-content: center; column-gap: 2cqw; }
+  .as-name { font-family: var(--w-font-display); font-size: calc(15.6cqw * var(--fit)); font-weight: 500; line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
+  .as-and { color: var(--w-accent); font-family: var(--w-font-display); font-size: 10cqw; font-style: italic; line-height: 1.6; }
+  .as-parents { margin-top: 1.6cqw; color: var(--w-muted); }
+
+  .as-date span { display: block; font-family: var(--w-font-display); font-size: 7.4cqw; font-weight: 600; line-height: 1.15; font-variant-numeric: lining-nums; }
+  .as-date small { font-size: 1em; }
+  .as-venue { font-family: var(--w-font-display); font-size: 6.2cqw; font-weight: 600; line-height: 1.15; }
+
+  /* inside the hoop */
+  .as-initials { position: absolute; top: 125cqw; left: 27cqw; width: 50cqw; height: 44cqw; color: var(--w-accent2); font-family: var(--w-font-script); font-size: 27cqw; font-weight: 500; line-height: 1; text-shadow: 0.5cqw 0.6cqw 0.9cqw rgb(38 58 92 / 0.38); }
+  .as-initials span { position: absolute; top: 0; left: 5cqw; }
+  .as-initials span + span { top: 11cqw; right: 4cqw; left: auto; }
+
+  .as-stacked .as-couple { display: block; }
+  .as-stacked .as-name { font-size: calc(13cqw * var(--fit)); }
+  .as-stacked .as-and { font-size: 6cqw; line-height: 1; }
+  .as-stacked .as-parents { margin-top: 0.4cqw; }
+  .as-dense { font-size: 3.2cqw; line-height: 1.32; }
+  .as-dense .as-wall { top: 6cqw; height: 99cqw; }
+  .as-dense .as-ceremony { margin-top: 0.4cqw; font-size: calc(5.4cqw * var(--fit)); }
+  .as-dense .as-date span { font-size: 5.6cqw; }
+  .as-dense .as-venue { font-size: 4.8cqw; }
+
+  /* Gujarati and Hindi: no tracking, room for the vowel signs */
+  .as-indic .as-name { font-size: calc(16cqw * var(--fit)); line-height: 1.34; letter-spacing: 0; }
+  .as-indic .as-parents { margin-top: 0; }
+  .as-indic .as-ceremony { line-height: 1.4; }
+  .as-indic .as-date span { font-size: 6.4cqw; line-height: 1.35; }
+  .as-indic .as-initials { top: 120cqw; font-size: 22cqw; line-height: 1.34; }
+  .as-indic.as-stacked .as-name { font-size: calc(10.5cqw * var(--fit)); }
+  .as-indic.as-stacked .as-and { font-size: 4.6cqw; }
+  .as-indic.as-dense .as-date span { font-size: 5.2cqw; }
+}

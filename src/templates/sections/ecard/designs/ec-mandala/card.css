@@ -1,0 +1,107 @@
+/* Rajat Mandala: words in silver ivory, the ceremony, the "and" and the day in gold. */
+[data-card="ec-mandala"] {
+  & .rjm { --display: var(--w-font-display); --body: var(--w-font-body); position: absolute; inset: 0; color: var(--w-text); }
+  /* The shared stack reaches the system's Devanagari before the theme's: name the families in order here. */
+  & .rjm-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  & :where(.rjm p, .rjm span, .rjm h1, .rjm h2) { margin: 0; font-family: var(--body); text-wrap: balance; }
+
+  /* The clear silk between the two clasps. */
+  & .rjm-text {
+    --gap: 2.4cqw;
+    --small: 3.6cqw;
+    --name: 15cqw;
+    position: absolute;
+    inset: 40cqw 8cqw 39.5cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: var(--spread, space-between);
+    gap: var(--gap);
+    font-size: var(--small);
+    line-height: 1.36;
+    text-shadow: 0 0.25cqw 0.5cqw rgb(20 0 4 / 0.55);
+  }
+  & .rjm-parents { margin-top: 1cqw; }
+  & .rjm-hosts { font-size: 1.12em; }
+  & .rjm-invite, & .rjm-parents, & .rjm-address, & .rjm-message { color: var(--w-muted); }
+  & .rjm-ceremony {
+    margin-top: 0.8cqw;
+    color: var(--w-accent);
+    font-family: var(--display);
+    font-size: calc(var(--title, 7.4cqw) * var(--fit));
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  & .rjm-couple { width: 100%; }
+  & .rjm-name {
+    font-family: var(--display);
+    font-size: calc(var(--name) * var(--fit));
+    font-weight: 400;
+    line-height: 1.02;
+    white-space: nowrap;
+    /* silver leaf */
+    padding-bottom: 0.08em;
+    background: linear-gradient(168deg, #fffdfa 22%, #d3cbc9 50%, #fdf8f2 58%, #dad2cf 88%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0.3cqw 0.35cqw rgb(20 0 4 / 0.6));
+  }
+  & .rjm-and {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqw;
+    margin: 0.9cqw 0 0.2cqw;
+    color: var(--w-accent);
+    font-family: var(--display);
+    font-size: 6.4cqw;
+    line-height: 1;
+  }
+  & .rjm-and span { font-family: inherit; }
+  & .rjm-and i { width: 15cqw; height: 0.25cqw; background: linear-gradient(90deg, transparent, var(--w-accent)); }
+  & .rjm-and i:last-child { transform: scaleX(-1); }
+
+  & .rjm-date { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 78cqw; }
+  & .rjm-side { font-size: 4.3cqw; line-height: 1.32; }
+  & .rjm-side span { display: block; color: var(--w-muted); font-size: 0.9em; }
+  & .rjm-day {
+    min-width: 21cqw;
+    border-inline: 0.25cqw solid color-mix(in srgb, var(--w-accent) 60%, transparent);
+    color: var(--w-accent);
+    font-family: var(--display);
+    font-size: 11.5cqw;
+    line-height: 1;
+  }
+  & .rjm-venue { font-family: var(--display); font-size: calc(6cqw * max(var(--fit), 0.8)); line-height: 1.2; }
+  & .rjm-message { max-width: 76cqw; }
+
+  & .rjm[data-fill="bare"] .rjm-text { --spread: center; --gap: 9cqw; --small: 4.2cqw; --title: 8.6cqw; --name: 19cqw; }
+  & .rjm[data-fill="busy"] .rjm-text { --small: 3.5cqw; --name: 14.5cqw; }
+  & .rjm[data-fill="full"] .rjm-text { --small: 3.25cqw; --title: 6.8cqw; --name: 15cqw; inset-inline: 6cqw; }
+  & .rjm[data-fill="full"] .rjm-message { max-width: 84cqw; }
+  & .rjm[data-fill="full"] .rjm-and { font-size: 5.4cqw; }
+
+  /* Gujarati and Hindi: room for vowel signs, so the letters are set a little smaller. */
+  & .rjm:is([lang="gu"], [lang="hi"]) {
+    & .rjm-text { --name: 13.5cqw; line-height: 1.4; }
+    & .rjm-name { line-height: 1.32; padding-top: 0.16em; margin-block: -0.16em -0.08em; }
+    & .rjm-ceremony, & .rjm-venue { line-height: 1.32; }
+    &[data-fill="bare"] .rjm-text { --name: 17cqw; }
+    &[data-fill="full"] .rjm-text { --name: 11.4cqw; line-height: 1.36; }
+    &[data-fill="full"] .rjm-venue { font-size: 4.7cqw; line-height: 1.3; }
+    &[data-fill="full"] .rjm-day { font-size: 9.5cqw; }
+  }
+
+  /* Rasa's Gujarati is small on its body and leaves room underneath. */
+  & .rjm[lang="gu"] {
+    & .rjm-text { --small: 3.8cqw; --name: 14.2cqw; --title: 7.6cqw; }
+    & .rjm-name { margin-bottom: -0.24em; }
+    &[data-fill="bare"] .rjm-text { --small: 4.6cqw; --name: 21cqw; --title: 9.6cqw; }
+    &[data-fill="busy"] .rjm-text { --small: 3.65cqw; }
+    &[data-fill="full"] .rjm-text { --small: 3.5cqw; --name: 12.6cqw; --title: 7.4cqw; }
+    &[data-fill="full"] .rjm-name { margin-bottom: -0.1em; }
+    & .rjm-side { font-size: 4.7cqw; }
+  }
+}

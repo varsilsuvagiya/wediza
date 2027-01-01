@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { WeddingSite } from "@/templates/engine/render";
 import { resolveConfig } from "@/templates/engine/resolve";
 import { looks, siteLocales, themeKeys, type Look, type SiteLocale, type ThemeKey } from "@/templates/engine/types";
+import { hiddenEcards } from "@/templates/sections/ecard/keys";
+import { getAdmin } from "@/lib/auth";
 import { themeLookup } from "@/templates/registry.server";
 import { themeMeta } from "@/templates/themes";
 import { sampleForTheme } from "@/templates/sample";
@@ -15,7 +17,7 @@ function demoThemeKey(key: string): string {
 
 export async function generateMetadata({ params }: PageProps<"/demo/[key]">): Promise<Metadata> {
   const { key } = await params;
-  const meta = themeMeta[demoThemeKey(key) as ThemeKey];
+  const meta = hiddenEcards.includes(key) ? undefined : themeMeta[demoThemeKey(key) as ThemeKey];
   return {
     title: meta ? `${meta.name} · Sample invitation · Wediza` : "Wediza",
     description: meta ? `A live sample of the ${meta.name} (${meta.style}) wedding invitation website by Wediza, with sample names and functions.` : undefined,
@@ -36,6 +38,8 @@ async function Demo({ params, searchParams }: PageProps<"/demo/[key]">) {
   const { key: requestedKey } = await params;
   const key = demoThemeKey(requestedKey);
   if (!(themeKeys as readonly string[]).includes(key)) notFound();
+  // Cards waiting for approval: only a signed-in admin (or local development) may open the sample.
+  if (hiddenEcards.includes(key) && process.env.NODE_ENV === "production" && !(await getAdmin())) notFound();
   const sp = await searchParams;
   const locale = (siteLocales as readonly string[]).includes(String(sp.lang)) ? (sp.lang as SiteLocale) : "en";
   // Royal Palace has four looks; ?style=minimal etc. picks one (the style bar of the demo changes it live).

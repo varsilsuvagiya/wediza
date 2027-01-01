@@ -1,0 +1,31 @@
+/* Sarus: dark slate words on a dawn sky, set from both sides towards the crane pair below */
+[data-card="ec-sarus"] {
+  .srs { position: absolute; inset: 0; color: #1b3137; font-size: 3.6cqw; line-height: 1.42; text-align: left; }
+  .srs-art { position: absolute; inset: 0; width: 100cqw; height: 200cqw; }
+  .srs :is(p, h1, h2) { margin: 0; text-wrap: balance; }
+  .srs-text { position: absolute; left: 8.5cqw; top: 9cqw; display: flex; width: 83cqw; height: 94cqw; flex-direction: column; justify-content: space-between; }
+  .srs-right { text-align: right; }
+
+  .srs-ceremony { margin-top: 0.4cqw; font-family: var(--w-font-display); font-size: calc(7.2cqw * var(--fit)); font-weight: 400; line-height: 1.3; }
+  .srs-name { color: #96291b; font-family: var(--w-font-display); font-size: calc(16.5cqw * var(--fit)); font-weight: 400; line-height: 1.16; }
+  .srs .srs-name { text-wrap: nowrap; }
+  .srs-and { color: #1b3137; font-size: 0.6em; }
+  .srs-person + .srs-person { margin-top: 1.4cqw; }
+  .srs-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; }
+  .srs-facts > :only-child { grid-column: 1 / -1; }
+  .srs-big { font-family: var(--w-font-display); font-size: 5cqw; line-height: 1.3; }
+
+  .srs[data-fill="bare"] .srs-text { top: 16cqw; height: 78cqw; }
+  .srs[data-fill="full"] { font-size: 3.25cqw; line-height: 1.34; }
+  .srs[data-fill="full"] .srs-text { left: 7cqw; top: 7cqw; width: 86cqw; height: 101cqw; }
+  .srs[data-fill="full"] .srs-person p { text-wrap: pretty; }
+  .srs[data-fill="full"] .srs-big { font-size: 4.3cqw; }
+  .srs[data-fill="full"] .srs-facts { grid-template-columns: 34cqw 1fr; gap: 2cqw; }
+  .srs[data-fill="full"] .srs-person + .srs-person { margin-top: 0; }
+  .srs[data-fill="full"] .srs-ceremony { font-size: calc(6cqw * var(--fit)); }
+
+  .srs:is(:lang(gu), :lang(hi)) .srs-name { font-size: calc(15cqw * var(--fit)); line-height: 1.34; }
+  .srs:lang(gu) { font-size: 4cqw; }
+  .srs[data-fill="full"]:lang(gu) { font-size: 3.5cqw; }
+  .srs[data-fill="full"]:is(:lang(gu), :lang(hi)) .srs-name { font-size: calc(12cqw * var(--fit)); line-height: 1.3; }
+}
